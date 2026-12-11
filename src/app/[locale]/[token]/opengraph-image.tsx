@@ -29,42 +29,42 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "radial-gradient(90% 70% at 85% 0%, rgba(255,110,0,0.22), rgba(10,10,12,0) 60%), #0A0A0C",
-          color: "#F5F5F7",
+          background: "radial-gradient(90% 70% at 85% 0%, rgba(124,58,237,0.35), rgba(14,10,28,0) 60%), #0E0A1C",
+          color: "#F4F1FF",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <svg width="64" height="64" viewBox="0 0 32 32">
             <defs>
-              <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stopColor="#FF3D00" />
-                <stop offset="0.55" stopColor="#FF8A00" />
-                <stop offset="1" stopColor="#FFC400" />
+              <linearGradient id="g" x1="0.2" y1="1" x2="0.7" y2="0">
+                <stop offset="0" stopColor="#5B21B6" />
+                <stop offset="0.55" stopColor="#8B5CF6" />
+                <stop offset="1" stopColor="#C084FC" />
               </linearGradient>
             </defs>
             <path
               fill="url(#g)"
-              d="M16 2c1.6 4.6 8 8.4 8 16.3C24 23.6 20.4 28 16 28s-8-4.4-8-9.7c0-4 2-6.6 4-8.4 0 2.6 1 4.4 2.6 5.1C14.2 10.4 14.8 5.6 16 2Z"
+              d="M16.4 1.6c.5 3.9 3.3 6.2 5.6 8.9 2.3 2.7 4 5.6 4 9.2 0 5.9-4.5 10.7-10 10.7S6 25.6 6 19.9c0-3.4 1.6-6.4 4.1-8.3-.2 2.3.5 4.4 2.2 5.6-.6-4.9 1.1-11.1 4.1-15.6Z"
             />
             <path
-              fill="#0A0A0C"
-              d="M16.2 15.6c1.1 2.4 3.8 3.6 3.8 6.6a4 4 0 0 1-8 0c0-1.9 1.3-3.1 2.5-3.8.2 1.1.8 1.8 1.6 2.1-.4-1.7-.3-3.4.1-4.9Z"
+              fill="#E9D5FF"
+              d="M16.6 13.6c3 2.6 5.2 5 5.2 8.3 0 3.4-2.6 6.1-5.8 6.1s-5.8-2.7-5.8-6.1c0-1.9.9-3.6 2.3-4.7.1 1.5.8 2.6 1.9 3.1-.2-2.4.6-4.8 2.2-6.7Z"
             />
           </svg>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700, letterSpacing: -1 }}>
             <span>Defi</span>
-            <span style={{ color: "#FF8A00" }}>Blaze</span>
+            <span>Blaze</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ display: "flex", fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>
             {symbol}
-            <span style={{ color: "#9A9AA5", marginLeft: 24, fontWeight: 500 }}>{name}</span>
+            <span style={{ color: "#A39CC0", marginLeft: 24, fontWeight: 500 }}>{name}</span>
           </div>
-          <div style={{ display: "flex", fontSize: 36, color: "#9A9AA5" }}>{tagline}</div>
+          <div style={{ display: "flex", fontSize: 36, color: "#A39CC0" }}>{tagline}</div>
         </div>
-        <div style={{ display: "flex", height: 8, width: "100%", borderRadius: 8, background: "linear-gradient(90deg,#FF3D00,#FF8A00,#FFC400)" }} />
+        <div style={{ display: "flex", height: 8, width: "100%", borderRadius: 8, background: "linear-gradient(90deg,#2EE6F0,#7C8CFF,#C04CF0,#FF6FB5)" }} />
       </div>
     ),
     size,

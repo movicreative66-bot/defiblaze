@@ -75,6 +75,8 @@ export interface TokenConfig {
   enabled: boolean;
   /** Accent color used only for the token badge in the hero/selector. */
   brandColor: string;
+  /** Token logo under public/ (e.g. "/tokens/uni.png"); the badge falls back to letters without it. */
+  logo?: string;
   sources: {
     defillamaSlug: string;
     priceId: string;

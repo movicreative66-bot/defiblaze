@@ -13,6 +13,7 @@ import { VolumeByChainChart } from "@/components/charts/VolumeByChainChart";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MockBanner } from "@/components/layout/MockBanner";
+import { Sidebar } from "@/components/layout/Sidebar";
 import { Hero } from "@/components/token/Hero";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
@@ -93,13 +94,16 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
       <Header tokenId={token.id} meta={meta} />
       {meta.mock ? <MockBanner /> : null}
 
-      <main className="mx-auto max-w-[1280px] px-4 sm:px-6">
-        <AdSlot position="top" className="pt-5" />
+      <div className="mx-auto flex max-w-[1440px] gap-8 px-4 pt-6 sm:px-6">
+      <Sidebar token={token} />
+      <div className="min-w-0 flex-1">
+      <main>
+        <AdSlot position="top" />
         <Hero token={token} price={m.price} />
 
         {/* Row 1: burn cards (blaze accent) */}
-        <section aria-labelledby="burn-cards-title">
-          <h2 id="burn-cards-title" className="mb-2.5 text-[12px] font-medium uppercase tracking-wider text-muted">
+        <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-20">
+          <h2 id="burn-cards-title" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
             {t("cards.burnGroup", { symbol })}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -107,10 +111,12 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="blaze"
               locale={locale}
               icon={Flame}
+              accent="violet"
               label={t("cards.lastDay")}
               value={lastDay.amount}
               format={{ kind: "compact" }}
               unit={symbol}
+              unitLogo={token.logo}
               lines={[
                 lastDay.usd !== null ? t("cards.approxUsdAtClose", { value: usd(lastDay.usd) }) : null,
                 t("cards.dayOf", { date: formatDay(lastDay.date, locale, "medium") }),
@@ -121,10 +127,12 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="blaze"
               locale={locale}
               icon={CalendarDays}
+              accent="magenta"
               label={t("cards.ytd", { year: ytd.year })}
               value={ytd.amount}
               format={{ kind: "compact" }}
               unit={symbol}
+              unitLogo={token.logo}
               lines={[
                 ytd.usd !== null ? t("cards.approxUsdNow", { value: usd(ytd.usd) }) : null,
                 t("cards.sinceJan1"),
@@ -134,10 +142,12 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="blaze"
               locale={locale}
               icon={Sigma}
+              accent="pink"
               label={t("cards.total")}
               value={total.amount}
               format={{ kind: "compact" }}
               unit={symbol}
+              unitLogo={token.logo}
               lines={[
                 t("cards.breakdown", { programmatic: compact(total.programmatic), oneTime: compact(total.oneTime) }),
                 total.usd !== null ? t("cards.approxUsdNow", { value: usd(total.usd) }) : null,
@@ -147,10 +157,12 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="blaze"
               locale={locale}
               icon={TrendingUp}
+              accent="violet"
               label={t("cards.projection")}
               value={projection.amount}
               format={{ kind: "compact" }}
               unit={symbol}
+              unitLogo={token.logo}
               lines={[
                 projection.usd !== null ? t("cards.approxUsdNow", { value: usd(projection.usd) }) : null,
                 projection.pctOfCirculating !== null
@@ -159,13 +171,14 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
                 t("cards.basedOn30d"),
               ].filter(Boolean)}
               change={changeProps(projection.change)}
+              gauge={projection.pctOfCirculating !== null ? { id: "projection", pct: projection.pctOfCirculating } : undefined}
             />
           </div>
         </section>
 
         {/* Row 2: protocol & market cards (neutral) */}
-        <section aria-labelledby="market-cards-title" className="mt-6">
-          <h2 id="market-cards-title" className="mb-2.5 text-[12px] font-medium uppercase tracking-wider text-muted">
+        <section id="market" aria-labelledby="market-cards-title" className="mt-7 scroll-mt-20">
+          <h2 id="market-cards-title" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
             {t("cards.marketGroup")}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -173,6 +186,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="neutral"
               locale={locale}
               icon={ArrowLeftRight}
+              accent="cyan"
               label={t("cards.volume24h")}
               value={m.volume24h.value}
               format={{ kind: "usdCompact" }}
@@ -182,6 +196,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="neutral"
               locale={locale}
               icon={Coins}
+              accent="indigo"
               label={t("cards.swapFees24h")}
               value={m.swapFees24h.value}
               format={{ kind: "usdCompact" }}
@@ -191,16 +206,19 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="neutral"
               locale={locale}
               icon={Landmark}
+              accent="lime"
               label={t("cards.protocolFees24h")}
               value={m.protocolFees24h.value}
               format={{ kind: "usdCompact" }}
               lines={coverage24h !== null ? [t("cards.coverage", { value: formatPct(coverage24h, locale, 2) })] : []}
               change={changeProps(m.protocolFees24h.change)}
+              gauge={coverage24h !== null ? { id: "coverage", pct: coverage24h } : undefined}
             />
             <StatCard
               variant="neutral"
               locale={locale}
               icon={ChartPie}
+              accent="cyan"
               label={t("cards.marketCap")}
               value={m.marketCap.value}
               format={{ kind: "usdCompact" }}
@@ -246,8 +264,9 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
           {s.volumeByChain ? <VolumeByChainChart data={buildVolumeByChain(data.chains, day)} /> : null}
         </div>
       </main>
-
       <Footer symbol={symbol} />
+      </div>
+      </div>
     </>
   );
 }

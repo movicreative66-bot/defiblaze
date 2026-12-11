@@ -58,7 +58,7 @@ export function BurnByChainChart({ data, symbol }: { data: BurnByChainData; symb
             <EChart option={option} className="h-[200px]" ariaLabel={title} />
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-[11px] uppercase tracking-wider text-muted">{t("total")}</span>
-              <span className="num text-xl font-semibold text-blaze">{f.compact(data.total)}</span>
+              <span className="num text-xl font-bold text-text">{f.compact(data.total)}</span>
               <span className="text-xs text-muted">{symbol}</span>
             </div>
           </div>

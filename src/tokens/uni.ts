@@ -20,6 +20,8 @@ export const uni: TokenConfig = {
   name: "Uniswap",
   enabled: true,
   brandColor: "#FF007A",
+  // Official token logo from github.com/Uniswap/assets (MIT), used only to identify the token.
+  logo: "/tokens/uni.png",
   sources: {
     defillamaSlug: "uniswap",
     priceId: "coingecko:uniswap",

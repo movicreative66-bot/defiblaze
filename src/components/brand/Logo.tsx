@@ -1,38 +1,40 @@
 /**
- * DefiBlaze logo: geometric flame isotype + wordmark ("Defi" in text color, "Blaze" in the blaze gradient).
- * The same flame is used for the favicon (src/app/icon.svg).
+ * DefiBlaze logo: a violet flame drawn as two soft, layered tongues (no wordmark).
+ * The same flame is used for the favicon (src/app/icon.svg) and the Open Graph image.
  */
+export const FLAME_OUTER =
+  "M16.4 1.6c.5 3.9 3.3 6.2 5.6 8.9 2.3 2.7 4 5.6 4 9.2 0 5.9-4.5 10.7-10 10.7S6 25.6 6 19.9c0-3.4 1.6-6.4 4.1-8.3-.2 2.3.5 4.4 2.2 5.6-.6-4.9 1.1-11.1 4.1-15.6Z";
+export const FLAME_INNER =
+  "M16.6 13.6c3 2.6 5.2 5 5.2 8.3 0 3.4-2.6 6.1-5.8 6.1s-5.8-2.7-5.8-6.1c0-1.9.9-3.6 2.3-4.7.1 1.5.8 2.6 1.9 3.1-.2-2.4.6-4.8 2.2-6.7Z";
+
 export function FlameMark({ size = 24, idSuffix = "mark" }: { size?: number; idSuffix?: string }) {
-  const gid = `db-flame-${idSuffix}`;
+  const outer = `db-flame-o-${idSuffix}`;
+  const inner = `db-flame-i-${idSuffix}`;
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={gid} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#FF3D00" />
-          <stop offset="0.55" stopColor="#FF8A00" />
-          <stop offset="1" stopColor="#FFC400" />
+        <linearGradient id={outer} x1="0.2" y1="1" x2="0.7" y2="0">
+          <stop offset="0" stopColor="#5B21B6" />
+          <stop offset="0.6" stopColor="#8B5CF6" />
+          <stop offset="1" stopColor="#C084FC" />
+        </linearGradient>
+        <linearGradient id={inner} x1="0.5" y1="1" x2="0.5" y2="0">
+          <stop offset="0" stopColor="#F0ABFC" />
+          <stop offset="1" stopColor="#DDD6FE" />
         </linearGradient>
       </defs>
-      <path
-        fill={`url(#${gid})`}
-        d="M16 2c1.6 4.6 8 8.4 8 16.3C24 23.6 20.4 28 16 28s-8-4.4-8-9.7c0-4 2-6.6 4-8.4 0 2.6 1 4.4 2.6 5.1C14.2 10.4 14.8 5.6 16 2Z"
-      />
-      <path
-        fill="#0A0A0C"
-        d="M16.2 15.6c1.1 2.4 3.8 3.6 3.8 6.6a4 4 0 0 1-8 0c0-1.9 1.3-3.1 2.5-3.8.2 1.1.8 1.8 1.6 2.1-.4-1.7-.3-3.4.1-4.9Z"
-      />
+      <path fill={`url(#${outer})`} d={FLAME_OUTER} />
+      <path fill={`url(#${inner})`} d={FLAME_INNER} opacity="0.95" />
     </svg>
   );
 }
 
-export function Logo({ idSuffix = "logo", className = "" }: { idSuffix?: string; className?: string }) {
+/** Brand mark only (the flame); the accessible name comes from the surrounding link. */
+export function Logo({ idSuffix = "logo", className = "", size = 30 }: { idSuffix?: string; className?: string; size?: number }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <FlameMark size={26} idSuffix={idSuffix} />
-      <span className="text-[17px] font-semibold tracking-tight">
-        <span className="text-text">Defi</span>
-        <span className="text-blaze">Blaze</span>
-      </span>
+    <span className={`inline-flex items-center ${className}`}>
+      <FlameMark size={size} idSuffix={idSuffix} />
+      <span className="sr-only">DefiBlaze</span>
     </span>
   );
 }

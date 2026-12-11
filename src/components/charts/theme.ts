@@ -5,20 +5,20 @@
 import type { ChartOption } from "./echarts-setup";
 
 export const C = {
-  text: "#F5F5F7",
-  muted: "#9A9AA5",
-  faint: "#5E5E69",
-  grid: "rgba(255,255,255,0.05)",
-  axis: "rgba(255,255,255,0.10)",
-  surface: "#111115",
-  surface2: "#17171C",
-  price: "#C9C9D1",
-  metricA: "#C8CCFF",
-  metricB: "#6EE7D2",
-  bars: "#3A3A48",
-  blaze1: "#FF3D00",
-  blaze2: "#FF8A00",
-  blaze3: "#FFC400",
+  text: "#F4F1FF",
+  muted: "#A39CC0",
+  faint: "#655D84",
+  grid: "rgba(196,181,253,0.07)",
+  axis: "rgba(196,181,253,0.14)",
+  surface: "#171129",
+  surface2: "#201838",
+  price: "#E9E4FF",
+  metricA: "#7C8CFF",
+  metricB: "#2EE6F0",
+  bars: "#3B2F5E",
+  blaze1: "#7C3AED",
+  blaze2: "#C04CF0",
+  blaze3: "#FF6FB5",
 } as const;
 
 export const BLAZE_LINE = {
@@ -59,10 +59,8 @@ function hexToRgb(hex: string): string {
 export function chartFonts(): { sans: string; mono: string } {
   if (typeof window === "undefined") return { sans: "sans-serif", mono: "monospace" };
   const s = getComputedStyle(document.documentElement);
-  return {
-    sans: s.getPropertyValue("--font-geist-sans").trim() || "system-ui, sans-serif",
-    mono: s.getPropertyValue("--font-geist-mono").trim() || "ui-monospace, monospace",
-  };
+  const app = s.getPropertyValue("--font-app").trim() || "system-ui, sans-serif";
+  return { sans: app, mono: app };
 }
 
 type AxisLabelFormatter = (value: string | number) => string;
@@ -93,7 +91,7 @@ export function categoryXAxis(dates: string[], formatter: AxisLabelFormatter) {
       hideOverlap: true,
       formatter,
     },
-    axisPointer: { type: "shadow" as const, shadowStyle: { color: "rgba(255,255,255,0.04)" } },
+    axisPointer: { type: "shadow" as const, shadowStyle: { color: "rgba(196,181,253,0.06)" } },
   };
 }
 
@@ -126,9 +124,9 @@ export function legendBase(names: string[], selected: Record<string, boolean>) {
     itemHeight: 10,
     itemGap: 14,
     textStyle: { color: C.muted, fontSize: 12 },
-    inactiveColor: "#3A3A44",
+    inactiveColor: "#4A4068",
     pageIconColor: C.muted,
-    pageIconInactiveColor: "#3A3A44",
+    pageIconInactiveColor: "#4A4068",
     pageTextStyle: { color: C.muted },
   };
 }
@@ -137,8 +135,8 @@ export function tooltipBase(formatter: (params: unknown) => string) {
   return {
     trigger: "axis" as const,
     confine: true,
-    backgroundColor: "rgba(23,23,28,0.96)",
-    borderColor: "rgba(255,255,255,0.08)",
+    backgroundColor: "rgba(32,24,56,0.97)",
+    borderColor: "rgba(196,181,253,0.16)",
     borderWidth: 1,
     padding: [10, 12],
     textStyle: { color: C.text },

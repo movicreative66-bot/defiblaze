@@ -97,7 +97,7 @@ export function ProjectionChart({
     <Panel id="projection" title={title} blaze>
       <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
         <div>
-          <div className="num text-3xl font-semibold text-blaze sm:text-4xl">
+          <div className="num text-3xl font-bold text-text sm:text-4xl">
             {f.compact(projection.amount)} <span className="text-lg text-muted">{symbol}</span>
           </div>
           <div className="num mt-1 text-sm text-muted">

@@ -19,7 +19,11 @@ export function Panel({
   blaze?: boolean;
 }) {
   return (
-    <section aria-labelledby={`${id}-title`} className={`panel ${blaze ? "panel-blaze" : ""} p-4 sm:p-5 ${className}`}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`panel ${blaze ? "panel-blaze" : ""} scroll-mt-20 p-4 sm:p-6 ${className}`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
           <h2 id={`${id}-title`} className="text-[15px] font-semibold tracking-tight text-text">

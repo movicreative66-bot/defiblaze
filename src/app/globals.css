@@ -1,31 +1,35 @@
 @import "tailwindcss";
 
 /*
- * DefiBlaze design tokens (SPEC §6).
+ * DefiBlaze design tokens: deep violet dashboard with neon accents.
  * Tailwind v4 reads them from @theme, so `bg-surface`, `text-muted`, `border-border`, etc. exist as utilities.
+ * The "blaze" tokens are the burn accent (violet → magenta → pink).
  */
 @theme {
-  --color-bg: #0a0a0c;
-  --color-surface: #111115;
-  --color-surface-2: #17171c;
-  --color-border: rgb(255 255 255 / 0.06);
-  --color-border-strong: rgb(255 255 255 / 0.1);
-  --color-text: #f5f5f7;
-  --color-muted: #9a9aa5;
-  --color-up: #2bd576;
-  --color-down: #ff5c5c;
-  --color-blaze-1: #ff3d00;
-  --color-blaze-2: #ff8a00;
-  --color-blaze-3: #ffc400;
+  --color-bg: #0e0a1c;
+  --color-surface: #171129;
+  --color-surface-2: #201838;
+  --color-border: rgb(196 181 253 / 0.09);
+  --color-border-strong: rgb(196 181 253 / 0.16);
+  --color-text: #f4f1ff;
+  --color-muted: #a39cc0;
+  --color-up: #34e39a;
+  --color-down: #ff6b8b;
+  --color-blaze-1: #7c3aed;
+  --color-blaze-2: #c04cf0;
+  --color-blaze-3: #ff6fb5;
+  --color-cyan: #2ee6f0;
+  --color-lime: #b6f35a;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-app), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --blaze-gradient: linear-gradient(90deg, #ff3d00 0%, #ff8a00 55%, #ffc400 100%);
+  --blaze-gradient: linear-gradient(90deg, #7c3aed 0%, #c04cf0 55%, #ff6fb5 100%);
+  --neon-gradient: linear-gradient(90deg, #2ee6f0 0%, #7c8cff 45%, #c04cf0 75%, #ff6fb5 100%);
   color-scheme: dark;
 }
 
@@ -34,41 +38,43 @@ html {
 }
 
 body {
-  background: var(--color-bg);
+  background:
+    radial-gradient(900px 500px at 0% -10%, rgb(124 58 237 / 0.22), transparent 70%),
+    radial-gradient(800px 500px at 100% 0%, rgb(192 76 240 / 0.12), transparent 70%),
+    var(--color-bg);
+  background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Visible keyboard focus everywhere (SPEC §6 accessibility). */
+/* Visible keyboard focus everywhere. */
 :focus-visible {
-  outline: 2px solid #ff8a00;
+  outline: 2px solid #c04cf0;
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 @layer components {
-  /* Card/panel: surface + subtle border + faint inner glow at the top. */
+  /* Card/panel: flat violet surface with a thin border. */
   .panel {
     position: relative;
-    border-radius: 1rem;
+    border-radius: 1.125rem;
     border: 1px solid var(--color-border);
-    background:
-      radial-gradient(120% 60% at 50% -10%, rgb(255 255 255 / 0.045), transparent 60%),
-      var(--color-surface);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+    background: var(--color-surface);
   }
 
-  /* Burn cards add a very soft orange halo. */
-  .panel-blaze {
-    background:
-      radial-gradient(120% 70% at 50% -20%, rgb(255 110 0 / 0.09), transparent 60%),
-      var(--color-surface);
-    border-color: rgb(255 138 0 / 0.14);
-    box-shadow:
-      inset 0 1px 0 rgb(255 196 0 / 0.08),
-      0 12px 40px -18px rgb(255 61 0 / 0.35);
+  /* Burn cards: same surface with a thin gradient line at the top. */
+  .panel-blaze::before {
+    content: "";
+    position: absolute;
+    inset: 0 18px auto;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: var(--blaze-gradient);
+    opacity: 0.85;
   }
 
   .text-blaze {
@@ -82,10 +88,13 @@ body {
     background-image: var(--blaze-gradient);
   }
 
+  .bg-neon {
+    background-image: var(--neon-gradient);
+  }
+
   .num {
-    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
 
   .skeleton {
@@ -123,7 +132,7 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #d4d4da;
+  color: #d8d2ee;
 }
 .db-tt-d {
   display: inline-block;
@@ -137,12 +146,11 @@ body {
   border-radius: 1px;
 }
 .db-tt-v {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--color-text);
 }
 .db-tt-t {
-  border-top: 1px solid rgb(255 255 255 / 0.08);
+  border-top: 1px solid rgb(196 181 253 / 0.12);
   margin-top: 6px;
   padding-top: 6px;
   font-weight: 600;

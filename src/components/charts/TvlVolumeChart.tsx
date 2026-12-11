@@ -50,7 +50,7 @@ export function TvlVolumeChart({ data }: { data: Grouped<TvlVolumeSet> }) {
         const i = tooltipIndex(p);
         const rows: TooltipRow[] = [];
         if (isOn(tvlName)) rows.push({ name: tvlName, color: C.metricA, value: tvl[i] === null ? "—" : f.usd(tvl[i] as number), line: true });
-        if (isOn(volumeName)) rows.push({ name: volumeName, color: "#6A6A7A", value: volume[i] === null ? "—" : f.usd(volume[i] as number) });
+        if (isOn(volumeName)) rows.push({ name: volumeName, color: "#6B5F92", value: volume[i] === null ? "—" : f.usd(volume[i] as number) });
         return tooltipHtml(f.tooltipDate(dates[i], granularity, set.partialLast && i === lastIdx), rows);
       }),
       xAxis: categoryXAxis(dates, (v) => f.axisDate(v, granularity)),
@@ -66,7 +66,7 @@ export function TvlVolumeChart({ data }: { data: Grouped<TvlVolumeSet> }) {
           ),
           barMaxWidth: 18,
           itemStyle: { color: C.bars, borderRadius: [2, 2, 0, 0] },
-          emphasis: { itemStyle: { color: "#4A4A5C" } },
+          emphasis: { itemStyle: { color: "#4F426F" } },
           z: 1,
         },
         {

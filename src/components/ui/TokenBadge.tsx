@@ -1,5 +1,20 @@
-/** Generic token badge (symbol letters on the token's accent color). We do not ship third-party logos. */
-export function TokenBadge({ symbol, color, size = 28 }: { symbol: string; color: string; size?: number }) {
+/** Token badge: the token's logo when configured, otherwise its symbol letters on its accent color. */
+export function TokenBadge({ symbol, color, logo, size = 28 }: { symbol: string; color: string; logo?: string; size?: number }) {
+  if (logo) {
+    return (
+      // Static export: next/image optimization is off, so a plain <img> is the simplest correct choice.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={logo}
+        alt=""
+        aria-hidden="true"
+        width={size}
+        height={size}
+        className="shrink-0 rounded-full"
+        style={{ width: size, height: size }}
+      />
+    );
+  }
   return (
     <span
       aria-hidden="true"

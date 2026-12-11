@@ -19,6 +19,11 @@
     },
     "language": "Idioma"
   },
+  "nav": {
+    "label": "Secciones",
+    "overview": "Resumen",
+    "methodology": "Metodología"
+  },
   "mock": {
     "badge": "Datos de prueba",
     "banner": "Fase 1: todos los números de esta página son simulados para revisar el diseño. No son datos reales."

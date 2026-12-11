@@ -27,7 +27,7 @@ export async function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
           <Info className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden="true" />
           {t("draft")}
         </div>
-        <article className="mt-8 space-y-6 text-[15px] leading-relaxed text-[#D4D4DA]">
+        <article className="mt-8 space-y-6 text-[15px] leading-relaxed text-[#D8D2EE]">
           <p>{t(`${kind}.intro`)}</p>
           {sections.map((n) => (
             <section key={n}>

@@ -1,5 +1,11 @@
-// Geist (text) and Geist Mono (figures), self-hosted through next/font/local (no network at build time).
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+// Plus Jakarta Sans for text and figures (tabular numbers via CSS). next/font downloads it at
+// build time and serves it from the site itself, so visitors never connect to Google.
+import { Plus_Jakarta_Sans } from "next/font/google";
 
-export const fontVariables = `${GeistSans.variable} ${GeistMono.variable}`;
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-app",
+  display: "swap",
+});
+
+export const fontVariables = jakarta.variable;

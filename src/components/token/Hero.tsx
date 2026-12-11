@@ -13,7 +13,7 @@ export async function Hero({ token, price }: { token: TokenConfig; price: Kpis["
   return (
     <section className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:py-8">
       <div className="flex min-w-0 items-center gap-3.5">
-        <TokenBadge symbol={token.symbol} color={token.brandColor} size={44} />
+        <TokenBadge symbol={token.symbol} color={token.brandColor} logo={token.logo} size={48} />
         <div className="min-w-0">
           <h1 className="flex items-baseline gap-2 text-2xl font-semibold tracking-tight sm:text-[28px]">
             {token.name}

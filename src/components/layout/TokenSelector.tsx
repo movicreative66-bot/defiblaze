@@ -11,6 +11,7 @@ export interface TokenOption {
   symbol: string;
   name: string;
   color: string;
+  logo?: string;
 }
 
 export function TokenSelector({ current, tokens }: { current: string; tokens: TokenOption[] }) {
@@ -47,7 +48,7 @@ export function TokenSelector({ current, tokens }: { current: string; tokens: To
         onClick={() => setOpen((o) => !o)}
         className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-2 pr-2.5 text-sm hover:bg-surface-2"
       >
-        <TokenBadge symbol={active.symbol} color={active.color} size={22} />
+        <TokenBadge symbol={active.symbol} color={active.color} logo={active.logo} size={22} />
         <span className="font-medium">{active.symbol}</span>
         <ChevronDown className={`size-4 text-muted transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
@@ -63,9 +64,9 @@ export function TokenSelector({ current, tokens }: { current: string; tokens: To
                   href={`/${tk.id}`}
                   onClick={() => setOpen(false)}
                   aria-current={tk.id === current ? "page" : undefined}
-                  className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm hover:bg-white/5"
+                  className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm hover:bg-surface"
                 >
-                  <TokenBadge symbol={tk.symbol} color={tk.color} size={24} />
+                  <TokenBadge symbol={tk.symbol} color={tk.color} logo={tk.logo} size={24} />
                   <span className="font-medium">{tk.symbol}</span>
                   <span className="truncate text-muted">{tk.name}</span>
                   {tk.id === current ? <Check className="ml-auto size-4 text-blaze-2" aria-hidden="true" /> : null}
