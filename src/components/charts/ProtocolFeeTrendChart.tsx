@@ -25,14 +25,23 @@ import { useChartFormat } from "./useChartFormat";
 
 const HEIGHT = "h-[260px] sm:h-[280px]";
 
-export function ProtocolFeeTrendChart({ data, symbol }: { data: ProtocolFeeTrendData; symbol: string }) {
+export function ProtocolFeeTrendChart({
+  data,
+  symbol,
+  variant = "protocolFeeTrend",
+}: {
+  data: ProtocolFeeTrendData;
+  symbol: string;
+  /** Same chart for protocol fees or for USD spent on buybacks (texts and section id). */
+  variant?: "protocolFeeTrend" | "buybacks";
+}) {
   const t = useTranslations("charts");
   const f = useChartFormat();
   const [range, setRange] = useState<RangeKey>("90d");
   const [selected, setSelected] = useState<Record<string, boolean>>({});
-  const title = t("protocolFeeTrend.title");
-  const feesName = t("protocolFeeTrend.fees");
-  const maName = t("protocolFeeTrend.ma7");
+  const title = t(`${variant}.title`);
+  const feesName = t(`${variant}.fees`);
+  const maName = t(`${variant}.ma7`);
 
   const option = useMemo<ChartOption | null>(() => {
     // Daily bars for every range: protocol fees only exist since the fee switch.
@@ -79,9 +88,9 @@ export function ProtocolFeeTrendChart({ data, symbol }: { data: ProtocolFeeTrend
 
   return (
     <Panel
-      id="protocol-fee-trend"
+      id={variant === "buybacks" ? "buybacks" : "protocol-fee-trend"}
       title={title}
-      subtitle={t("protocolFeeTrend.note", { symbol })}
+      subtitle={t(`${variant}.note`, { symbol })}
       actions={<RangeTabs options={GROUPED_RANGES} value={range} onChange={setRange} chartLabel={title} />}
     >
       {option ? (

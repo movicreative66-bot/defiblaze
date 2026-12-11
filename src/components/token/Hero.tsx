@@ -79,7 +79,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
       </div>
 
       <div className="hidden sm:block md:mr-6 xl:mr-0">
-        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} orbs={token.artOrbs} fire={token.theme === "hype" ? "mint" : "fire"} />
+        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} orbs={token.artOrbs} fire={token.theme === "hype" ? "mint" : token.theme === "pump" ? "green" : "fire"} />
       </div>
       </div>
     </section>

@@ -112,6 +112,8 @@ export const ProtocolDailyRowSchema = z.object({
   swapFees: NonNegative.nullable(),
   protocolFees: NonNegative.nullable(),
   tvl: NonNegative.nullable(),
+  /** USD spent buying the token back that day, for tokens configured with a buyback series. */
+  buybacks: NonNegative.nullable().optional(),
 });
 export const ProtocolDailySchema = z.array(ProtocolDailyRowSchema);
 export type ProtocolDailyRow = z.infer<typeof ProtocolDailyRowSchema>;
@@ -264,3 +266,40 @@ export const UnlocksSchema = z.object({
   basisMonths: z.number().int().nonnegative(),
 });
 export type Unlocks = z.infer<typeof UnlocksSchema>;
+
+// ---------- solana_burns.json / solana_state.json (SPL burns by fixed burner wallets) ----------
+const Base58 = z.string().regex(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
+
+/** One burn instruction of the token by a configured burner. */
+export const SolanaBurnSchema = z.object({
+  /** `<signature>:<instruction index>`: unique, used to deduplicate. */
+  id: z.string(),
+  time: z.number().int().nonnegative(),
+  date: IsoDate,
+  burner: Base58,
+  /** Tokens burned, as a decimal string. */
+  amount: Decimal,
+});
+export const SolanaBurnsSchema = z.array(SolanaBurnSchema);
+export type SolanaBurn = z.infer<typeof SolanaBurnSchema>;
+
+export const SolanaStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** First UTC day whose burns are complete in solana_burns.json. */
+  measuredFrom: IsoDate,
+  /** Last UTC day every burner account has been read through. */
+  coveredThrough: IsoDate.nullable(),
+  /** Per burner token account: last transaction read and the time the account is read through. */
+  cursors: z.record(
+    Base58,
+    z.object({
+      lastSignature: z.string().nullable(),
+      /** Every transaction of the account up to this time (ms) has been read. */
+      scannedThrough: z.number().int().nonnegative(),
+    }),
+  ),
+  /** Supply when every account was fully read, and everything burned before the daily rows. */
+  supply: NonNegative.nullable(),
+  earlier: NonNegative.nullable(),
+});
+export type SolanaState = z.infer<typeof SolanaStateSchema>;

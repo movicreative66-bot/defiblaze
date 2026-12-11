@@ -265,11 +265,16 @@ export interface ProtocolFeeTrendData {
   ma7: (number | null)[];
 }
 
-export function buildProtocolFeeTrend(rows: ProtocolDailyRow[], lastDay: string): ProtocolFeeTrendData {
-  const firstFee = rows.find((r) => (r.protocolFees ?? 0) > 0)?.date;
+/** Daily bars + 7-day average of protocol fees (default) or of USD spent on buybacks. */
+export function buildProtocolFeeTrend(
+  rows: ProtocolDailyRow[],
+  lastDay: string,
+  field: "protocolFees" | "buybacks" = "protocolFees",
+): ProtocolFeeTrendData {
+  const firstFee = rows.find((r) => (r[field] ?? 0) > 0)?.date;
   if (!firstFee) return { dates: [], fees: [], ma7: [] };
   const scoped = rows.filter((r) => r.date >= firstFee && r.date <= lastDay);
-  const fees = scoped.map((r) => r.protocolFees);
+  const fees = scoped.map((r) => r[field] ?? null);
   const ma7 = fees.map((_, i) => {
     if (i < 6) return null;
     const window = fees.slice(i - 6, i + 1);

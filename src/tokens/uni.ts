@@ -34,6 +34,8 @@ export const uni: TokenConfig<BurnConfig> = {
     defillamaSlug: "uniswap",
     priceId: "coingecko:uniswap",
     cmcId: 7083,
+    // UNI launch (2020-09-17).
+    priceFrom: "2020-09-17",
   },
   burn: {
     indexer: "erc20-transfer-to-burn",
@@ -87,6 +89,7 @@ export const uni: TokenConfig<BurnConfig> = {
     feesCoverage: true,
     protocolFeeTrend: true,
     volumeByChain: true,
+    buybacks: false,
     unlocks: false,
   },
   description: {

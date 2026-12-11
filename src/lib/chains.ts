@@ -31,6 +31,7 @@ const REGISTRY: Record<string, Omit<ChainInfo, "id">> = {
   zora: { name: "Zora", color: "#7FE0E0" },
   soneium: { name: "Soneium", color: "#F2A7C3" },
   hypercore: { name: "HyperCore", color: "#50D2C1" },
+  solana: { name: "Solana", color: "#66FF99" },
   [OTHERS_ID]: { name: "Others", color: "#707080" },
 };
 

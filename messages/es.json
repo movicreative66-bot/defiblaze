@@ -62,7 +62,7 @@
     "breakdownParts": "{a} {x} · {b} {y}",
     "sinceMeasured": "Quemado desde el {date}",
     "measuredFromLine": "Medición diaria desde el {date} (UTC)",
-    "basedOnDays": "Basado en los {days} días medidos"
+    "basedOnDays": "{days, plural, one {Basado en el único día medido} other {Basado en los # días medidos}}"
   },
   "change": {
     "1d": "vs día anterior",
@@ -117,7 +117,7 @@
       "ytd": "Acumulado {year}",
       "projected": "Proyectado a fin de año",
       "method": "Método: promedio diario de los últimos 30 días completos × 365.",
-      "methodDays": "Método: promedio diario de los {days} días completos medidos hasta ahora × 365."
+      "methodDays": "{days, plural, one {Método: lo quemado en el único día completo medido hasta ahora × 365.} other {Método: promedio diario de los # días completos medidos hasta ahora × 365.}}"
     },
     "tvlVolume": {
       "title": "Tendencia de TVL y volumen",
@@ -131,6 +131,12 @@
       "swapFees": "Tarifas de intercambio",
       "protocolFees": "Tarifas de protocolo",
       "coverage": "Cobertura"
+    },
+    "buybacks": {
+      "title": "Recompras diarias en USD",
+      "fees": "USD en recompras",
+      "ma7": "Promedio móvil 7d",
+      "note": "Lo que Pump.fun gasta cada día en comprar {symbol} para quemarlo, según DefiLlama"
     },
     "protocolFeeTrend": {
       "title": "Tendencia de tarifas de protocolo",
@@ -176,6 +182,8 @@
     "sourceHyperliquid": "Recompras, supply, precio, volumen y desbloqueos: API oficial de Hyperliquid",
     "methodology": "Metodología",
     "disclaimer": "Solo informativo, no es consejo de inversión.",
+    "sourceDefillamaPump": "Volumen, tarifas, TVL, recompras en USD y precio: DefiLlama",
+    "sourceSolana": "Quemas: datos on-chain de Solana (RPC)",
     "hyperliquidTrademark": "HYPERLIQUID™, HYPE™ y el logo blob son marcas de Hyper Foundation. DefiBlaze es un sitio independiente, sin relación ni respaldo de Hyper Foundation ni de Hyperliquid.",
     "privacy": "Privacidad",
     "terms": "Términos",
@@ -191,6 +199,16 @@
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos».",
     "coverage": "Cobertura de tarifas: tarifas de protocolo ÷ tarifas de intercambio, en el mismo período.",
     "missing": "Un día sin quema registrada en una cadena se muestra en blanco, no como cero."
+  },
+  "methodologyPump": {
+    "title": "Metodología",
+    "lastDay": "Último día quemado: PUMP quemado en el último día UTC completo, sumando cada instrucción de quema de las dos billeteras de quema que publica Pump.fun. El valor en USD usa el precio de cierre de ese día.",
+    "total": "Total quemado: 1 billón (supply inicial) − supply actual. La autoridad de emisión está revocada, así que el supply solo baja quemando. La parte «quemas anteriores» es lo quemado antes de que empezara la medición diaria, incluida la quema única de abril de 2026.",
+    "ytd": "Quemado desde el inicio de la medición: suma de las quemas diarias desde el primer día medido. Leer cada transacción de esas billeteras es costoso, así que el detalle diario empieza ahí.",
+    "projection": "Proyección anual: promedio diario de las quemas de los últimos 30 días medidos (o de los que haya) × 365. Se expresa en {symbol}, en USD a precio actual y como % del supply circulante.",
+    "buybacks": "Recompras en USD: lo que DefiLlama registra como ingresos para los tenedores (holdersRevenue) de Pump.fun, que es el gasto diario en recomprar PUMP. Difiere en pocos puntos de la tabla oficial de pump.fun.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos».",
+    "coverage": "Cobertura de tarifas: ingresos del protocolo ÷ tarifas totales (DefiLlama), en el mismo período."
   },
   "methodologyHyperliquid": {
     "title": "Metodología",

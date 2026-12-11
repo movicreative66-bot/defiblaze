@@ -170,6 +170,48 @@ Verificado llamando a la API el 2026-12-11. Endpoint único: `POST https://api.h
 - `https://stats-data.hyperliquid.xyz` responde 403: no se usa.
 - Capitalización = precio × `circulatingSupply` oficial (`marketCapMethod: "official_supply"`).
 
+## PUMP (Pump.fun) — Solana + DefiLlama + CoinMarketCap
+
+Verificado el 2026-12-11 en la [página oficial del token](https://pump.fun/pump-token) y llamando a Solana RPC. Scripts: `scripts/fetch-market.ts` (`npm run fetch:market -- pump`) y `scripts/fetch-solana-burns.ts` (`npm run fetch:solana-burns -- pump`).
+
+### Mecanismo
+
+- Desde el 28 abr 2026, el 50% de los ingresos netos de Pump.fun compra PUMP en el mercado abierto y lo quema. Ese día también quemó de una vez lo recomprado antes (≈ $370M, [The Block](https://www.theblock.co/post/399288/pump-fun-burns-370-million-pump)).
+- Mint: `pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn` (Token-2022, 6 decimales). `getAccountInfo` (jsonParsed) muestra `mintAuthority: null`: no se puede emitir más, así que el supply solo baja quemando.
+- Billeteras de quema publicadas en la página oficial ("Direcciones de quema"): `2ifjKjqtETDeHXKsrRxeKWUuwUtXxNS4HepT6eftj6Qz` y `78hoB7emUo7zF5kdNf9TFxzpLRKCy8Jgft5cu69Byuax`. Queman con `burnChecked` desde sus cuentas de PUMP `7rGfGqbxRH5GaVW7q3FoELfJ2qYF4wqKRtgmKysD7Zuu` y `78TsNCAkm7iZvsjN3Df1pevrkymCGbP8xeMsVrPHJK4Z` (vistas en transacciones reales).
+
+### Solana JSON-RPC ([docs](https://solana.com/docs/rpc))
+
+| Dato | Método | Campos usados |
+|---|---|---|
+| Total quemado | `getTokenSupply` del mint | `value.amount` (crudo). Quemado = 1.000.000.000.000 − supply |
+| Transacciones de cada cuenta de quema | `getSignaturesForAddress` (paginado con `before` / `until`) | `signature`, `blockTime`, `err` |
+| Quemas | `getTransaction` (`jsonParsed`, `maxSupportedTransactionVersion: 1`) | instrucciones (y las internas) con `parsed.type` `burn`/`burnChecked`, `info.mint` = PUMP, `info.account` = cuenta de quema, `info.tokenAmount.amount` (o `info.amount`) |
+
+- Endpoint: el de Alchemy (`solana-mainnet.g.alchemy.com`, misma `ALCHEMY_API_KEY`) cuando la app tiene Solana activado; si no, el público `api.mainnet-beta.solana.com`, que limita la frecuencia, así que se lee de a una transacción con pausa.
+- La billetera principal hace ≈ 1.500 transacciones por día en su cuenta de PUMP (casi todas compras) y ≈ 1 de cada 80 es una quema. Hay que leerlas todas: cada corrida sigue desde la última firma leída y tiene un tiempo máximo; si no termina, la siguiente recupera. Un día recibe su fila recién cuando las dos cuentas se leyeron más allá de su final.
+- Control (2026-12-11, con Alchemy): 10 dic UTC = 193,9M PUMP en 208 quemas, contra 198M en la tabla oficial (−2,1%; la página oficial no aclara su zona horaria).
+- La medición diaria empieza el **2026-12-10**. Todo lo anterior (incluida la quema única de abril) es la fila «Quemas anteriores» = quemado total − quemas medidas, así el total es exacto.
+
+### DefiLlama y CoinMarketCap
+
+| Dato | Endpoint | Campo |
+|---|---|---|
+| Tarifas, ingresos | `https://api.llama.fi/summary/fees/pump?dataType=dailyFees` / `dailyRevenue` | `totalDataChart` (desde 2024-01-03) |
+| Recompras en USD por día | `https://api.llama.fi/summary/fees/pump?dataType=dailyHoldersRevenue` | `totalDataChart` (desde 2025-01-01) |
+| Volumen y volumen por cadena | `https://api.llama.fi/summary/dexs/pump` | `totalDataChart`, `totalDataChartBreakdown` |
+| TVL | `https://api.llama.fi/protocol/pump` | `tvl` |
+| Precio | `https://coins.llama.fi/…/coingecko:pump-fun` | `price` |
+| Capitalización y supply circulante | CMC `quotes/latest?id=36507` | id 36507 = "Pump.fun", `token_address` = el mint, confirmado con `v1/cryptocurrency/map?symbol=PUMP` |
+
+- `pump` es el protocolo padre de DefiLlama (pump.fun, PumpSwap, Terminal, app, perps).
+- Recompras DefiLlama vs tabla oficial de pump.fun: 8 dic $439,6K vs $444K, 9 dic $456,9K vs $449K, 10 dic $474,3K vs $488K (±3%). Se muestran como «según DefiLlama».
+- El supply circulante de CMC (≈ 453.000M) no coincide con el de la página oficial (399.000M); se usa CMC como en los demás tokens.
+
+### Logo
+
+- Pump.fun no publica un kit de marca. Sus [Trademark Guidelines](https://intercom.help/pumpfun-web/en/articles/11397991-trademark-guidelines) piden permiso explícito para usar sus marcas. Por eso PUMP no usa logo: el distintivo muestra las letras del ticker.
+
 ## Validación contra DefiBurn (spec §2)
 
 Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:19 UTC (último bloque finalizado 26,604,532).
@@ -190,6 +232,7 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 | Alchemy (Free) | Permitido para uso propio | Los [Términos](https://www.alchemy.com/policies/terms) dan derecho a usar los servicios "solely for your internal business purposes", también en el plan Free. No se puede revender el acceso. Free: 30M CU/mes. |
 | Blockscout | **Sin confirmar** | No se encontraron términos de la API. Plan Free: 100.000 créditos/día, requiere clave. Es solo respaldo. |
 | Logo de HYPE (Hyper Foundation) | Permitido, con condiciones | Archivo `Hyperliquid_Blob_Green.svg` del [Brand kit oficial](https://hyperliquid.gitbook.io/hyperliquid-docs/brand-kit), sin modificar, sobre un círculo del color oscuro oficial (#011916): `public/tokens/hype.svg`. Las [Trademark Guidelines](https://hyperliquid.gitbook.io/hyperliquid-docs/brand-kit/foundation-trademark-guidelines) (14 nov 2026) permiten usar las marcas para referirse al ecosistema y en sitios informativos sobre Hyperliquid. Prohíben alterar, recolorear o deformar el logo, combinarlo con otras marcas, sugerir afiliación o respaldo y la explotación comercial que sugiera una conexión. Piden atribución: el pie de la página de HYPE dice que son marcas de Hyper Foundation y que DefiBlaze es independiente. La licencia es revocable: si Hyper Foundation lo pide, se vuelve a las letras. |
+| Solana RPC público (api.mainnet-beta.solana.com) | **Sin confirmar** | Gratis y sin clave, con límite de frecuencia. La documentación de Solana lo recomienda para pruebas, no para producción. Se usa solo mientras Solana no esté activado en la app de Alchemy (mismos términos que en Ethereum). |
 | Cloudflare Pages (Free) | Permitido | El [Self-Serve Subscription Agreement](https://www.cloudflare.com/terms/) no prohíbe el uso comercial. Free: 500 builds/mes. |
 
 ## Pendiente

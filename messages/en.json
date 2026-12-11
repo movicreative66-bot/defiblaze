@@ -62,7 +62,7 @@
     "breakdownParts": "{a} {x} · {b} {y}",
     "sinceMeasured": "Burned since {date}",
     "measuredFromLine": "Measured daily since {date} (UTC)",
-    "basedOnDays": "Based on the {days} measured days"
+    "basedOnDays": "{days, plural, one {Based on the only measured day} other {Based on the # measured days}}"
   },
   "change": {
     "1d": "vs previous day",
@@ -117,7 +117,7 @@
       "ytd": "{year} cumulative",
       "projected": "Projected to year end",
       "method": "Method: daily average of the last 30 full days × 365.",
-      "methodDays": "Method: daily average of the {days} full days measured so far × 365."
+      "methodDays": "{days, plural, one {Method: the only full day measured so far × 365.} other {Method: daily average of the # full days measured so far × 365.}}"
     },
     "tvlVolume": {
       "title": "TVL and volume trend",
@@ -131,6 +131,12 @@
       "swapFees": "Swap fees",
       "protocolFees": "Protocol fees",
       "coverage": "Coverage"
+    },
+    "buybacks": {
+      "title": "Daily buybacks in USD",
+      "fees": "USD spent on buybacks",
+      "ma7": "7d moving average",
+      "note": "What Pump.fun spends each day buying {symbol} to burn it, according to DefiLlama"
     },
     "protocolFeeTrend": {
       "title": "Protocol fee trend",
@@ -176,6 +182,8 @@
     "sourceHyperliquid": "Buybacks, supply, price, volume and unlocks: official Hyperliquid API",
     "methodology": "Methodology",
     "disclaimer": "For information only, not investment advice.",
+    "sourceDefillamaPump": "Volume, fees, TVL, USD buybacks and price: DefiLlama",
+    "sourceSolana": "Burns: Solana on-chain data (RPC)",
     "hyperliquidTrademark": "HYPERLIQUID™, HYPE™ and the blob logo are trademarks of Hyper Foundation. DefiBlaze is an independent site, not affiliated with or endorsed by Hyper Foundation or Hyperliquid.",
     "privacy": "Privacy",
     "terms": "Terms",
@@ -191,6 +199,16 @@
     "change": "Changes always state their period: “vs previous day” (24h) or “vs prior 30d”.",
     "coverage": "Fee coverage: protocol fees ÷ swap fees over the same period.",
     "missing": "A day with no recorded burn on a chain is left blank, not shown as zero."
+  },
+  "methodologyPump": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: PUMP burned on the last full UTC day, adding up every burn instruction of the two burn wallets Pump.fun publishes. The USD value uses that day's closing price.",
+    "total": "Total burned: 1 trillion (initial supply) − current supply. The mint authority is revoked, so supply only goes down by burning. The \"earlier burns\" part is what was burned before daily measurement started, including the April 2026 one-time burn.",
+    "ytd": "Burned since measurement started: sum of daily burns since the first measured day. Reading every transaction of those wallets is costly, so the daily detail starts there.",
+    "projection": "Annual projection: average daily burns over the last 30 measured days (or as many as exist) × 365. Shown in {symbol}, in USD at the current price and as % of circulating supply.",
+    "buybacks": "USD buybacks: what DefiLlama records as Pump.fun's holders revenue (holdersRevenue), the daily spend on buying back PUMP. It differs by a few points from pump.fun's official table.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\".",
+    "coverage": "Fee coverage: protocol revenue ÷ total fees (DefiLlama), over the same period."
   },
   "methodologyHyperliquid": {
     "title": "Methodology",

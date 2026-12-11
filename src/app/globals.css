@@ -160,6 +160,74 @@
   --chart-total: #ecfffa;
 }
 
+/* PUMP: Pump.fun's bright green (#66ff99) on its near-black grey. */
+:root:has([data-theme="pump"]) {
+  --color-bg: #0b0c0e;
+  --color-surface: #131518;
+  --color-surface-2: #1a1d21;
+  --color-border: rgb(102 255 153 / 0.08);
+  --color-border-strong: rgb(102 255 153 / 0.16);
+  --color-text: #f0fff5;
+  --color-muted: #94a89b;
+  --color-blaze-1: #16a34a;
+  --color-blaze-2: #4ade80;
+  --color-blaze-3: #66ff99;
+  --color-cyan: #7dd3fc;
+  --color-lime: #d9f99d;
+  --color-on-blaze: #052e16;
+  --blaze-gradient: linear-gradient(90deg, #16a34a 0%, #4ade80 50%, #66ff99 100%);
+  --neon-gradient: linear-gradient(90deg, #22c55e 0%, #66ff99 50%, #d9f99d 100%);
+  --blaze-shadow: rgb(102 255 153 / 0.55);
+  --glow-a: rgb(34 197 94 / 0.2);
+  --glow-b: rgb(102 255 153 / 0.06);
+  --focus: #66ff99;
+  --body-strong: #d6eadc;
+  --accent-violet: #66ff99;
+  --accent-magenta: #4ade80;
+  --accent-pink: #a7ffc8;
+  --accent-indigo: #7dd3fc;
+  --accent-cyan: #34d399;
+  --accent-lime: #d9f99d;
+  --gauge-1: #16a34a;
+  --gauge-2: #4ade80;
+  --gauge-3: #66ff99;
+  --gauge-track: rgb(102 255 153 / 0.1);
+  --logo-1: #15803d;
+  --logo-2: #22c55e;
+  --logo-3: #66ff99;
+  --logo-4: #bbf7d0;
+  --logo-5: #f0fdf4;
+  --art-glow-1: rgb(102 255 153 / 0.36);
+  --art-glow-2: rgb(22 163 74 / 0.16);
+  --art-halo-1: rgb(102 255 153 / 0.09);
+  --art-halo-2: rgb(22 163 74 / 0.18);
+  --art-halo-ring: rgb(187 247 208 / 0.25);
+  --art-halo-glow: rgb(102 255 153 / 0.45);
+  --art-hot-1: rgb(167 255 200 / 0.4);
+  --art-hot-2: rgb(22 163 74 / 0.2);
+  --art-hot-ring: rgb(187 247 208 / 0.45);
+  --art-hot-glow: rgb(102 255 153 / 0.7);
+  --art-ember: radial-gradient(circle at 38% 32%, #ffffff 0%, #d9ffe6 26%, #66ff99 58%, #15803d 100%);
+  --art-ember-glow: rgb(102 255 153 / 0.8);
+  --chart-faint: #5f7366;
+  --chart-grid: rgb(102 255 153 / 0.06);
+  --chart-axis: rgb(102 255 153 / 0.13);
+  --chart-pointer: rgb(102 255 153 / 0.06);
+  /* Data keeps the green, paired with pink (its complement) so two series never blur together. */
+  --chart-price: #ff8ac4;
+  --chart-metric-a: #ff8ac4;
+  --chart-metric-b: #66ff99;
+  --chart-bars: #1f3326;
+  --chart-bars-hover: #294433;
+  --chart-volume: #2c9d57;
+  --chart-inactive: #3c4a41;
+  --chart-tooltip-bg: rgb(22 25 28 / 0.97);
+  --chart-tooltip-border: rgb(102 255 153 / 0.16);
+  --chart-coverage: rgb(102 255 153);
+  --chart-contrast: #ff8ac4;
+  --chart-total: #f0fff5;
+}
+
 html {
   background: var(--color-bg);
 }

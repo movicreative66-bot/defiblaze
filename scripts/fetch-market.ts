@@ -33,34 +33,32 @@ import { optionalEnv } from "./lib/env";
 import { readData, writeData } from "./lib/io";
 import { markUpdated, recordError } from "./lib/meta";
 
-/** First day of the UNI price history (token launch: 2020-09-17). */
-const PRICE_HISTORY_FROM = "2020-09-17";
-
 async function main() {
   const tokenId = process.argv[2] ?? "uni";
   const token = getToken(tokenId);
   if (!token) throw new Error(`Unknown token ${tokenId}`);
   const now = new Date();
   const today = toDay(now);
-  const { defillamaSlug, priceId, cmcId } = token.sources;
+  const { defillamaSlug, priceId, cmcId, priceFrom, buybacks: buybackSeries } = token.sources;
 
   let result;
   try {
-    const [swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo] = await Promise.all([
+    const [swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo, buybacks] = await Promise.all([
       fetchFeesSeries(defillamaSlug, "dailyFees", today),
       fetchFeesSeries(defillamaSlug, "dailyRevenue", today),
       fetchVolume(defillamaSlug, today),
       fetchProtocol(defillamaSlug, today),
-      fetchPriceHistory(priceId, PRICE_HISTORY_FROM, today),
+      fetchPriceHistory(priceId, priceFrom, today),
       fetchCurrentPrice(priceId),
       fetchPriceAt(priceId, new Date(now.getTime() - 86_400_000)),
+      buybackSeries ? fetchFeesSeries(defillamaSlug, buybackSeries, today) : Promise.resolve(null),
     ]);
-    result = { swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo };
+    result = { swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo, buybacks };
   } catch (e) {
     recordError(tokenId, "market", e, now);
     throw e;
   }
-  const { swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo } = result;
+  const { swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo, buybacks } = result;
 
   // ---------- protocol_daily.json ----------
   const days = new Set<string>([...volume.total.keys(), ...swapFees.keys(), ...protocolFees.keys(), ...protocol.tvl.keys()]);
@@ -70,6 +68,7 @@ async function main() {
     swapFees: swapFees.get(date) ?? null,
     protocolFees: protocolFees.get(date) ?? null,
     tvl: protocol.tvl.get(date) ?? null,
+    ...(buybacks ? { buybacks: buybacks.get(date) ?? null } : {}),
   }));
 
   // ---------- chains_daily.json ----------

@@ -2,7 +2,8 @@
 # Cloudflare Pages (Direct Upload with Wrangler).
 #
 # - Every 2 hours: market and protocol (DefiLlama + CoinMarketCap) and KPIs for UNI, and every
-#   HYPE file (official Hyperliquid API + DefiLlama, scripts/fetch-hyperliquid.ts).
+#   HYPE file (official Hyperliquid API + DefiLlama, scripts/fetch-hyperliquid.ts), and PUMP
+#   (DefiLlama + CoinMarketCap, burns read on Solana by scripts/fetch-solana-burns.ts).
 # - Daily at 00:30 UTC: also the burn indexer, to close the previous UTC day.
 # - On push to main (code changes): build and deploy with the data already in the repo.
 # - Manually (Actions → Update data and deploy → Run workflow): choose what to update.
@@ -47,7 +48,7 @@ env:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
 
@@ -93,6 +94,31 @@ jobs:
         continue-on-error: true
         run: npm run build:kpis -- hype
 
+      - name: PUMP market and protocol
+        id: pump_market
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: npm run fetch:market -- pump
+
+      - name: PUMP burns (Solana)
+        id: pump_burns
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          # Uses Alchemy when Solana is enabled on that app, otherwise the public Solana RPC.
+          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
+          # Time budget: a run that does not finish keeps what it read and the next one catches up.
+          SOLANA_BUDGET_MIN: "12"
+        run: npm run fetch:solana-burns -- pump
+
+      - name: PUMP KPIs
+        id: pump_kpis
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run build:kpis -- pump
+
       - name: Commit data (only if it changed)
         if: github.event_name != 'push'
         run: |
@@ -128,7 +154,7 @@ jobs:
             --commit-message="$(git log -1 --pretty=%s)"
 
       - name: Report data source failures
-        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure' || steps.hype.outcome == 'failure' || steps.hype_kpis.outcome == 'failure'
+        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure' || steps.hype.outcome == 'failure' || steps.hype_kpis.outcome == 'failure' || steps.pump_market.outcome == 'failure' || steps.pump_burns.outcome == 'failure' || steps.pump_kpis.outcome == 'failure'
         run: |
-          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}, hype=${{ steps.hype.outcome }}, hype_kpis=${{ steps.hype_kpis.outcome }}). The site kept the last good data; see data/<token>/meta.json."
+          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}, hype=${{ steps.hype.outcome }}, hype_kpis=${{ steps.hype_kpis.outcome }}, pump_market=${{ steps.pump_market.outcome }}, pump_burns=${{ steps.pump_burns.outcome }}, pump_kpis=${{ steps.pump_kpis.outcome }}). The site kept the last good data; see data/<token>/meta.json."
           exit 1

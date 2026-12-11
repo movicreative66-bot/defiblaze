@@ -70,6 +70,8 @@ export function formatAxis(value: number, locale: string): string {
       return nf(locale, 0, Math.abs(n) < 10 ? 1 : 0).format(n) + suffix;
     }
   }
+  // Sub-dollar prices (e.g. PUMP at $0.0024) keep two significant digits instead of rounding to 0.
+  if (abs > 0 && abs < 1) return new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(value);
   return nf(locale, 0, abs < 10 ? 1 : 0).format(value);
 }
 

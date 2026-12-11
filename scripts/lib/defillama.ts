@@ -26,7 +26,11 @@ function closedDays(points: [number, number][], today: string): Map<string, numb
   return out;
 }
 
-export async function fetchFeesSeries(slug: string, dataType: "dailyFees" | "dailyRevenue", today: string) {
+export async function fetchFeesSeries(
+  slug: string,
+  dataType: "dailyFees" | "dailyRevenue" | "dailyHoldersRevenue",
+  today: string,
+) {
   const url = `https://api.llama.fi/summary/fees/${encodeURIComponent(slug)}?dataType=${dataType}`;
   const res = await fetchJson(url, SummarySchema, { label: `DefiLlama fees ${dataType}`, timeoutMs: 120_000 });
   return closedDays(res.totalDataChart, today);

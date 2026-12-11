@@ -263,6 +263,14 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
             <UnlocksChart data={data.unlocks} symbol={symbol} label={token.unlocks.label[locale]} logo={token.logo} />
           ) : null}
 
+          {s.buybacks ? (
+            <ProtocolFeeTrendChart
+              data={buildProtocolFeeTrend(data.protocol, data.protocol.at(-1)?.date ?? day, "buybacks")}
+              symbol={symbol}
+              variant="buybacks"
+            />
+          ) : null}
+
           <AdSlot position="mid" />
 
           {s.tvlVolume ? <TvlVolumeChart data={buildTvlVolume(data.protocol, day)} /> : null}

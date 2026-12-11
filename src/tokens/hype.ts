@@ -30,6 +30,8 @@ export const hype: TokenConfig<HyperliquidBurnConfig> = {
     defillamaSlug: "hyperliquid",
     priceId: "coingecko:hyperliquid",
     cmcId: 32196,
+    // HYPE genesis (2024-11-29).
+    priceFrom: "2024-11-29",
   },
   burn: {
     indexer: "hyperliquid-assistance-fund",
@@ -60,6 +62,7 @@ export const hype: TokenConfig<HyperliquidBurnConfig> = {
     feesCoverage: true,
     protocolFeeTrend: true,
     volumeByChain: false,
+    buybacks: false,
     unlocks: true,
   },
   heroSubtitle: {

@@ -238,7 +238,7 @@ async function main() {
       fetchFeesSeries(defillamaSlug, "dailyFees", today),
       fetchFeesSeries(defillamaSlug, "dailyRevenue", today),
       fetchProtocol(defillamaSlug, today),
-      fetchPriceHistory(priceId, "2024-11-29", today),
+      fetchPriceHistory(priceId, token.sources.priceFrom, today),
       token.unlocks ? readUnlocks(token.unlocks, token.symbol, now) : Promise.resolve(null),
     ]);
     fetched = { burns, details, fundBalance, vol, fees, revenue, protocol, priceHistory, unlocks };

@@ -11,12 +11,13 @@ export type SectionKey =
   | "feesCoverage"
   | "protocolFeeTrend"
   | "volumeByChain"
-  | "unlocks";
+  | "unlocks"
+  | "buybacks";
 
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -82,7 +83,27 @@ export interface HyperliquidBurnConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig;
+/**
+ * Solana: the protocol buys the token and burns it with SPL `burn`/`burnChecked` from a few fixed
+ * wallets (published on its official token page). Read with Solana JSON-RPC, see
+ * docs/DATA_SOURCES.md.
+ */
+export interface SolanaBurnConfig {
+  indexer: "solana-spl-burn";
+  network: "solana";
+  mint: string;
+  decimals: number;
+  /** Supply at launch: the mint authority is revoked, so anything missing has been burned. */
+  initialSupply: number;
+  /** Burner wallets and the token account each one burns from (verified on-chain). */
+  burners: { wallet: string; tokenAccount: string }[];
+  /** First UTC day of the daily rows (everything before it is one "earlier" row). */
+  measureFrom: string;
+  /** Chain id (src/lib/chains.ts) the daily burn rows are attributed to. */
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig;
 
 /** Locked allocation tracked on-chain for the unlock calendar. */
 export interface UnlockConfig {
@@ -95,7 +116,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype";
+export type ThemeId = "violet" | "hype" | "pump";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -121,6 +142,10 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
     priceId: string;
     /** CoinMarketCap numeric id. */
     cmcId: number;
+    /** First day of the price history (token launch). */
+    priceFrom: string;
+    /** DefiLlama series with the USD spent on buybacks each day (buybacks section). */
+    buybacks?: "dailyHoldersRevenue";
   };
   burn: B;
   /** Names of the two parts of "total burned" (defaults: programmatic / one-time). */

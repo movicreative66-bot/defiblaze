@@ -14,12 +14,15 @@ export async function Footer({
   showMethodology?: boolean;
 }) {
   const t = await getTranslations("footer");
-  // Hyperliquid tokens have their own sources and burn definitions.
+  // Hyperliquid and Solana tokens have their own sources and burn definitions.
   const hl = tokenId === "hype";
-  const tm = await getTranslations(hl ? "methodologyHyperliquid" : "methodology");
+  const sol = tokenId === "pump";
+  const tm = await getTranslations(hl ? "methodologyHyperliquid" : sol ? "methodologyPump" : "methodology");
   const methodKeys = hl
     ? (["lastDay", "total", "ytd", "projection", "unlocks", "change", "coverage"] as const)
-    : (["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const);
+    : sol
+      ? (["lastDay", "total", "ytd", "projection", "buybacks", "change", "coverage"] as const)
+      : (["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const);
   const year = new Date().getUTCFullYear();
 
   return (
@@ -50,7 +53,7 @@ export async function Footer({
             <ul className="mt-2 space-y-1 text-[13px] text-muted">
               <li>
                 <a className="hover:text-text" href="https://defillama.com" target="_blank" rel="noopener noreferrer">
-                  {t(hl ? "sourceDefillamaHyperliquid" : "sourceDefillama")}
+                  {t(hl ? "sourceDefillamaHyperliquid" : sol ? "sourceDefillamaPump" : "sourceDefillama")}
                 </a>
               </li>
               {hl ? (
@@ -66,7 +69,7 @@ export async function Footer({
                       {t("sourceCmc")}
                     </a>
                   </li>
-                  <li>{t("sourceOnchain")}</li>
+                  <li>{t(sol ? "sourceSolana" : "sourceOnchain")}</li>
                 </>
               )}
             </ul>
