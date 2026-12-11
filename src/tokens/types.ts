@@ -171,6 +171,8 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
     defillamaChain?: string;
   };
   /** Per-token names of the market cards (defaults: the generic DEX wording). */
+  /** Burn history subtitle when the default ("per day and per chain") does not fit. */
+  burnHistorySubtitle?: Localized;
   cardLabels?: Partial<Record<"volume24h" | "swapFees24h" | "protocolFees24h" | "coverage", Localized>>;
   burn: B;
   /** Names of the two parts of "total burned" (defaults: programmatic / one-time). */

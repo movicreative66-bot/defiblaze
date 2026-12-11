@@ -267,6 +267,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               data={buildBurnHistory(data.burns, data.prices, day, milestones)}
               symbol={symbol}
               mechanism={token.mechanism[locale]}
+              subtitle={token.burnHistorySubtitle?.[locale]}
             />
           ) : null}
 
@@ -275,7 +276,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
           ) : null}
 
           {s.burnByChain || s.projection ? (
-            <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+            <div className={`grid gap-4 sm:gap-5 ${s.burnByChain && s.projection ? "lg:grid-cols-2" : ""}`}>
               {s.burnByChain ? <BurnByChainChart data={buildBurnByChain(data.burns, day)} symbol={symbol} /> : null}
               {s.projection ? (
                 <ProjectionChart data={buildProjection(data.burns, day, projection.windowDays, measuredFrom)} projection={projection} symbol={symbol} logo={token.logo} />

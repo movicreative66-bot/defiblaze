@@ -26,7 +26,18 @@ import { useChartFormat } from "./useChartFormat";
 
 const HEIGHT = "h-[320px] sm:h-[380px]";
 
-export function BurnHistoryChart({ data, symbol, mechanism }: { data: BurnHistoryData; symbol: string; mechanism: string }) {
+export function BurnHistoryChart({
+  data,
+  symbol,
+  mechanism,
+  subtitle,
+}: {
+  data: BurnHistoryData;
+  symbol: string;
+  mechanism: string;
+  /** Overrides the default subtitle (which assumes a multi-chain programmatic burn). */
+  subtitle?: string;
+}) {
   const t = useTranslations("charts");
   const f = useChartFormat();
   const [range, setRange] = useState<RangeKey>("90d");
@@ -149,7 +160,7 @@ export function BurnHistoryChart({ data, symbol, mechanism }: { data: BurnHistor
     <Panel
       id="burn-history"
       title={title}
-      subtitle={t("burnHistory.subtitle", { symbol })}
+      subtitle={subtitle ?? t("burnHistory.subtitle", { symbol })}
       actions={<RangeTabs options={BURN_RANGES} value={range} onChange={setRange} chartLabel={title} />}
     >
       {option ? (

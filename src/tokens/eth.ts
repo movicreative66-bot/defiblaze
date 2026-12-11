@@ -45,6 +45,10 @@ export const eth: TokenConfig<EthBurnConfig> = {
     programmatic: { es: "Medido exacto", en: "Measured exactly" },
     oneTime: { es: "2021–2026 (estimado)", en: "2021–2026 (estimated)" },
   },
+  burnHistorySubtitle: {
+    es: "ETH quemado por día, medido bloque por bloque",
+    en: "ETH burned per day, measured block by block",
+  },
   cardLabels: {
     volume24h: { es: "Volumen DEX 24h", en: "DEX volume 24h" },
     swapFees24h: { es: "Comisiones de red 24h", en: "Network fees 24h" },
