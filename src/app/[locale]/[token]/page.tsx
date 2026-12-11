@@ -107,7 +107,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
 
   const supplyRows = data.ethDaily ?? data.supplyDaily;
-  const supplyBalance = supplyRows ? buildSupplyBalance(supplyRows, m.circulatingSupply, data.supplyDaily && !data.ethDaily ? 7 : 0) : null;
+  const supplyBalance = supplyRows ? buildSupplyBalance(supplyRows, m.circulatingSupply, !data.ethDaily && !!data.supplyDaily) : null;
   const net30 = supplyBalance?.windows.find((w) => w.key === "30d") ?? null;
   const gasMeter = data.ethDaily && data.ethState ? buildGasMeter(data.ethDaily, data.ethState.gasNow, data.market.price) : null;
 

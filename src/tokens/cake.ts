@@ -53,8 +53,8 @@ export const cake: TokenConfig<MintBurnConfig> = {
       en: "New CAKE minted against CAKE burned, per day. When the burn beats the mint, {symbol}'s circulating supply goes down.",
     },
     note: {
-      es: "Las dos cifras son exactas y salen del contrato de CAKE en BNB Chain: la emisión es lo que creció el supply total ese día y la quema es lo que recibió la dirección de quema (0x…dEaD). Los montos son grandes porque gran parte de lo que se emite se quema la misma semana; lo que importa es el balance neto. Como se emite y se quema en tandas semanales, el balance de cada período compara el promedio de 7 días del supply al principio y al final.",
-      en: "Both figures are exact and come from the CAKE contract on BNB Chain: the mint is how much the total supply grew that day and the burn is what the burn address (0x…dEaD) received. The amounts are large because much of what is minted is burned the same week; what matters is the net change. Since minting and burning come in weekly batches, each period's net compares the 7-day average supply at its start and end.",
+      es: "Las dos cifras son exactas y salen del contrato de CAKE en BNB Chain: la emisión es lo que creció el supply total ese día y la quema es lo que recibió la dirección de quema (0x…dEaD). Los montos son grandes porque gran parte de lo que se emite se quema la misma semana; lo que importa es el balance neto. Como se emite y se quema en tandas semanales, cada período se mide entre dos momentos justo después de una quema semanal, así no mezcla la emisión de una semana con una quema que todavía no pasó.",
+      en: "Both figures are exact and come from the CAKE contract on BNB Chain: the mint is how much the total supply grew that day and the burn is what the burn address (0x…dEaD) received. The amounts are large because much of what is minted is burned the same week; what matters is the net change. Since minting and burning come in weekly batches, each period runs between two moments right after a weekly burn, so it never mixes a week's mint with a burn that has not happened yet.",
     },
   },
   sections: {

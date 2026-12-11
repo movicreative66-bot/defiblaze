@@ -355,14 +355,16 @@ export interface SupplyWindow {
 }
 
 /**
- * `smoothDays`: for tokens minted and burned in weekly batches (CAKE), the net change is measured
- * between 7-day averages of the cumulative supply at the window's start and end, so the verdict
- * does not depend on where the cut falls in the weekly cycle (7-day window then makes no sense).
+ * `batchBurns`: for tokens minted and burned in weekly batches (CAKE), a window measured from a
+ * fixed date mixes a week's mint with a burn that has not happened yet. So each window runs
+ * between the states right after two batch burns (a day whose burn is ≥ 2% of the supply): the
+ * last one and the one closest to the window's start. Then issuance − burn over those days is the
+ * real change of the circulating supply. The 7-day window is replaced by 90 days.
  */
 export function buildSupplyBalance(
   rows: EthDayRow[],
   supply: number,
-  smoothDays = 0,
+  batchBurns = false,
 ): { data: SupplyBalanceData; windows: SupplyWindow[] } {
   const usable = rows.filter((r) => r.issuance != null && r.burned != null).sort((a, b) => a.date.localeCompare(b.date));
   const data: SupplyBalanceData = {
@@ -373,22 +375,14 @@ export function buildSupplyBalance(
     estimated: usable.map((r) => r.burnMethod !== "exact"),
   };
   const windows: SupplyWindow[] = [];
-  const spans: [SupplyWindow["key"], number][] = smoothDays
+  const spans: [SupplyWindow["key"], number][] = batchBurns
     ? [["30d", 30], ["90d", 90], ["1y", 365]]
     : [["7d", 7], ["30d", 30], ["1y", 365]];
-  // Cumulative net change after each day (supply relative to the first day).
-  const cum: number[] = [];
-  for (const v of data.net) cum.push((cum.at(-1) ?? 0) + v);
-  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-  for (const [key, n] of spans) {
-    if (usable.length < n + smoothDays) continue;
-    const part = usable.slice(-n);
-    const issuance = avg(part.map((r) => r.issuance!));
-    const burn = avg(part.map((r) => r.burned!));
-    const end = cum.length - 1;
-    const net = smoothDays
-      ? (avg(cum.slice(end - smoothDays + 1, end + 1)) - avg(cum.slice(end - n - smoothDays + 1, end - n + 1))) / n
-      : issuance - burn;
+  const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+  const push = (key: SupplyWindow["key"], part: EthDayRow[]) => {
+    const issuance = sum(part.map((r) => r.issuance!)) / part.length;
+    const burn = sum(part.map((r) => r.burned!)) / part.length;
+    const net = issuance - burn;
     windows.push({
       key,
       days: part.length,
@@ -398,10 +392,27 @@ export function buildSupplyBalance(
       annualPct: supply > 0 ? ((net * 365) / supply) * 100 : null,
       estimated: part.some((r) => r.burnMethod !== "exact"),
     });
+  };
+
+  if (!batchBurns) {
+    for (const [key, n] of spans) if (usable.length >= n) push(key, usable.slice(-n));
+    return { data, windows };
+  }
+  const anchors = usable.map((r, i) => (supply > 0 && r.burned! >= supply * 0.02 ? i : -1)).filter((i) => i >= 0);
+  const last = anchors.at(-1);
+  if (last === undefined) return { data, windows };
+  for (const [key, n] of spans) {
+    // Anchor whose distance to the last one is closest to n days (and at least 80% of it).
+    let best: number | null = null;
+    for (const a of anchors) {
+      const d = last - a;
+      if (d < n * 0.8) continue;
+      if (best === null || Math.abs(d - n) < Math.abs(last - best - n)) best = a;
+    }
+    if (best !== null) push(key, usable.slice(best + 1, last + 1));
   }
   return { data, windows };
 }
-
 // ---------- Ethereum: network fee thermometer ----------
 export type GasLevel = "veryCheap" | "cheap" | "normal" | "expensive" | "veryExpensive";
 

@@ -305,6 +305,9 @@ Verificado el 2026-12-11 llamando a cada API. Scripts: `npm run fetch:market -- 
   - `totalSupply()` (`0x18160ddd`): el contrato no destruye CAKE (el saldo de `0x0` es 0 y lo quemado queda en `0x…dEaD`), así que lo que crece en un día es lo emitido.
   - `balanceOf(0x…dEaD)` (`0x70a08231`): lo que crece en un día es lo quemado, y el saldo es el total quemado.
 - Control (quincenas de dic 2025 a dic 2026): se emiten y se queman ≈ 120M CAKE cada 15 días. El supply en circulación (total − quemado) pasó de 357,4M (1 dic 2025) a 334,3M (1 dic 2026). Varía unos ±30M según si la emisión de la semana ya se quemó.
+- Cómo es el ciclo (bloques revisados el 2026-12-11): una vez por semana una transacción emite ≈ 32–39M CAKE; el 10% va a `0xceba60280fb0ecd9a5a26a1552b90944770a4a0e` y el 90% a `0x009cf7bc…` (que lo pasa a `0xa5f8c5db…`). Días después, `0xceba6028…` envía ≈ 58–60M CAKE a `0x…dEaD` (quema semanal; ej. tx `0x2c86bb5c…` del 7 dic 2026, 57.675.051 CAKE).
+- Por eso los períodos se miden entre dos estados justo después de una quema semanal (`buildSupplyBalance` con `batchBurns`). Supply en circulación tras cada quema: 356,8M (2 dic 2025) → 334,1M (8 dic 2026), ≈ −6,7% en el año; ≈ −4% anual en los últimos 30 y 90 días.
+- Fuente oficial: [docs de PancakeSwap, CAKE Tokenomics](https://docs.pancake.xyz/protocol/cake-tokenomics): meta de deflación de al menos ~4% por año, tope de 400M, y remite al saldo de la dirección de quema en BscScan y a un tablero de Dune para verificar. Coincide con lo medido.
 - `eth_getLogs` no sirve en el plan gratis de Alchemy para BNB (máximo 10 bloques por consulta). Por eso se usan saldos y no eventos.
 - Costo: 2 `eth_call` por día.
 
