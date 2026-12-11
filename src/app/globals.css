@@ -167,99 +167,20 @@ body {
   box-shadow:
     inset 0 0 0 1px rgba(233, 213, 255, 0.25),
     0 0 60px -10px rgba(255, 111, 181, 0.55);
-  transition: box-shadow 0.6s ease;
+}
+/* Warm halo that the frame loop fades in while the spheres burn. */
+.art-halo-hot {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 194, 74, 0.4),
+    0 0 80px -6px rgba(255, 122, 47, 0.65);
 }
 .art-logo {
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.6s ease;
   filter: drop-shadow(0 18px 24px rgba(255, 111, 181, 0.45));
 }
-.art-orbit,
-.art-upright {
-  animation: art-spin 26s linear infinite;
-}
-.art-upright {
-  animation-direction: reverse;
-}
-.art-slot {
-  transform: translate(-50%, -50%);
-}
-@keyframes art-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Fire: sphere turns into an ember and a flame grows out of it; leaving reverses the transitions. */
-.art-orb {
-  z-index: 2;
-  transition: box-shadow 0.45s ease;
-}
+/* Ember skin over a sphere; its opacity follows the sphere's heat. */
 .art-heat {
-  z-index: 3;
-  opacity: 0;
   background: radial-gradient(circle at 38% 32%, #fff7d6 0%, #ffc24a 28%, #ff7a2f 58%, #e0245e 100%);
-  transition: opacity 0.45s ease;
-}
-.art-fire {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: 35%;
-  width: 150%;
-  height: 190%;
-  transform-origin: 50% 100%;
-  transform: translateX(-50%) scale(0.15);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.35s ease;
-}
-.art-fire-flame {
-  display: block;
-  transform-origin: 50% 100%;
-  animation: art-flicker 0.45s ease-in-out infinite alternate;
-}
-@keyframes art-flicker {
-  0% {
-    transform: scaleY(1) skewX(-4deg);
-  }
-  100% {
-    transform: scaleY(1.14) skewX(4deg);
-  }
-}
-.token-art:hover .art-heat {
-  opacity: 1;
-}
-.token-art:hover .art-orb {
-  box-shadow: 0 0 22px 2px rgba(255, 122, 47, 0.75);
-}
-.token-art:hover .art-fire {
-  transform: translateX(-50%) scale(1);
-  opacity: 1;
-}
-.token-art:hover .art-logo {
-  transform: scale(1.06);
-  filter: drop-shadow(0 18px 30px rgba(255, 122, 47, 0.55));
-}
-.token-art:hover .art-halo {
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 194, 74, 0.35),
-    0 0 80px -6px rgba(255, 122, 47, 0.6);
-}
-
-/* Hero art spheres: slow vertical float. */
-.hero-orb {
-  animation: orb-float 6s ease-in-out infinite;
-}
-@keyframes orb-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  box-shadow: 0 0 20px 2px rgba(255, 122, 47, 0.75);
 }
 
 @keyframes shimmer {

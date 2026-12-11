@@ -94,7 +94,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
       <Header tokenId={token.id} meta={meta} />
       {meta.mock ? <MockBanner /> : null}
 
-      <div className="mx-auto flex max-w-[1440px] gap-8 px-4 pt-6 sm:px-6">
+      <div className="mx-auto flex max-w-[1440px] gap-8 overflow-x-clip px-4 pt-6 sm:px-6">
       <Sidebar token={token} />
       <div className="min-w-0 flex-1">
       <main>

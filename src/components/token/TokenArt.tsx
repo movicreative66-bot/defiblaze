@@ -1,45 +1,565 @@
-import { FLAME_INNER, FLAME_OUTER } from "../brand/Logo";
+"use client";
+
+import { useEffect, useRef } from "react";
 
 /**
  * Decorative hero art: the token logo inside a glowing halo, with spheres orbiting around it.
- * Hovering the art sets the spheres on fire; leaving it plays the same transition backwards.
- * Pure CSS (see `.token-art` in globals.css); hidden from assistive tech. Motion stops with
- * prefers-reduced-motion.
+ *
+ * Motion design:
+ * - Idle: the spheres orbit slowly and bob; the art leans a little towards the pointer.
+ * - Hover: the ring gets a spring-driven half-turn kick, then each sphere ignites in sequence
+ *   (flash, shockwave ring, sparks, squash-and-stretch pop) and burns with a particle flame
+ *   rendered on a canvas (additive blending, rising embers).
+ * - Leave: everything plays backwards: the ring springs back, the flames shrink in reverse
+ *   order and each sphere lets out a puff of smoke as it cools down.
+ *
+ * Everything runs on one requestAnimationFrame loop that only ticks while the art is on screen.
+ * With prefers-reduced-motion the idle orbit and bobbing stop; the hover effect is user-initiated
+ * and short, so it still plays. Hidden from assistive tech.
  */
 
 interface OrbSpec {
   angle: number; // degrees, 0 = right, clockwise
-  size: number; // px at the 250px art size
+  size: number; // px
   from: string;
   to: string;
-  float: string; // float animation delay
 }
 
 const ORBS: OrbSpec[] = [
-  { angle: -128, size: 34, from: "#ff9ad0", to: "#c04cf0", float: "0s" },
-  { angle: -52, size: 22, from: "#e9d5ff", to: "#8b5cf6", float: "1.2s" },
-  { angle: 22, size: 40, from: "#ffb38a", to: "#ff6fb5", float: "0.6s" },
-  { angle: 108, size: 20, from: "#a5f3fc", to: "#7c8cff", float: "1.8s" },
-  { angle: 168, size: 16, from: "#f5d0fe", to: "#c04cf0", float: "2.4s" },
+  { angle: -128, size: 34, from: "#ff9ad0", to: "#c04cf0" },
+  { angle: -52, size: 22, from: "#e9d5ff", to: "#8b5cf6" },
+  { angle: 22, size: 40, from: "#ffb38a", to: "#ff6fb5" },
+  { angle: 108, size: 20, from: "#a5f3fc", to: "#7c8cff" },
+  { angle: 168, size: 16, from: "#f5d0fe", to: "#c04cf0" },
 ];
 
-const ORBIT_RADIUS = 44; // % of the art box
+const ORBIT_RADIUS = 0.44; // fraction of the art box
+const PAD = 70; // canvas bleed around the art box, so flames can rise past its edge
+const IDLE_SPEED = 360 / 32; // deg/s
+const SPIN_KICK = 100; // deg added to the orbit on hover (and taken back on leave)
+const IGNITE_DELAY = 0.14; // s before the first sphere lights up
+const IGNITE_STAGGER = 0.085; // s between spheres
+const COOL_STAGGER = 0.07; // s between spheres when cooling down (reverse order)
+
+type RGB = readonly [number, number, number];
+// Flame colour ramp, from the hot core to the cooling tip.
+const FLAME_RAMP: RGB[] = [
+  [255, 248, 222],
+  [255, 206, 92],
+  [255, 128, 48],
+  [255, 61, 110],
+  [140, 40, 150],
+];
+const EMBER: RGB = [255, 214, 120];
+const SMOKE: RGB = [150, 132, 196];
+
+interface Spring {
+  x: number;
+  v: number;
+  t: number;
+}
+
+/** Damped spring step (semi-implicit Euler). k = stiffness, z = damping ratio. */
+function stepSpring(s: Spring, k: number, z: number, dt: number) {
+  const c = 2 * Math.sqrt(k) * z;
+  s.v += (-k * (s.x - s.t) - c * s.v) * dt;
+  s.x += s.v * dt;
+}
+const settled = (s: Spring) => Math.abs(s.x - s.t) < 1e-3 && Math.abs(s.v) < 1e-3;
+
+type Kind = "flame" | "ember" | "spark" | "smoke" | "ring" | "flash";
+
+interface Particle {
+  kind: Kind;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  x0: number; // flame axis the particle is pulled towards
+  r: number;
+  age: number;
+  life: number;
+  seed: number;
+}
+
+interface OrbState {
+  heat: Spring; // 0 = cold sphere, 1 = burning
+  scale: Spring;
+  pendingTarget: number;
+  pendingAt: number;
+  emitAcc: number;
+  emberAcc: number;
+  lit: boolean; // ignition burst already played for this hover
+  cx: number;
+  cy: number;
+  px: number; // centre on the previous frame, to spread emission along the path
+  py: number;
+}
+
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+/** Soft round sprite in one colour, pre-rendered once and drawn many times. */
+function makeSprite([r, g, b]: RGB): HTMLCanvasElement {
+  const size = 64;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d");
+  if (ctx) {
+    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+    grad.addColorStop(0.3, `rgba(${r},${g},${b},0.6)`);
+    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+  return c;
+}
+
+function initialTransform(o: OrbSpec) {
+  const rad = (o.angle * Math.PI) / 180;
+  const x = (ORBIT_RADIUS * 100 * Math.cos(rad)).toFixed(3);
+  const y = (ORBIT_RADIUS * 100 * Math.sin(rad)).toFixed(3);
+  return `translate(-50%, -50%) translate(${x}cqw, ${y}cqw)`;
+}
 
 export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: string; color: string }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const hotRef = useRef<HTMLDivElement>(null);
+  const orbRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const heatRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!root || !canvas || !ctx) return;
+
+    const flameSprites = FLAME_RAMP.map(makeSprite);
+    const emberSprite = makeSprite(EMBER);
+    const smokeSprite = makeSprite(SMOKE);
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = motionQuery.matches;
+
+    let width = root.clientWidth;
+    let dpr = 1;
+    const resize = () => {
+      width = root.clientWidth;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round((width + PAD * 2) * dpr);
+      canvas.height = Math.round((width + PAD * 2) * dpr);
+    };
+    resize();
+
+    const orbs: OrbState[] = ORBS.map(() => ({
+      heat: { x: 0, v: 0, t: 0 },
+      scale: { x: 1, v: 0, t: 1 },
+      pendingTarget: 0,
+      pendingAt: 0,
+      emitAcc: 0,
+      emberAcc: 0,
+      lit: false,
+      cx: 0,
+      cy: 0,
+      px: Number.NaN,
+      py: Number.NaN,
+    }));
+    const spin: Spring = { x: 0, v: 0, t: 0 };
+    const logoScale: Spring = { x: 1, v: 0, t: 1 };
+    const lean = { x: 0, y: 0, tx: 0, ty: 0 };
+    const particles: Particle[] = [];
+    let idleAngle = 0;
+    let clock = 0;
+    let hovering = false;
+
+    const spawn = (p: Omit<Particle, "age" | "seed">) => {
+      if (particles.length < 900) particles.push({ ...p, age: 0, seed: Math.random() * 100 });
+    };
+
+    const ignite = (o: OrbState, r: number) => {
+      spawn({ kind: "flash", x: o.cx, y: o.cy, vx: 0, vy: 0, x0: o.cx, r: r * 3.4, life: 0.32 });
+      spawn({ kind: "ring", x: o.cx, y: o.cy, vx: 0, vy: 0, x0: o.cx, r, life: 0.55 });
+      const n = 9 + Math.round(r / 4);
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2 + rand(-0.2, 0.2);
+        const speed = rand(120, 230);
+        spawn({ kind: "spark", x: o.cx, y: o.cy, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, x0: o.cx, r: rand(1, 1.8), life: rand(0.35, 0.6) });
+      }
+      o.scale.v += 7; // pop
+    };
+
+    const douse = (o: OrbState, r: number) => {
+      for (let k = 0; k < 6; k++) {
+        spawn({ kind: "smoke", x: o.cx + rand(-r, r) * 0.4, y: o.cy - r * 0.3, vx: rand(-12, 12), vy: rand(-38, -20), x0: o.cx, r: r * rand(0.5, 0.8), life: rand(0.9, 1.4) });
+      }
+      o.scale.v -= 4; // slight inward squash as it cools
+    };
+
+    const setHover = (on: boolean) => {
+      if (on === hovering) return;
+      hovering = on;
+      spin.t += on ? SPIN_KICK : -SPIN_KICK;
+      logoScale.t = on ? 1.07 : 1;
+      logoScale.v += on ? 1.2 : -0.6;
+      const n = orbs.length;
+      orbs.forEach((o, i) => {
+        o.pendingTarget = on ? 1 : 0;
+        o.pendingAt = clock + (on ? IGNITE_DELAY + i * IGNITE_STAGGER : (n - 1 - i) * COOL_STAGGER);
+      });
+      wake();
+    };
+
+    // --- Frame loop -----------------------------------------------------------------------
+    let raf = 0;
+    let last = 0;
+    let inView = true;
+
+    const busy = () =>
+      hovering ||
+      particles.length > 0 ||
+      !settled(spin) ||
+      !settled(logoScale) ||
+      Math.abs(lean.x - lean.tx) > 1e-3 ||
+      Math.abs(lean.y - lean.ty) > 1e-3 ||
+      orbs.some((o) => !settled(o.heat) || !settled(o.scale) || o.pendingTarget !== o.heat.t);
+
+    const frame = (now: number) => {
+      raf = 0;
+      const dt = Math.min((now - (last || now)) / 1000, 1 / 30);
+      last = now;
+      clock += dt;
+      if (!reduced) idleAngle += IDLE_SPEED * dt;
+
+      // Springs (two substeps keep the stiff ones stable).
+      for (let s = 0; s < 2; s++) {
+        const h = dt / 2;
+        stepSpring(spin, 26, 0.62, h);
+        stepSpring(logoScale, 180, 0.45, h);
+        for (const o of orbs) {
+          stepSpring(o.heat, 70, 1, h);
+          stepSpring(o.scale, 320, 0.32, h);
+        }
+      }
+      const ease = 1 - Math.exp(-dt * 7);
+      lean.x += (lean.tx - lean.x) * ease;
+      lean.y += (lean.ty - lean.y) * ease;
+
+      // Layout.
+      const half = width / 2;
+      const radius = width * ORBIT_RADIUS;
+      const ringAngle = idleAngle + spin.x;
+      // Speed of the ring (deg/s) stretches the spheres along their path while it spins.
+      const ringSpeed = (reduced ? 0 : IDLE_SPEED) + spin.v;
+
+      ORBS.forEach((spec, i) => {
+        const o = orbs[i];
+        const el = orbRefs.current[i];
+        if (!o) return;
+        if (clock >= o.pendingAt && o.heat.t !== o.pendingTarget) o.heat.t = o.pendingTarget;
+
+        const a = ((spec.angle + ringAngle) * Math.PI) / 180;
+        const bob = reduced ? 0 : Math.sin(clock * 1.05 + i * 1.3) * 5;
+        // Depth parallax: spheres sit "in front" of the logo, so they drift opposite to the lean.
+        const x = Math.cos(a) * radius - lean.x * 7;
+        const y = Math.sin(a) * radius + bob - lean.y * 7;
+        o.px = Number.isNaN(o.px) ? PAD + half + x : o.cx;
+        o.py = Number.isNaN(o.py) ? PAD + half + y : o.cy;
+        o.cx = PAD + half + x;
+        o.cy = PAD + half + y;
+        // Sphere velocity: flames partly inherit it, so they trail behind like a comet tail.
+        const ovx = dt > 0 ? (o.cx - o.px) / dt : 0;
+        const ovy = dt > 0 ? (o.cy - o.py) / dt : 0;
+
+        const r = spec.size / 2;
+        const heat = Math.max(0, Math.min(1, o.heat.x));
+        if (o.heat.t === 1 && !o.lit && heat > 0.12) {
+          o.lit = true;
+          ignite(o, r);
+        } else if (o.heat.t === 0 && o.lit && heat < 0.45) {
+          o.lit = false;
+          douse(o, r);
+        }
+
+        if (el) {
+          const stretch = Math.min(Math.abs(ringSpeed) / 900, 0.22);
+          const tangent = a * (180 / Math.PI) + 90;
+          const s = o.scale.x;
+          el.style.transform =
+            `translate(-50%, -50%) translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) ` +
+            `rotate(${tangent.toFixed(2)}deg) scale(${(s * (1 + stretch)).toFixed(4)}, ${(s * (1 - stretch * 0.6)).toFixed(4)}) rotate(${(-tangent).toFixed(2)}deg)`;
+        }
+        const heatEl = heatRefs.current[i];
+        if (heatEl) heatEl.style.opacity = heat.toFixed(3);
+
+        // Emit flame + embers while burning.
+        if (heat > 0.02) {
+          const sizeK = spec.size / 30;
+          o.emitAcc += dt * 110 * heat * (0.55 + sizeK * 0.6);
+          while (o.emitAcc >= 1) {
+            o.emitAcc -= 1;
+            const flameK = 0.35 + 0.65 * heat;
+            const along = Math.random(); // spread over the distance travelled this frame
+            const bx = o.px + (o.cx - o.px) * along;
+            const by = o.py + (o.cy - o.py) * along;
+            spawn({
+              kind: "flame",
+              x: bx + rand(-0.4, 0.4) * r,
+              y: by - r * 0.25 + rand(-0.25, 0.25) * r,
+              vx: rand(-10, 10) + ovx * 0.35,
+              vy: -rand(40, 75) * (0.6 + sizeK * 0.5) * flameK + ovy * 0.35,
+              x0: bx,
+              r: r * rand(0.6, 0.9) * flameK,
+              life: rand(0.5, 0.8) * (0.55 + 0.45 * heat),
+            });
+          }
+          o.emberAcc += dt * 5 * heat;
+          while (o.emberAcc >= 1) {
+            o.emberAcc -= 1;
+            spawn({ kind: "ember", x: o.cx + rand(-0.5, 0.5) * r, y: o.cy - r * 0.6, vx: rand(-20, 20) + ovx * 0.5, vy: -rand(45, 80) + ovy * 0.5, x0: o.cx, r: rand(0.9, 1.6), life: rand(0.8, 1.3) });
+          }
+        }
+      });
+
+      const logoEl = logoRef.current;
+      if (logoEl) {
+        logoEl.style.transform = `translate(${(lean.x * 6).toFixed(2)}px, ${(lean.y * 6).toFixed(2)}px) scale(${logoScale.x.toFixed(4)})`;
+      }
+      const heatAvg = orbs.reduce((sum, o) => sum + Math.max(0, Math.min(1, o.heat.x)), 0) / orbs.length;
+      if (hotRef.current) hotRef.current.style.opacity = heatAvg.toFixed(3);
+
+      // Particles.
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (!p) continue;
+        p.age += dt;
+        if (p.age >= p.life) {
+          particles.splice(i, 1);
+          continue;
+        }
+        switch (p.kind) {
+          case "flame":
+            // Buoyancy, a pull back towards the flame axis (tapers the tongue) and turbulence.
+            p.vy -= 190 * dt;
+            p.vx += (Math.sin(p.age * 11 + p.seed) * 55 + (p.x0 - p.x) * 11) * dt;
+            p.vx *= 1 - 3.5 * dt;
+            break;
+          case "ember":
+            p.vy -= 20 * dt;
+            p.vx += Math.sin(p.age * 6 + p.seed) * 60 * dt;
+            p.vx *= 1 - 1.5 * dt;
+            break;
+          case "spark":
+            p.vx *= 1 - 5 * dt;
+            p.vy = p.vy * (1 - 5 * dt) + 60 * dt;
+            break;
+          case "smoke":
+            p.vx += Math.sin(p.age * 3 + p.seed) * 10 * dt;
+            p.vy *= 1 - 0.6 * dt;
+            break;
+          default:
+            break;
+        }
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+      }
+
+      draw(ctx);
+
+      if (inView && !document.hidden && (!reduced || busy())) raf = requestAnimationFrame(frame);
+      else last = 0;
+    };
+
+    const draw = (c: CanvasRenderingContext2D) => {
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, width + PAD * 2, width + PAD * 2);
+      if (particles.length === 0 && orbs.every((o) => o.heat.x < 0.01)) return;
+
+      // Smoke: normal blending, drawn under the fire.
+      c.globalCompositeOperation = "source-over";
+      for (const p of particles) {
+        if (p.kind !== "smoke") continue;
+        const t = p.age / p.life;
+        const size = p.r * (1 + t * 1.8) * 2;
+        c.globalAlpha = 0.22 * Math.sin(Math.PI * Math.min(1, t * 1.4 + 0.05)) * (1 - t);
+        c.drawImage(smokeSprite, p.x - size / 2, p.y - size / 2, size, size);
+      }
+
+      c.globalCompositeOperation = "lighter";
+      // Ember glow around each burning sphere.
+      ORBS.forEach((spec, i) => {
+        const o = orbs[i];
+        const sprite = flameSprites[2];
+        if (!o || !sprite) return;
+        const heat = Math.max(0, Math.min(1, o.heat.x));
+        if (heat < 0.01) return;
+        const size = spec.size * (2.6 + Math.sin(clock * 9 + i) * 0.12);
+        c.globalAlpha = 0.5 * heat;
+        c.drawImage(sprite, o.cx - size / 2, o.cy - size / 2, size, size);
+      });
+
+      for (const p of particles) {
+        const t = p.age / p.life;
+        switch (p.kind) {
+          case "flame": {
+            // Cross-fade along the colour ramp as the particle cools.
+            const f = Math.min(t * 1.15, 0.999) * (flameSprites.length - 1);
+            const k = Math.floor(f);
+            const mix = f - k;
+            const alpha = Math.min(1, t * 8) * Math.pow(1 - t, 1.3) * 0.85;
+            const size = p.r * (1 - t * 0.8) * 2.1;
+            const a = flameSprites[k];
+            const b = flameSprites[k + 1];
+            if (a) {
+              c.globalAlpha = alpha * (1 - mix);
+              c.drawImage(a, p.x - size / 2, p.y - size / 2, size, size);
+            }
+            if (b) {
+              c.globalAlpha = alpha * mix;
+              c.drawImage(b, p.x - size / 2, p.y - size / 2, size, size);
+            }
+            break;
+          }
+          case "ember": {
+            const size = p.r * 4;
+            c.globalAlpha = (1 - t) * (0.6 + 0.4 * Math.sin(p.age * 30 + p.seed));
+            c.drawImage(emberSprite, p.x - size / 2, p.y - size / 2, size, size);
+            break;
+          }
+          case "spark": {
+            // Streak along the velocity: reads as motion blur.
+            c.globalAlpha = Math.pow(1 - t, 1.5);
+            c.strokeStyle = "rgb(255,226,150)";
+            c.lineWidth = p.r;
+            c.lineCap = "round";
+            c.beginPath();
+            c.moveTo(p.x, p.y);
+            c.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035);
+            c.stroke();
+            break;
+          }
+          case "ring": {
+            const e = 1 - Math.pow(1 - t, 3); // ease-out cubic
+            c.globalAlpha = Math.pow(1 - t, 1.6) * 0.75;
+            c.strokeStyle = "rgb(255,200,110)";
+            c.lineWidth = 2 * (1 - t) + 0.3;
+            c.beginPath();
+            c.arc(p.x, p.y, p.r * (1 + e * 0.95), 0, Math.PI * 2);
+            c.stroke();
+            break;
+          }
+          case "flash": {
+            const sprite = flameSprites[0];
+            if (!sprite) break;
+            const size = p.r * (0.6 + 0.4 * t) * 2;
+            c.globalAlpha = Math.pow(1 - t, 2);
+            c.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+            break;
+          }
+          default:
+            break;
+        }
+      }
+      c.globalAlpha = 1;
+      c.globalCompositeOperation = "source-over";
+    };
+
+    function wake() {
+      if (!raf && inView && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+
+    // --- Inputs ---------------------------------------------------------------------------
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") setHover(true);
+    };
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      lean.tx = 0;
+      lean.ty = 0;
+      setHover(false);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = root.getBoundingClientRect();
+      lean.tx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+      lean.ty = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+      wake();
+    };
+    // Touch / pen: a tap toggles the fire.
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") setHover(!hovering);
+    };
+
+    root.addEventListener("pointerenter", onEnter);
+    root.addEventListener("pointerleave", onLeave);
+    root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointerdown", onDown);
+
+    const ro = new ResizeObserver(() => {
+      resize();
+      wake();
+    });
+    ro.observe(root);
+
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry?.isIntersecting ?? true;
+      if (inView) wake();
+    });
+    io.observe(root);
+
+    const onVisibility = () => {
+      if (!document.hidden) wake();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    const onMotionChange = () => {
+      reduced = motionQuery.matches;
+      wake();
+    };
+    motionQuery.addEventListener("change", onMotionChange);
+
+    wake();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      root.removeEventListener("pointerenter", onEnter);
+      root.removeEventListener("pointerleave", onLeave);
+      root.removeEventListener("pointermove", onMove);
+      root.removeEventListener("pointerdown", onDown);
+      ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      motionQuery.removeEventListener("change", onMotionChange);
+    };
+  }, []);
+
   return (
-    <div aria-hidden="true" className="token-art relative mx-auto size-[220px] shrink-0 sm:size-[250px]">
-      {/* Outer glow */}
+    <div
+      ref={rootRef}
+      aria-hidden="true"
+      className="token-art relative mx-auto size-[220px] shrink-0 touch-manipulation select-none sm:size-[250px]"
+      style={{ containerType: "inline-size" }}
+    >
+      {/* Outer glow, plus a warm version that fades in with the fire. */}
       <div
-        className="art-glow absolute inset-0 rounded-full blur-2xl"
+        className="absolute inset-0 rounded-full blur-2xl"
         style={{ background: "radial-gradient(circle, rgba(192,76,240,0.45), rgba(124,58,237,0.15) 55%, transparent 72%)" }}
       />
+      <div ref={hotRef} className="art-hot absolute inset-0" style={{ opacity: 0 }}>
+        <div
+          className="absolute inset-0 rounded-full blur-2xl"
+          style={{ background: "radial-gradient(circle, rgba(255,122,47,0.42), rgba(224,36,94,0.16) 55%, transparent 72%)" }}
+        />
+        <div className="art-halo-hot absolute inset-[22px] rounded-full" />
+      </div>
       {/* Halo ring */}
       <div className="art-halo absolute inset-[22px] rounded-full" />
       {/* Logo disc */}
-      <div className="art-logo absolute inset-[52px] flex items-center justify-center rounded-full sm:inset-[58px]">
+      <div ref={logoRef} className="art-logo absolute inset-[52px] flex items-center justify-center rounded-full will-change-transform sm:inset-[58px]">
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={logo} alt="" className="size-full rounded-full" />
+          <img src={logo} alt="" draggable={false} className="size-full rounded-full" />
         ) : (
           <span className="flex size-full items-center justify-center rounded-full text-3xl font-bold text-white" style={{ background: color }}>
             {symbol}
@@ -47,62 +567,39 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
         )}
       </div>
 
-      {/* Orbiting spheres: the ring spins, each sphere counter-spins so its flame stays upright. */}
-      <div className="art-orbit absolute inset-0">
-        {ORBS.map((o, i) => {
-          const rad = (o.angle * Math.PI) / 180;
-          return (
-            <div
-              key={i}
-              className="art-slot absolute"
-              style={{
-                left: `${50 + ORBIT_RADIUS * Math.cos(rad)}%`,
-                top: `${50 + ORBIT_RADIUS * Math.sin(rad)}%`,
-                width: o.size,
-                height: o.size,
-              }}
-            >
-              <div className="art-upright relative size-full">
-                <div className="hero-orb relative size-full" style={{ animationDelay: o.float }}>
-                  <Fire delay={i * 60} />
-                  <span
-                    className="art-orb absolute inset-0 rounded-full"
-                    style={{
-                      background: `radial-gradient(circle at 32% 28%, #ffffff 0%, ${o.from} 28%, ${o.to} 100%)`,
-                      boxShadow: `0 8px 24px -6px ${o.to}`,
-                      transitionDelay: `${i * 60}ms`,
-                    }}
-                  />
-                  <span className="art-heat absolute inset-0 rounded-full" style={{ transitionDelay: `${i * 60}ms` }} />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+      {/* Orbiting spheres; their positions are driven by the frame loop. */}
+      {ORBS.map((o, i) => (
+        <div
+          key={i}
+          ref={(el) => {
+            orbRefs.current[i] = el;
+          }}
+          className="absolute left-1/2 top-1/2 will-change-transform"
+          style={{ width: o.size, height: o.size, transform: initialTransform(o) }}
+        >
+          <span
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: `radial-gradient(circle at 32% 28%, #ffffff 0%, ${o.from} 28%, ${o.to} 100%)`,
+              boxShadow: `0 8px 24px -6px ${o.to}`,
+            }}
+          />
+          <span
+            ref={(el) => {
+              heatRefs.current[i] = el;
+            }}
+            className="art-heat absolute inset-0 rounded-full"
+            style={{ opacity: 0 }}
+          />
+        </div>
+      ))}
 
-/** Flame that grows out of a sphere on hover. */
-function Fire({ delay }: { delay: number }) {
-  return (
-    <span className="art-fire" style={{ transitionDelay: `${delay}ms` }}>
-      <svg viewBox="0 0 32 32" className="art-fire-flame size-full">
-        <defs>
-          <linearGradient id="art-fire-o" x1="0.5" y1="1" x2="0.5" y2="0">
-            <stop offset="0" stopColor="#ff3d6e" />
-            <stop offset="0.5" stopColor="#ff7a2f" />
-            <stop offset="1" stopColor="#ffc24a" />
-          </linearGradient>
-          <linearGradient id="art-fire-i" x1="0.5" y1="1" x2="0.5" y2="0">
-            <stop offset="0" stopColor="#ffd9a0" />
-            <stop offset="1" stopColor="#fff6d6" />
-          </linearGradient>
-        </defs>
-        <path fill="url(#art-fire-o)" d={FLAME_OUTER} />
-        <path fill="url(#art-fire-i)" d={FLAME_INNER} />
-      </svg>
-    </span>
+      {/* Fire, sparks and smoke. Bleeds past the box so flames can rise above it. */}
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute"
+        style={{ left: -PAD, top: -PAD, width: `calc(100% + ${PAD * 2}px)`, height: `calc(100% + ${PAD * 2}px)` }}
+      />
+    </div>
   );
 }
