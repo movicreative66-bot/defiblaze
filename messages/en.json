@@ -30,7 +30,13 @@
   },
   "hero": {
     "price": "{symbol} price",
-    "change24h": "24h"
+    "change24h": "24h",
+    "headline": "Every {name} trade fuels the <hl>{symbol}</hl> burn",
+    "subtitle": "Protocol fees, burns by chain and the yearly projection: every {symbol} burned, read straight from the blockchain.",
+    "cta": "See the burn history",
+    "marketCap": "Market cap",
+    "circulating": "Circulating supply",
+    "volume24h": "24h volume"
   },
   "cards": {
     "burnGroup": "{symbol} burn",

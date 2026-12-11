@@ -1,40 +1,86 @@
+import { ArrowDown, Flame } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
+import { formatCompact, formatUsdCompact } from "@/lib/format";
 import type { Kpis } from "@/lib/schemas";
 import type { TokenConfig } from "@/tokens";
 import { ChangeBadge } from "../ui/ChangeBadge";
 import { CountUp } from "../ui/CountUp";
 import { TokenBadge } from "../ui/TokenBadge";
+import { TokenArt } from "./TokenArt";
 
-export async function Hero({ token, price }: { token: TokenConfig; price: Kpis["market"]["price"] }) {
+/** Page intro: headline, price card with the key market figures, and the token art. */
+export async function Hero({ token, market }: { token: TokenConfig; market: Kpis["market"] }) {
   const t = await getTranslations("hero");
   const locale = (await getLocale()) as AppLocale;
+  const price = market.price;
+
+  const stats = [
+    { label: t("marketCap"), value: formatUsdCompact(market.marketCap.value, locale) },
+    { label: t("circulating"), value: formatCompact(market.circulatingSupply, locale) },
+    { label: t("volume24h"), value: formatUsdCompact(market.volume24h.value, locale) },
+  ];
 
   return (
-    <section className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:py-8">
-      <div className="flex min-w-0 items-center gap-3.5">
-        <TokenBadge symbol={token.symbol} color={token.brandColor} logo={token.logo} size={48} />
-        <div className="min-w-0">
-          <h1 className="flex items-baseline gap-2 text-2xl font-semibold tracking-tight sm:text-[28px]">
-            {token.name}
-            <span className="text-base font-medium text-muted">{token.symbol}</span>
-          </h1>
-          <p className="mt-0.5 text-sm text-muted">{token.description[locale]}</p>
-        </div>
+    <section className="grid items-center gap-8 pb-8 pt-4 sm:pt-6 xl:grid-cols-[minmax(0,1fr)_auto_auto] xl:gap-10">
+      <div className="min-w-0">
+        <h1 className="max-w-[640px] text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-text sm:text-[44px]">
+          {t.rich("headline", {
+            name: token.name,
+            symbol: token.symbol,
+            hl: (chunks) => <span className="text-blaze">{chunks}</span>,
+          })}
+        </h1>
+        <p className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-muted sm:text-base">
+          {t("subtitle", { symbol: token.symbol })}
+        </p>
+        <a
+          href="#burn-history"
+          className="bg-blaze mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(192,76,240,0.8)] transition-transform hover:-translate-y-0.5"
+        >
+          {t("cta")}
+          <ArrowDown className="size-4" aria-hidden="true" />
+        </a>
       </div>
-      <div className="flex items-baseline gap-3 sm:flex-col sm:items-end sm:gap-1">
-        <span className="text-xs text-muted">{t("price", { symbol: token.symbol })}</span>
-        <div className="flex items-baseline gap-2.5">
-          <CountUp
-            value={price.value}
-            format={{ kind: "usd", digits: price.value < 1 ? 4 : 2 }}
-            className="num text-2xl font-semibold sm:text-3xl"
-          />
-          <span className="flex items-center gap-1 text-sm">
-            <ChangeBadge change={price.change} locale={locale} />
-            <span className="text-xs text-muted">{t("change24h")}</span>
+
+      {/* Price card + art: side by side from md, each its own grid column on xl. */}
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between xl:contents">
+      <div className="panel w-full p-5 sm:w-[360px]">
+        <div className="flex items-center gap-3.5">
+          <span className="bg-blaze flex size-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_24px_-8px_rgba(192,76,240,0.8)]">
+            <Flame className="size-6" aria-hidden="true" />
           </span>
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-[13px] text-muted">
+              <TokenBadge symbol={token.symbol} color={token.brandColor} logo={token.logo} size={16} />
+              {t("price", { symbol: token.symbol })}
+            </p>
+            <div className="mt-0.5 flex items-center gap-2.5">
+              <CountUp
+                value={price.value}
+                format={{ kind: "usd", digits: price.value < 1 ? 4 : 2 }}
+                className="num text-[30px] font-bold leading-tight text-text"
+              />
+              <span className="text-sm">
+                <ChangeBadge change={price.change} locale={locale} />
+              </span>
+              <span className="text-xs text-muted">{t("change24h")}</span>
+            </div>
+          </div>
         </div>
+        <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-border pt-4 text-center">
+          {stats.map((s) => (
+            <div key={s.label} className="min-w-0">
+              <dt className="truncate text-[11.5px] text-muted">{s.label}</dt>
+              <dd className="num mt-1 text-[15px] font-bold text-text">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="hidden sm:block md:mr-6 xl:mr-0">
+        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} />
+      </div>
       </div>
     </section>
   );

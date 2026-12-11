@@ -30,7 +30,13 @@
   },
   "hero": {
     "price": "Precio de {symbol}",
-    "change24h": "24h"
+    "change24h": "24h",
+    "headline": "Cada intercambio en {name} alimenta la quema de <hl>{symbol}</hl>",
+    "subtitle": "Tarifas de protocolo, quema por cadena y proyección anual: todo lo que se quema de {symbol}, leído directo de la blockchain.",
+    "cta": "Ver el historial de quemas",
+    "marketCap": "Capitalización",
+    "circulating": "Supply circulante",
+    "volume24h": "Volumen 24h"
   },
   "cards": {
     "burnGroup": "Quema de {symbol}",

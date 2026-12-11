@@ -99,7 +99,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
       <div className="min-w-0 flex-1">
       <main>
         <AdSlot position="top" />
-        <Hero token={token} price={m.price} />
+        <Hero token={token} market={m} />
 
         {/* Row 1: burn cards (blaze accent) */}
         <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-20">
