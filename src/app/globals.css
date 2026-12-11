@@ -296,6 +296,73 @@
   --chart-total: #f4f0ff;
 }
 
+/* LINK: Chainlink blue on a deep navy-black. */
+:root:has([data-theme="link"]) {
+  --color-bg: #070a16;
+  --color-surface: #0d1224;
+  --color-surface-2: #141a31;
+  --color-border: rgb(110 140 240 / 0.1);
+  --color-border-strong: rgb(110 140 240 / 0.19);
+  --color-text: #eef2ff;
+  --color-muted: #8f99bd;
+  --color-blaze-1: #2a46b0;
+  --color-blaze-2: #5a82f0;
+  --color-blaze-3: #aac3ff;
+  --color-cyan: #aac3ff;
+  --color-lime: #d9f99d;
+  --color-on-blaze: #050a24;
+  --blaze-gradient: linear-gradient(90deg, #1a2b6b 0%, #375bd2 50%, #8aa4ff 100%);
+  --neon-gradient: linear-gradient(90deg, #375bd2 0%, #5a82f0 50%, #aac3ff 100%);
+  --blaze-shadow: rgb(55 91 210 / 0.55);
+  --glow-a: rgb(55 91 210 / 0.22);
+  --glow-b: rgb(90 130 240 / 0.07);
+  --focus: #5a82f0;
+  --body-strong: #dce3fb;
+  --accent-violet: #8aa4ff;
+  --accent-magenta: #375bd2;
+  --accent-pink: #6a86e6;
+  --accent-indigo: #5a82f0;
+  --accent-cyan: #aac3ff;
+  --accent-lime: #d9f99d;
+  --gauge-1: #1a2b6b;
+  --gauge-2: #375bd2;
+  --gauge-3: #aac3ff;
+  --gauge-track: rgb(170 195 255 / 0.1);
+  --logo-1: #1a2b6b;
+  --logo-2: #375bd2;
+  --logo-3: #5a82f0;
+  --logo-4: #aac3ff;
+  --logo-5: #eef2ff;
+  --art-glow-1: rgb(55 91 210 / 0.4);
+  --art-glow-2: rgb(26 43 107 / 0.3);
+  --art-halo-1: rgb(170 195 255 / 0.08);
+  --art-halo-2: rgb(55 91 210 / 0.18);
+  --art-halo-ring: rgb(200 215 255 / 0.25);
+  --art-halo-glow: rgb(90 130 240 / 0.45);
+  --art-hot-1: rgb(170 195 255 / 0.4);
+  --art-hot-2: rgb(55 91 210 / 0.22);
+  --art-hot-ring: rgb(200 215 255 / 0.45);
+  --art-hot-glow: rgb(110 150 250 / 0.7);
+  --art-ember: radial-gradient(circle at 38% 32%, #ffffff 0%, #dce6ff 26%, #5a82f0 58%, #1a2b6b 100%);
+  --art-ember-glow: rgb(110 150 250 / 0.8);
+  --chart-faint: #5b6488;
+  --chart-grid: rgb(110 140 240 / 0.08);
+  --chart-axis: rgb(110 140 240 / 0.15);
+  --chart-pointer: rgb(110 140 240 / 0.06);
+  /* Reserve inflows in Chainlink blue; released supply and price in amber. */
+  --chart-price: #f5b544;
+  --chart-metric-a: #f5b544;
+  --chart-metric-b: #8aa4ff;
+  --chart-bars: #18203d;
+  --chart-bars-hover: #222c52;
+  --chart-volume: #375bd2;
+  --chart-inactive: #3a4366;
+  --chart-tooltip-bg: rgb(15 20 40 / 0.97);
+  --chart-tooltip-border: rgb(110 140 240 / 0.2);
+  --chart-coverage: rgb(170 195 255);
+  --chart-contrast: #f5b544;
+  --chart-total: #eef2ff;
+}
 /* BNB: BNB yellow and gold on a warm near-black. */
 :root:has([data-theme="bnb"]) {
   --color-bg: #0c0b07;

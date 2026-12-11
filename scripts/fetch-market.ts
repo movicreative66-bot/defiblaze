@@ -41,14 +41,18 @@ async function main() {
   if (!token) throw new Error(`Unknown token ${tokenId}`);
   const now = new Date();
   const today = toDay(now);
-  const { defillamaSlug, priceId, cmcId, priceFrom, buybacks: buybackSeries, defillamaChain } = token.sources;
+  const { defillamaSlug, priceId, cmcId, priceFrom, buybacks: buybackSeries, defillamaChain, tokenVolume } = token.sources;
 
   let result;
   try {
     const [swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo, buybacks] = await Promise.all([
       fetchFeesSeries(defillamaSlug, "dailyFees", today),
       fetchFeesSeries(defillamaSlug, "dailyRevenue", today),
-      defillamaChain ? fetchChainVolume(defillamaChain, today) : fetchVolume(defillamaSlug, today),
+      tokenVolume
+        ? Promise.resolve({ total: new Map<string, number>(), byChain: new Map<string, Map<string, number>>() })
+        : defillamaChain
+          ? fetchChainVolume(defillamaChain, today)
+          : fetchVolume(defillamaSlug, today),
       defillamaChain ? fetchChainTvl(defillamaChain, today) : fetchProtocol(defillamaSlug, today),
       fetchPriceHistory(priceId, priceFrom, today),
       fetchCurrentPrice(priceId),
@@ -135,8 +139,8 @@ async function main() {
     circulatingSupply,
     ...(cmc?.totalSupply ? { totalSupply: cmc.totalSupply } : {}),
     marketCapMethod,
-    volume24h: volume.total.get(lastDay) ?? 0,
-    volume24hPrev: volume.total.get(prevDay) ?? null,
+    volume24h: tokenVolume ? (cmc?.volume24h ?? previousMarket?.volume24h ?? 0) : (volume.total.get(lastDay) ?? 0),
+    volume24hPrev: tokenVolume ? (cmc?.volume24hPrev ?? null) : (volume.total.get(prevDay) ?? null),
     swapFees24h: swapFees.get(lastDay) ?? 0,
     swapFees24hPrev: swapFees.get(prevDay) ?? null,
     protocolFees24h: protocolFees.get(lastDay) ?? 0,

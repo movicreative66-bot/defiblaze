@@ -50,6 +50,10 @@ export const bnb: TokenConfig<BnbBurnConfig> = {
     es: "Quema en tiempo real por día: el 10% de las comisiones de la red (sin los Auto-Burn)",
     en: "Real-time burn per day: 10% of network fees (Auto-Burns not included)",
   },
+  revenueNote: {
+    es: "Según DefiLlama, para BNB Chain las tarifas son las comisiones de las transacciones y los ingresos son el 10% de esas comisiones que se quema.",
+    en: "Per DefiLlama, BNB Chain's fees are transaction fees and its revenue is the 10% of those fees that is burned.",
+  },
   cardLabels: {
     volume24h: { es: "Volumen DEX 24h", en: "DEX volume 24h" },
     swapFees24h: { es: "Comisiones de red 24h", en: "Network fees 24h" },

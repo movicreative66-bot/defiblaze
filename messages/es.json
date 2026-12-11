@@ -37,7 +37,9 @@
     "cta": "Ver el historial de quemas",
     "marketCap": "Capitalización",
     "circulating": "Supply circulante",
-    "volume24h": "Volumen 24h"
+    "volume24h": "Volumen 24h",
+    "headlineReserve": "Chainlink compra <hl>LINK</hl> con sus ingresos y lo guarda",
+    "ctaReserve": "Ver el historial de la Reserve"
   },
   "cards": {
     "burnGroup": "Quema de {symbol}",
@@ -153,6 +155,17 @@
       "title": "Volumen por cadena",
       "subtitle": "8 cadenas principales según el volumen del último día completo",
       "others": "Otras"
+    },
+    "revenue": {
+      "title": "Ingresos",
+      "subtitle": "Tarifas que pagaron los usuarios e ingresos que se quedó el protocolo, por mes (USD, DefiLlama).",
+      "fees": "Tarifas pagadas",
+      "revenue": "Ingresos",
+      "feesLine": "Tarifas pagadas {value}",
+      "perYear": "≈ {value} por año a este ritmo",
+      "last30d": "Ingresos últimos 30 días",
+      "last365d": "Ingresos último año",
+      "allTime": "Ingresos desde {date}"
     }
   },
   "unlocks": {
@@ -203,7 +216,10 @@
     "bnbTrademark": "BNB y su logo son marcas de BNB Foundation. DefiBlaze es un sitio independiente, sin relación con BNB Chain ni Binance.",
     "sourceDefillamaCake": "Comisiones, TVL, volumen y precio: DefiLlama",
     "sourceCake": "Emisión y quema: contrato de CAKE en BNB Chain vía Alchemy",
-    "cakeTrademark": "CAKE, PancakeSwap y su logo son marcas de sus dueños. DefiBlaze es un sitio independiente, sin relación con PancakeSwap."
+    "cakeTrademark": "CAKE, PancakeSwap y su logo son marcas de sus dueños. DefiBlaze es un sitio independiente, sin relación con PancakeSwap.",
+    "linkTrademark": "Chainlink y LINK son marcas de sus respectivos dueños. DefiBlaze no está afiliado a Chainlink.",
+    "sourceDefillamaLink": "DefiLlama (tarifas, ingresos y precio de Chainlink)",
+    "sourceLink": "Contrato de LINK en Ethereum (saldo de la Chainlink Reserve)"
   },
   "methodology": {
     "title": "Metodología",
@@ -362,5 +378,15 @@
     "mint": "Emisión: lo que creció el supply total del contrato de CAKE en el día (el contrato no destruye CAKE: lo quemado queda en 0x…dEaD). Balance neto = emisión − quema: positivo es inflacionario, negativo deflacionario.",
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos».",
     "coverage": "Comisiones del protocolo: la parte de las comisiones de PancakeSwap que se queda el protocolo, según DefiLlama."
+  },
+  "methodologyLink": {
+    "title": "Metodología",
+    "lastDay": "Último día acumulado: cuánto creció el saldo de LINK de la Chainlink Reserve en el último día UTC completo, leído en el contrato de LINK en Ethereum al inicio de cada día. El valor en USD usa el precio de cierre de ese día.",
+    "total": "Total en la Reserve: saldo de LINK de la dirección de la Chainlink Reserve que publica Chainlink en metrics.chain.link/reserve. Ese LINK no se quema: queda guardado y se puede usar.",
+    "ytd": "Acumulado desde el inicio de la medición: suma de lo que entró a la Reserve cada día desde el primer día medido.",
+    "projection": "Proyección anual: promedio diario de lo acumulado en los últimos 30 días × 365. Se expresa en {symbol}, en USD a precio actual y como % del supply circulante.",
+    "released": "Liberado: cuánto creció cada día el supply en circulación que informa CoinMarketCap. Se guarda una vez por día desde que empezó la medición, porque el historial de CoinMarketCap es pago.",
+    "revenue": "Ingresos: datos de DefiLlama. Las tarifas son lo que pagan los usuarios y los ingresos lo que se queda el protocolo; para Chainlink, el LINK que pasa a la Reserve.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   }
 }

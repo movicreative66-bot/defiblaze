@@ -40,7 +40,7 @@ function main() {
   const ethState = readData(tokenId, "eth_state.json", EthStateSchema);
   const bnbState = readData(tokenId, "bnb_state.json", BnbStateSchema);
   // CAKE: the mint/burn reader keeps the same two fields.
-  const cakeState = readData(tokenId, "cake_state.json", MeasuredRangeSchema);
+  const cakeState = readData(tokenId, "cake_state.json", MeasuredRangeSchema) ?? readData(tokenId, "reserve_state.json", MeasuredRangeSchema);
 
   // Last day the burn data fully covers: for the Ethereum indexer, the day before the day of its
   // last block; for Hyperliquid, the last day its fill reads closed.

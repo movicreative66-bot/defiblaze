@@ -33,6 +33,7 @@ export function SupplyBalanceChart({
   symbol,
   subtitle,
   note,
+  labels = {},
 }: {
   data: SupplyBalanceData;
   windows: SupplyWindow[];
@@ -40,14 +41,17 @@ export function SupplyBalanceChart({
   /** Per-token texts; `{symbol}` in the subtitle is replaced. */
   subtitle?: string;
   note?: string;
+  /** Per-token names (e.g. "released" instead of "issuance"); `split` takes {issued} and {burned}. */
+  labels?: Partial<Record<"title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split", string>>;
 }) {
   const t = useTranslations("supplyBalance");
   const locale = useLocale();
   const f = useChartFormat();
   const [range, setRange] = useState<RangeKey>("90d");
   const [selected, setSelected] = useState<Record<string, boolean>>({});
-  const issName = t("issuance");
-  const burnName = t("burn");
+  const issName = labels.issuance ?? t("issuance");
+  const burnName = labels.burn ?? t("burn");
+  const title = labels.title ?? t("title");
   const netName = t("net");
 
   const option = useMemo<ChartOption | null>(() => {
@@ -109,9 +113,9 @@ export function SupplyBalanceChart({
   return (
     <Panel
       id="supply-balance"
-      title={t("title")}
+      title={title}
       subtitle={subtitle ? subtitle.replace("{symbol}", symbol) : t("subtitle", { symbol })}
-      actions={<RangeTabs options={GROUPED_RANGES} value={range} onChange={setRange} chartLabel={t("title")} />}
+      actions={<RangeTabs options={GROUPED_RANGES} value={range} onChange={setRange} chartLabel={title} />}
     >
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {windows.map((w) => {
@@ -128,7 +132,7 @@ export function SupplyBalanceChart({
                       : { color: "var(--color-blaze-3)", background: "color-mix(in srgb, var(--color-blaze-2) 18%, transparent)" }
                   }
                 >
-                  {inflationary ? t("inflationary") : t("deflationary")}
+                  {inflationary ? (labels.inflationary ?? t("inflationary")) : (labels.deflationary ?? t("deflationary"))}
                 </span>
               </div>
               <p className="mt-2 text-[20px] font-semibold tabular-nums text-text">
@@ -139,7 +143,7 @@ export function SupplyBalanceChart({
                 {w.annualPct !== null ? t("annual", { pct: `${w.annualPct >= 0 ? "+" : "−"}${formatPct(Math.abs(w.annualPct), locale, 2)}` }) : null}
               </p>
               <p className="mt-1 text-[11px] text-muted/80 tabular-nums">
-                {t("split", { issued: fmt(w.issuance), burned: fmt(w.burn) })}
+                {labels.split ? labels.split.replace("{issued}", fmt(w.issuance)).replace("{burned}", fmt(w.burn)) : t("split", { issued: fmt(w.issuance), burned: fmt(w.burn) })}
                 {w.estimated ? ` · ${t("includesEstimate")}` : ""}
               </p>
             </div>
@@ -147,7 +151,7 @@ export function SupplyBalanceChart({
         })}
       </div>
       {option ? (
-        <EChart option={option} className={HEIGHT} ariaLabel={t("title")} onLegendChange={setSelected} />
+        <EChart option={option} className={HEIGHT} ariaLabel={title} onLegendChange={setSelected} />
       ) : (
         <ChartEmpty message={t("noData")} className={HEIGHT} />
       )}

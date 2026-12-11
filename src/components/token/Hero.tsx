@@ -26,7 +26,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
       <div className="min-w-0">
         <h1 className="max-w-[640px] text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-text sm:text-[44px]">
           {/* A chain burns on every transaction; protocols burn from their trading fees. */}
-          {t.rich(token.burn.indexer === "eth-base-fee" || token.burn.indexer === "bsc-burn-address" ? "headlineChain" : "headline", {
+          {t.rich(token.burn.indexer === "erc20-reserve" ? "headlineReserve" : token.burn.indexer === "eth-base-fee" || token.burn.indexer === "bsc-burn-address" ? "headlineChain" : "headline", {
             name: token.name,
             symbol: token.symbol,
             hl: (chunks) => <span className="text-blaze">{chunks}</span>,
@@ -39,7 +39,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
           href="#burn-history"
           className="bg-blaze mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-on-blaze shadow-[0_12px_30px_-10px_var(--blaze-shadow)] transition-transform hover:-translate-y-0.5"
         >
-          {t("cta")}
+          {t(token.burn.indexer === "erc20-reserve" ? "ctaReserve" : "cta")}
           <ArrowDown className="size-4" aria-hidden="true" />
         </a>
       </div>
@@ -80,7 +80,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
       </div>
 
       <div className="hidden sm:block md:mr-6 xl:mr-0">
-        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} orbs={token.artOrbs} fire={token.theme === "hype" ? "mint" : token.theme === "pump" ? "green" : token.theme === "eth" ? "ice" : token.theme === "bnb" ? "gold" : token.theme === "cake" ? "cake" : "fire"} />
+        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} orbs={token.artOrbs} fire={token.theme === "hype" ? "mint" : token.theme === "pump" ? "green" : token.theme === "eth" ? "ice" : token.theme === "bnb" ? "gold" : token.theme === "cake" ? "cake" : token.theme === "link" ? "link" : "fire"} />
       </div>
       </div>
     </section>

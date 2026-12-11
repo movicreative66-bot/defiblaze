@@ -49,6 +49,10 @@ export const eth: TokenConfig<EthBurnConfig> = {
     es: "ETH quemado por día, medido bloque por bloque",
     en: "ETH burned per day, measured block by block",
   },
+  revenueNote: {
+    es: "Según DefiLlama, para Ethereum las tarifas son el gas que pagan los usuarios (más las tarifas de blobs) y los ingresos son la parte que se quema (tarifa base y blobs).",
+    en: "Per DefiLlama, Ethereum's fees are the gas users pay (plus blob fees) and its revenue is the part that is burned (base fee and blobs).",
+  },
   cardLabels: {
     volume24h: { es: "Volumen DEX 24h", en: "DEX volume 24h" },
     swapFees24h: { es: "Comisiones de red 24h", en: "Network fees 24h" },

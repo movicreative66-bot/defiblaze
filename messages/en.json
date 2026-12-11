@@ -37,7 +37,9 @@
     "cta": "See the burn history",
     "marketCap": "Market cap",
     "circulating": "Circulating supply",
-    "volume24h": "24h volume"
+    "volume24h": "24h volume",
+    "headlineReserve": "Chainlink buys <hl>LINK</hl> with its revenue and keeps it",
+    "ctaReserve": "See the Reserve history"
   },
   "cards": {
     "burnGroup": "{symbol} burn",
@@ -153,6 +155,17 @@
       "title": "Volume by chain",
       "subtitle": "Top 8 chains by volume on the last full day",
       "others": "Others"
+    },
+    "revenue": {
+      "title": "Revenue",
+      "subtitle": "Fees users paid and revenue the protocol kept, per month (USD, DefiLlama).",
+      "fees": "Fees paid",
+      "revenue": "Revenue",
+      "feesLine": "Fees paid {value}",
+      "perYear": "≈ {value} per year at this pace",
+      "last30d": "Revenue, last 30 days",
+      "last365d": "Revenue, last year",
+      "allTime": "Revenue since {date}"
     }
   },
   "unlocks": {
@@ -203,7 +216,10 @@
     "bnbTrademark": "BNB and its logo are trademarks of BNB Foundation. DefiBlaze is an independent site, not affiliated with BNB Chain or Binance.",
     "sourceDefillamaCake": "Fees, TVL, volume and price: DefiLlama",
     "sourceCake": "Mint and burn: the CAKE contract on BNB Chain via Alchemy",
-    "cakeTrademark": "CAKE, PancakeSwap and its logo are trademarks of their owners. DefiBlaze is an independent site, not affiliated with PancakeSwap."
+    "cakeTrademark": "CAKE, PancakeSwap and its logo are trademarks of their owners. DefiBlaze is an independent site, not affiliated with PancakeSwap.",
+    "linkTrademark": "Chainlink and LINK are trademarks of their respective owners. DefiBlaze is not affiliated with Chainlink.",
+    "sourceDefillamaLink": "DefiLlama (Chainlink fees, revenue and price)",
+    "sourceLink": "LINK contract on Ethereum (Chainlink Reserve balance)"
   },
   "methodology": {
     "title": "Methodology",
@@ -362,5 +378,15 @@
     "mint": "Mint: how much the CAKE contract's total supply grew that day (the contract never destroys CAKE: burned CAKE stays at 0x…dEaD). Net change = mint − burn: positive is inflationary, negative deflationary.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\".",
     "coverage": "Protocol fees: the part of PancakeSwap's fees the protocol keeps, per DefiLlama."
+  },
+  "methodologyLink": {
+    "title": "Methodology",
+    "lastDay": "Last day accumulated: how much the Chainlink Reserve's LINK balance grew on the last full UTC day, read on the LINK contract on Ethereum at the start of each day. The USD value uses that day's closing price.",
+    "total": "Total in the Reserve: LINK balance of the Chainlink Reserve address published by Chainlink at metrics.chain.link/reserve. That LINK is not burned: it is held and can be used.",
+    "ytd": "Accumulated since measuring started: sum of what entered the Reserve each day since the first measured day.",
+    "projection": "Annual projection: daily average accumulated over the last 30 days × 365. Shown in {symbol}, in USD at the current price and as % of circulating supply.",
+    "released": "Released: how much the circulating supply reported by CoinMarketCap grew each day. It is saved once a day since measuring started, because CoinMarketCap's history is paid.",
+    "revenue": "Revenue: DefiLlama data. Fees are what users pay and revenue is what the protocol keeps; for Chainlink, the LINK moved into the Reserve.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\"."
   }
 }

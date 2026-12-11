@@ -8,6 +8,7 @@ import { BurnHistoryChart } from "@/components/charts/BurnHistoryChart";
 import { FeesCoverageChart } from "@/components/charts/FeesCoverageChart";
 import { ProjectionChart } from "@/components/charts/ProjectionChart";
 import { ProtocolFeeTrendChart } from "@/components/charts/ProtocolFeeTrendChart";
+import { RevenueChart } from "@/components/charts/RevenueChart";
 import { SupplyBalanceChart } from "@/components/charts/SupplyBalanceChart";
 import { TvlVolumeChart } from "@/components/charts/TvlVolumeChart";
 import { UnlocksChart } from "@/components/charts/UnlocksChart";
@@ -31,12 +32,14 @@ import {
   buildGasMeter,
   buildProjection,
   buildProtocolFeeTrend,
+  buildRevenue,
   buildSupplyBalance,
   buildTvlVolume,
   buildVolumeByChain,
 } from "@/lib/series";
 import { alternateLanguages, localePath } from "@/lib/site";
 import { enabledTokens, getToken } from "@/tokens";
+import type { WordingKey } from "@/tokens/types";
 
 export const dynamicParams = false;
 
@@ -49,7 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[token]"
   const token = getToken(tokenId);
   if (!token) return {};
   const t = await getTranslations({ locale, namespace: "meta" });
-  const title = t("tokenTitle", { symbol: token.symbol, name: token.name });
+  const title = token.wording?.metaTitle?.[locale as AppLocale] ?? t("tokenTitle", { symbol: token.symbol, name: token.name });
   const description = t("tokenDescription", { symbol: token.symbol });
   const url = localePath(locale as AppLocale, token.id);
   return {
@@ -107,9 +110,19 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
 
   const supplyRows = data.ethDaily ?? data.supplyDaily;
-  const supplyBalance = supplyRows ? buildSupplyBalance(supplyRows, m.circulatingSupply, !data.ethDaily && !!data.supplyDaily) : null;
+  const supplyBalance = supplyRows ? buildSupplyBalance(supplyRows, m.circulatingSupply, token.burn.indexer === "bep20-mint-burn") : null;
   const net30 = supplyBalance?.windows.find((w) => w.key === "30d") ?? null;
   const gasMeter = data.ethDaily && data.ethState ? buildGasMeter(data.ethDaily, data.ethState.gasNow, data.market.price) : null;
+
+  const revenue = buildRevenue(data.protocol, data.protocol.at(-1)?.date ?? day);
+  // Tokens that are not burned (a reserve) bring their own wording for the burn cards.
+  const w = (key: WordingKey, fallback: string, vars: Record<string, string | number> = {}) => {
+    const text = token.wording?.[key]?.[locale];
+    return text ? Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, String(v)), text) : fallback;
+  };
+  const sbLabels = token.supplyBalanceText?.labels
+    ? Object.fromEntries(Object.entries(token.supplyBalanceText.labels).map(([k, v]) => [k, v[locale]]))
+    : undefined;
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
 
@@ -130,7 +143,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         {/* Row 1: burn cards (blaze accent) */}
         <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-20">
           <h2 id="burn-cards-title" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
-            {t("cards.burnGroup", { symbol })}
+            {w("burnGroup", t("cards.burnGroup", { symbol }), { symbol })}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatCard
@@ -138,7 +151,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               locale={locale}
               icon={Flame}
               accent="violet"
-              label={t("cards.lastDay")}
+              label={w("lastDay", t("cards.lastDay"))}
               value={lastDay.amount}
               format={{ kind: "compact" }}
               unit={symbol}
@@ -154,7 +167,11 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               locale={locale}
               icon={CalendarDays}
               accent="magenta"
-              label={measuredFromLabel ? t("cards.sinceMeasured", { date: measuredFromLabel }) : t("cards.ytd", { year: ytd.year })}
+              label={
+                measuredFromLabel
+                  ? w("sinceMeasured", t("cards.sinceMeasured", { date: measuredFromLabel }), { date: measuredFromLabel })
+                  : w("ytd", t("cards.ytd", { year: ytd.year }), { year: ytd.year })
+              }
               value={ytd.amount}
               format={{ kind: "compact" }}
               unit={symbol}
@@ -169,7 +186,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               locale={locale}
               icon={Sigma}
               accent="pink"
-              label={t("cards.total")}
+              label={w("total", t("cards.total"))}
               value={total.amount}
               format={{ kind: "compact" }}
               unit={symbol}
@@ -293,6 +310,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               symbol={symbol}
               mechanism={token.mechanism[locale]}
               subtitle={token.burnHistorySubtitle?.[locale]}
+              title={token.wording?.historyTitle?.[locale]}
             />
           ) : null}
 
@@ -313,6 +331,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               symbol={symbol}
               subtitle={token.supplyBalanceText?.subtitle[locale]}
               note={token.supplyBalanceText?.note[locale]}
+              labels={sbLabels}
             />
           ) : null}
 
@@ -336,6 +355,8 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               variant="buybacks"
             />
           ) : null}
+
+          {revenue ? <RevenueChart data={revenue} note={token.revenueNote?.[locale]} /> : null}
 
           <AdSlot position="mid" />
 

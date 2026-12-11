@@ -258,6 +258,46 @@ export function buildFees(rows: ProtocolDailyRow[], lastDay: string): Grouped<Fe
   return { day: make("day"), week: make("week"), month: make("month") };
 }
 
+// ---------- revenue (fees paid vs revenue kept) ----------
+export interface RevenueTotals {
+  /** Fees users paid and revenue the protocol kept (DefiLlama dailyFees / dailyRevenue), USD. */
+  fees: number | null;
+  revenue: number | null;
+  days: number;
+}
+
+export interface RevenueData {
+  monthly: { dates: string[]; fees: (number | null)[]; revenue: (number | null)[]; partialLast: boolean };
+  last30d: RevenueTotals;
+  last365d: RevenueTotals;
+  allTime: RevenueTotals & { since: string | null };
+}
+
+/** Monthly fees vs revenue plus 30-day, 1-year and all-time totals, up to `lastDay`. */
+export function buildRevenue(rows: ProtocolDailyRow[], lastDay: string): RevenueData | null {
+  const scoped = rows.filter((r) => r.date <= lastDay && (r.swapFees !== null || r.protocolFees !== null));
+  if (scoped.length === 0) return null;
+  const totals = (rs: ProtocolDailyRow[]): RevenueTotals => ({
+    fees: sum(rs.map((r) => r.swapFees)),
+    revenue: sum(rs.map((r) => r.protocolFees)),
+    days: rs.length,
+  });
+  const lastN = (n: number) => scoped.filter((r) => r.date > addDays(lastDay, -n));
+  const grouped = groupBy(scoped, "month", (rs) => ({ fees: sum(rs.map((r) => r.swapFees)), revenue: sum(rs.map((r) => r.protocolFees)) }));
+  return {
+    monthly: {
+      dates: grouped.dates,
+      fees: grouped.values.map((v) => v.fees),
+      revenue: grouped.values.map((v) => v.revenue),
+      partialLast: grouped.partialLast,
+    },
+    last30d: totals(lastN(30)),
+    last365d: totals(lastN(365)),
+    // "Since" = first day with revenue (e.g. Uniswap only keeps fees since its fee switch).
+    allTime: { ...totals(scoped), since: scoped.find((r) => (r.protocolFees ?? 0) > 0)?.date ?? scoped[0].date },
+  };
+}
+
 // ---------- protocol fee trend ----------
 export interface ProtocolFeeTrendData {
   dates: string[];

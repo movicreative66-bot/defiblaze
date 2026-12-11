@@ -1,22 +1,25 @@
-import { BookOpen, CalendarClock, Gauge, HandCoins, Scale, Target, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { BookOpen, CalendarClock, Banknote, Gauge, HandCoins, Scale, Target, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 import type { TokenConfig } from "@/tokens";
 
 /** Left navigation (desktop only): anchors to each section of the token page. */
 export async function Sidebar({ token }: { token: TokenConfig }) {
   const t = await getTranslations();
+  const locale = (await getLocale()) as AppLocale;
   const s = token.sections;
   const items = [
     { href: "#overview", label: t("nav.overview"), icon: LayoutGrid, show: true },
     { href: "#market", label: t("cards.marketGroup"), icon: Landmark, show: true },
     { href: "#gas-meter", label: t("gasMeter.title"), icon: Gauge, show: s.gasMeter },
-    { href: "#burn-history", label: t("charts.burnHistory.title"), icon: Flame, show: s.burnHistory },
+    { href: "#burn-history", label: token.wording?.historyTitle?.[locale] ?? t("charts.burnHistory.title"), icon: Flame, show: s.burnHistory },
     { href: "#supply-target", label: t("supplyTarget.title"), icon: Target, show: s.supplyTarget },
-    { href: "#supply-balance", label: t("supplyBalance.title"), icon: Scale, show: s.supplyBalance },
+    { href: "#supply-balance", label: token.supplyBalanceText?.labels?.title?.[locale] ?? t("supplyBalance.title"), icon: Scale, show: s.supplyBalance },
     { href: "#burn-by-chain", label: t("charts.burnByChain.title"), icon: Network, show: s.burnByChain },
     { href: "#projection", label: t("charts.projection.title"), icon: TrendingUp, show: s.projection },
     { href: "#unlocks", label: t("unlocks.title"), icon: CalendarClock, show: s.unlocks },
     { href: "#buybacks", label: t("charts.buybacks.title"), icon: HandCoins, show: s.buybacks },
+    { href: "#revenue", label: t("charts.revenue.title"), icon: Banknote, show: true },
     { href: "#tvl-volume", label: t("charts.tvlVolume.title"), icon: Waves, show: s.tvlVolume },
     { href: "#fees-coverage", label: t("charts.fees.title"), icon: ChartColumnStacked, show: s.feesCoverage },
     { href: "#volume-by-chain", label: t("charts.volumeByChain.title"), icon: Network, show: s.volumeByChain },

@@ -20,7 +20,7 @@ export type SectionKey =
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -154,7 +154,26 @@ export interface MintBurnConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig;
+/**
+ * Token that is not burned but bought with revenue and kept in an on-chain reserve (LINK: the
+ * Chainlink Reserve). Daily rows = growth of the reserve's token balance (Alchemy archive eth_call).
+ */
+export interface ReserveConfig {
+  indexer: "erc20-reserve";
+  network: "ethereum";
+  tokenAddress: Address;
+  decimals: number;
+  reserve: Address;
+  measureFrom: string;
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig;
+
+export type SupplyBalanceLabel = "title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split";
+
+/** Texts that replace "burn" wording on the page (`{symbol}`, `{year}`, `{date}` are filled in). */
+export type WordingKey = "burnGroup" | "lastDay" | "ytd" | "sinceMeasured" | "total" | "historyTitle" | "metaTitle";
 
 /** Locked allocation tracked on-chain for the unlock calendar. */
 export interface UnlockConfig {
@@ -167,7 +186,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -202,11 +221,20 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
      * and DEX volume from overview/dexs instead of the protocol endpoints.
      */
     defillamaChain?: string;
+    /**
+     * Not a DEX (DefiLlama has no volume for it): the 24h volume is the token's own trading volume
+     * from CoinMarketCap (`volume_24h`), and there is no daily volume history.
+     */
+    tokenVolume?: true;
   };
   /** Burn history subtitle when the default ("per day and per chain") does not fit. */
   burnHistorySubtitle?: Localized;
   /** Issuance vs burn texts when the default (Ethereum validators) does not fit. */
-  supplyBalanceText?: { subtitle: Localized; note: Localized };
+  supplyBalanceText?: { subtitle: Localized; note: Localized; labels?: Partial<Record<SupplyBalanceLabel, Localized>> };
+  /** Replaces the "burn" wording when the token is not burned (e.g. accumulated in a reserve). */
+  wording?: Partial<Record<WordingKey, Localized>>;
+  /** One line under the revenue section: what DefiLlama counts as fees and revenue for this token. */
+  revenueNote?: Localized;
   /** Per-token names of the market cards (defaults: the generic DEX wording). */
   cardLabels?: Partial<Record<"volume24h" | "swapFees24h" | "protocolFees24h" | "coverage", Localized>>;
   burn: B;

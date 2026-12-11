@@ -351,3 +351,17 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 - **Blockscout:** no se encontraron sus términos de uso de la API. Es solo respaldo.
 
 - **Logo PUMP (actualizado 2026-12-11):** el dueño del sitio decidió usarlo igual. Se usa el logomark oficial en vector tal como lo sirve pump.fun (`svg[aria-label="pump.fun logomark"]` en https://pump.fun/pump-token), sin alterar, sobre un círculo oscuro, solo para identificar el token, con aviso de marca y de no afiliación en el pie.
+
+## LINK (Chainlink)
+
+- Token: contrato `0x514910771AF9Ca656af840dff83E8264EcF986CA` en Ethereum; `name()` = "ChainLink Token", `symbol()` = "LINK", `totalSupply()` = 1.000.000.000 (fijo). Verificado con `eth_call` el 2026-12-11. LINK no se quema por protocolo (la dirección 0x…dEaD tiene apenas ~110 LINK enviados por particulares).
+- Chainlink Reserve: `0x9A709B7B69EA42D5eeb1ceBC48674C69E1569eC6` (Ethereum), tomada del enlace a Etherscan de la página oficial [metrics.chain.link/reserve](https://metrics.chain.link/reserve). Esa página informó 7,21M LINK el 2026-12-11 y el saldo leído en la cadena dio 7.214.030 LINK. Las entradas llegan una vez por semana.
+- Lectura: `balanceOf(reserve)` al inicio de cada día UTC (estado al final del bloque anterior al primer bloque del día), con Alchemy (archivo) en Ethereum. `scripts/fetch-reserve.ts`. El crecimiento diario es lo acumulado ese día. No se presenta como quema: ese LINK puede volver a usarse.
+- Liberado a circulación: `circulating_supply` de CoinMarketCap (id 1975, verificado en `/v1/cryptocurrency/map`), guardado una vez por día en `reserve_state.json` desde la primera corrida. El historial de CoinMarketCap es pago, así que este dato empieza el 2026-12-11.
+- Volumen 24h: DefiLlama no tiene volumen para Chainlink (no es un DEX; `summary/dexs/chainlink` da HTTP 400). Se usa `volume_24h` de CoinMarketCap (volumen de trading del token) y `volume_change_24h` para el día anterior.
+- Tarifas e ingresos: DefiLlama `summary/fees/chainlink` (`dailyFees`, `dailyRevenue`). La metodología de DefiLlama cuenta como ingresos el LINK que pasa a la Reserve.
+
+## Ingresos (todas las monedas)
+
+- Sección «Ingresos»: `dailyFees` (tarifas que pagan los usuarios) y `dailyRevenue` (lo que se queda el protocolo) de DefiLlama `https://api.llama.fi/summary/fees/<slug>`, ya guardados en `protocol_daily.json` (`swapFees`, `protocolFees`). Se muestran por mes y en totales de 30 días, último año y desde el primer dato.
+- Para Ethereum y BNB Chain, DefiLlama publica su metodología: tarifas = gas/comisiones pagadas; ingresos = la parte quemada. Para Uniswap, Hyperliquid, Pump.fun, PancakeSwap y Chainlink la API devuelve `methodology: null`; se usan las definiciones generales de DefiLlama.

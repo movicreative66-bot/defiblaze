@@ -31,19 +31,22 @@ export function BurnHistoryChart({
   symbol,
   mechanism,
   subtitle,
+  title: titleOverride,
 }: {
   data: BurnHistoryData;
   symbol: string;
   mechanism: string;
   /** Overrides the default subtitle (which assumes a multi-chain programmatic burn). */
   subtitle?: string;
+  /** Overrides the title (tokens that are not burned). */
+  title?: string;
 }) {
   const t = useTranslations("charts");
   const f = useChartFormat();
   const [range, setRange] = useState<RangeKey>("90d");
   const [selected, setSelected] = useState<Record<string, boolean>>({});
 
-  const title = t("burnHistory.title");
+  const title = titleOverride ?? t("burnHistory.title");
   const totalName = t("total");
   const priceName = t("burnHistory.price", { symbol });
 
