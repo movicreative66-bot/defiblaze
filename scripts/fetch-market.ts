@@ -1,0 +1,176 @@
+/**
+ * Market and protocol data → data/<token>/market.json, protocol_daily.json, chains_daily.json,
+ * price_daily.json. Sources: DefiLlama (free API) and CoinMarketCap Basic (optional, CMC_API_KEY).
+ *
+ * If a required source fails, nothing is overwritten: the previous files stay and the error is
+ * recorded in meta.json (SPEC §1).
+ *
+ * Run: npm run fetch:market [-- <tokenId>]
+ */
+import { chainIdFromDefillama } from "../src/lib/chains";
+import { addDays, toDay } from "../src/lib/dates";
+import {
+  ChainsDailySchema,
+  MarketSchema,
+  PriceDailySchema,
+  ProtocolDailySchema,
+  type ChainDailyRow,
+  type Market,
+  type PriceDailyRow,
+  type ProtocolDailyRow,
+} from "../src/lib/schemas";
+import { getToken } from "../src/tokens";
+import { fetchCmcQuote, type CmcQuote } from "./lib/cmc";
+import {
+  fetchCurrentPrice,
+  fetchFeesSeries,
+  fetchPriceAt,
+  fetchPriceHistory,
+  fetchProtocol,
+  fetchVolume,
+} from "./lib/defillama";
+import { optionalEnv } from "./lib/env";
+import { readData, writeData } from "./lib/io";
+import { markUpdated, recordError } from "./lib/meta";
+
+/** First day of the UNI price history (token launch: 2020-09-17). */
+const PRICE_HISTORY_FROM = "2020-09-17";
+
+async function main() {
+  const tokenId = process.argv[2] ?? "uni";
+  const token = getToken(tokenId);
+  if (!token) throw new Error(`Unknown token ${tokenId}`);
+  const now = new Date();
+  const today = toDay(now);
+  const { defillamaSlug, priceId, cmcId } = token.sources;
+
+  let result;
+  try {
+    const [swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo] = await Promise.all([
+      fetchFeesSeries(defillamaSlug, "dailyFees", today),
+      fetchFeesSeries(defillamaSlug, "dailyRevenue", today),
+      fetchVolume(defillamaSlug, today),
+      fetchProtocol(defillamaSlug, today),
+      fetchPriceHistory(priceId, PRICE_HISTORY_FROM, today),
+      fetchCurrentPrice(priceId),
+      fetchPriceAt(priceId, new Date(now.getTime() - 86_400_000)),
+    ]);
+    result = { swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo };
+  } catch (e) {
+    recordError(tokenId, "market", e, now);
+    throw e;
+  }
+  const { swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo } = result;
+
+  // ---------- protocol_daily.json ----------
+  const days = new Set<string>([...volume.total.keys(), ...swapFees.keys(), ...protocolFees.keys(), ...protocol.tvl.keys()]);
+  const protocolRows: ProtocolDailyRow[] = [...days].sort().map((date) => ({
+    date,
+    volume: volume.total.get(date) ?? null,
+    swapFees: swapFees.get(date) ?? null,
+    protocolFees: protocolFees.get(date) ?? null,
+    tvl: protocol.tvl.get(date) ?? null,
+  }));
+
+  // ---------- chains_daily.json ----------
+  const chainRows: ChainDailyRow[] = [];
+  for (const date of [...volume.byChain.keys()].sort()) {
+    const merged = new Map<string, number>();
+    for (const [name, usd] of volume.byChain.get(date)!) {
+      const id = chainIdFromDefillama(name);
+      merged.set(id, (merged.get(id) ?? 0) + usd);
+    }
+    for (const [chain, v] of [...merged].sort(([a], [b]) => a.localeCompare(b))) chainRows.push({ date, chain, volume: v });
+  }
+
+  // ---------- price_daily.json ----------
+  const priceRows: PriceDailyRow[] = [...priceHistory].sort(([a], [b]) => a.localeCompare(b)).map(([date, price]) => ({ date, price }));
+
+  // ---------- market.json ----------
+  const lastDay = addDays(today, -1);
+  const prevDay = addDays(today, -2);
+  const previousMarket = readData(tokenId, "market.json", MarketSchema);
+
+  let cmc: CmcQuote | null = null;
+  const cmcKey = optionalEnv("CMC_API_KEY");
+  if (cmcKey) {
+    try {
+      cmc = await fetchCmcQuote(cmcId, cmcKey);
+    } catch (e) {
+      recordError(tokenId, "market", new Error(`CoinMarketCap failed, used fallback: ${(e as Error).message}`), now);
+    }
+  }
+
+  const price = current.price;
+  const priceChange24hPct = price24hAgo ? ((price - price24hAgo) / price24hAgo) * 100 : null;
+  let marketCap: number;
+  let circulatingSupply: number;
+  let marketCapMethod: Market["marketCapMethod"];
+  if (cmc) {
+    marketCap = cmc.marketCap;
+    circulatingSupply = cmc.circulatingSupply;
+    marketCapMethod = "cmc";
+  } else if (protocol.mcap && protocol.mcap > 0) {
+    marketCap = protocol.mcap;
+    circulatingSupply = protocol.mcap / price;
+    marketCapMethod = "defillama";
+  } else if (previousMarket && previousMarket.marketCapMethod !== "price_x_supply" && previousMarket.circulatingSupply > 0) {
+    circulatingSupply = previousMarket.circulatingSupply;
+    marketCap = price * circulatingSupply;
+    marketCapMethod = "price_x_supply";
+  } else {
+    const err = new Error("No source for market cap / circulating supply");
+    recordError(tokenId, "market", err, now);
+    throw err;
+  }
+
+  const market: Market = {
+    asOf: now.toISOString(),
+    price,
+    priceChange24hPct,
+    marketCap,
+    // Circulating supply barely moves in 24h, so the market-cap change equals the price change.
+    marketCapChange24hPct: priceChange24hPct,
+    circulatingSupply,
+    marketCapMethod,
+    volume24h: volume.total.get(lastDay) ?? 0,
+    volume24hPrev: volume.total.get(prevDay) ?? null,
+    swapFees24h: swapFees.get(lastDay) ?? 0,
+    swapFees24hPrev: swapFees.get(prevDay) ?? null,
+    protocolFees24h: protocolFees.get(lastDay) ?? 0,
+    protocolFees24hPrev: protocolFees.get(prevDay) ?? null,
+    tvl: protocol.liveTvl,
+  };
+
+  // Validate everything before writing anything.
+  ProtocolDailySchema.parse(protocolRows);
+  ChainsDailySchema.parse(chainRows);
+  PriceDailySchema.parse(priceRows);
+  MarketSchema.parse(market);
+  writeData(tokenId, "protocol_daily.json", ProtocolDailySchema, protocolRows);
+  writeData(tokenId, "chains_daily.json", ChainsDailySchema, chainRows);
+  writeData(tokenId, "price_daily.json", PriceDailySchema, priceRows);
+  writeData(tokenId, "market.json", MarketSchema, market);
+  markUpdated(tokenId, ["market", "protocol"], now);
+
+  console.log(
+    JSON.stringify({
+      lastDay,
+      price: +price.toFixed(4),
+      marketCap: Math.round(marketCap),
+      marketCapMethod,
+      circulatingSupply: Math.round(circulatingSupply),
+      volume24h: Math.round(market.volume24h),
+      swapFees24h: Math.round(market.swapFees24h),
+      protocolFees24h: Math.round(market.protocolFees24h),
+      protocolDays: protocolRows.length,
+      chainRows: chainRows.length,
+      priceDays: priceRows.length,
+    }),
+  );
+}
+
+main().catch((e) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exit(1);
+});

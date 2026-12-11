@@ -1,0 +1,156 @@
+# Fuentes de datos
+
+Cada endpoint, dirección de contrato o campo de API que use el sitio tiene que estar acá, con el link a la fuente oficial donde se verificó y la fecha de verificación. Si algo no está en esta lista, no está verificado.
+
+> **Estado: Fase 2 completa (2026-12-11).** Todos los datos del sitio son reales. Pendientes: permiso de DefiLlama para uso comercial y el puente de X Layer (ver al final).
+
+## UNI — mecanismo de quema
+
+### Cómo funciona (verificado 2026-12-11)
+
+- Las tarifas de protocolo de cada cadena se acumulan en un contrato **TokenJar** por cadena. Cualquiera puede llamar a `release()` en el **Releaser** (en Ethereum se llama **Firepit**): quema una cantidad fija de UNI (`threshold()`) y se lleva los activos del TokenJar.
+  Fuente: [Protocol Fee — Overview](https://developers.uniswap.org/docs/protocols/protocol-fee/overview)
+- **La quema siempre ocurre en Ethereum.** En las otras cadenas el Releaser cobra el UNI y lo envía por puente a mainnet para quemarlo:
+  - OP Stack: `OptimismBridgedResourceFirepit` (puente canónico, después del período de desafío);
+  - Arbitrum One: `ArbitrumBridgedResourceFirepit`; cadenas Arbitrum Orbit (Robinhood Chain): `ArbitrumOrbitResourceFirepit`;
+  - Polygon, BNB Chain y Arc: `WormholeReleaser` (Wormhole Native Token Transfer).
+  Fuente: [Protocol Fee — Deployments](https://developers.uniswap.org/docs/protocols/protocol-fee/deployments)
+- **Dirección de quema:** `0x000000000000000000000000000000000000dEaD`.
+  Verificado on-chain: en la tx de `release()` [`0x103e62cd…b576`](https://eth.blockscout.com/tx/0x103e62cd94fc5ea4ad2923a806c7ca6c898bc96460b94d875e1deca96460b576) (bloque 24,118,659) el UNI va del que llama a `0x…dEaD` (4,000 UNI, el threshold en ese momento). El contrato Firepit está verificado en Blockscout con ese nombre.
+
+- **Umbral actual:** `threshold()` del Firepit = **4,000 UNI** (leído on-chain 2026-12-11, bloque 26,604,451). Las cadenas que llegan por puente queman de a 2,000 UNI.
+- **Evento de liberación:** el Firepit emite `Released(uint256 indexed nonce, address indexed recipient, address[] assets)` (topic0 `0x0143172f…6c38`), visto en la tx `0x103e62cd…b576`.
+
+### Cómo se atribuye cada quema a su cadena (indexador)
+
+Todas las quemas son `Transfer` de UNI hacia `0x…dEaD` en Ethereum, desde el bloque **24,106,378** (ejecución de UNIfication). Las 28 transferencias anteriores a esa dirección (≈ 49.6K UNI, 2020–2025) no son parte del mecanismo y no se cuentan.
+
+| Si en Ethereum el UNI llega desde… | Cadena |
+|---|---|
+| El Governance Timelock, en la tx de UNIfication | quema única (`one_time`) |
+| El puente canónico L1 de una cadena (tabla de abajo) | esa cadena |
+| El NTT Manager de Wormhole | según `emitterChainId` del evento `ReceivedMessage(bytes32 digest, uint16 emitterChainId, bytes32 emitterAddress, uint64 sequence)` que emite el transceiver en la misma tx |
+| Una tx que emite `Released` del Firepit | Ethereum |
+| Cualquier otro caso | sin atribuir: no se cuenta, queda en `indexer_state.json` |
+
+Puentes canónicos en Ethereum (verificados 2026-12-11):
+
+| Cadena | Contrato | Dirección | Fuente |
+|---|---|---|---|
+| Base | L1StandardBridge | `0x3154Cf16ccdb4C6d922629664174b904d80F2C35` | [Base contracts](https://docs.base.org/base-chain/network-information/base-contracts) |
+| OP Mainnet | L1StandardBridgeProxy | `0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1` | [superchain-registry op.toml](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/op.toml) |
+| Unichain | L1StandardBridgeProxy | `0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA` | [unichain.toml](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/unichain.toml) |
+| World Chain | L1StandardBridgeProxy | `0x470458C91978D2d929704489Ad730DC3E3001113` | [worldchain.toml](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/worldchain.toml) |
+| Soneium | L1StandardBridgeProxy | `0xeb9bf100225c214Efc3E7C651ebbaDcF85177607` | [soneium.toml](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/soneium.toml) |
+| Zora | L1StandardBridgeProxy | `0x3e2Ea9B92B7E48A52296fD261dc26fd995284631` | [zora.toml](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/zora.toml) |
+| Celo | L1StandardBridgeProxy | `0x9C4955b92F34148dbcfDCD82e9c9eCe5CF2badfe` | [celo.toml](https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/celo.toml) |
+| Arbitrum One | L1 ERC20 Gateway | `0xa3A7B6F88361F48403514059F1F16C8E78d60EeC` | [Arbitrum contract addresses](https://docs.arbitrum.io/for-devs/useful-addresses) |
+| Robinhood Chain | L1 ERC20 Gateway | `0x85001CC4867C5e1C22dA4B79BB8852B9e2a06da0` | [Robinhood Chain protocol contracts](https://docs.robinhood.com/chain/protocol-contracts) |
+
+Wormhole (Polygon, BNB Chain, Arc): NTT Manager `0x6569925Aac77D6B8Bb085F31F9828ff80D5a0c44` y transceiver `0x7597C40Fd3df66b750C14ad4D90524e247499011` (deployments de Uniswap). Chain ids de Wormhole: Polygon = 5, BSC = 4, Arc = 71 ([wormhole sdk/vaa/structs.go](https://github.com/wormhole-foundation/wormhole/blob/main/sdk/vaa/structs.go)). Verificado on-chain en las tx `0x3173e375…f2b9` y `0x80d6297c…6cc`.
+
+### Cómo se leen los datos on-chain
+
+- **Alchemy** (`ALCHEMY_API_KEY`), endpoint `https://eth-mainnet.g.alchemy.com/v2/<key>`.
+  - Las transferencias se leen con `alchemy_getAssetTransfers` (`toAddress` = burn, `contractAddresses` = UNI, `category: ["erc20"]`, `withMetadata: true`), en tramos de 250,000 bloques y páginas de 1,000. Devuelve `uniqueId` (`<tx>:log:<índice>`), valor crudo y `metadata.blockTimestamp`.
+  - Por qué no `eth_getLogs`: el plan Free lo limita a **10 bloques** por llamada (probado: "Under the Free tier plan, you can make eth_getLogs requests with up to a 10 block range"). Un backfill serían ~250,000 llamadas.
+  - Los recibos (`eth_getTransactionReceipt`) se piden solo para las tx que no vienen de un puente, para ver los eventos `Released` / `ReceivedMessage`.
+  - Se indexa hasta el último bloque `finalized`, así una reorganización nunca cambia datos ya guardados.
+- **Respaldo: Blockscout**, `getLogs` compatible con Etherscan (`https://api.blockscout.com/v2/api?chain_id=1&…&apikey=<key>`, o `eth.blockscout.com/api` sin clave, con límite de pedidos). Páginas de 1,000.
+- `burn_events.json` guarda cada quema atribuida (sin duplicados, por `<tx>:<log>`); `burns_daily.json` se deriva de ahí y solo incluye días UTC cerrados.
+
+### Contratos en Ethereum (chain id 1)
+
+Fuente: [Protocol Fee — Deployments](https://developers.uniswap.org/docs/protocols/protocol-fee/deployments) (leído 2026-12-11).
+
+| Contrato | Dirección |
+|---|---|
+| UNI | `0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984` |
+| TokenJar | `0xf38521f130fcCF29dB1961597bc5d2B60F995f85` |
+| Firepit (Releaser) | `0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721` |
+| nttManager (Wormhole) | `0x6569925Aac77D6B8Bb085F31F9828ff80D5a0c44` |
+| Governance Timelock | `0x1a9c8182c09f50c8318d769245bea52c32be35bc` |
+| GovernorBravo | `0x408ED6354d4973f66138C91495F2f2FCbd8724C3` |
+
+### TokenJar y Releaser en las otras cadenas
+
+Misma fuente. Solo se usan para atribuir cada quema a su cadena de origen; el UNI se quema en Ethereum.
+
+| Cadena (chain id) | TokenJar | Releaser |
+|---|---|---|
+| Base (8453) | `0x9bD25e67bF390437C8fAF480AC735a27BcF6168c` | `0xFf77c0ED0B6b13A20446969107E5867abc46f53a` |
+| OP Mainnet (10) | `0xb13285DF724ea75f3f1E9912010B7e491dCd5EE3` | `0x94460443Ca27FFC1baeCa61165fde18346C91AbD` |
+| Arbitrum One (42161) | `0x95E337C5B155385945D407f5396387D0c2a3A263` | `0xB8018422bcE25D82E70cB98FdA96a4f502D89427` |
+| Unichain (130) | `0xD576BDF6b560079a4c204f7644e556DbB19140b5` | `0xe0A780E9105aC10Ee304448224Eb4A2b11A77eeB` |
+| Polygon (137) | `0xc6Ae6373CEcc9e595A6C8b9fe581925a8c84f70A` | `0xa59FfbB55D91Fc32b44A06F0b9cc6036a4afbcE2` |
+| BNB Chain (56) | `0xc6Ae6373CEcc9e595A6C8b9fe581925a8c84f70A` | `0xa59FfbB55D91Fc32b44A06F0b9cc6036a4afbcE2` |
+| Robinhood Chain (4663) | `0x2aC03e14Cfe755426DaAEe0a4994184Ce81482F8` | `0x7a8f74C2585F84c781F951B7f2FF21337D5b630b` |
+| Celo (42220) | `0x190c22c5085640D1cB60CeC88a4F736Acb59bb6B` | `0x2758FbaA228D7d3c41dD139F47dab1a27bF9bc25` |
+| World Chain (480) | `0xbDb82c2dE7D8748A3e499e771604ef8ef8544918` | `0x455e844D286631566cF98D6cb2996149734618C6` |
+| Soneium (1868) | `0x85aeb792b94a9d79741002FC871423Ec5dAD29e9` | `0xc9CC50A75cE2a5f88fa77B43e3b050480c731b6e` |
+| Zora (7777777) | `0x4753C137002D802f45302b118E265c41140e73C2` | `0x2f98eD4D04e633169FbC941BFCc54E785853b143` |
+| X Layer (196) | `0x8Dd8B6D56e4a4A158EDbBfE7f2f703B8FFC1a754` | `0xe122E231cb52aea99690963Fd73E91e33E97468f` |
+| Arc (5042) | `0xfd39ac616e630e9db03EFB2c9a4Fe63eDB949233` | `0xe1Adf3f130Abf616a7aB04AEeBf8D0470F6B6a16` |
+
+### Hitos (verificados on-chain 2026-12-11)
+
+| Hito | Fecha (UTC) | Prueba |
+|---|---|---|
+| UNIfication ejecutada: fee switch y quema única de 100M UNI | 2025-12-27 20:33 | tx [`0x091f0083…2c1e`](https://eth.blockscout.com/tx/0x091f0083242a777d55821c1189e568d6d033d9da501b75087dc736fa143d2c1e), bloque 24,106,378, `execute` en GovernorBravo. El UNI sale del Timelock hacia `0x…dEaD`. |
+| Propuesta 100 "Activate v4 Protocol Fees (Part 1/2)" | 2026-07-27 07:31 | [Propuesta 100](https://vote.uniswapfoundation.org/proposals/100) (estado EXECUTED); tx [`0x451b7fd0…4604`](https://eth.blockscout.com/tx/0x451b7fd02b38fbd8cf8ed52cbaf6c87c12322fe078f08e5f3b26b059266e4604), bloque 25,622,665 |
+
+## Mercado y protocolo — DefiLlama (API gratuita, sin clave)
+
+Verificado llamando a la API el 2026-12-11. Documentación: [api-docs.defillama.com](https://api-docs.defillama.com/).
+
+| Dato | Endpoint | Campo |
+|---|---|---|
+| Tarifas de intercambio diarias | `https://api.llama.fi/summary/fees/uniswap?dataType=dailyFees` | `totalDataChart` `[[unixDíaUTC, usd], …]` |
+| Tarifas de protocolo diarias (lo que financia la quema) | `https://api.llama.fi/summary/fees/uniswap?dataType=dailyRevenue` | `totalDataChart`. `dailyHoldersRevenue` da los mismos valores; el primer día distinto de 0 es 2025-12-29. |
+| Volumen diario y por cadena | `https://api.llama.fi/summary/dexs/uniswap` | `totalDataChart`, `totalDataChartBreakdown` `[[día, {cadena: {versión: usd}}], …]` |
+| TVL histórico | `https://api.llama.fi/protocol/uniswap` | `tvl` `[{date, totalLiquidityUSD}, …]` |
+| Precio UNI actual | `https://coins.llama.fi/prices/current/coingecko:uniswap` | `coins["coingecko:uniswap"].price` |
+| Precio UNI histórico | `https://coins.llama.fi/chart/coingecko:uniswap?start=…&span=…&period=1d` | `coins["coingecko:uniswap"].prices` |
+
+Notas:
+- Las series diarias usan el **inicio del día UTC** como marca de tiempo. La última entrada es el día en curso, sin cerrar: se descarta. `total24h` es el último día cerrado.
+- Con esto, "tarifas de protocolo 24h" al 2026-12-10 (día cerrado 2026-12-09) da **$218,406**, igual al ≈ $218K de DefiBurn.
+- El precio de cierre del día D es el punto de `coins.llama.fi/chart` más cercano a las 00:00 UTC del día D+1. La API devuelve como máximo 500 puntos por llamada, así que se pagina.
+- `Volumen 24h`, `Tarifas 24h` y `Tarifas de protocolo 24h` = último día UTC cerrado, comparado con el anterior.
+
+## Mercado — CoinMarketCap (plan Basic, `CMC_API_KEY`)
+
+Verificado con una llamada real el 2026-12-11.
+
+- Endpoint: `https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/latest?id=7083`, cabecera `X-CMC_PRO_API_KEY`. Referencia: [CMC API — cryptocurrency](https://coinmarketcap.com/api/documentation/pro-api-reference/cryptocurrency).
+- `7083` = Uniswap (UNI): confirmado en la respuesta (`"name": "Uniswap"`, `token_address` = UNI) y en [coinmarketcap.com/currencies/uniswap](https://coinmarketcap.com/currencies/uniswap/).
+- Forma de la respuesta v3: `data` es una lista; cada moneda tiene `circulating_supply` y `quote` es una **lista** de monedas con `symbol` (se usa `"USD"`): `price`, `market_cap`, `percent_change_24h`, `last_updated`.
+- CMC no da la variación 24h de la capitalización: se usa la del precio (el supply circulante casi no cambia en 24h).
+- Respaldo si CMC falla: `mcap` de `api.llama.fi/protocol/uniswap` (supply = mcap ÷ precio). `market.json` guarda el método usado en `marketCapMethod`.
+
+## Validación contra DefiBurn (spec §2)
+
+Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:19 UTC (último bloque finalizado 26,604,532).
+
+| Métrica | DefiBurn | DefiBlaze | Diferencia | Comentario |
+|---|---|---|---|---|
+| Tarifas de protocolo 24h | ≈ $218K | $218,406 (día 2026-12-09) | 0% | Mismo dato de DefiLlama. El día cerrado 2026-12-10 da $154,310. |
+| Total quemado | ≈ 115.63M | 115.47M al cierre del 12-09 · 115.58M al cierre del 12-10 | −0.1% / −0.04% | Programática 15.58M + única 100M. |
+| YTD 2026 | ≈ 15.77M | 15.44M al cierre del 12-09 · 15.55M al cierre del 12-10 | −2.1% / −1.4% | El YTD de DefiBurn es mayor que su propia quema programática total (115.63M − 100M = 15.63M), así que su cifra no es consistente. La nuestra excluye las quemas del 27 al 31 dic 2025 (28,000 UNI). |
+| Último día | ≈ 40K | 110,000 (12-10) · 92,000 (12-09) | **> 5%** | Las quemas que llegan por puente se ejecutan en un lote diario entre las 08:00 y las 08:25 UTC. El 12-10 el acumulado pasó 40K hacia las 08:11 UTC: lo más probable es que DefiBurn mostrara el **día en curso** al momento de la captura. Nosotros mostramos el último día UTC **cerrado**, como define la spec §4. |
+
+## Condiciones de uso comercial (revisado 2026-12-11)
+
+| Servicio | Estado | Detalle |
+|---|---|---|
+| DefiLlama (API gratuita) | **Dudoso** | Los [Términos](https://defillama.com/terms) (vigentes desde 24 jun 2025) otorgan licencia "for personal, non-commercial purposes" y prohíben explotar el contenido y los datos con fines comerciales sin consentimiento escrito previo. La documentación de la API dice que es "free, open-source" pero no menciona uso comercial. |
+| CoinMarketCap Basic | Permitido, con atribución | La [página de precios](https://coinmarketcap.com/api/pricing/) marca "Commercial use" en el plan Basic gratuito (15.000 créditos/mes). Los [términos comerciales](https://coinmarketcap.com/legal/pro-api-terms-commercial/) exigen mostrar "Data provided by CoinMarketCap.com" con link. |
+| Alchemy (Free) | Permitido para uso propio | Los [Términos](https://www.alchemy.com/policies/terms) dan derecho a usar los servicios "solely for your internal business purposes", también en el plan Free. No se puede revender el acceso. Free: 30M CU/mes. |
+| Blockscout | **Sin confirmar** | No se encontraron términos de la API. Plan Free: 100.000 créditos/día, requiere clave. Es solo respaldo. |
+| Cloudflare Pages (Free) | Permitido | El [Self-Serve Subscription Agreement](https://www.cloudflare.com/terms/) no prohíbe el uso comercial. Free: 500 builds/mes. |
+
+## Pendiente
+
+- **DefiLlama: permiso escrito para uso comercial** antes de publicar (Fase 3). Si no lo dan, hay que reemplazar la fuente.
+- **X Layer:** tiene TokenJar y Releaser, pero no se encontró su puente L1 en documentación oficial. Hasta hoy no apareció ninguna quema sin atribuir que pueda venir de ahí (las 25 sin atribuir suman ≈ 5 UNI, de billeteras sueltas).
+- **Blockscout:** no se encontraron sus términos de uso de la API. Es solo respaldo.

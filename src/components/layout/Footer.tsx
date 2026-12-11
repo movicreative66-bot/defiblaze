@@ -1,0 +1,70 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { AdSlot } from "../ads/AdSlot";
+import { Logo } from "../brand/Logo";
+
+/** Footer with sources, methodology (SPEC §4 definitions), disclaimer and legal links. */
+export async function Footer({ symbol = "UNI", showMethodology = true }: { symbol?: string; showMethodology?: boolean }) {
+  const t = await getTranslations("footer");
+  const tm = await getTranslations("methodology");
+  const year = new Date().getUTCFullYear();
+
+  return (
+    <footer className="mt-12 border-t border-border">
+      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
+        {showMethodology ? (
+          <section id="methodology" aria-labelledby="methodology-title" className="scroll-mt-20">
+            <h2 id="methodology-title" className="text-[15px] font-semibold">
+              {tm("title")}
+            </h2>
+            <div className="mt-4 grid gap-x-8 gap-y-3 text-[13px] leading-relaxed text-muted md:grid-cols-2">
+              {(["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const).map((k) => (
+                <p key={k}>{tm(k, { symbol })}</p>
+              ))}
+              <p>{t("allTimesUtc")}</p>
+            </div>
+          </section>
+        ) : null}
+
+        <div className={`grid gap-8 md:grid-cols-[1.2fr_1fr_auto] ${showMethodology ? "mt-10 border-t border-border pt-8" : ""}`}>
+          <div>
+            <Logo idSuffix="footer" />
+            <p className="mt-3 max-w-sm text-[13px] text-muted">{t("disclaimer")}</p>
+          </div>
+          <div>
+            <h3 className="text-[13px] font-medium text-text">{t("sourcesTitle")}</h3>
+            <ul className="mt-2 space-y-1 text-[13px] text-muted">
+              <li>
+                <a className="hover:text-text" href="https://defillama.com" target="_blank" rel="noopener noreferrer">
+                  {t("sourceDefillama")}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-text" href="https://coinmarketcap.com/" target="_blank" rel="noopener noreferrer">
+                  {t("sourceCmc")}
+                </a>
+              </li>
+              <li>{t("sourceOnchain")}</li>
+            </ul>
+          </div>
+          <nav aria-label="Footer" className="flex flex-col gap-1.5 text-[13px] text-muted md:items-end">
+            {showMethodology ? (
+              <a className="hover:text-text" href="#methodology">
+                {t("methodology")}
+              </a>
+            ) : null}
+            <Link className="hover:text-text" href="/privacy">
+              {t("privacy")}
+            </Link>
+            <Link className="hover:text-text" href="/terms">
+              {t("terms")}
+            </Link>
+            <span className="mt-2 text-muted/70">{t("rights", { year })}</span>
+          </nav>
+        </div>
+
+        <AdSlot position="footer" className="mt-8" />
+      </div>
+    </footer>
+  );
+}

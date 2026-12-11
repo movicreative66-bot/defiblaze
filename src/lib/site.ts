@@ -1,0 +1,19 @@
+import { locales, type AppLocale } from "../i18n/routing";
+
+/** Public site origin, used for canonical URLs, hreflang, sitemap and Open Graph. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+
+/** Ads stay off unless NEXT_PUBLIC_ADS_ENABLED is exactly "true" (SPEC §8). */
+export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";
+
+/** Path with trailing slash, matching `trailingSlash: true` in next.config.ts. */
+export function localePath(locale: AppLocale, ...segments: string[]): string {
+  return `/${[locale, ...segments].join("/")}/`;
+}
+
+export function alternateLanguages(...segments: string[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const l of locales) out[l] = localePath(l, ...segments);
+  out["x-default"] = localePath("en", ...segments);
+  return out;
+}

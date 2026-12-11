@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "siteName": "DefiBlaze",
+    "tokenTitle": "{symbol} ({name}) burn tracker: history, total burned and projection | DefiBlaze",
+    "tokenDescription": "Track how much {symbol} is burned every day: last day, year to date, total burned, annual projection, burn by chain and the protocol fees that fund it.",
+    "legalTitle": "{page} | DefiBlaze"
+  },
+  "header": {
+    "home": "DefiBlaze, home",
+    "tokenSelector": "Choose token",
+    "comingSoon": "Coming soon",
+    "moreTokens": "More tokens",
+    "updated": "Updated {ago}",
+    "updatedDetail": "Last update per source (UTC)",
+    "sources": {
+      "market": "Market",
+      "protocol": "Protocol",
+      "burns": "Burns"
+    },
+    "language": "Language"
+  },
+  "mock": {
+    "badge": "Test data",
+    "banner": "Phase 1: every number on this page is simulated to review the design. This is not real data."
+  },
+  "hero": {
+    "price": "{symbol} price",
+    "change24h": "24h"
+  },
+  "cards": {
+    "burnGroup": "{symbol} burn",
+    "marketGroup": "Protocol and market",
+    "lastDay": "Last day burned",
+    "ytd": "Burned in {year}",
+    "total": "Total burned",
+    "projection": "Annual projection",
+    "volume24h": "24h volume",
+    "swapFees24h": "24h swap fees",
+    "protocolFees24h": "24h protocol fees",
+    "marketCap": "Market cap",
+    "breakdown": "Programmatic {programmatic} · One-time {oneTime}",
+    "basedOn30d": "Based on the last 30 days",
+    "ofCirculating": "{pct} of circulating supply",
+    "approxUsd": "≈ {value}",
+    "approxUsdAtClose": "≈ {value} at close",
+    "approxUsdNow": "≈ {value} at current price",
+    "dayOf": "{date} (UTC)",
+    "sinceJan1": "Since January 1 (UTC)",
+    "circulating": "Circulating supply: {value}",
+    "coverage": "Coverage {value}"
+  },
+  "change": {
+    "1d": "vs previous day",
+    "24h": "24h",
+    "30d": "vs prior 30d",
+    "na": "No prior data"
+  },
+  "ranges": {
+    "label": "{chart} range",
+    "7d": "7D",
+    "14d": "14D",
+    "30d": "30D",
+    "90d": "90D",
+    "180d": "180D",
+    "1y": "1Y",
+    "all": "All",
+    "aria": {
+      "7d": "Last 7 days",
+      "14d": "Last 14 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "180d": "Last 180 days",
+      "1y": "Last year",
+      "all": "Full history"
+    }
+  },
+  "grouping": {
+    "day": "Daily",
+    "week": "Weekly",
+    "month": "Monthly",
+    "weekOf": "Week of {date}",
+    "partial": "partial"
+  },
+  "charts": {
+    "noData": "No data for this range.",
+    "loading": "Loading chart…",
+    "total": "Total",
+    "burnHistory": {
+      "title": "Burn history",
+      "subtitle": "{symbol} burned per day and per chain (programmatic burn)",
+      "price": "{symbol} price",
+      "unit": "{symbol}/day"
+    },
+    "burnByChain": {
+      "title": "Burn by chain",
+      "subtitle": "Last full day · {date}",
+      "share": "% of day",
+      "empty": "No burns were recorded that day."
+    },
+    "projection": {
+      "title": "Annual projection",
+      "ytd": "{year} cumulative",
+      "projected": "Projected to year end",
+      "method": "Method: daily average of the last 30 full days × 365."
+    },
+    "tvlVolume": {
+      "title": "TVL and volume trend",
+      "tvl": "TVL",
+      "volume": "Volume"
+    },
+    "fees": {
+      "title": "Fees and coverage",
+      "coverage30d": "Last 30 days coverage",
+      "coverageHint": "Protocol fees ÷ swap fees",
+      "swapFees": "Swap fees",
+      "protocolFees": "Protocol fees",
+      "coverage": "Coverage"
+    },
+    "protocolFeeTrend": {
+      "title": "Protocol fee trend",
+      "fees": "Protocol fees",
+      "ma7": "7d moving average",
+      "note": "This is the source that funds the {symbol} burn."
+    },
+    "volumeByChain": {
+      "title": "Volume by chain",
+      "subtitle": "Top 8 chains by volume on the last full day",
+      "others": "Others"
+    }
+  },
+  "ads": {
+    "label": "Advertisement"
+  },
+  "footer": {
+    "sourcesTitle": "Sources",
+    "sourceDefillama": "Volume, fees, TVL and price: DefiLlama",
+    "sourceCmc": "Market cap and circulating supply: Data provided by CoinMarketCap.com",
+    "sourceOnchain": "Burns: Ethereum on-chain data via Alchemy (fallback: Blockscout)",
+    "methodology": "Methodology",
+    "disclaimer": "For information only, not investment advice.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "© {year} DefiBlaze",
+    "allTimesUtc": "All dates and daily cut-offs are in UTC."
+  },
+  "methodology": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: sum of programmatic burns on the last full UTC day. The USD value uses that day's closing price.",
+    "total": "Total burned: cumulative programmatic burn plus the one-time treasury burn, which is shown separately.",
+    "ytd": "Burned this year: programmatic burns since January 1 (UTC) of the current year.",
+    "projection": "Annual projection: (sum of programmatic burns over the last 30 full days ÷ 30) × 365. Shown in {symbol}, in USD at the current price and as a % of circulating supply.",
+    "change": "Changes always state their period: “vs previous day” (24h) or “vs prior 30d”.",
+    "coverage": "Fee coverage: protocol fees ÷ swap fees over the same period.",
+    "missing": "A day with no recorded burn on a chain is left blank, not shown as zero."
+  },
+  "legal": {
+    "draft": "Draft pending review. This text is an editable starting point and is not legal advice.",
+    "back": "Back to dashboard",
+    "updated": "Last updated: {date}",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "DefiBlaze is a static, informational website. It has no user accounts or forms and does not ask for personal data.",
+      "s1Title": "Data that is processed",
+      "s1Body": "The hosting provider may log basic technical data for each visit (IP address, browser, page visited) to run and protect the site. Your language preference and, where relevant, your cookie choice are stored only in your browser.",
+      "s2Title": "Advertising and cookies",
+      "s2Body": "If the site shows ads, the ad network may use cookies or similar identifiers. Where your location requires it (for example the EU or UK), you will see a notice to accept or reject those cookies before they are used.",
+      "s3Title": "Third parties",
+      "s3Body": "The data shown comes from public sources (DefiLlama, CoinMarketCap and on-chain reads). Your browser does not connect to those sources directly.",
+      "s4Title": "Contact",
+      "s4Body": "For privacy questions, write to [add contact email]."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "By using DefiBlaze you accept these terms.",
+      "s1Title": "Information only",
+      "s1Body": "The content is for information only and is not financial, investment, legal or tax advice. Crypto assets are volatile and you can lose everything you invest.",
+      "s2Title": "Data accuracy",
+      "s2Body": "Data comes from third-party sources and the blockchain and may contain delays, errors or omissions. We do not guarantee that it is accurate, complete or current.",
+      "s3Title": "Liability",
+      "s3Body": "DefiBlaze is not responsible for decisions made based on information on the site or for losses arising from its use.",
+      "s4Title": "Trademarks",
+      "s4Body": "Token and protocol names and trademarks belong to their respective owners. DefiBlaze is not affiliated with them.",
+      "s5Title": "Changes",
+      "s5Body": "We may update these terms. The version in force is the one published on this page."
+    }
+  },
+  "cookies": {
+    "text": "We use ad network cookies to show ads. You can accept or reject them.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "more": "Learn more"
+  },
+  "redirect": {
+    "title": "DefiBlaze",
+    "choose": "Choose a language"
+  }
+}

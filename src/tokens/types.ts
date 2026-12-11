@@ -1,0 +1,91 @@
+import type { AppLocale } from "../i18n/routing";
+
+export type Localized = Record<AppLocale, string>;
+
+/** Sections of the token page that can be switched off per token (SPEC §7). */
+export type SectionKey =
+  | "burnHistory"
+  | "burnByChain"
+  | "projection"
+  | "tvlVolume"
+  | "feesCoverage"
+  | "protocolFeeTrend"
+  | "volumeByChain";
+
+export type Address = `0x${string}`;
+
+/** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
+export type BurnIndexerKind = "erc20-transfer-to-burn";
+
+/**
+ * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
+ * Every address here is verified in docs/DATA_SOURCES.md.
+ */
+export type BurnAttribution =
+  /** Burn made on the burn network itself: the same tx emits the releaser's `Released` event. */
+  | { kind: "releaser-event"; releaser: Address }
+  /** UNI released on L1 by this chain's canonical bridge and sent straight to the burn address. */
+  | { kind: "l1-bridge"; bridge: Address }
+  /**
+   * UNI bridged with Wormhole NTT: the burn's `from` is the NTT manager and the same tx emits
+   * `ReceivedMessage` on the transceiver with this Wormhole chain id as `emitterChainId`.
+   */
+  | { kind: "wormhole-ntt"; manager: Address; transceiver: Address; wormholeChainId: number };
+
+export interface BurnChainConfig {
+  /** Chain id from src/lib/chains.ts (the chain whose protocol fees funded the burn). */
+  chain: string;
+  attribution: BurnAttribution;
+}
+
+export interface BurnConfig {
+  indexer: BurnIndexerKind;
+  /** Network where the tokens are actually burned (every burn of UNI happens on Ethereum). */
+  network: "ethereum";
+  tokenAddress: Address;
+  decimals: number;
+  burnAddresses: Address[];
+  /** First block to index (inclusive). */
+  startBlock: number;
+  chains: BurnChainConfig[];
+  oneTimeBurns: OneTimeBurn[];
+}
+
+export interface OneTimeBurn {
+  date: string; // YYYY-MM-DD (UTC)
+  chain: string;
+  amount: number;
+  label: Localized;
+  txHash: Address;
+  /** Sender of the burn transfer (used to recognize it in the logs). */
+  from: Address;
+}
+
+export interface Milestone {
+  date: string; // YYYY-MM-DD (UTC)
+  label: Localized;
+  /** `false` while the date has not been checked against an official source. */
+  verified: boolean;
+}
+
+export interface TokenConfig {
+  id: string;
+  symbol: string;
+  name: string;
+  enabled: boolean;
+  /** Accent color used only for the token badge in the hero/selector. */
+  brandColor: string;
+  sources: {
+    defillamaSlug: string;
+    priceId: string;
+    /** CoinMarketCap numeric id. */
+    cmcId: number;
+  };
+  burn: BurnConfig;
+  sections: Record<SectionKey, boolean>;
+  /** One-line hero sentence about the burn mechanism. */
+  description: Localized;
+  /** 2–3 lines shown under the burn history chart. */
+  mechanism: Localized;
+  milestones: Milestone[];
+}

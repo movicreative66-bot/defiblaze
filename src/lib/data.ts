@@ -1,0 +1,56 @@
+/**
+ * Build-time data loader. Runs only in Server Components during `next build`
+ * (the site is a static export), so reading from disk is fine.
+ * Every file is validated with zod: a malformed data file fails the build instead of
+ * publishing wrong numbers.
+ */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import type { z } from "zod";
+import {
+  BurnsDailySchema,
+  ChainsDailySchema,
+  KpisSchema,
+  MarketSchema,
+  MetaSchema,
+  PriceDailySchema,
+  ProtocolDailySchema,
+} from "./schemas";
+
+function readJson<T extends z.ZodType>(tokenId: string, file: string, schema: T): z.infer<T> {
+  const full = path.join(process.cwd(), "data", tokenId, file);
+  const raw: unknown = JSON.parse(readFileSync(full, "utf8"));
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) {
+    throw new Error(`Invalid data file data/${tokenId}/${file}: ${parsed.error.message}`);
+  }
+  return parsed.data;
+}
+
+const cache = new Map<string, TokenData>();
+
+export function loadTokenData(tokenId: string) {
+  const hit = cache.get(tokenId);
+  if (hit) return hit;
+  const data = {
+    meta: readJson(tokenId, "meta.json", MetaSchema),
+    market: readJson(tokenId, "market.json", MarketSchema),
+    kpis: readJson(tokenId, "kpis.json", KpisSchema),
+    burns: readJson(tokenId, "burns_daily.json", BurnsDailySchema),
+    protocol: readJson(tokenId, "protocol_daily.json", ProtocolDailySchema),
+    chains: readJson(tokenId, "chains_daily.json", ChainsDailySchema),
+    prices: readJson(tokenId, "price_daily.json", PriceDailySchema),
+  };
+  cache.set(tokenId, data);
+  return data;
+}
+
+export type TokenData = {
+  meta: z.infer<typeof MetaSchema>;
+  market: z.infer<typeof MarketSchema>;
+  kpis: z.infer<typeof KpisSchema>;
+  burns: z.infer<typeof BurnsDailySchema>;
+  protocol: z.infer<typeof ProtocolDailySchema>;
+  chains: z.infer<typeof ChainsDailySchema>;
+  prices: z.infer<typeof PriceDailySchema>;
+};

@@ -1,0 +1,253 @@
+import { ArrowLeftRight, CalendarDays, ChartPie, Coins, Flame, Landmark, Sigma, TrendingUp } from "lucide-react";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/ads/AdSlot";
+import { BurnByChainChart } from "@/components/charts/BurnByChainChart";
+import { BurnHistoryChart } from "@/components/charts/BurnHistoryChart";
+import { FeesCoverageChart } from "@/components/charts/FeesCoverageChart";
+import { ProjectionChart } from "@/components/charts/ProjectionChart";
+import { ProtocolFeeTrendChart } from "@/components/charts/ProtocolFeeTrendChart";
+import { TvlVolumeChart } from "@/components/charts/TvlVolumeChart";
+import { VolumeByChainChart } from "@/components/charts/VolumeByChainChart";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MockBanner } from "@/components/layout/MockBanner";
+import { Hero } from "@/components/token/Hero";
+import { StatCard } from "@/components/ui/StatCard";
+import type { AppLocale } from "@/i18n/routing";
+import { loadTokenData } from "@/lib/data";
+import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
+import type { Change } from "@/lib/schemas";
+import {
+  buildBurnByChain,
+  buildBurnHistory,
+  buildFees,
+  buildProjection,
+  buildProtocolFeeTrend,
+  buildTvlVolume,
+  buildVolumeByChain,
+} from "@/lib/series";
+import { alternateLanguages, localePath } from "@/lib/site";
+import { enabledTokens, getToken } from "@/tokens";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return enabledTokens().map((t) => ({ token: t.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/[token]">): Promise<Metadata> {
+  const { locale, token: tokenId } = await params;
+  const token = getToken(tokenId);
+  if (!token) return {};
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("tokenTitle", { symbol: token.symbol, name: token.name });
+  const description = t("tokenDescription", { symbol: token.symbol });
+  const url = localePath(locale as AppLocale, token.id);
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages: alternateLanguages(token.id) },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "DefiBlaze",
+      locale: locale === "es" ? "es_ES" : "en_US",
+      type: "website",
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function TokenPage({ params }: PageProps<"/[locale]/[token]">) {
+  const { locale: rawLocale, token: tokenId } = await params;
+  const token = getToken(tokenId);
+  if (!token) notFound();
+  const locale = rawLocale as AppLocale;
+  const t = await getTranslations();
+
+  const data = loadTokenData(token.id);
+  const { kpis, meta } = data;
+  const day = kpis.asOfDay;
+  const symbol = token.symbol;
+  const s = token.sections;
+
+  const usd = (v: number) => formatUsdCompact(v, locale);
+  const compact = (v: number) => formatCompact(v, locale);
+  const changeProps = (change: Change) => ({
+    change,
+    periodLabel: t(`change.${change.period}`),
+    naLabel: t("change.na"),
+  });
+
+  const { lastDay, ytd, total, projection } = kpis.burn;
+  const m = kpis.market;
+  const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
+
+  const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
+
+  return (
+    <>
+      <Header tokenId={token.id} meta={meta} />
+      {meta.mock ? <MockBanner /> : null}
+
+      <main className="mx-auto max-w-[1280px] px-4 sm:px-6">
+        <AdSlot position="top" className="pt-5" />
+        <Hero token={token} price={m.price} />
+
+        {/* Row 1: burn cards (blaze accent) */}
+        <section aria-labelledby="burn-cards-title">
+          <h2 id="burn-cards-title" className="mb-2.5 text-[12px] font-medium uppercase tracking-wider text-muted">
+            {t("cards.burnGroup", { symbol })}
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <StatCard
+              variant="blaze"
+              locale={locale}
+              icon={Flame}
+              label={t("cards.lastDay")}
+              value={lastDay.amount}
+              format={{ kind: "compact" }}
+              unit={symbol}
+              lines={[
+                lastDay.usd !== null ? t("cards.approxUsdAtClose", { value: usd(lastDay.usd) }) : null,
+                t("cards.dayOf", { date: formatDay(lastDay.date, locale, "medium") }),
+              ].filter(Boolean)}
+              change={changeProps(lastDay.change)}
+            />
+            <StatCard
+              variant="blaze"
+              locale={locale}
+              icon={CalendarDays}
+              label={t("cards.ytd", { year: ytd.year })}
+              value={ytd.amount}
+              format={{ kind: "compact" }}
+              unit={symbol}
+              lines={[
+                ytd.usd !== null ? t("cards.approxUsdNow", { value: usd(ytd.usd) }) : null,
+                t("cards.sinceJan1"),
+              ].filter(Boolean)}
+            />
+            <StatCard
+              variant="blaze"
+              locale={locale}
+              icon={Sigma}
+              label={t("cards.total")}
+              value={total.amount}
+              format={{ kind: "compact" }}
+              unit={symbol}
+              lines={[
+                t("cards.breakdown", { programmatic: compact(total.programmatic), oneTime: compact(total.oneTime) }),
+                total.usd !== null ? t("cards.approxUsdNow", { value: usd(total.usd) }) : null,
+              ].filter(Boolean)}
+            />
+            <StatCard
+              variant="blaze"
+              locale={locale}
+              icon={TrendingUp}
+              label={t("cards.projection")}
+              value={projection.amount}
+              format={{ kind: "compact" }}
+              unit={symbol}
+              lines={[
+                projection.usd !== null ? t("cards.approxUsdNow", { value: usd(projection.usd) }) : null,
+                projection.pctOfCirculating !== null
+                  ? t("cards.ofCirculating", { pct: formatPct(projection.pctOfCirculating, locale, 2) })
+                  : null,
+                t("cards.basedOn30d"),
+              ].filter(Boolean)}
+              change={changeProps(projection.change)}
+            />
+          </div>
+        </section>
+
+        {/* Row 2: protocol & market cards (neutral) */}
+        <section aria-labelledby="market-cards-title" className="mt-6">
+          <h2 id="market-cards-title" className="mb-2.5 text-[12px] font-medium uppercase tracking-wider text-muted">
+            {t("cards.marketGroup")}
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <StatCard
+              variant="neutral"
+              locale={locale}
+              icon={ArrowLeftRight}
+              label={t("cards.volume24h")}
+              value={m.volume24h.value}
+              format={{ kind: "usdCompact" }}
+              change={changeProps(m.volume24h.change)}
+            />
+            <StatCard
+              variant="neutral"
+              locale={locale}
+              icon={Coins}
+              label={t("cards.swapFees24h")}
+              value={m.swapFees24h.value}
+              format={{ kind: "usdCompact" }}
+              change={changeProps(m.swapFees24h.change)}
+            />
+            <StatCard
+              variant="neutral"
+              locale={locale}
+              icon={Landmark}
+              label={t("cards.protocolFees24h")}
+              value={m.protocolFees24h.value}
+              format={{ kind: "usdCompact" }}
+              lines={coverage24h !== null ? [t("cards.coverage", { value: formatPct(coverage24h, locale, 2) })] : []}
+              change={changeProps(m.protocolFees24h.change)}
+            />
+            <StatCard
+              variant="neutral"
+              locale={locale}
+              icon={ChartPie}
+              label={t("cards.marketCap")}
+              value={m.marketCap.value}
+              format={{ kind: "usdCompact" }}
+              lines={[t("cards.circulating", { value: `${compact(m.circulatingSupply)} ${symbol}` })]}
+              change={changeProps(m.marketCap.change)}
+            />
+          </div>
+        </section>
+
+        <div className="mt-6 space-y-4 sm:space-y-5">
+          {s.burnHistory ? (
+            <BurnHistoryChart
+              data={buildBurnHistory(data.burns, data.prices, day, milestones)}
+              symbol={symbol}
+              mechanism={token.mechanism[locale]}
+            />
+          ) : null}
+
+          {s.burnByChain || s.projection ? (
+            <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+              {s.burnByChain ? <BurnByChainChart data={buildBurnByChain(data.burns, day)} symbol={symbol} /> : null}
+              {s.projection ? (
+                <ProjectionChart data={buildProjection(data.burns, day)} projection={projection} symbol={symbol} />
+              ) : null}
+            </div>
+          ) : null}
+
+          <AdSlot position="mid" />
+
+          {s.tvlVolume ? <TvlVolumeChart data={buildTvlVolume(data.protocol, day)} /> : null}
+
+          {s.feesCoverage || s.protocolFeeTrend ? (
+            <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+              {s.feesCoverage ? (
+                <FeesCoverageChart data={buildFees(data.protocol, day)} coverage30d={kpis.coverage30d} />
+              ) : null}
+              {s.protocolFeeTrend ? (
+                <ProtocolFeeTrendChart data={buildProtocolFeeTrend(data.protocol, day)} symbol={symbol} />
+              ) : null}
+            </div>
+          ) : null}
+
+          {s.volumeByChain ? <VolumeByChainChart data={buildVolumeByChain(data.chains, day)} /> : null}
+        </div>
+      </main>
+
+      <Footer symbol={symbol} />
+    </>
+  );
+}

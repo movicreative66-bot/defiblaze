@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "siteName": "DefiBlaze",
+    "tokenTitle": "Quema de {symbol} ({name}): historial, total quemado y proyección | DefiBlaze",
+    "tokenDescription": "Seguí cuánto {symbol} se quema cada día: último día, acumulado del año, total quemado, proyección anual, quema por cadena y las tarifas de protocolo que la financian.",
+    "legalTitle": "{page} | DefiBlaze"
+  },
+  "header": {
+    "home": "DefiBlaze, inicio",
+    "tokenSelector": "Elegir token",
+    "comingSoon": "Próximamente",
+    "moreTokens": "Más tokens",
+    "updated": "Actualizado {ago}",
+    "updatedDetail": "Última actualización por fuente (UTC)",
+    "sources": {
+      "market": "Mercado",
+      "protocol": "Protocolo",
+      "burns": "Quemas"
+    },
+    "language": "Idioma"
+  },
+  "mock": {
+    "badge": "Datos de prueba",
+    "banner": "Fase 1: todos los números de esta página son simulados para revisar el diseño. No son datos reales."
+  },
+  "hero": {
+    "price": "Precio de {symbol}",
+    "change24h": "24h"
+  },
+  "cards": {
+    "burnGroup": "Quema de {symbol}",
+    "marketGroup": "Protocolo y mercado",
+    "lastDay": "Último día quemado",
+    "ytd": "Quemado en {year}",
+    "total": "Total quemado",
+    "projection": "Proyección anual",
+    "volume24h": "Volumen 24h",
+    "swapFees24h": "Tarifas de intercambio 24h",
+    "protocolFees24h": "Tarifas de protocolo 24h",
+    "marketCap": "Capitalización de mercado",
+    "breakdown": "Programática {programmatic} · Única {oneTime}",
+    "basedOn30d": "Basado en los últimos 30 días",
+    "ofCirculating": "{pct} del supply circulante",
+    "approxUsd": "≈ {value}",
+    "approxUsdAtClose": "≈ {value} al cierre",
+    "approxUsdNow": "≈ {value} a precio actual",
+    "dayOf": "{date} (UTC)",
+    "sinceJan1": "Desde el 1 de enero (UTC)",
+    "circulating": "Supply circulante: {value}",
+    "coverage": "Cobertura {value}"
+  },
+  "change": {
+    "1d": "vs día anterior",
+    "24h": "24h",
+    "30d": "vs 30d previos",
+    "na": "Sin dato previo"
+  },
+  "ranges": {
+    "label": "Rango de {chart}",
+    "7d": "7D",
+    "14d": "14D",
+    "30d": "30D",
+    "90d": "90D",
+    "180d": "180D",
+    "1y": "1A",
+    "all": "Todo",
+    "aria": {
+      "7d": "Últimos 7 días",
+      "14d": "Últimos 14 días",
+      "30d": "Últimos 30 días",
+      "90d": "Últimos 90 días",
+      "180d": "Últimos 180 días",
+      "1y": "Último año",
+      "all": "Todo el historial"
+    }
+  },
+  "grouping": {
+    "day": "Diario",
+    "week": "Semanal",
+    "month": "Mensual",
+    "weekOf": "Semana del {date}",
+    "partial": "parcial"
+  },
+  "charts": {
+    "noData": "No hay datos para este rango.",
+    "loading": "Cargando gráfico…",
+    "total": "Total",
+    "burnHistory": {
+      "title": "Historial de quemas",
+      "subtitle": "{symbol} quemado por día y por cadena (quema programática)",
+      "price": "Precio {symbol}",
+      "unit": "{symbol}/día"
+    },
+    "burnByChain": {
+      "title": "Quema por cadena",
+      "subtitle": "Último día completo · {date}",
+      "share": "% del día",
+      "empty": "No hubo quemas registradas ese día."
+    },
+    "projection": {
+      "title": "Proyección anual",
+      "ytd": "Acumulado {year}",
+      "projected": "Proyectado a fin de año",
+      "method": "Método: promedio diario de los últimos 30 días completos × 365."
+    },
+    "tvlVolume": {
+      "title": "Tendencia de TVL y volumen",
+      "tvl": "TVL",
+      "volume": "Volumen"
+    },
+    "fees": {
+      "title": "Tarifas y cobertura",
+      "coverage30d": "Cobertura de los últimos 30 días",
+      "coverageHint": "Tarifas de protocolo ÷ tarifas de intercambio",
+      "swapFees": "Tarifas de intercambio",
+      "protocolFees": "Tarifas de protocolo",
+      "coverage": "Cobertura"
+    },
+    "protocolFeeTrend": {
+      "title": "Tendencia de tarifas de protocolo",
+      "fees": "Tarifas de protocolo",
+      "ma7": "Promedio móvil 7d",
+      "note": "Esta es la fuente que financia la quema de {symbol}."
+    },
+    "volumeByChain": {
+      "title": "Volumen por cadena",
+      "subtitle": "8 cadenas principales según el volumen del último día completo",
+      "others": "Otras"
+    }
+  },
+  "ads": {
+    "label": "Publicidad"
+  },
+  "footer": {
+    "sourcesTitle": "Fuentes",
+    "sourceDefillama": "Volumen, tarifas, TVL y precio: DefiLlama",
+    "sourceCmc": "Capitalización y supply circulante: Data provided by CoinMarketCap.com",
+    "sourceOnchain": "Quemas: datos on-chain de Ethereum vía Alchemy (respaldo: Blockscout)",
+    "methodology": "Metodología",
+    "disclaimer": "Solo informativo, no es consejo de inversión.",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "rights": "© {year} DefiBlaze",
+    "allTimesUtc": "Todas las fechas y cortes diarios son en UTC."
+  },
+  "methodology": {
+    "title": "Metodología",
+    "lastDay": "Último día quemado: suma de las quemas programáticas del último día UTC completo. El valor en USD usa el precio de cierre de ese día.",
+    "total": "Total quemado: quema programática acumulada más la quema única desde el tesoro, que se muestra por separado.",
+    "ytd": "Quemado en el año: quemas programáticas desde el 1 de enero (UTC) del año en curso.",
+    "projection": "Proyección anual: (suma de las quemas programáticas de los últimos 30 días completos ÷ 30) × 365. Se expresa en {symbol}, en USD a precio actual y como % del supply circulante.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos».",
+    "coverage": "Cobertura de tarifas: tarifas de protocolo ÷ tarifas de intercambio, en el mismo período.",
+    "missing": "Un día sin quema registrada en una cadena se muestra en blanco, no como cero."
+  },
+  "legal": {
+    "draft": "Borrador pendiente de revisión. Este texto es una base editable y no es asesoramiento legal.",
+    "back": "Volver al panel",
+    "updated": "Última actualización: {date}",
+    "privacy": {
+      "title": "Política de privacidad",
+      "intro": "DefiBlaze es un sitio informativo y estático. No tiene cuentas de usuario ni formularios, y no pide datos personales.",
+      "s1Title": "Datos que se procesan",
+      "s1Body": "El proveedor de hosting puede registrar datos técnicos básicos de cada visita (dirección IP, navegador, página visitada) para operar y proteger el sitio. Tu preferencia de idioma y, si corresponde, tu elección sobre cookies se guardan solo en tu navegador.",
+      "s2Title": "Publicidad y cookies",
+      "s2Body": "Si el sitio muestra anuncios, la red publicitaria puede usar cookies o identificadores similares. Cuando corresponda por tu ubicación (por ejemplo, UE o Reino Unido), vas a ver un aviso para aceptar o rechazar esas cookies antes de que se usen.",
+      "s3Title": "Terceros",
+      "s3Body": "Los datos que se muestran provienen de fuentes públicas (DefiLlama, CoinMarketCap y lectura on-chain). Tu navegador no se conecta directamente a esas fuentes.",
+      "s4Title": "Contacto",
+      "s4Body": "Para consultas sobre privacidad, escribinos a [completar email de contacto]."
+    },
+    "terms": {
+      "title": "Términos de uso",
+      "intro": "Al usar DefiBlaze aceptás estos términos.",
+      "s1Title": "Solo informativo",
+      "s1Body": "El contenido es solo informativo y no constituye asesoramiento financiero, de inversión, legal ni impositivo. Las criptomonedas son volátiles y podés perder todo lo invertido.",
+      "s2Title": "Exactitud de los datos",
+      "s2Body": "Los datos se obtienen de fuentes de terceros y de la blockchain, y pueden tener demoras, errores u omisiones. No garantizamos que sean exactos, completos ni actuales.",
+      "s3Title": "Responsabilidad",
+      "s3Body": "DefiBlaze no se responsabiliza por decisiones tomadas en base a la información del sitio ni por pérdidas derivadas de su uso.",
+      "s4Title": "Marcas",
+      "s4Body": "Los nombres y marcas de tokens y protocolos pertenecen a sus respectivos dueños. DefiBlaze no está afiliado a ellos.",
+      "s5Title": "Cambios",
+      "s5Body": "Podemos actualizar estos términos. La versión vigente es la publicada en esta página."
+    }
+  },
+  "cookies": {
+    "text": "Usamos cookies de la red publicitaria para mostrar anuncios. Podés aceptarlas o rechazarlas.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "more": "Más información"
+  },
+  "redirect": {
+    "title": "DefiBlaze",
+    "choose": "Elegí un idioma"
+  }
+}

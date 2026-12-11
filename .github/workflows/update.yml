@@ -1,0 +1,120 @@
+# Updates the data, commits it when it changed, builds the static site and deploys it to
+# Cloudflare Pages (Direct Upload with Wrangler).
+#
+# - Every 2 hours: market and protocol (DefiLlama + CoinMarketCap) and KPIs.
+# - Daily at 00:30 UTC: also the burn indexer, to close the previous UTC day.
+# - On push to main (code changes): build and deploy with the data already in the repo.
+# - Manually (Actions → Update data and deploy → Run workflow): choose what to update.
+#
+# If a data source fails, its script keeps the previous data and records the error in
+# data/<token>/meta.json; the site is still deployed and the run is marked as failed at the end.
+#
+# Secrets: ALCHEMY_API_KEY, CMC_API_KEY, BLOCKSCOUT_API_KEY (optional),
+#          CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Variables: NEXT_PUBLIC_SITE_URL, CLOUDFLARE_PAGES_PROJECT (optional, default "defiblaze").
+
+name: Update data and deploy
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+    - cron: "30 0 * * *"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+      - "**.md"
+  workflow_dispatch:
+    inputs:
+      burns:
+        description: "Also run the burn indexer"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+env:
+  TOKEN_ID: uni
+  PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'defiblaze' }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Market and protocol
+        id: market
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: npm run fetch:market -- "$TOKEN_ID"
+
+      - name: Burns
+        id: burns
+        if: github.event.schedule == '30 0 * * *' || inputs.burns
+        continue-on-error: true
+        env:
+          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
+          BLOCKSCOUT_API_KEY: ${{ secrets.BLOCKSCOUT_API_KEY }}
+        run: npm run index:burns -- "$TOKEN_ID"
+
+      - name: KPIs
+        id: kpis
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run build:kpis -- "$TOKEN_ID"
+
+      - name: Commit data (only if it changed)
+        if: github.event_name != 'push'
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_ADS_ENABLED: "false"
+        run: npm run build
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if ! npx --yes wrangler@4 pages project list | grep -qw "$PAGES_PROJECT"; then
+            npx --yes wrangler@4 pages project create "$PAGES_PROJECT" --production-branch=main
+          fi
+          npx --yes wrangler@4 pages deploy out \
+            --project-name="$PAGES_PROJECT" \
+            --branch=main \
+            --commit-hash="$(git rev-parse HEAD)" \
+            --commit-message="$(git log -1 --pretty=%s)"
+
+      - name: Report data source failures
+        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure'
+        run: |
+          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}). The site kept the last good data; see data/$TOKEN_ID/meta.json."
+          exit 1
