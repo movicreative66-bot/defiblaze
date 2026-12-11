@@ -6,6 +6,7 @@ import type { Change } from "@/lib/schemas";
 import type { ProjectionData } from "@/lib/series";
 import { ChangeBadge } from "../ui/ChangeBadge";
 import { Panel } from "../ui/Panel";
+import { TokenBadge } from "../ui/TokenBadge";
 import { EChart } from "./EChart";
 import type { ChartOption } from "./echarts-setup";
 import {
@@ -26,10 +27,12 @@ export function ProjectionChart({
   data,
   projection,
   symbol,
+  logo,
 }: {
   data: ProjectionData;
   projection: { amount: number; usd: number | null; pctOfCirculating: number | null; change: Change; windowDays: number };
   symbol: string;
+  logo?: string;
 }) {
   const t = useTranslations("charts");
   const tc = useTranslations("cards");
@@ -49,7 +52,7 @@ export function ProjectionChart({
         if (data.cumulative[i] !== null)
           rows.push({ name: ytdName, color: C.blaze2, value: `${f.compact(data.cumulative[i] as number)} ${symbol}`, line: true });
         if (data.projected[i] !== null && data.dates[i] > data.lastDay)
-          rows.push({ name: projectedName, color: C.blaze3, value: `${f.compact(data.projected[i] as number)} ${symbol}`, line: true });
+          rows.push({ name: projectedName, color: C.contrast, value: `${f.compact(data.projected[i] as number)} ${symbol}`, line: true });
         return tooltipHtml(f.tooltipDate(data.dates[i]), rows);
       }),
       xAxis: {
@@ -85,8 +88,8 @@ export function ProjectionChart({
           name: projectedName,
           data: data.projected,
           symbol: "none",
-          lineStyle: { width: 1.6, type: "dashed", color: C.blaze3 },
-          itemStyle: { color: C.blaze3 },
+          lineStyle: { width: 1.6, type: "dashed", color: C.contrast },
+          itemStyle: { color: C.contrast },
         },
       ],
     }),
@@ -98,7 +101,11 @@ export function ProjectionChart({
       <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
         <div>
           <div className="num text-3xl font-bold text-text sm:text-4xl">
-            {f.compact(projection.amount)} <span className="text-lg text-muted">{symbol}</span>
+            {f.compact(projection.amount)}{" "}
+            <span className="inline-flex items-center gap-1.5 align-middle text-lg text-muted">
+              {logo ? <TokenBadge symbol={symbol} color="" logo={logo} size={20} /> : null}
+              {symbol}
+            </span>
           </div>
           <div className="num mt-1 text-sm text-muted">
             {projection.usd !== null ? tc("approxUsdNow", { value: f.usd(projection.usd) }) : null}

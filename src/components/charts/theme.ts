@@ -31,6 +31,7 @@ const FALLBACK = {
   blaze1: "#7C3AED",
   blaze2: "#C04CF0",
   blaze3: "#FF6FB5",
+  contrast: "#FF6FB5",
 };
 type ColorKey = keyof typeof FALLBACK;
 
@@ -56,6 +57,8 @@ const VARS: Record<ColorKey, string> = {
   blaze1: "--color-blaze-1",
   blaze2: "--color-blaze-2",
   blaze3: "--color-blaze-3",
+  // Second data color, chosen to stand apart from the theme hue (estimates, projections).
+  contrast: "--chart-contrast",
 };
 
 function cssColor(key: ColorKey): string {
@@ -67,6 +70,12 @@ function cssColor(key: ColorKey): string {
   if (!m) return raw;
   const a = m[4] === undefined ? 1 : m[4].endsWith("%") ? Number(m[4].slice(0, -1)) / 100 : Number(m[4]);
   return `rgba(${m[1]},${m[2]},${m[3]},${a})`;
+}
+
+/** A theme color that only some themes set (null when the active theme leaves it out). */
+export function optionalColor(cssVar: string): string | null {
+  if (typeof window === "undefined") return null;
+  return getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim() || null;
 }
 
 export const C = Object.defineProperties({} as Record<ColorKey, string>, Object.fromEntries(

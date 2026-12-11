@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { formatDay } from "@/lib/format";
 import type { Unlocks } from "@/lib/schemas";
 import { Panel } from "../ui/Panel";
+import { TokenBadge } from "../ui/TokenBadge";
 import { ChartEmpty, EChart } from "./EChart";
 import type { ChartOption } from "./echarts-setup";
 import {
@@ -30,7 +31,17 @@ const HEIGHT = "h-[240px] sm:h-[260px]";
  * Unlock calendar: measured monthly unlocks of the locked wallet (bars) followed by the next
  * months, estimated from that history (ghost bars at the median, range in the tooltip and cards).
  */
-export function UnlocksChart({ data, symbol, label }: { data: Unlocks; symbol: string; label: string }) {
+export function UnlocksChart({
+  data,
+  symbol,
+  label,
+  logo,
+}: {
+  data: Unlocks;
+  symbol: string;
+  label: string;
+  logo?: string;
+}) {
   const t = useTranslations("unlocks");
   const f = useChartFormat();
   const [selected, setSelected] = useState<Record<string, boolean>>({});
@@ -64,7 +75,7 @@ export function UnlocksChart({ data, symbol, label }: { data: Unlocks; symbol: s
           return tooltipHtml(f.tooltipDate(h.date), rows, undefined, t("transfers", { count: h.transfers, recipients: h.recipients }));
         }
         if (u && isOn(estimatedName)) {
-          rows.push({ name: t("median"), color: withAlpha(C.blaze2, 0.5), value: u.median === null ? "—" : tokens(u.median) });
+          rows.push({ name: t("median"), color: C.contrast, value: u.median === null ? "—" : tokens(u.median) });
           const note = u.low !== null && u.high !== null ? t("range", { low: tokens(u.low), high: tokens(u.high) }) : t("noEstimate");
           return tooltipHtml(`${f.tooltipDate(u.estimatedDate)} · ${t("estimatedShort")}`, rows, undefined, note);
         }
@@ -88,8 +99,8 @@ export function UnlocksChart({ data, symbol, label }: { data: Unlocks; symbol: s
           data: estimated,
           barMaxWidth: 26,
           itemStyle: {
-            color: withAlpha(C.blaze2, 0.12),
-            borderColor: withAlpha(C.blaze2, 0.7),
+            color: withAlpha(C.contrast, 0.16),
+            borderColor: withAlpha(C.contrast, 0.85),
             borderWidth: 1,
             borderType: "dashed",
             borderRadius: [4, 4, 0, 0],
@@ -105,14 +116,16 @@ export function UnlocksChart({ data, symbol, label }: { data: Unlocks; symbol: s
     {
       icon: Lock,
       label: t("lockedNow"),
-      value: tokens(data.lockedNow),
+      value: f.compact(data.lockedNow),
+      unit: true,
       sub: t("ofGenesis", { genesis: tokens(data.genesisAmount) }),
     },
-    { icon: Unlock, label: t("released"), value: tokens(released), sub: t("months", { count: data.history.length }) },
+    { icon: Unlock, label: t("released"), value: f.compact(released), unit: true, sub: t("months", { count: data.history.length }) },
     {
       icon: CalendarClock,
       label: t("next"),
       value: next ? formatDay(next.estimatedDate, f.locale, "medium") : "—",
+      unit: false,
       sub: next?.median != null ? t("aroundMedian", { value: tokens(next.median) }) : t("noEstimate"),
     },
   ];
@@ -120,13 +133,21 @@ export function UnlocksChart({ data, symbol, label }: { data: Unlocks; symbol: s
   return (
     <Panel id="unlocks" title={title} subtitle={t("subtitle", { label, symbol })}>
       <dl className="grid gap-3 sm:grid-cols-3">
-        {stats.map(({ icon: Icon, label: l, value, sub }) => (
+        {stats.map(({ icon: Icon, label: l, value, unit, sub }) => (
           <div key={l} className="rounded-xl border border-border bg-surface-2/60 p-3.5">
             <dt className="flex items-center gap-2 text-[12.5px] text-muted">
               <Icon className="size-4 text-blaze-2" aria-hidden="true" />
               {l}
             </dt>
-            <dd className="num mt-1.5 text-[20px] font-bold text-text">{value}</dd>
+            <dd className="num mt-1.5 flex items-center gap-1.5 text-[20px] font-bold text-text">
+              {value}
+              {unit ? (
+                <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-muted">
+                  {logo ? <TokenBadge symbol={symbol} color="" logo={logo} size={16} /> : null}
+                  {symbol}
+                </span>
+              ) : null}
+            </dd>
             {sub ? <dd className="mt-0.5 text-[12px] text-muted">{sub}</dd> : null}
           </div>
         ))}
@@ -145,8 +166,12 @@ export function UnlocksChart({ data, symbol, label }: { data: Unlocks; symbol: s
           <h3 className="text-[13px] font-semibold text-text">{t("upcomingTitle")}</h3>
           <ol className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
             {data.upcoming.map((u) => (
-              <li key={u.month} className="rounded-xl border border-dashed border-border-strong p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blaze-2">{t("estimatedShort")}</p>
+              <li
+                key={u.month}
+                className="rounded-xl border border-dashed p-3"
+                style={{ borderColor: "color-mix(in srgb, var(--chart-contrast) 45%, transparent)" }}
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: "var(--chart-contrast)" }}>{t("estimatedShort")}</p>
                 <p className="mt-1 text-[14px] font-semibold text-text">{formatDay(u.estimatedDate, f.locale, "medium")}</p>
                 <p className="num mt-1 text-[12px] text-muted">
                   {u.low !== null && u.high !== null ? `${f.compact(u.low)} – ${f.compact(u.high)} ${symbol}` : t("noEstimate")}

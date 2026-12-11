@@ -88,6 +88,7 @@
   --chart-tooltip-bg: rgb(32 24 56 / 0.97);
   --chart-tooltip-border: rgb(196 181 253 / 0.16);
   --chart-coverage: rgb(110 231 210);
+  --chart-contrast: #ff6fb5;
   color-scheme: dark;
 }
 
@@ -144,16 +145,19 @@
   --chart-grid: rgb(151 252 228 / 0.07);
   --chart-axis: rgb(151 252 228 / 0.14);
   --chart-pointer: rgb(151 252 228 / 0.06);
-  --chart-price: #e2fff8;
-  --chart-metric-a: #7cc6ff;
-  --chart-metric-b: #c6f57a;
+  /* Data keeps the mint, paired with a warm amber so two series never blur together. */
+  --chart-price: #ffb86b;
+  --chart-metric-a: #ffb86b;
+  --chart-metric-b: #97fce4;
   --chart-bars: #1d3d37;
   --chart-bars-hover: #275049;
-  --chart-volume: #4f7f75;
+  --chart-volume: #2f8f7f;
   --chart-inactive: #3a5a53;
   --chart-tooltip-bg: rgb(13 34 30 / 0.97);
   --chart-tooltip-border: rgb(151 252 228 / 0.18);
   --chart-coverage: rgb(151 252 228);
+  --chart-contrast: #ffb86b;
+  --chart-total: #ecfffa;
 }
 
 html {

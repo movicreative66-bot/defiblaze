@@ -16,6 +16,9 @@ export const hype: TokenConfig<HyperliquidBurnConfig> = {
   enabled: true,
   brandColor: "#50D2C1",
   theme: "hype",
+  // Official blob logo from the Hyperliquid brand kit (hyperliquid.gitbook.io/hyperliquid-docs/brand-kit),
+  // unaltered, on the brand's dark color. Trademark of Hyper Foundation; used only to identify the token.
+  logo: "/tokens/hype.svg",
   artOrbs: [
     ["#e6fff9", "#50d2c1"],
     ["#d6fff4", "#2bb59f"],

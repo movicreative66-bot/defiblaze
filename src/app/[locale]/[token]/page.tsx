@@ -254,13 +254,13 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
             <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
               {s.burnByChain ? <BurnByChainChart data={buildBurnByChain(data.burns, day)} symbol={symbol} /> : null}
               {s.projection ? (
-                <ProjectionChart data={buildProjection(data.burns, day, projection.windowDays, measuredFrom)} projection={projection} symbol={symbol} />
+                <ProjectionChart data={buildProjection(data.burns, day, projection.windowDays, measuredFrom)} projection={projection} symbol={symbol} logo={token.logo} />
               ) : null}
             </div>
           ) : null}
 
           {s.unlocks && data.unlocks && token.unlocks ? (
-            <UnlocksChart data={data.unlocks} symbol={symbol} label={token.unlocks.label[locale]} />
+            <UnlocksChart data={data.unlocks} symbol={symbol} label={token.unlocks.label[locale]} logo={token.logo} />
           ) : null}
 
           <AdSlot position="mid" />

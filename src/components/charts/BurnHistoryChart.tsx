@@ -10,6 +10,7 @@ import { BURN_RANGES, dailyStart, from, type RangeKey } from "./ranges";
 import { RangeTabs } from "./RangeTabs";
 import {
   blazeLine,
+  optionalColor,
   C,
   baseOption,
   categoryXAxis,
@@ -56,6 +57,8 @@ export function BurnHistoryChart({ data, symbol, mechanism }: { data: BurnHistor
     const milestones = data.milestones.filter((m) => m.date >= dates[0] && m.date <= last);
     const dense = dates.length > 120;
 
+    // Themes whose bars share the blaze hue set their own color for the total line.
+    const totalColor = optionalColor("--chart-total");
     return {
       ...baseOption(),
       // Extra top room for the milestone labels.
@@ -99,8 +102,8 @@ export function BurnHistoryChart({ data, symbol, mechanism }: { data: BurnHistor
           symbol: "none",
           z: 5,
           // Thinner when there are many bars, so the dashes do not swamp them.
-          lineStyle: { type: "dashed" as const, width: dense ? 1.1 : 1.6, opacity: dense ? 0.85 : 1, color: blazeLine() },
-          itemStyle: { color: C.blaze2 },
+          lineStyle: { type: "dashed" as const, width: dense ? 1.1 : 1.6, opacity: dense ? 0.85 : 1, color: totalColor ?? blazeLine() },
+          itemStyle: { color: totalColor ?? C.blaze2 },
         },
         {
           type: "line" as const,

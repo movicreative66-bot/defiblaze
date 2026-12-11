@@ -43,6 +43,7 @@ export async function Footer({
           <div>
             <Logo idSuffix="footer" />
             <p className="mt-3 max-w-sm text-[13px] text-muted">{t("disclaimer")}</p>
+            {hl ? <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-muted/80">{t("hyperliquidTrademark")}</p> : null}
           </div>
           <div>
             <h3 className="text-[13px] font-medium text-text">{t("sourcesTitle")}</h3>
