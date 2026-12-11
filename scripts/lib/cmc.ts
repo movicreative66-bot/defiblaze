@@ -13,6 +13,7 @@ import { fetchJson } from "./http";
 const QuoteSchema = z.object({
   id: z.number(),
   circulating_supply: z.number().nullable(),
+  total_supply: z.number().nullable().optional(),
   quote: z.array(
     z.object({
       symbol: z.string(),
@@ -30,6 +31,8 @@ export interface CmcQuote {
   price: number;
   marketCap: number;
   circulatingSupply: number;
+  /** All coins in existence (BNB: 200M minus everything burned). */
+  totalSupply: number | null;
   priceChange24hPct: number | null;
   lastUpdated: string;
 }
@@ -50,6 +53,7 @@ export async function fetchCmcQuote(cmcId: number, apiKey: string): Promise<CmcQ
     price: usd.price,
     marketCap: usd.market_cap,
     circulatingSupply: q.circulating_supply,
+    totalSupply: q.total_supply ?? null,
     priceChange24hPct: usd.percent_change_24h,
     lastUpdated: usd.last_updated,
   };

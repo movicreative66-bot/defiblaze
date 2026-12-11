@@ -43,7 +43,7 @@ const COOL_STAGGER = 0.07; // s between spheres when cooling down (reverse order
 
 type RGB = readonly [number, number, number];
 
-export type FirePalette = "fire" | "mint" | "green" | "ice";
+export type FirePalette = "fire" | "mint" | "green" | "ice" | "gold";
 
 interface FireColors {
   /** Flame colour ramp, from the hot core to the cooling tip. */
@@ -81,6 +81,20 @@ const FIRE: Record<FirePalette, FireColors> = {
     smoke: [110, 150, 142],
     spark: "rgb(214,255,246)",
     ring: "rgb(151,252,228)",
+  },
+  // BNB gold: white-hot core cooling to deep amber.
+  gold: {
+    ramp: [
+      [255, 252, 235],
+      [255, 230, 140],
+      [240, 185, 11],
+      [200, 130, 5],
+      [80, 55, 5],
+    ],
+    ember: [255, 214, 90],
+    smoke: [140, 125, 90],
+    spark: "rgb(255,235,160)",
+    ring: "rgb(240,185,11)",
   },
   // Ethereum periwinkle: white-hot core cooling to deep indigo.
   ice: {

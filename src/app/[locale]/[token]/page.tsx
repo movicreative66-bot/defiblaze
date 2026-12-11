@@ -18,6 +18,7 @@ import { MockBanner } from "@/components/layout/MockBanner";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { GasMeter } from "@/components/token/GasMeter";
 import { Hero } from "@/components/token/Hero";
+import { SupplyTarget } from "@/components/token/SupplyTarget";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
 import { loadTokenData } from "@/lib/data";
@@ -268,6 +269,16 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               symbol={symbol}
               mechanism={token.mechanism[locale]}
               subtitle={token.burnHistorySubtitle?.[locale]}
+            />
+          ) : null}
+
+          {s.supplyTarget && data.bnbState && token.burn.indexer === "bsc-burn-address" ? (
+            <SupplyTarget
+              state={data.bnbState}
+              initialSupply={token.burn.initialSupply}
+              targetSupply={token.burn.targetSupply}
+              symbol={symbol}
+              locale={locale}
             />
           ) : null}
 

@@ -1,3 +1,4 @@
+import { bnb } from "./bnb";
 import { eth } from "./eth";
 import { hype } from "./hype";
 import { pump } from "./pump";
@@ -5,7 +6,7 @@ import type { TokenConfig } from "./types";
 import { uni } from "./uni";
 
 /** Every token known to the site. Only `enabled` tokens get pages. */
-export const TOKENS: TokenConfig[] = [uni, hype, pump, eth];
+export const TOKENS: TokenConfig[] = [uni, hype, pump, eth, bnb];
 
 export const DEFAULT_TOKEN_ID = "uni";
 

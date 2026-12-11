@@ -11,6 +11,7 @@ import {
   HyperliquidStateSchema,
   SolanaStateSchema,
   EthStateSchema,
+  BnbStateSchema,
   IndexerStateSchema,
   KpisSchema,
   MarketSchema,
@@ -33,6 +34,7 @@ function main() {
   const hlState = readData(tokenId, "hyperliquid_state.json", HyperliquidStateSchema);
   const solState = readData(tokenId, "solana_state.json", SolanaStateSchema);
   const ethState = readData(tokenId, "eth_state.json", EthStateSchema);
+  const bnbState = readData(tokenId, "bnb_state.json", BnbStateSchema);
 
   // Last day the burn data fully covers: for the Ethereum indexer, the day before the day of its
   // last block; for Hyperliquid, the last day its fill reads closed.
@@ -44,8 +46,10 @@ function main() {
         ? solState.coveredThrough
         : ethState?.coveredThrough
           ? ethState.coveredThrough
-          : undefined;
-  const measuredFrom = hlState?.measuredFrom ?? solState?.measuredFrom ?? ethState?.measuredFrom;
+          : bnbState?.coveredThrough
+            ? bnbState.coveredThrough
+            : undefined;
+  const measuredFrom = hlState?.measuredFrom ?? solState?.measuredFrom ?? ethState?.measuredFrom ?? bnbState?.measuredFrom;
   const kpis = buildKpis({ now: new Date(), burns, protocol, prices, market, asOfDay, measuredFrom });
   writeData(tokenId, "kpis.json", KpisSchema, kpis);
   const b = kpis.burn;

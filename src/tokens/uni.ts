@@ -92,6 +92,7 @@ export const uni: TokenConfig<BurnConfig> = {
     buybacks: false,
     supplyBalance: false,
     gasMeter: false,
+    supplyTarget: false,
     unlocks: false,
   },
   description: {

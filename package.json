@@ -16,6 +16,7 @@
     "fetch:hyperliquid": "tsx scripts/fetch-hyperliquid.ts",
     "fetch:solana-burns": "tsx scripts/fetch-solana-burns.ts",
     "fetch:eth": "tsx scripts/fetch-eth.ts",
+    "fetch:bnb": "tsx scripts/fetch-bnb.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

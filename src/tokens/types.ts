@@ -14,12 +14,13 @@ export type SectionKey =
   | "unlocks"
   | "buybacks"
   | "supplyBalance"
-  | "gasMeter";
+  | "gasMeter"
+  | "supplyTarget";
 
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -121,7 +122,25 @@ export interface EthBurnConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig;
+/**
+ * BNB: 10% of every BNB Chain gas fee is burned in real time (BEP-95) and the quarterly Auto-Burn
+ * sends BNB to the same burn address, until the supply reaches 100M. Daily rows = the burn address
+ * balance at each UTC day start (Alchemy archive); total = initial supply − total supply (CMC).
+ */
+export interface BnbBurnConfig {
+  indexer: "bsc-burn-address";
+  network: "bsc";
+  burnAddress: Address;
+  initialSupply: number;
+  /** Auto-Burn goal: burning continues until the total supply reaches this. */
+  targetSupply: number;
+  /** A single block adding at least this much BNB to the burn address is an Auto-Burn. */
+  autoBurnMin: number;
+  measureFrom: string;
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig;
 
 /** Locked allocation tracked on-chain for the unlock calendar. */
 export interface UnlockConfig {
@@ -134,7 +153,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -170,9 +189,9 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
      */
     defillamaChain?: string;
   };
-  /** Per-token names of the market cards (defaults: the generic DEX wording). */
   /** Burn history subtitle when the default ("per day and per chain") does not fit. */
   burnHistorySubtitle?: Localized;
+  /** Per-token names of the market cards (defaults: the generic DEX wording). */
   cardLabels?: Partial<Record<"volume24h" | "swapFees24h" | "protocolFees24h" | "coverage", Localized>>;
   burn: B;
   /** Names of the two parts of "total burned" (defaults: programmatic / one-time). */

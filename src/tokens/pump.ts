@@ -64,6 +64,7 @@ export const pump: TokenConfig<SolanaBurnConfig> = {
     volumeByChain: false,
     supplyBalance: false,
     gasMeter: false,
+    supplyTarget: false,
     unlocks: false,
     buybacks: true,
   },

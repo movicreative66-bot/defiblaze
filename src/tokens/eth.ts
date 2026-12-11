@@ -67,6 +67,7 @@ export const eth: TokenConfig<EthBurnConfig> = {
     buybacks: false,
     supplyBalance: true,
     gasMeter: true,
+    supplyTarget: false,
   },
   heroSubtitle: {
     es: "Quema medida bloque por bloque, emisión contra quema y un termómetro de comisiones: si ETH se está volviendo más escaso o no, leído directo de Ethereum.",

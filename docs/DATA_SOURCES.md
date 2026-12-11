@@ -263,6 +263,37 @@ Verificado el 2026-12-11 llamando a cada API. Scripts: `scripts/fetch-market.ts`
 
 - `https://ethereum.org/images/assets/svgs/eth-diamond-purple.svg` de [ethereum.org/assets](https://ethereum.org/en/assets/), sin alterar, sobre un círculo claro. Los [términos de ethereum.org](https://ethereum.org/en/terms-of-use/) licencian su material bajo CC BY 4.0 salvo indicación contraria; se acredita en el pie.
 
+## BNB — Alchemy (BNB Smart Chain) + CoinMarketCap + DefiLlama
+
+Verificado el 2026-12-11 llamando a cada API. Scripts: `npm run fetch:market -- bnb` y después `npm run fetch:bnb -- bnb`.
+
+### Quema diaria y Auto-Burns — Alchemy `bnb-mainnet`
+
+- Red «BNB Smart Chain Mainnet» activada en la app de Alchemy (misma clave). Los nodos públicos (`bsc-dataseed.bnbchain.org`) no guardan saldos pasados («missing trie node»); Alchemy sí.
+- Dirección de quema: `0x000000000000000000000000000000000000dEaD`. Métodos: `eth_getBlockByNumber` (hora de bloque, para el primer bloque de cada día UTC) y `eth_getBalance` en ese bloque − 1.
+- Quema del día = saldo al inicio del día siguiente − saldo al inicio del día. Control: 7–11 dic 2026 entre 55 y 76 BNB por día; DefiLlama `summary/fees/bsc?dataType=dailyRevenue` («Amount of 10% BNB transaction fees that were burned») da ≈ 25.400 US$ ÷ 444 US$ ≈ 57 BNB el 10 dic.
+- Los Auto-Burn trimestrales llegan a la misma dirección: saltos de 1,44M (oct 2025), 1,37M (ene 2026), 1,57M (abr), 1,62M (jul) y 1,65M (oct). Un día que crece ≥ 100.000 BNB se divide por bisección hasta el bloque del salto; lo que entra en ese bloque es el Auto-Burn.
+- Costo: ≈ 30 llamadas por día nuevo (≈ 600 CU), unos 20.000 CU por mes.
+
+### Total quemado — CoinMarketCap
+
+- `v3/cryptocurrency/quotes/latest?id=1839` («BNB», confirmado con `v1/cryptocurrency/map?symbol=BNB`), campo `total_supply` (131.508.718 el 2026-12-11).
+- Total quemado = 200.000.000 (supply inicial) − `total_supply`. Lo que no se midió día por día (Auto-Burns anteriores, quemas en la Beacon Chain) es una fila «anterior», así el total es exacto.
+- Meta del Auto-Burn: 100.000.000 BNB.
+
+### Mercado (DefiLlama, cadena BSC)
+
+| Dato | Endpoint |
+|---|---|
+| Comisiones de red y quema en USD | `summary/fees/bsc?dataType=dailyFees` / `dailyRevenue` |
+| Volumen DEX | `overview/dexs/bsc?excludeTotalDataChartBreakdown=true` |
+| TVL | `v2/historicalChainTvl/BSC` |
+| Precio | `coins.llama.fi`, `coingecko:binancecoin` |
+
+### Logo
+
+- Las [guías de marca de BNB Chain](https://www.bnbchain.org/en/brand-guidelines) piden aprobación antes de usar el logo y los [términos](https://www.bnbchain.org/en/terms) reservan las marcas a BNB Foundation. Se usa igual por decisión del usuario (2026-12-11): `BNB Chain_Symbol_Yellow.svg` sin alterar, sobre un círculo oscuro, con la nota de marca en el pie.
+
 ## Validación contra DefiBurn (spec §2)
 
 Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:19 UTC (último bloque finalizado 26,604,532).

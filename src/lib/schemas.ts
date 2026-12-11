@@ -40,6 +40,8 @@ export const MarketSchema = z.object({
   marketCap: NonNegative,
   marketCapChange24hPct: z.number().finite().nullable(),
   circulatingSupply: NonNegative,
+  /** Total supply from CoinMarketCap, when it was the source (used for BNB's total burned). */
+  totalSupply: NonNegative.nullable().optional(),
   /**
    * How marketCap was obtained: CoinMarketCap; DefiLlama's protocol `mcap` (circulating supply =
    * mcap ÷ price); or price × the last known circulating supply.
@@ -350,3 +352,30 @@ export const EthStateSchema = z.object({
     .nullable(),
 });
 export type EthState = z.infer<typeof EthStateSchema>;
+
+/**
+ * BNB: balance of the BNB Chain burn address at the start of each UTC day, the Auto-Burns found
+ * in it and the total burned (200M − total supply). Written by scripts/fetch-bnb.ts.
+ */
+export const BnbStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** First UTC day with a daily row. */
+  measuredFrom: IsoDate,
+  /** Last UTC day with a daily row. */
+  coveredThrough: IsoDate.nullable(),
+  /** First block of each UTC day and the burn address balance (BNB, decimal string) there. */
+  days: z.record(IsoDate, z.object({ block: z.number().int().nonnegative(), balance: z.string() })),
+  /** Auto-Burns: the single block where the burn address jumped by ≥ the threshold. */
+  autoBurns: z.array(
+    z.object({
+      date: IsoDate,
+      block: z.number().int().nonnegative(),
+      amount: NonNegative,
+      txHash: z.string().nullable(),
+    }),
+  ),
+  /** Total supply used for "total burned" (CoinMarketCap) and the burn address balance now. */
+  totalSupply: NonNegative.nullable(),
+  burnAddressBalance: NonNegative.nullable(),
+});
+export type BnbState = z.infer<typeof BnbStateSchema>;

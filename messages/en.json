@@ -193,7 +193,10 @@
     "allTimesUtc": "All dates and daily cut-offs are in UTC.",
     "sourceDefillamaEth": "Fees, USD burned, TVL, DEX volume and price: DefiLlama",
     "sourceEthereum": "Per-block burn, issuance and fees: Ethereum and the Beacon chain via Alchemy",
-    "ethTrademark": "ETH logo: ethereum.org (CC BY 4.0). DefiBlaze is an independent site, not affiliated with the Ethereum Foundation."
+    "ethTrademark": "ETH logo: ethereum.org (CC BY 4.0). DefiBlaze is an independent site, not affiliated with the Ethereum Foundation.",
+    "sourceDefillamaBnb": "Fees, USD burned, TVL, DEX volume and price: DefiLlama",
+    "sourceBnbChain": "Daily burn and Auto-Burns: BNB Chain burn address via Alchemy",
+    "bnbTrademark": "BNB and its logo are trademarks of BNB Foundation. DefiBlaze is an independent site, not affiliated with BNB Chain or Binance."
   },
   "methodology": {
     "title": "Methodology",
@@ -315,6 +318,31 @@
     "projection": "Annual projection: average exact daily burn over the last 30 days (or as many as exist) × 365, in {symbol}, in USD at the current price and as % of circulating supply.",
     "issuance": "Issuance: estimated for each day with the protocol's reward formula (sync committee rewards and ideal attestation rewards of one epoch per day, on the Beacon chain). Net change = issuance − burn: positive is inflationary, negative deflationary.",
     "gas": "Thermometer: base fee of the latest block at the last update plus the network's suggested tip, placed among the base-fee deciles of every block of the last 30 measured days.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\"."
+  },
+  "supplyTarget": {
+    "title": "Road to 100M",
+    "subtitle": "The quarterly Auto-Burn goes on until {target} {symbol} remain. BNB started with 200 million.",
+    "ofTheWay": "of the way there",
+    "aria": "Road to 100 million: {pct} done",
+    "start": "Start: {value}",
+    "goal": "Goal: {value}",
+    "supplyNow": "Supply now",
+    "burned": "Burned",
+    "remaining": "Left to burn",
+    "pace": "At the pace of the last {count} Auto-Burns (≈{avg} {symbol} each), it would take about {quarters} more quarters, about {years} years. This is an estimate: each Auto-Burn's size depends on BNB's price and the blocks produced.",
+    "note": "Total supply from CoinMarketCap. Burned = 200 million − supply now: it includes every Auto-Burn and the real-time burn since launch.",
+    "autoBurns": "Auto-Burns found on-chain",
+    "noAutoBurns": "No Auto-Burn in the measured period yet.",
+    "measuredSince": "Measured at the burn address since {date}."
+  },
+  "methodologyBnb": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: what BNB Chain's burn address (0x…dEaD) received on the last full UTC day (balance at the next day's start − balance at the day's start), without the Auto-Burn. Almost all of it is the 10% of gas fees burned in real time (BEP-95).",
+    "total": "Total burned: 200 million (initial supply) − current total supply per CoinMarketCap. It includes the quarterly Auto-Burns, the real-time burn and burns from before daily measurement.",
+    "ytd": "Burned since measurement started: sum of each day's real-time burn since the first measured day (without Auto-Burns).",
+    "projection": "Annual projection: average daily real-time burn over the last 30 days × 365, in {symbol}, in USD at the current price and as % of circulating supply. Auto-Burns are not included.",
+    "autoBurn": "Auto-Burn: on a day the burn address grew by more than 100,000 BNB, the exact block of the jump is found; what came in that block is the Auto-Burn.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\"."
   }
 }

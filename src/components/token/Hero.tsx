@@ -26,7 +26,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
       <div className="min-w-0">
         <h1 className="max-w-[640px] text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-text sm:text-[44px]">
           {/* A chain burns on every transaction; protocols burn from their trading fees. */}
-          {t.rich(token.burn.indexer === "eth-base-fee" ? "headlineChain" : "headline", {
+          {t.rich(token.burn.indexer === "eth-base-fee" || token.burn.indexer === "bsc-burn-address" ? "headlineChain" : "headline", {
             name: token.name,
             symbol: token.symbol,
             hl: (chunks) => <span className="text-blaze">{chunks}</span>,
@@ -80,7 +80,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
       </div>
 
       <div className="hidden sm:block md:mr-6 xl:mr-0">
-        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} orbs={token.artOrbs} fire={token.theme === "hype" ? "mint" : token.theme === "pump" ? "green" : token.theme === "eth" ? "ice" : "fire"} />
+        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} orbs={token.artOrbs} fire={token.theme === "hype" ? "mint" : token.theme === "pump" ? "green" : token.theme === "eth" ? "ice" : token.theme === "bnb" ? "gold" : "fire"} />
       </div>
       </div>
     </section>

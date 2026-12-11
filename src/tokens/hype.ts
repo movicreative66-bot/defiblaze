@@ -65,6 +65,7 @@ export const hype: TokenConfig<HyperliquidBurnConfig> = {
     buybacks: false,
     supplyBalance: false,
     gasMeter: false,
+    supplyTarget: false,
     unlocks: true,
   },
   heroSubtitle: {

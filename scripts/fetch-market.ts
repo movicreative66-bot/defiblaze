@@ -133,6 +133,7 @@ async function main() {
     // Circulating supply barely moves in 24h, so the market-cap change equals the price change.
     marketCapChange24hPct: priceChange24hPct,
     circulatingSupply,
+    ...(cmc?.totalSupply ? { totalSupply: cmc.totalSupply } : {}),
     marketCapMethod,
     volume24h: volume.total.get(lastDay) ?? 0,
     volume24hPrev: volume.total.get(prevDay) ?? null,

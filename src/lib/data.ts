@@ -12,6 +12,7 @@ import {
   ChainsDailySchema,
   EthDailySchema,
   EthStateSchema,
+  BnbStateSchema,
   KpisSchema,
   MarketSchema,
   MetaSchema,
@@ -54,6 +55,10 @@ export function loadTokenData(tokenId: string) {
     ethState: existsSync(path.join(process.cwd(), "data", tokenId, "eth_state.json"))
       ? readJson(tokenId, "eth_state.json", EthStateSchema)
       : null,
+    // BNB only: burn address balances and Auto-Burns.
+    bnbState: existsSync(path.join(process.cwd(), "data", tokenId, "bnb_state.json"))
+      ? readJson(tokenId, "bnb_state.json", BnbStateSchema)
+      : null,
   };
   cache.set(tokenId, data);
   return data;
@@ -70,4 +75,5 @@ export type TokenData = {
   unlocks: z.infer<typeof UnlocksSchema> | null;
   ethDaily: z.infer<typeof EthDailySchema> | null;
   ethState: z.infer<typeof EthStateSchema> | null;
+  bnbState: z.infer<typeof BnbStateSchema> | null;
 };

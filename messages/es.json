@@ -193,7 +193,10 @@
     "allTimesUtc": "Todas las fechas y cortes diarios son en UTC.",
     "sourceDefillamaEth": "Comisiones, quema en USD, TVL, volumen DEX y precio: DefiLlama",
     "sourceEthereum": "Quema por bloque, emisión y comisiones: Ethereum y Beacon chain vía Alchemy",
-    "ethTrademark": "Logo de ETH: ethereum.org (CC BY 4.0). DefiBlaze es un sitio independiente, sin relación con la Ethereum Foundation."
+    "ethTrademark": "Logo de ETH: ethereum.org (CC BY 4.0). DefiBlaze es un sitio independiente, sin relación con la Ethereum Foundation.",
+    "sourceDefillamaBnb": "Comisiones, quema en USD, TVL, volumen DEX y precio: DefiLlama",
+    "sourceBnbChain": "Quema diaria y Auto-Burns: dirección de quema de BNB Chain vía Alchemy",
+    "bnbTrademark": "BNB y su logo son marcas de BNB Foundation. DefiBlaze es un sitio independiente, sin relación con BNB Chain ni Binance."
   },
   "methodology": {
     "title": "Metodología",
@@ -315,6 +318,31 @@
     "projection": "Proyección anual: promedio diario de las quemas exactas de los últimos 30 días (o de los que haya) × 365, en {symbol}, en USD a precio actual y como % del supply circulante.",
     "issuance": "Emisión: estimada para cada día con la fórmula de recompensas del protocolo (recompensas del comité de sincronización y recompensas ideales de atestaciones de un epoch por día, en la Beacon chain). Balance neto = emisión − quema: positivo es inflacionario, negativo deflacionario.",
     "gas": "Termómetro: tarifa base del último bloque en la última actualización más la propina sugerida por la red, ubicada entre los deciles de la tarifa base de todos los bloques de los últimos 30 días medidos.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
+  },
+  "supplyTarget": {
+    "title": "Camino a 100M",
+    "subtitle": "El Auto-Burn trimestral sigue hasta que queden {target} {symbol}. BNB empezó con 200 millones.",
+    "ofTheWay": "del camino recorrido",
+    "aria": "Camino a 100 millones: {pct} recorrido",
+    "start": "Inicio: {value}",
+    "goal": "Meta: {value}",
+    "supplyNow": "Supply actual",
+    "burned": "Quemado",
+    "remaining": "Falta quemar",
+    "pace": "Al ritmo de los últimos {count} Auto-Burn (≈{avg} {symbol} cada uno), faltarían unos {quarters} trimestres, es decir unos {years} años. Es una estimación: el tamaño de cada Auto-Burn depende del precio de BNB y de los bloques producidos.",
+    "note": "Supply total según CoinMarketCap. Quemado = 200 millones − supply actual: incluye todos los Auto-Burn y la quema en tiempo real desde el lanzamiento.",
+    "autoBurns": "Auto-Burns encontrados en la cadena",
+    "noAutoBurns": "Todavía no hay Auto-Burns en el período medido.",
+    "measuredSince": "Medidos en la dirección de quema desde el {date}."
+  },
+  "methodologyBnb": {
+    "title": "Metodología",
+    "lastDay": "Último día quemado: lo que recibió la dirección de quema de BNB Chain (0x…dEaD) en el último día UTC completo (saldo al inicio del día siguiente − saldo al inicio del día), sin el Auto-Burn. Casi todo es el 10% de las comisiones de gas que se quema en tiempo real (BEP-95).",
+    "total": "Total quemado: 200 millones (supply inicial) − supply total actual según CoinMarketCap. Incluye los Auto-Burn trimestrales, la quema en tiempo real y las quemas anteriores a la medición diaria.",
+    "ytd": "Quemado desde el inicio de la medición: suma de la quema en tiempo real de cada día desde el primer día medido (sin los Auto-Burn).",
+    "projection": "Proyección anual: promedio diario de la quema en tiempo real de los últimos 30 días × 365, en {symbol}, en USD a precio actual y como % del supply circulante. No incluye los Auto-Burn.",
+    "autoBurn": "Auto-Burn: un día en que la dirección de quema creció más de 100.000 BNB se busca el bloque exacto del salto; lo que entró en ese bloque es el Auto-Burn.",
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   }
 }
