@@ -285,6 +285,17 @@ export type SolanaBurn = z.infer<typeof SolanaBurnSchema>;
 
 export const SolanaStateSchema = z.object({
   updatedAt: IsoDateTime,
+  /**
+   * Loading older days (SOLANA_BACKFILL_FROM), newest first. Per burner token account: the oldest
+   * transaction read so far (`before`) and whether it reached `from`. Once every account is done,
+   * `measuredFrom` becomes `from`.
+   */
+  backfill: z
+    .object({
+      from: IsoDate,
+      accounts: z.record(Base58, z.object({ before: z.string().nullable(), done: z.boolean() })),
+    })
+    .optional(),
   /** First UTC day whose burns are complete in solana_burns.json. */
   measuredFrom: IsoDate,
   /** Last UTC day every burner account has been read through. */

@@ -100,6 +100,67 @@ async function scanAccount(
   return { burns, lastSignature, scannedThrough: Math.max(scannedThrough, listedAt - 60_000), drained: true, read };
 }
 
+/**
+ * Reads one burner account backwards (newest first) over [fromMs, untilMs): the days before the
+ * current measuredFrom. `before` is the oldest transaction already read; progress survives the
+ * time budget.
+ */
+async function backfillAccount(
+  rpc: Rpc,
+  config: SolanaBurnConfig,
+  burner: SolanaBurnConfig["burners"][number],
+  fromMs: number,
+  untilMs: number,
+  before: string | null,
+  deadline: number,
+): Promise<{ burns: SolanaBurn[]; before: string | null; done: boolean; read: number }> {
+  // List the range, newest first.
+  const sigs: SignatureInfo[] = [];
+  let cursor = before ?? undefined;
+  let reachedStart = false;
+  for (;;) {
+    const page = await rpc.call<SignatureInfo[]>("getSignaturesForAddress", [
+      burner.tokenAccount,
+      { limit: 1000, ...(cursor ? { before: cursor } : {}), commitment: "finalized" },
+    ]);
+    for (const s of page) {
+      const t = s.blockTime === null ? null : s.blockTime * 1000;
+      if (t !== null && t < fromMs) {
+        reachedStart = true;
+        break;
+      }
+      if (t === null || t < untilMs) sigs.push(s);
+    }
+    if (reachedStart || page.length < 1000) break;
+    cursor = page[page.length - 1].signature;
+  }
+
+  const burns: SolanaBurn[] = [];
+  let last = before;
+  let read = 0;
+  const chunk = Math.max(1, rpc.concurrency);
+  for (let i = 0; i < sigs.length; i += chunk) {
+    if (Date.now() > deadline) return { burns, before: last, done: false, read };
+    const part = sigs.slice(i, i + chunk);
+    const results = await Promise.all(
+      part.map((s) => (s.err ? Promise.resolve("failed" as const) : burnsInTransaction(rpc, s.signature, config.mint, burner.tokenAccount))),
+    );
+    for (let j = 0; j < part.length; j++) {
+      const r = results[j];
+      if (r === null) return { burns, before: last, done: false, read };
+      read++;
+      if (r !== "failed" && !r.failed) {
+        for (const b of r.burns) {
+          const time = r.blockTime * 1000;
+          burns.push({ id: `${part[j].signature}:${b.index}`, time, date: toDay(new Date(time)), burner: burner.wallet, amount: toDecimal(b.rawAmount, config.decimals) });
+        }
+      }
+      last = part[j].signature;
+    }
+  }
+  return { burns, before: last, done: true, read };
+}
+
 async function main() {
   const tokenId = process.argv[2] ?? "pump";
   const token = getToken(tokenId);
@@ -112,8 +173,21 @@ async function main() {
 
   const prev = readData(tokenId, "solana_state.json", SolanaStateSchema);
   const prevBurns = readData(tokenId, "solana_burns.json", SolanaBurnsSchema) ?? [];
-  const measuredFrom = prev?.measuredFrom ?? config.measureFrom;
+  let measuredFrom = prev?.measuredFrom ?? config.measureFrom;
   const startMs = Date.parse(`${measuredFrom}T00:00:00Z`);
+  // Older days to load (a date before measuredFrom), from the env or an unfinished earlier run.
+  const backfillFrom = process.env.SOLANA_BACKFILL_FROM || prev?.backfill?.from;
+  let backfill: SolanaState["backfill"] =
+    backfillFrom && /^\d{4}-\d{2}-\d{2}$/.test(backfillFrom) && backfillFrom < measuredFrom
+      ? {
+          from: backfillFrom,
+          accounts: Object.fromEntries(
+            config.burners.map((b) => [b.tokenAccount, prev?.backfill?.from === backfillFrom ? (prev.backfill.accounts[b.tokenAccount] ?? { before: null, done: false }) : { before: null, done: false }]),
+          ),
+        }
+      : undefined;
+  const backfillBurns: SolanaBurn[] = [];
+  const backfillRead: number[] = [];
 
   let rpc: Rpc;
   let scans: ScanResult[];
@@ -124,6 +198,18 @@ async function main() {
     // One account at a time: on the public endpoint the rate limit is shared anyway.
     for (const b of config.burners) scans.push(await scanAccount(rpc, config, b, prev?.cursors[b.tokenAccount], startMs, deadline));
     supplyRaw = (await tokenSupply(rpc, config.mint)).raw;
+    // Then, with the time left, older days.
+    if (backfill) {
+      const fromMs = Date.parse(`${backfill.from}T00:00:00Z`);
+      for (const b of config.burners) {
+        const acc = backfill.accounts[b.tokenAccount];
+        if (acc.done) continue;
+        const r = await backfillAccount(rpc, config, b, fromMs, startMs, acc.before, deadline);
+        backfill.accounts[b.tokenAccount] = { before: r.before, done: r.done };
+        backfillBurns.push(...r.burns);
+        backfillRead.push(r.read);
+      }
+    }
   } catch (e) {
     recordError(tokenId, "burns", e, now);
     throw e;
@@ -132,6 +218,12 @@ async function main() {
   // ---------- burns ----------
   const byId = new Map(prevBurns.map((b) => [b.id, b]));
   for (const s of scans) for (const b of s.burns) if (b.date >= measuredFrom) byId.set(b.id, b);
+  for (const b of backfillBurns) if (b.date >= backfill!.from) byId.set(b.id, b);
+  // Every account reached the backfill start: those days are now measured.
+  if (backfill && Object.values(backfill.accounts).every((a) => a.done)) {
+    measuredFrom = backfill.from;
+    backfill = undefined;
+  }
   const allBurns = [...byId.values()].sort((a, b) => a.time - b.time || a.id.localeCompare(b.id));
 
   const yesterday = addDays(toDay(now), -1);
@@ -144,11 +236,13 @@ async function main() {
 
   const initialRaw = toRaw(String(config.initialSupply), config.decimals);
   const burnedNowRaw = initialRaw - supplyRaw;
-  const measuredRaw = allBurns.reduce((sum, b) => sum + toRaw(b.amount, config.decimals), 0n);
+  const measuredRaw = allBurns
+    .filter((b) => b.date >= measuredFrom)
+    .reduce((sum, b) => sum + toRaw(b.amount, config.decimals), 0n);
   // With every account read up to now, "earlier" is exact: all burns minus the measured ones.
   // While catching up, keep the last exact value.
   let earlierRaw: bigint | null = prev?.earlier != null ? toRaw(String(prev.earlier), config.decimals) : null;
-  if (drained || earlierRaw === null) earlierRaw = burnedNowRaw - measuredRaw;
+  if (drained || earlierRaw === null || measuredFrom !== prev?.measuredFrom) earlierRaw = burnedNowRaw - measuredRaw;
   if (earlierRaw < 0n) earlierRaw = 0n;
   const earlier = Number(toDecimal(earlierRaw, config.decimals));
 
@@ -164,6 +258,7 @@ async function main() {
 
   const state: SolanaState = {
     updatedAt: now.toISOString(),
+    ...(backfill ? { backfill } : {}),
     measuredFrom,
     coveredThrough,
     cursors: Object.fromEntries(
@@ -190,6 +285,7 @@ async function main() {
       coveredThrough,
       drained,
       read: scans.map((s) => s.read),
+      backfill: backfill ? { from: backfill.from, pending: true, read: backfillRead } : backfillRead.length ? { done: true, read: backfillRead } : null,
       burns: allBurns.length,
       dailyRows: rows.length - 1,
       earlier: Math.round(earlier),
