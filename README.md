@@ -103,12 +103,12 @@ Pestaña **Secrets** → *New repository secret*, uno por uno:
 | `CLOUDFLARE_ACCOUNT_ID` | el Account ID del paso 3 |
 | `BLOCKSCOUT_API_KEY` | opcional |
 
-Pestaña **Variables** → *New repository variable*:
+Pestaña **Variables** (opcional, solo si cambia algo) → *New repository variable*:
 
 | Nombre | Valor |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://defiblaze.pages.dev` (o tu dominio) |
-| `CLOUDFLARE_PAGES_PROJECT` | opcional, si querés otro nombre que `defiblaze` |
+| `NEXT_PUBLIC_SITE_URL` | si no está, se usa `https://defiblaze.pages.dev`; cargala si usás otro dominio |
+| `CLOUDFLARE_PAGES_PROJECT` | si querés otro nombre que `defiblaze` |
 
 ### 5. Primer deploy
 

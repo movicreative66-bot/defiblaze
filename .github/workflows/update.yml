@@ -11,7 +11,8 @@
 #
 # Secrets: ALCHEMY_API_KEY, CMC_API_KEY, BLOCKSCOUT_API_KEY (optional),
 #          CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
-# Variables: NEXT_PUBLIC_SITE_URL, CLOUDFLARE_PAGES_PROJECT (optional, default "defiblaze").
+# Variables (optional): NEXT_PUBLIC_SITE_URL (default https://defiblaze.pages.dev),
+#                       CLOUDFLARE_PAGES_PROJECT (default "defiblaze").
 
 name: Update data and deploy
 
@@ -95,7 +96,7 @@ jobs:
 
       - name: Build
         env:
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://defiblaze.pages.dev' }}
           NEXT_PUBLIC_ADS_ENABLED: "false"
         run: npm run build
 
