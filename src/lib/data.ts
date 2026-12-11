@@ -55,6 +55,10 @@ export function loadTokenData(tokenId: string) {
     ethState: existsSync(path.join(process.cwd(), "data", tokenId, "eth_state.json"))
       ? readJson(tokenId, "eth_state.json", EthStateSchema)
       : null,
+    // Mint/burn tokens (CAKE): minted vs burned per day, same shape as eth_daily.json.
+    supplyDaily: existsSync(path.join(process.cwd(), "data", tokenId, "supply_daily.json"))
+      ? readJson(tokenId, "supply_daily.json", EthDailySchema)
+      : null,
     // BNB only: burn address balances and Auto-Burns.
     bnbState: existsSync(path.join(process.cwd(), "data", tokenId, "bnb_state.json"))
       ? readJson(tokenId, "bnb_state.json", BnbStateSchema)
@@ -76,4 +80,5 @@ export type TokenData = {
   ethDaily: z.infer<typeof EthDailySchema> | null;
   ethState: z.infer<typeof EthStateSchema> | null;
   bnbState: z.infer<typeof BnbStateSchema> | null;
+  supplyDaily: z.infer<typeof EthDailySchema> | null;
 };

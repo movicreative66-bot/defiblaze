@@ -27,7 +27,20 @@ import { useChartFormat } from "./useChartFormat";
 const HEIGHT = "h-[280px] sm:h-[320px]";
 
 /** Issuance (up) against burn (down) per day, the net change, and averages over several windows. */
-export function SupplyBalanceChart({ data, windows, symbol }: { data: SupplyBalanceData; windows: SupplyWindow[]; symbol: string }) {
+export function SupplyBalanceChart({
+  data,
+  windows,
+  symbol,
+  subtitle,
+  note,
+}: {
+  data: SupplyBalanceData;
+  windows: SupplyWindow[];
+  symbol: string;
+  /** Per-token texts; `{symbol}` in the subtitle is replaced. */
+  subtitle?: string;
+  note?: string;
+}) {
   const t = useTranslations("supplyBalance");
   const locale = useLocale();
   const f = useChartFormat();
@@ -97,7 +110,7 @@ export function SupplyBalanceChart({ data, windows, symbol }: { data: SupplyBala
     <Panel
       id="supply-balance"
       title={t("title")}
-      subtitle={t("subtitle", { symbol })}
+      subtitle={subtitle ? subtitle.replace("{symbol}", symbol) : t("subtitle", { symbol })}
       actions={<RangeTabs options={GROUPED_RANGES} value={range} onChange={setRange} chartLabel={t("title")} />}
     >
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -138,7 +151,7 @@ export function SupplyBalanceChart({ data, windows, symbol }: { data: SupplyBala
       ) : (
         <ChartEmpty message={t("noData")} className={HEIGHT} />
       )}
-      <p className="mt-3 text-[12px] leading-relaxed text-muted">{t("note")}</p>
+      <p className="mt-3 text-[12px] leading-relaxed text-muted">{note ?? t("note")}</p>
     </Panel>
   );
 }

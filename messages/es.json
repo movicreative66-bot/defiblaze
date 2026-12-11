@@ -63,7 +63,11 @@
     "breakdownParts": "{a} {x} · {b} {y}",
     "sinceMeasured": "Quemado desde el {date}",
     "measuredFromLine": "Medición diaria desde el {date} (UTC)",
-    "basedOnDays": "{days, plural, one {Basado en el único día medido} other {Basado en los # días medidos}}"
+    "basedOnDays": "{days, plural, one {Basado en el único día medido} other {Basado en los # días medidos}}",
+    "net30d": "Balance neto 30 días",
+    "net30dUp": "Inflacionario: el supply en circulación creció",
+    "net30dDown": "Deflacionario: el supply en circulación bajó",
+    "net30dSplit": "Emitido {issued} · quemado {burned}"
   },
   "change": {
     "1d": "vs día anterior",
@@ -196,7 +200,10 @@
     "ethTrademark": "Logo de ETH: ethereum.org (CC BY 4.0). DefiBlaze es un sitio independiente, sin relación con la Ethereum Foundation.",
     "sourceDefillamaBnb": "Comisiones, quema en USD, TVL, volumen DEX y precio: DefiLlama",
     "sourceBnbChain": "Quema diaria y Auto-Burns: dirección de quema de BNB Chain vía Alchemy",
-    "bnbTrademark": "BNB y su logo son marcas de BNB Foundation. DefiBlaze es un sitio independiente, sin relación con BNB Chain ni Binance."
+    "bnbTrademark": "BNB y su logo son marcas de BNB Foundation. DefiBlaze es un sitio independiente, sin relación con BNB Chain ni Binance.",
+    "sourceDefillamaCake": "Comisiones, TVL, volumen y precio: DefiLlama",
+    "sourceCake": "Emisión y quema: contrato de CAKE en BNB Chain vía Alchemy",
+    "cakeTrademark": "CAKE, PancakeSwap y su logo son marcas de sus dueños. DefiBlaze es un sitio independiente, sin relación con PancakeSwap."
   },
   "methodology": {
     "title": "Metodología",
@@ -285,6 +292,7 @@
     "window": {
       "7d": "Últimos 7 días",
       "30d": "Últimos 30 días",
+      "90d": "Últimos 90 días",
       "1y": "Último año",
       "all": "Todo ({days} días)"
     },
@@ -344,5 +352,15 @@
     "projection": "Proyección anual: promedio diario de la quema en tiempo real de los últimos 30 días × 365, en {symbol}, en USD a precio actual y como % del supply circulante. No incluye los Auto-Burn.",
     "autoBurn": "Auto-Burn: un día en que la dirección de quema creció más de 100.000 BNB se busca el bloque exacto del salto; lo que entró en ese bloque es el Auto-Burn.",
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
+  },
+  "methodologyCake": {
+    "title": "Metodología",
+    "lastDay": "Último día quemado: CAKE que recibió la dirección de quema (0x…dEaD) en el último día UTC completo: su saldo en el contrato de CAKE al inicio del día siguiente − al inicio del día. El valor en USD usa el precio de cierre de ese día.",
+    "total": "Total quemado: saldo de la dirección de quema en el contrato de CAKE. Se divide en lo medido día por día desde diciembre de 2025 y lo que ya tenía antes.",
+    "ytd": "Quemado en el año: suma de las quemas diarias desde el 1 de enero (UTC) o desde el primer día medido.",
+    "projection": "Proyección anual: promedio diario de las quemas de los últimos 30 días × 365, en {symbol}, en USD a precio actual y como % del supply circulante.",
+    "mint": "Emisión: lo que creció el supply total del contrato de CAKE en el día (el contrato no destruye CAKE: lo quemado queda en 0x…dEaD). Balance neto = emisión − quema: positivo es inflacionario, negativo deflacionario.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos».",
+    "coverage": "Comisiones del protocolo: la parte de las comisiones de PancakeSwap que se queda el protocolo, según DefiLlama."
   }
 }

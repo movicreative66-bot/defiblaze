@@ -19,6 +19,10 @@ import {
   ProtocolDailySchema,
 } from "../src/lib/schemas";
 import { readData, writeData } from "./lib/io";
+import { z } from "zod";
+import { IsoDate } from "../src/lib/schemas";
+
+const MeasuredRangeSchema = z.object({ measuredFrom: IsoDate, coveredThrough: IsoDate.nullable() });
 
 function main() {
   const tokenId = process.argv[2] ?? "uni";
@@ -35,6 +39,8 @@ function main() {
   const solState = readData(tokenId, "solana_state.json", SolanaStateSchema);
   const ethState = readData(tokenId, "eth_state.json", EthStateSchema);
   const bnbState = readData(tokenId, "bnb_state.json", BnbStateSchema);
+  // CAKE: the mint/burn reader keeps the same two fields.
+  const cakeState = readData(tokenId, "cake_state.json", MeasuredRangeSchema);
 
   // Last day the burn data fully covers: for the Ethereum indexer, the day before the day of its
   // last block; for Hyperliquid, the last day its fill reads closed.
@@ -48,8 +54,10 @@ function main() {
           ? ethState.coveredThrough
           : bnbState?.coveredThrough
             ? bnbState.coveredThrough
-            : undefined;
-  const measuredFrom = hlState?.measuredFrom ?? solState?.measuredFrom ?? ethState?.measuredFrom ?? bnbState?.measuredFrom;
+            : cakeState?.coveredThrough
+              ? cakeState.coveredThrough
+              : undefined;
+  const measuredFrom = hlState?.measuredFrom ?? solState?.measuredFrom ?? ethState?.measuredFrom ?? bnbState?.measuredFrom ?? cakeState?.measuredFrom;
   const kpis = buildKpis({ now: new Date(), burns, protocol, prices, market, asOfDay, measuredFrom });
   writeData(tokenId, "kpis.json", KpisSchema, kpis);
   const b = kpis.burn;

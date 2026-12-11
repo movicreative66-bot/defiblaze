@@ -294,6 +294,29 @@ Verificado el 2026-12-11 llamando a cada API. Scripts: `npm run fetch:market -- 
 
 - Las [guías de marca de BNB Chain](https://www.bnbchain.org/en/brand-guidelines) piden aprobación antes de usar el logo y los [términos](https://www.bnbchain.org/en/terms) reservan las marcas a BNB Foundation. Se usa igual por decisión del usuario (2026-12-11): `BNB Chain_Symbol_Yellow.svg` sin alterar, sobre un círculo oscuro, con la nota de marca en el pie.
 
+## CAKE — Alchemy (BNB Smart Chain) + DefiLlama + CoinMarketCap
+
+Verificado el 2026-12-11 llamando a cada API. Scripts: `npm run fetch:market -- cake` y `npm run fetch:cake -- cake` (después de BNB, para reusar sus bloques de inicio de día).
+
+### Emisión y quema — contrato de CAKE
+
+- Contrato `0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82`: `name()` = «PancakeSwap Token», `symbol()` = «Cake», `decimals()` = 18 (llamadas `eth_call` reales).
+- Al inicio de cada día UTC (estado al final del bloque anterior al primero del día), con `eth_call` de archivo en Alchemy:
+  - `totalSupply()` (`0x18160ddd`): el contrato no destruye CAKE (el saldo de `0x0` es 0 y lo quemado queda en `0x…dEaD`), así que lo que crece en un día es lo emitido.
+  - `balanceOf(0x…dEaD)` (`0x70a08231`): lo que crece en un día es lo quemado, y el saldo es el total quemado.
+- Control (quincenas de dic 2025 a dic 2026): se emiten y se queman ≈ 120M CAKE cada 15 días. El supply en circulación (total − quemado) pasó de 357,4M (1 dic 2025) a 334,3M (1 dic 2026). Varía unos ±30M según si la emisión de la semana ya se quemó.
+- `eth_getLogs` no sirve en el plan gratis de Alchemy para BNB (máximo 10 bloques por consulta). Por eso se usan saldos y no eventos.
+- Costo: 2 `eth_call` por día.
+
+### Mercado (DefiLlama protocolo «pancakeswap» + CMC 7186)
+
+- Mismos endpoints de protocolo que UNI (`summary/fees/pancakeswap`, `summary/dexs/pancakeswap`, `protocol/pancakeswap`). Precio: `coingecko:pancakeswap-token`.
+- CMC id 7186 «Pancake» (`v1/cryptocurrency/map?symbol=CAKE`, rango 75).
+
+### Logo
+
+- `https://tokens.pancakeswap.finance/images/0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82.png` (la imagen que PancakeSwap sirve para su propia lista de tokens), sin alterar. No se encontraron condiciones de marca publicadas (las páginas de marca de sus docs dan 404); nota de marca en el pie.
+
 ## Validación contra DefiBurn (spec §2)
 
 Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:19 UTC (último bloque finalizado 26,604,532).

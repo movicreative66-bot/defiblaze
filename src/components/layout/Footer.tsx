@@ -19,8 +19,9 @@ export async function Footer({
   const sol = tokenId === "pump";
   const eth = tokenId === "eth";
   const bnb = tokenId === "bnb";
+  const cake = tokenId === "cake";
   const tm = await getTranslations(
-    hl ? "methodologyHyperliquid" : sol ? "methodologyPump" : eth ? "methodologyEth" : bnb ? "methodologyBnb" : "methodology",
+    hl ? "methodologyHyperliquid" : sol ? "methodologyPump" : eth ? "methodologyEth" : bnb ? "methodologyBnb" : cake ? "methodologyCake" : "methodology",
   );
   const methodKeys = hl
     ? (["lastDay", "total", "ytd", "projection", "unlocks", "change", "coverage"] as const)
@@ -30,6 +31,8 @@ export async function Footer({
         ? (["lastDay", "total", "ytd", "projection", "issuance", "gas", "change"] as const)
         : bnb
           ? (["lastDay", "total", "ytd", "projection", "autoBurn", "change"] as const)
+          : cake
+            ? (["lastDay", "total", "ytd", "projection", "mint", "change", "coverage"] as const)
           : (["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const);
   const year = new Date().getUTCFullYear();
 
@@ -54,9 +57,9 @@ export async function Footer({
           <div>
             <Logo idSuffix="footer" />
             <p className="mt-3 max-w-sm text-[13px] text-muted">{t("disclaimer")}</p>
-            {hl || sol || eth || bnb ? (
+            {hl || sol || eth || bnb || cake ? (
               <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-muted/80">
-                {t(hl ? "hyperliquidTrademark" : sol ? "pumpTrademark" : eth ? "ethTrademark" : "bnbTrademark")}
+                {t(hl ? "hyperliquidTrademark" : sol ? "pumpTrademark" : eth ? "ethTrademark" : bnb ? "bnbTrademark" : "cakeTrademark")}
               </p>
             ) : null}
           </div>
@@ -65,7 +68,7 @@ export async function Footer({
             <ul className="mt-2 space-y-1 text-[13px] text-muted">
               <li>
                 <a className="hover:text-text" href="https://defillama.com" target="_blank" rel="noopener noreferrer">
-                  {t(hl ? "sourceDefillamaHyperliquid" : sol ? "sourceDefillamaPump" : eth ? "sourceDefillamaEth" : bnb ? "sourceDefillamaBnb" : "sourceDefillama")}
+                  {t(hl ? "sourceDefillamaHyperliquid" : sol ? "sourceDefillamaPump" : eth ? "sourceDefillamaEth" : bnb ? "sourceDefillamaBnb" : cake ? "sourceDefillamaCake" : "sourceDefillama")}
                 </a>
               </li>
               {hl ? (
@@ -81,7 +84,7 @@ export async function Footer({
                       {t("sourceCmc")}
                     </a>
                   </li>
-                  <li>{t(sol ? "sourceSolana" : eth ? "sourceEthereum" : bnb ? "sourceBnbChain" : "sourceOnchain")}</li>
+                  <li>{t(sol ? "sourceSolana" : eth ? "sourceEthereum" : bnb ? "sourceBnbChain" : cake ? "sourceCake" : "sourceOnchain")}</li>
                 </>
               )}
             </ul>

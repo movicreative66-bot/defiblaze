@@ -1,4 +1,4 @@
-import { ArrowLeftRight, CalendarDays, ChartPie, Coins, Flame, Landmark, Sigma, TrendingUp } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, ChartPie, Coins, Flame, Landmark, Scale, Sigma, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -106,7 +106,9 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const cardLabel = (k: "volume24h" | "swapFees24h" | "protocolFees24h") => cl[k]?.[locale] ?? t(`cards.${k}`);
   const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
 
-  const supplyBalance = data.ethDaily ? buildSupplyBalance(data.ethDaily, m.circulatingSupply) : null;
+  const supplyRows = data.ethDaily ?? data.supplyDaily;
+  const supplyBalance = supplyRows ? buildSupplyBalance(supplyRows, m.circulatingSupply, data.supplyDaily && !data.ethDaily ? 7 : 0) : null;
+  const net30 = supplyBalance?.windows.find((w) => w.key === "30d") ?? null;
   const gasMeter = data.ethDaily && data.ethState ? buildGasMeter(data.ethDaily, data.ethState.gasNow, data.market.price) : null;
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
@@ -177,6 +179,27 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
                 total.usd !== null ? t("cards.approxUsdNow", { value: usd(total.usd) }) : null,
               ].filter(Boolean)}
             />
+            {!s.projection && net30 ? (
+              // Mint/burn tokens: the net change replaces a gross-burn projection.
+              <StatCard
+                variant="blaze"
+                locale={locale}
+                icon={Scale}
+                accent="violet"
+                label={t("cards.net30d")}
+                value={Math.abs(net30.net * net30.days)}
+                format={{ kind: "compact" }}
+                unit={symbol}
+                unitLogo={token.logo}
+                lines={[
+                  t(net30.net > 0 ? "cards.net30dUp" : "cards.net30dDown"),
+                  t("cards.net30dSplit", {
+                    issued: formatCompact(net30.issuance * net30.days, locale),
+                    burned: formatCompact(net30.burn * net30.days, locale),
+                  }),
+                ]}
+              />
+            ) : (
             <StatCard
               variant="blaze"
               locale={locale}
@@ -197,6 +220,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               change={changeProps(projection.change)}
               gauge={projection.pctOfCirculating !== null ? { id: "projection", pct: projection.pctOfCirculating } : undefined}
             />
+            )}
           </div>
         </section>
 
@@ -283,7 +307,13 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
           ) : null}
 
           {s.supplyBalance && supplyBalance ? (
-            <SupplyBalanceChart data={supplyBalance.data} windows={supplyBalance.windows} symbol={symbol} />
+            <SupplyBalanceChart
+              data={supplyBalance.data}
+              windows={supplyBalance.windows}
+              symbol={symbol}
+              subtitle={token.supplyBalanceText?.subtitle[locale]}
+              note={token.supplyBalanceText?.note[locale]}
+            />
           ) : null}
 
           {s.burnByChain || s.projection ? (

@@ -342,7 +342,7 @@ export interface SupplyBalanceData {
 }
 
 export interface SupplyWindow {
-  key: "7d" | "30d" | "1y";
+  key: "7d" | "30d" | "90d" | "1y";
   days: number;
   /** Average ETH per day. */
   issuance: number;
@@ -354,7 +354,16 @@ export interface SupplyWindow {
   estimated: boolean;
 }
 
-export function buildSupplyBalance(rows: EthDayRow[], supply: number): { data: SupplyBalanceData; windows: SupplyWindow[] } {
+/**
+ * `smoothDays`: for tokens minted and burned in weekly batches (CAKE), the net change is measured
+ * between 7-day averages of the cumulative supply at the window's start and end, so the verdict
+ * does not depend on where the cut falls in the weekly cycle (7-day window then makes no sense).
+ */
+export function buildSupplyBalance(
+  rows: EthDayRow[],
+  supply: number,
+  smoothDays = 0,
+): { data: SupplyBalanceData; windows: SupplyWindow[] } {
   const usable = rows.filter((r) => r.issuance != null && r.burned != null).sort((a, b) => a.date.localeCompare(b.date));
   const data: SupplyBalanceData = {
     dates: usable.map((r) => r.date),
@@ -364,14 +373,22 @@ export function buildSupplyBalance(rows: EthDayRow[], supply: number): { data: S
     estimated: usable.map((r) => r.burnMethod !== "exact"),
   };
   const windows: SupplyWindow[] = [];
-  const spans: [SupplyWindow["key"], number][] = [["7d", 7], ["30d", 30], ["1y", 365]];
+  const spans: [SupplyWindow["key"], number][] = smoothDays
+    ? [["30d", 30], ["90d", 90], ["1y", 365]]
+    : [["7d", 7], ["30d", 30], ["1y", 365]];
+  // Cumulative net change after each day (supply relative to the first day).
+  const cum: number[] = [];
+  for (const v of data.net) cum.push((cum.at(-1) ?? 0) + v);
+  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
   for (const [key, n] of spans) {
-    if (usable.length < n) continue;
+    if (usable.length < n + smoothDays) continue;
     const part = usable.slice(-n);
-    const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
     const issuance = avg(part.map((r) => r.issuance!));
     const burn = avg(part.map((r) => r.burned!));
-    const net = issuance - burn;
+    const end = cum.length - 1;
+    const net = smoothDays
+      ? (avg(cum.slice(end - smoothDays + 1, end + 1)) - avg(cum.slice(end - n - smoothDays + 1, end - n + 1))) / n
+      : issuance - burn;
     windows.push({
       key,
       days: part.length,

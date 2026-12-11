@@ -228,6 +228,74 @@
   --chart-total: #f0fff5;
 }
 
+/* CAKE: PancakeSwap turquoise and violet on a deep purple-black. */
+:root:has([data-theme="cake"]) {
+  --color-bg: #0b0814;
+  --color-surface: #130f20;
+  --color-surface-2: #1b162c;
+  --color-border: rgb(150 120 230 / 0.1);
+  --color-border-strong: rgb(150 120 230 / 0.19);
+  --color-text: #f4f0ff;
+  --color-muted: #9d94b8;
+  --color-blaze-1: #0b7f8a;
+  --color-blaze-2: #1fc7d4;
+  --color-blaze-3: #8ff3fa;
+  --color-cyan: #8ff3fa;
+  --color-lime: #d9f99d;
+  --color-on-blaze: #04262a;
+  --blaze-gradient: linear-gradient(90deg, #7645d9 0%, #1fc7d4 55%, #8ff3fa 100%);
+  --neon-gradient: linear-gradient(90deg, #9a6aff 0%, #1fc7d4 50%, #8ff3fa 100%);
+  --blaze-shadow: rgb(31 199 212 / 0.5);
+  --glow-a: rgb(118 69 217 / 0.2);
+  --glow-b: rgb(31 199 212 / 0.07);
+  --focus: #1fc7d4;
+  --body-strong: #e2dcf5;
+  --accent-violet: #9a6aff;
+  --accent-magenta: #7645d9;
+  --accent-pink: #ed4b9e;
+  --accent-indigo: #1fc7d4;
+  --accent-cyan: #8ff3fa;
+  --accent-lime: #d9f99d;
+  --gauge-1: #7645d9;
+  --gauge-2: #1fc7d4;
+  --gauge-3: #8ff3fa;
+  --gauge-track: rgb(143 243 250 / 0.1);
+  --logo-1: #3b2370;
+  --logo-2: #7645d9;
+  --logo-3: #1fc7d4;
+  --logo-4: #8ff3fa;
+  --logo-5: #f4f0ff;
+  --art-glow-1: rgb(31 199 212 / 0.36);
+  --art-glow-2: rgb(118 69 217 / 0.2);
+  --art-halo-1: rgb(143 243 250 / 0.08);
+  --art-halo-2: rgb(118 69 217 / 0.18);
+  --art-halo-ring: rgb(200 245 250 / 0.25);
+  --art-halo-glow: rgb(31 199 212 / 0.45);
+  --art-hot-1: rgb(143 243 250 / 0.4);
+  --art-hot-2: rgb(118 69 217 / 0.22);
+  --art-hot-ring: rgb(200 245 250 / 0.45);
+  --art-hot-glow: rgb(80 220 230 / 0.7);
+  --art-ember: radial-gradient(circle at 38% 32%, #ffffff 0%, #d4fbfe 26%, #1fc7d4 58%, #3b2370 100%);
+  --art-ember-glow: rgb(80 220 230 / 0.8);
+  --chart-faint: #645c80;
+  --chart-grid: rgb(150 120 230 / 0.08);
+  --chart-axis: rgb(150 120 230 / 0.15);
+  --chart-pointer: rgb(150 120 230 / 0.06);
+  /* Burn in turquoise; mint (issuance) and price in PancakeSwap's warm cake brown/orange. */
+  --chart-price: #ffb237;
+  --chart-metric-a: #ffb237;
+  --chart-metric-b: #8ff3fa;
+  --chart-bars: #251d3d;
+  --chart-bars-hover: #31284f;
+  --chart-volume: #7645d9;
+  --chart-inactive: #463d63;
+  --chart-tooltip-bg: rgb(22 17 36 / 0.97);
+  --chart-tooltip-border: rgb(150 120 230 / 0.2);
+  --chart-coverage: rgb(143 243 250);
+  --chart-contrast: #ffb237;
+  --chart-total: #f4f0ff;
+}
+
 /* BNB: BNB yellow and gold on a warm near-black. */
 :root:has([data-theme="bnb"]) {
   --color-bg: #0c0b07;

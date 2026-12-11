@@ -20,7 +20,7 @@ export type SectionKey =
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -140,7 +140,21 @@ export interface BnbBurnConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig;
+/**
+ * BEP-20 token on BNB Chain that is minted as emissions and burned by sending it to a burn address
+ * (CAKE). Daily mint = growth of totalSupply(), daily burn = growth of the burn address balance.
+ */
+export interface MintBurnConfig {
+  indexer: "bep20-mint-burn";
+  network: "bsc";
+  tokenAddress: Address;
+  decimals: number;
+  burnAddress: Address;
+  measureFrom: string;
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig;
 
 /** Locked allocation tracked on-chain for the unlock calendar. */
 export interface UnlockConfig {
@@ -153,7 +167,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -191,6 +205,8 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
   };
   /** Burn history subtitle when the default ("per day and per chain") does not fit. */
   burnHistorySubtitle?: Localized;
+  /** Issuance vs burn texts when the default (Ethereum validators) does not fit. */
+  supplyBalanceText?: { subtitle: Localized; note: Localized };
   /** Per-token names of the market cards (defaults: the generic DEX wording). */
   cardLabels?: Partial<Record<"volume24h" | "swapFees24h" | "protocolFees24h" | "coverage", Localized>>;
   burn: B;

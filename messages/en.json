@@ -63,7 +63,11 @@
     "breakdownParts": "{a} {x} · {b} {y}",
     "sinceMeasured": "Burned since {date}",
     "measuredFromLine": "Measured daily since {date} (UTC)",
-    "basedOnDays": "{days, plural, one {Based on the only measured day} other {Based on the # measured days}}"
+    "basedOnDays": "{days, plural, one {Based on the only measured day} other {Based on the # measured days}}",
+    "net30d": "Net change, 30 days",
+    "net30dUp": "Inflationary: circulating supply grew",
+    "net30dDown": "Deflationary: circulating supply shrank",
+    "net30dSplit": "Minted {issued} · burned {burned}"
   },
   "change": {
     "1d": "vs previous day",
@@ -196,7 +200,10 @@
     "ethTrademark": "ETH logo: ethereum.org (CC BY 4.0). DefiBlaze is an independent site, not affiliated with the Ethereum Foundation.",
     "sourceDefillamaBnb": "Fees, USD burned, TVL, DEX volume and price: DefiLlama",
     "sourceBnbChain": "Daily burn and Auto-Burns: BNB Chain burn address via Alchemy",
-    "bnbTrademark": "BNB and its logo are trademarks of BNB Foundation. DefiBlaze is an independent site, not affiliated with BNB Chain or Binance."
+    "bnbTrademark": "BNB and its logo are trademarks of BNB Foundation. DefiBlaze is an independent site, not affiliated with BNB Chain or Binance.",
+    "sourceDefillamaCake": "Fees, TVL, volume and price: DefiLlama",
+    "sourceCake": "Mint and burn: the CAKE contract on BNB Chain via Alchemy",
+    "cakeTrademark": "CAKE, PancakeSwap and its logo are trademarks of their owners. DefiBlaze is an independent site, not affiliated with PancakeSwap."
   },
   "methodology": {
     "title": "Methodology",
@@ -285,6 +292,7 @@
     "window": {
       "7d": "Last 7 days",
       "30d": "Last 30 days",
+      "90d": "Last 90 days",
       "1y": "Last year",
       "all": "All ({days} days)"
     },
@@ -344,5 +352,15 @@
     "projection": "Annual projection: average daily real-time burn over the last 30 days × 365, in {symbol}, in USD at the current price and as % of circulating supply. Auto-Burns are not included.",
     "autoBurn": "Auto-Burn: on a day the burn address grew by more than 100,000 BNB, the exact block of the jump is found; what came in that block is the Auto-Burn.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\"."
+  },
+  "methodologyCake": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: CAKE received by the burn address (0x…dEaD) on the last full UTC day: its balance in the CAKE contract at the next day's start − at the day's start. The USD value uses that day's closing price.",
+    "total": "Total burned: the burn address balance in the CAKE contract. Split into what was measured day by day since December 2025 and what it already held before.",
+    "ytd": "Burned this year: sum of daily burns since January 1 (UTC) or since the first measured day.",
+    "projection": "Annual projection: average daily burn over the last 30 days × 365, in {symbol}, in USD at the current price and as % of circulating supply.",
+    "mint": "Mint: how much the CAKE contract's total supply grew that day (the contract never destroys CAKE: burned CAKE stays at 0x…dEaD). Net change = mint − burn: positive is inflationary, negative deflationary.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\".",
+    "coverage": "Protocol fees: the part of PancakeSwap's fees the protocol keeps, per DefiLlama."
   }
 }
