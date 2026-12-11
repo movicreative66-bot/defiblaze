@@ -10,12 +10,13 @@ export type SectionKey =
   | "tvlVolume"
   | "feesCoverage"
   | "protocolFeeTrend"
-  | "volumeByChain";
+  | "volumeByChain"
+  | "unlocks";
 
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -39,7 +40,7 @@ export interface BurnChainConfig {
 }
 
 export interface BurnConfig {
-  indexer: BurnIndexerKind;
+  indexer: "erc20-transfer-to-burn";
   /** Network where the tokens are actually burned (every burn of UNI happens on Ethereum). */
   network: "ethereum";
   tokenAddress: Address;
@@ -61,6 +62,41 @@ export interface OneTimeBurn {
   from: Address;
 }
 
+/**
+ * Hyperliquid: trading fees buy the token on the spot order book and the Assistance Fund keeps
+ * it; validators treat the fund's holdings as burned. Read from the official info API
+ * (https://api.hyperliquid.xyz/info), see docs/DATA_SOURCES.md.
+ */
+export interface HyperliquidBurnConfig {
+  indexer: "hyperliquid-assistance-fund";
+  network: "hypercore";
+  /** HyperCore token id (tokenDetails). */
+  tokenId: `0x${string}`;
+  /** Spot pair the fund buys on, as it appears in fills (e.g. "@107" = HYPE/USDC). */
+  spotPair: string;
+  /** Assistance Fund system address. */
+  fund: Address;
+  /** Max supply: anything missing from totalSupply has been destroyed (e.g. burned gas). */
+  maxSupply: number;
+  /** Chain id (src/lib/chains.ts) the daily burn rows are attributed to. */
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig;
+
+/** Locked allocation tracked on-chain for the unlock calendar. */
+export interface UnlockConfig {
+  kind: "hyperliquid-staked-wallet";
+  /** Wallet that holds the locked allocation (staked) and distributes each unlock. */
+  wallet: Address;
+  /** Tokens the wallet received at genesis. */
+  genesisAmount: number;
+  label: Localized;
+}
+
+/** Color theme of the token page (see `[data-theme]` in globals.css). */
+export type ThemeId = "violet" | "hype";
+
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
   label: Localized;
@@ -68,13 +104,16 @@ export interface Milestone {
   verified: boolean;
 }
 
-export interface TokenConfig {
+export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
   id: string;
   symbol: string;
   name: string;
   enabled: boolean;
   /** Accent color used only for the token badge in the hero/selector. */
   brandColor: string;
+  theme: ThemeId;
+  /** Gradient [highlight, base] of each sphere orbiting the hero logo (5 spheres). */
+  artOrbs: [string, string][];
   /** Token logo under public/ (e.g. "/tokens/uni.png"); the badge falls back to letters without it. */
   logo?: string;
   sources: {
@@ -83,8 +122,13 @@ export interface TokenConfig {
     /** CoinMarketCap numeric id. */
     cmcId: number;
   };
-  burn: BurnConfig;
+  burn: B;
+  /** Names of the two parts of "total burned" (defaults: programmatic / one-time). */
+  burnParts?: { programmatic: Localized; oneTime: Localized };
+  unlocks?: UnlockConfig;
   sections: Record<SectionKey, boolean>;
+  /** Hero text under the headline (defaults to the generic `hero.subtitle`). */
+  heroSubtitle?: Localized;
   /** One-line hero sentence about the burn mechanism. */
   description: Localized;
   /** 2–3 lines shown under the burn history chart. */

@@ -58,7 +58,11 @@
     "dayOf": "{date} (UTC)",
     "sinceJan1": "Desde el 1 de enero (UTC)",
     "circulating": "Supply circulante: {value}",
-    "coverage": "Cobertura {value}"
+    "coverage": "Cobertura {value}",
+    "breakdownParts": "{a} {x} · {b} {y}",
+    "sinceMeasured": "Quemado desde el {date}",
+    "measuredFromLine": "Medición diaria desde el {date} (UTC)",
+    "basedOnDays": "Basado en los {days} días medidos"
   },
   "change": {
     "1d": "vs día anterior",
@@ -112,7 +116,8 @@
       "title": "Proyección anual",
       "ytd": "Acumulado {year}",
       "projected": "Proyectado a fin de año",
-      "method": "Método: promedio diario de los últimos 30 días completos × 365."
+      "method": "Método: promedio diario de los últimos 30 días completos × 365.",
+      "methodDays": "Método: promedio diario de los {days} días completos medidos hasta ahora × 365."
     },
     "tvlVolume": {
       "title": "Tendencia de TVL y volumen",
@@ -139,6 +144,26 @@
       "others": "Otras"
     }
   },
+  "unlocks": {
+    "title": "Calendario de desbloqueos",
+    "subtitle": "{label}: {symbol} que la billetera bloqueada libera cada mes, medido on-chain",
+    "measured": "Desbloqueado (medido)",
+    "estimated": "Próximos (estimado)",
+    "estimatedShort": "Estimado",
+    "median": "Mediana reciente",
+    "range": "Rango de los últimos meses: {low} – {high}",
+    "noEstimate": "Sin historia suficiente para estimar",
+    "transfers": "{count} transferencias a {recipients} billeteras",
+    "lockedNow": "Todavía bloqueado",
+    "ofGenesis": "Recibió {genesis} en el génesis; el saldo suma recompensas de staking",
+    "released": "Desbloqueado hasta hoy",
+    "months": "{count, plural, one {# mes con desbloqueo} other {# meses con desbloqueo}}",
+    "next": "Próximo desbloqueo (estimado)",
+    "aroundMedian": "Alrededor de {value} (mediana reciente)",
+    "upcomingTitle": "Próximos meses (estimados)",
+    "empty": "Todavía no hay desbloqueos registrados.",
+    "method": "Los montos medidos son las transferencias salientes de la billetera, sumadas por mes. Hyperliquid no publica un calendario oficial: las fechas próximas repiten el día del mes habitual y el rango sale de los últimos {months} meses. Último desbloqueo: {last}, {amount}."
+  },
   "ads": {
     "label": "Publicidad"
   },
@@ -147,6 +172,8 @@
     "sourceDefillama": "Volumen, tarifas, TVL y precio: DefiLlama",
     "sourceCmc": "Capitalización y supply circulante: Data provided by CoinMarketCap.com",
     "sourceOnchain": "Quemas: datos on-chain de Ethereum vía Alchemy (respaldo: Blockscout)",
+    "sourceDefillamaHyperliquid": "Tarifas, TVL e historial de precio: DefiLlama",
+    "sourceHyperliquid": "Recompras, supply, precio, volumen y desbloqueos: API oficial de Hyperliquid",
     "methodology": "Metodología",
     "disclaimer": "Solo informativo, no es consejo de inversión.",
     "privacy": "Privacidad",
@@ -163,6 +190,16 @@
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos».",
     "coverage": "Cobertura de tarifas: tarifas de protocolo ÷ tarifas de intercambio, en el mismo período.",
     "missing": "Un día sin quema registrada en una cadena se muestra en blanco, no como cero."
+  },
+  "methodologyHyperliquid": {
+    "title": "Metodología",
+    "lastDay": "Último día quemado: HYPE que el Assistance Fund compró en el último día UTC completo, sumando sus operaciones en el mercado spot. El valor en USD usa el precio de cierre de ese día.",
+    "total": "Total quemado: saldo de HYPE del Assistance Fund (que los validadores tratan como quemado) más el supply destruido como gas (1.000M − supply total). La parte «saldo previo + gas» es lo acumulado antes de que empezara la medición diaria.",
+    "ytd": "Quemado desde el inicio de la medición: suma de las compras diarias del fondo desde el primer día medido. La API solo conserva las operaciones recientes, así que el detalle diario empieza ahí.",
+    "projection": "Proyección anual: promedio diario de las compras de los últimos 30 días medidos (o de los que haya) × 365. Se expresa en {symbol}, en USD a precio actual y como % del supply circulante.",
+    "unlocks": "Calendario de desbloqueos: salidas mensuales de la billetera que recibió el 23,8% de contribuidores principales en el génesis. Las fechas futuras son estimaciones, no un calendario oficial.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos».",
+    "coverage": "Cobertura de tarifas: ingresos del protocolo ÷ tarifas de trading (DefiLlama), en el mismo período."
   },
   "legal": {
     "draft": "Borrador pendiente de revisión. Este texto es una base editable y no es asesoramiento legal.",

@@ -4,7 +4,7 @@
  * Every file is validated with zod: a malformed data file fails the build instead of
  * publishing wrong numbers.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
 import {
@@ -15,6 +15,7 @@ import {
   MetaSchema,
   PriceDailySchema,
   ProtocolDailySchema,
+  UnlocksSchema,
 } from "./schemas";
 
 function readJson<T extends z.ZodType>(tokenId: string, file: string, schema: T): z.infer<T> {
@@ -40,6 +41,10 @@ export function loadTokenData(tokenId: string) {
     protocol: readJson(tokenId, "protocol_daily.json", ProtocolDailySchema),
     chains: readJson(tokenId, "chains_daily.json", ChainsDailySchema),
     prices: readJson(tokenId, "price_daily.json", PriceDailySchema),
+    // Only tokens with an unlock calendar have this file.
+    unlocks: existsSync(path.join(process.cwd(), "data", tokenId, "unlocks.json"))
+      ? readJson(tokenId, "unlocks.json", UnlocksSchema)
+      : null,
   };
   cache.set(tokenId, data);
   return data;
@@ -53,4 +58,5 @@ export type TokenData = {
   protocol: z.infer<typeof ProtocolDailySchema>;
   chains: z.infer<typeof ChainsDailySchema>;
   prices: z.infer<typeof PriceDailySchema>;
+  unlocks: z.infer<typeof UnlocksSchema> | null;
 };

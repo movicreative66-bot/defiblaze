@@ -2,7 +2,7 @@
  * Metric definitions (SPEC §4). Pure functions: the build-kpis script and the mock data
  * generator both use them, and Phase 2 adds unit tests against them.
  */
-import { addDays, lastFullUtcDay, yearOf } from "./dates";
+import { addDays, daysBetween, lastFullUtcDay, yearOf } from "./dates";
 import type {
   BurnRow,
   Change,
@@ -50,10 +50,15 @@ export function lastDayBurn(burns: BurnRow[], day: string) {
   return { amount, previous, change: change(amount, previous, "1d") };
 }
 
-/** YTD quemado: programmatic burns from Jan 1 (UTC) of `day`'s year through `day`. */
-export function ytdBurn(burns: BurnRow[], day: string): { year: number; amount: number } {
+/**
+ * YTD quemado: programmatic burns from Jan 1 (UTC) of `day`'s year through `day`, or from
+ * `measuredFrom` when daily data starts later that year.
+ */
+export function ytdBurn(burns: BurnRow[], day: string, measuredFrom?: string): { year: number; amount: number } {
   const year = yearOf(day);
-  return { year, amount: sumDays(programmaticDailyTotals(burns), `${year}-01-01`, day) };
+  const jan1 = `${year}-01-01`;
+  const from = measuredFrom && measuredFrom > jan1 ? measuredFrom : jan1;
+  return { year, amount: sumDays(programmaticDailyTotals(burns), from, day) };
 }
 
 /** Total quemado: cumulative programmatic + one-time burns through `day`. */
@@ -72,12 +77,17 @@ export function totalBurn(burns: BurnRow[], day: string) {
  * Proyección anual = (sum of programmatic burns over the last `window` full days ÷ window) × 365.
  * The change compares it with the same projection computed on the prior window.
  */
-export function annualProjection(burns: BurnRow[], day: string, window = PROJECTION_WINDOW_DAYS) {
+export function annualProjection(burns: BurnRow[], day: string, window = PROJECTION_WINDOW_DAYS, measuredFrom?: string) {
   const totals = programmaticDailyTotals(burns);
-  const current = (sumDays(totals, addDays(day, -(window - 1)), day) / window) * 365;
+  // With fewer measured days than the window, average only the measured ones.
+  const measured = measuredFrom ? daysBetween(measuredFrom, day) + 1 : Infinity;
+  const days = Math.max(1, Math.min(window, measured));
+  const current = (sumDays(totals, addDays(day, -(days - 1)), day) / days) * 365;
   const previous =
-    (sumDays(totals, addDays(day, -(2 * window - 1)), addDays(day, -window)) / window) * 365;
-  return { amount: current, previous, change: change(current, previous, "30d") };
+    measured >= 2 * window
+      ? (sumDays(totals, addDays(day, -(2 * window - 1)), addDays(day, -window)) / window) * 365
+      : null;
+  return { amount: current, previous, days, change: change(current, previous, "30d") };
 }
 
 /** Cobertura de tarifas = protocol fees ÷ swap fees over the same period. */
@@ -112,16 +122,19 @@ export interface BuildKpisInput {
    * passes an earlier day if the indexer has not closed yesterday yet.
    */
   asOfDay?: string;
+  /** First day with daily burn data, when the history does not reach back to the mechanism's start. */
+  measuredFrom?: string;
 }
 
 /** Computes every card on the page (kpis.json). */
-export function buildKpis({ now, burns, protocol, prices, market, asOfDay }: BuildKpisInput): Kpis {
+export function buildKpis({ now, burns, protocol, prices, market, asOfDay, measuredFrom }: BuildKpisInput): Kpis {
   const yesterday = lastFullUtcDay(now);
   const day = asOfDay && asOfDay < yesterday ? asOfDay : yesterday;
   const last = lastDayBurn(burns, day);
-  const ytd = ytdBurn(burns, day);
+  const ytd = ytdBurn(burns, day, measuredFrom);
   const total = totalBurn(burns, day);
-  const projection = annualProjection(burns, day);
+  const projection = annualProjection(burns, day, PROJECTION_WINDOW_DAYS, measuredFrom);
+  const jan1 = `${yearOf(day)}-01-01`;
   const closePrice = priceOn(prices, day);
   const w = PROJECTION_WINDOW_DAYS;
   const coverageNow = coverageOverWindow(protocol, addDays(day, -(w - 1)), day);
@@ -131,6 +144,7 @@ export function buildKpis({ now, burns, protocol, prices, market, asOfDay }: Bui
     generatedAt: now.toISOString(),
     asOfDay: day,
     burn: {
+      measuredFrom: measuredFrom && measuredFrom > jan1 ? measuredFrom : null,
       lastDay: {
         date: day,
         amount: last.amount,
@@ -145,7 +159,7 @@ export function buildKpis({ now, burns, protocol, prices, market, asOfDay }: Bui
         usd: total.total * market.price,
       },
       projection: {
-        windowDays: w,
+        windowDays: projection.days,
         amount: projection.amount,
         usd: projection.amount * market.price,
         pctOfCirculating:

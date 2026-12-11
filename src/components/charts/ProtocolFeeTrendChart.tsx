@@ -10,6 +10,7 @@ import { GROUPED_RANGES, dailyStart, from, type RangeKey } from "./ranges";
 import { RangeTabs } from "./RangeTabs";
 import {
   C,
+  withAlpha,
   baseOption,
   categoryXAxis,
   gridBase,
@@ -60,7 +61,7 @@ export function ProtocolFeeTrendChart({ data, symbol }: { data: ProtocolFeeTrend
           name: feesName,
           data: fees,
           barMaxWidth: 14,
-          itemStyle: { color: "rgba(110,231,210,0.5)", borderRadius: [2, 2, 0, 0] },
+          itemStyle: { color: withAlpha(C.coverage, 0.5), borderRadius: [2, 2, 0, 0] },
           emphasis: { itemStyle: { color: C.metricB } },
         },
         {

@@ -12,6 +12,7 @@ import { GROUPED_RANGES, from, pickGrouped, type RangeKey } from "./ranges";
 import { RangeTabs } from "./RangeTabs";
 import {
   C,
+  withAlpha,
   baseOption,
   categoryXAxis,
   gridBase,
@@ -62,7 +63,7 @@ export function FeesCoverageChart({
         const rows: TooltipRow[] = [];
         if (isOn(swapName)) rows.push({ name: swapName, color: C.metricA, value: swap[i] === null ? "—" : f.usd(swap[i] as number), line: true });
         if (isOn(protocolName)) rows.push({ name: protocolName, color: C.metricB, value: protocol[i] === null ? "—" : f.usd(protocol[i] as number), line: true });
-        if (isOn(coverageName)) rows.push({ name: coverageName, color: "rgba(110,231,210,0.45)", value: coverage[i] === null ? "—" : f.pct(coverage[i] as number, 2) });
+        if (isOn(coverageName)) rows.push({ name: coverageName, color: withAlpha(C.coverage, 0.45), value: coverage[i] === null ? "—" : f.pct(coverage[i] as number, 2) });
         return tooltipHtml(f.tooltipDate(dates[i], granularity, set.partialLast && i === lastIdx), rows);
       }),
       xAxis: categoryXAxis(dates, (v) => f.axisDate(v, granularity)),
@@ -74,8 +75,8 @@ export function FeesCoverageChart({
           yAxisIndex: 1,
           data: coverage,
           barMaxWidth: 16,
-          itemStyle: { color: "rgba(110,231,210,0.13)", borderRadius: [2, 2, 0, 0] },
-          emphasis: { itemStyle: { color: "rgba(110,231,210,0.26)" } },
+          itemStyle: { color: withAlpha(C.coverage, 0.13), borderRadius: [2, 2, 0, 0] },
+          emphasis: { itemStyle: { color: withAlpha(C.coverage, 0.26) } },
           z: 1,
         },
         {

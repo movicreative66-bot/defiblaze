@@ -20,6 +20,8 @@
   --color-blaze-3: #ff6fb5;
   --color-cyan: #2ee6f0;
   --color-lime: #b6f35a;
+  /* Text on top of the blaze gradient (buttons, icon tiles). */
+  --color-on-blaze: #ffffff;
 }
 
 @theme inline {
@@ -27,10 +29,131 @@
   --font-mono: var(--font-app), ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * Theme palette. The default (violet) is defined here; a token page switches theme by rendering
+ * an element with `data-theme` (see the overrides below), which recolors the whole document,
+ * charts included (src/components/charts/theme.ts reads these variables).
+ */
 :root {
   --blaze-gradient: linear-gradient(90deg, #7c3aed 0%, #c04cf0 55%, #ff6fb5 100%);
   --neon-gradient: linear-gradient(90deg, #2ee6f0 0%, #7c8cff 45%, #c04cf0 75%, #ff6fb5 100%);
+  --blaze-shadow: rgb(192 76 240 / 0.8);
+  --glow-a: rgb(124 58 237 / 0.22);
+  --glow-b: rgb(192 76 240 / 0.12);
+  --focus: #c04cf0;
+  --body-strong: #d8d2ee;
+  /* Card icon tiles. */
+  --accent-violet: #9f6bff;
+  --accent-magenta: #d45cf5;
+  --accent-pink: #ff6fb5;
+  --accent-indigo: #7c8cff;
+  --accent-cyan: #2ee6f0;
+  --accent-lime: #b6f35a;
+  /* Ring gauge. */
+  --gauge-1: #2ee6f0;
+  --gauge-2: #7c8cff;
+  --gauge-3: #ff6fb5;
+  --gauge-track: rgb(196 181 253 / 0.1);
+  /* Brand flame. */
+  --logo-1: #5b21b6;
+  --logo-2: #8b5cf6;
+  --logo-3: #c084fc;
+  --logo-4: #f0abfc;
+  --logo-5: #ddd6fe;
+  /* Hero art. */
+  --art-glow-1: rgb(192 76 240 / 0.45);
+  --art-glow-2: rgb(124 58 237 / 0.15);
+  --art-halo-1: rgb(255 111 181 / 0.1);
+  --art-halo-2: rgb(124 58 237 / 0.18);
+  --art-halo-ring: rgb(233 213 255 / 0.25);
+  --art-halo-glow: rgb(255 111 181 / 0.55);
+  --art-hot-1: rgb(255 122 47 / 0.42);
+  --art-hot-2: rgb(224 36 94 / 0.16);
+  --art-hot-ring: rgb(255 194 74 / 0.4);
+  --art-hot-glow: rgb(255 122 47 / 0.65);
+  --art-ember: radial-gradient(circle at 38% 32%, #fff7d6 0%, #ffc24a 28%, #ff7a2f 58%, #e0245e 100%);
+  --art-ember-glow: rgb(255 122 47 / 0.75);
+  /* Charts. */
+  --chart-faint: #655d84;
+  --chart-grid: rgb(196 181 253 / 0.07);
+  --chart-axis: rgb(196 181 253 / 0.14);
+  --chart-pointer: rgb(196 181 253 / 0.06);
+  --chart-price: #e9e4ff;
+  --chart-metric-a: #7c8cff;
+  --chart-metric-b: #2ee6f0;
+  --chart-bars: #3b2f5e;
+  --chart-bars-hover: #4f426f;
+  --chart-volume: #6b5f92;
+  --chart-inactive: #4a4068;
+  --chart-tooltip-bg: rgb(32 24 56 / 0.97);
+  --chart-tooltip-border: rgb(196 181 253 / 0.16);
+  --chart-coverage: rgb(110 231 210);
   color-scheme: dark;
+}
+
+/* HYPE: Hyperliquid's mint on a deep green-teal base. */
+:root:has([data-theme="hype"]) {
+  --color-bg: #06110f;
+  --color-surface: #0b1c19;
+  --color-surface-2: #112924;
+  --color-border: rgb(151 252 228 / 0.09);
+  --color-border-strong: rgb(151 252 228 / 0.17);
+  --color-text: #ecfffa;
+  --color-muted: #8fb5ac;
+  --color-blaze-1: #1f9e8a;
+  --color-blaze-2: #50d2c1;
+  --color-blaze-3: #97fce4;
+  --color-cyan: #7cc6ff;
+  --color-lime: #c6f57a;
+  --color-on-blaze: #03201b;
+  --blaze-gradient: linear-gradient(90deg, #1f9e8a 0%, #50d2c1 50%, #97fce4 100%);
+  --neon-gradient: linear-gradient(90deg, #7cc6ff 0%, #50d2c1 45%, #97fce4 75%, #c6f57a 100%);
+  --blaze-shadow: rgb(80 210 193 / 0.6);
+  --glow-a: rgb(31 158 138 / 0.24);
+  --glow-b: rgb(151 252 228 / 0.08);
+  --focus: #50d2c1;
+  --body-strong: #cfeee6;
+  --accent-violet: #50d2c1;
+  --accent-magenta: #2bc4a8;
+  --accent-pink: #97fce4;
+  --accent-indigo: #7cc6ff;
+  --accent-cyan: #5eead4;
+  --accent-lime: #c6f57a;
+  --gauge-1: #1f9e8a;
+  --gauge-2: #50d2c1;
+  --gauge-3: #97fce4;
+  --gauge-track: rgb(151 252 228 / 0.1);
+  --logo-1: #0f6b5d;
+  --logo-2: #2bb59f;
+  --logo-3: #6ee7d0;
+  --logo-4: #b8fff0;
+  --logo-5: #e6fff9;
+  --art-glow-1: rgb(80 210 193 / 0.42);
+  --art-glow-2: rgb(31 158 138 / 0.16);
+  --art-halo-1: rgb(151 252 228 / 0.1);
+  --art-halo-2: rgb(31 158 138 / 0.2);
+  --art-halo-ring: rgb(200 255 242 / 0.25);
+  --art-halo-glow: rgb(80 210 193 / 0.5);
+  --art-hot-1: rgb(151 252 228 / 0.4);
+  --art-hot-2: rgb(31 158 138 / 0.2);
+  --art-hot-ring: rgb(200 255 242 / 0.45);
+  --art-hot-glow: rgb(110 231 208 / 0.7);
+  --art-ember: radial-gradient(circle at 38% 32%, #ffffff 0%, #c8fff2 26%, #50d2c1 58%, #0f6b5d 100%);
+  --art-ember-glow: rgb(110 231 208 / 0.8);
+  --chart-faint: #5b7f77;
+  --chart-grid: rgb(151 252 228 / 0.07);
+  --chart-axis: rgb(151 252 228 / 0.14);
+  --chart-pointer: rgb(151 252 228 / 0.06);
+  --chart-price: #e2fff8;
+  --chart-metric-a: #7cc6ff;
+  --chart-metric-b: #c6f57a;
+  --chart-bars: #1d3d37;
+  --chart-bars-hover: #275049;
+  --chart-volume: #4f7f75;
+  --chart-inactive: #3a5a53;
+  --chart-tooltip-bg: rgb(13 34 30 / 0.97);
+  --chart-tooltip-border: rgb(151 252 228 / 0.18);
+  --chart-coverage: rgb(151 252 228);
 }
 
 html {
@@ -39,8 +162,8 @@ html {
 
 body {
   background:
-    radial-gradient(900px 500px at 0% -10%, rgb(124 58 237 / 0.22), transparent 70%),
-    radial-gradient(800px 500px at 100% 0%, rgb(192 76 240 / 0.12), transparent 70%),
+    radial-gradient(900px 500px at 0% -10%, var(--glow-a), transparent 70%),
+    radial-gradient(800px 500px at 100% 0%, var(--glow-b), transparent 70%),
     var(--color-bg);
   background-attachment: fixed;
   color: var(--color-text);
@@ -52,7 +175,7 @@ body {
 
 /* Visible keyboard focus everywhere. */
 :focus-visible {
-  outline: 2px solid #c04cf0;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -132,7 +255,7 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #d8d2ee;
+  color: var(--body-strong);
 }
 .db-tt-d {
   display: inline-block;
@@ -150,7 +273,7 @@ body {
   color: var(--color-text);
 }
 .db-tt-t {
-  border-top: 1px solid rgb(196 181 253 / 0.12);
+  border-top: 1px solid var(--color-border-strong);
   margin-top: 6px;
   padding-top: 6px;
   font-weight: 600;
@@ -162,25 +285,31 @@ body {
 }
 
 /* Hero token art (src/components/token/TokenArt.tsx). */
-.art-halo {
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), rgba(255, 111, 181, 0.1) 45%, rgba(124, 58, 237, 0.18) 75%);
-  box-shadow:
-    inset 0 0 0 1px rgba(233, 213, 255, 0.25),
-    0 0 60px -10px rgba(255, 111, 181, 0.55);
+.art-glow {
+  background: radial-gradient(circle, var(--art-glow-1), var(--art-glow-2) 55%, transparent 72%);
 }
-/* Warm halo that the frame loop fades in while the spheres burn. */
+.art-glow-hot {
+  background: radial-gradient(circle, var(--art-hot-1), var(--art-hot-2) 55%, transparent 72%);
+}
+.art-halo {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), var(--art-halo-1) 45%, var(--art-halo-2) 75%);
+  box-shadow:
+    inset 0 0 0 1px var(--art-halo-ring),
+    0 0 60px -10px var(--art-halo-glow);
+}
+/* Hot halo that the frame loop fades in while the spheres burn. */
 .art-halo-hot {
   box-shadow:
-    inset 0 0 0 1px rgba(255, 194, 74, 0.4),
-    0 0 80px -6px rgba(255, 122, 47, 0.65);
+    inset 0 0 0 1px var(--art-hot-ring),
+    0 0 80px -6px var(--art-hot-glow);
 }
 .art-logo {
-  filter: drop-shadow(0 18px 24px rgba(255, 111, 181, 0.45));
+  filter: drop-shadow(0 18px 24px var(--art-halo-glow));
 }
 /* Ember skin over a sphere; its opacity follows the sphere's heat. */
 .art-heat {
-  background: radial-gradient(circle at 38% 32%, #fff7d6 0%, #ffc24a 28%, #ff7a2f 58%, #e0245e 100%);
-  box-shadow: 0 0 20px 2px rgba(255, 122, 47, 0.75);
+  background: var(--art-ember);
+  box-shadow: 0 0 20px 2px var(--art-ember-glow);
 }
 
 @keyframes shimmer {

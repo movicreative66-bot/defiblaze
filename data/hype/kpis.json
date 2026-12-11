@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-11T17:25:09.484Z",
+  "asOfDay": "2026-12-10",
+  "burn": {
+    "measuredFrom": "2026-11-29",
+    "lastDay": {
+      "date": "2026-12-10",
+      "amount": 28667.05,
+      "usd": 1726015.233593202,
+      "change": {
+        "pct": -21.877631485000975,
+        "period": "1d"
+      }
+    },
+    "ytd": {
+      "year": 2026,
+      "amount": 802832.23,
+      "usd": 46861718.681214996
+    },
+    "total": {
+      "amount": 51631976.34382804,
+      "programmatic": 802832.23,
+      "oneTime": 50829144.11382804,
+      "usd": 3013784275.1774144
+    },
+    "projection": {
+      "windowDays": 12,
+      "amount": 24419480.32916667,
+      "usd": 1425377276.553623,
+      "pctOfCirculating": 8.12312727577934,
+      "change": {
+        "pct": null,
+        "period": "30d"
+      }
+    }
+  },
+  "market": {
+    "price": {
+      "value": 58.3705,
+      "change": {
+        "pct": -5.42692806221646,
+        "period": "24h"
+      }
+    },
+    "volume24h": {
+      "value": 4558617549.080611,
+      "change": {
+        "pct": null,
+        "period": "1d"
+      }
+    },
+    "swapFees24h": {
+      "value": 3145779,
+      "change": {
+        "pct": -29.462236213169962,
+        "period": "1d"
+      }
+    },
+    "protocolFees24h": {
+      "value": 2354722,
+      "change": {
+        "pct": -29.11923792529339,
+        "period": "1d"
+      }
+    },
+    "marketCap": {
+      "value": 17547149369.475704,
+      "change": {
+        "pct": -5.42692806221646,
+        "period": "24h"
+      }
+    },
+    "circulatingSupply": 300616739.0972444
+  },
+  "coverage30d": {
+    "value": 0.7634649375697432,
+    "change": {
+      "pct": -2.6311226180862084,
+      "period": "30d"
+    }
+  }
+}

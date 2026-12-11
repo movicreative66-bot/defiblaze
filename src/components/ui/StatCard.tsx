@@ -9,13 +9,14 @@ import { Gauge } from "./Gauge";
 /** Icon tile colors: burn cards use violet/pink, market cards cyan/indigo/lime. */
 export type CardAccent = "violet" | "magenta" | "pink" | "indigo" | "cyan" | "lime";
 
+/** Theme variables (globals.css), so each token theme recolors the tiles. */
 const ACCENTS: Record<CardAccent, string> = {
-  violet: "#9F6BFF",
-  magenta: "#D45CF5",
-  pink: "#FF6FB5",
-  indigo: "#7C8CFF",
-  cyan: "#2EE6F0",
-  lime: "#B6F35A",
+  violet: "var(--accent-violet)",
+  magenta: "var(--accent-magenta)",
+  pink: "var(--accent-pink)",
+  indigo: "var(--accent-indigo)",
+  cyan: "var(--accent-cyan)",
+  lime: "var(--accent-lime)",
 };
 
 export interface StatCardProps {
@@ -58,7 +59,7 @@ export function StatCard({
       <div className="flex items-center gap-2.5">
         <span
           className="flex size-8 shrink-0 items-center justify-center rounded-[10px]"
-          style={{ background: `${color}1f`, color }}
+          style={{ background: `color-mix(in srgb, ${color} 12%, transparent)`, color }}
         >
           <Icon className="size-4" aria-hidden="true" />
         </span>

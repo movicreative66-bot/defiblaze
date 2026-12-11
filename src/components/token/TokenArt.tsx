@@ -21,17 +21,17 @@ import { useEffect, useRef } from "react";
 interface OrbSpec {
   angle: number; // degrees, 0 = right, clockwise
   size: number; // px
-  from: string;
-  to: string;
 }
 
+/** Sphere layout; their colors come from the token (`orbs` prop). */
 const ORBS: OrbSpec[] = [
-  { angle: -128, size: 34, from: "#ff9ad0", to: "#c04cf0" },
-  { angle: -52, size: 22, from: "#e9d5ff", to: "#8b5cf6" },
-  { angle: 22, size: 40, from: "#ffb38a", to: "#ff6fb5" },
-  { angle: 108, size: 20, from: "#a5f3fc", to: "#7c8cff" },
-  { angle: 168, size: 16, from: "#f5d0fe", to: "#c04cf0" },
+  { angle: -128, size: 34 },
+  { angle: -52, size: 22 },
+  { angle: 22, size: 40 },
+  { angle: 108, size: 20 },
+  { angle: 168, size: 16 },
 ];
+const DEFAULT_ORB: [string, string] = ["#ffffff", "#c04cf0"];
 
 const ORBIT_RADIUS = 0.44; // fraction of the art box
 const PAD = 70; // canvas bleed around the art box, so flames can rise past its edge
@@ -42,16 +42,47 @@ const IGNITE_STAGGER = 0.085; // s between spheres
 const COOL_STAGGER = 0.07; // s between spheres when cooling down (reverse order)
 
 type RGB = readonly [number, number, number];
-// Flame colour ramp, from the hot core to the cooling tip.
-const FLAME_RAMP: RGB[] = [
-  [255, 248, 222],
-  [255, 206, 92],
-  [255, 128, 48],
-  [255, 61, 110],
-  [140, 40, 150],
-];
-const EMBER: RGB = [255, 214, 120];
-const SMOKE: RGB = [150, 132, 196];
+
+export type FirePalette = "fire" | "mint";
+
+interface FireColors {
+  /** Flame colour ramp, from the hot core to the cooling tip. */
+  ramp: RGB[];
+  ember: RGB;
+  smoke: RGB;
+  spark: string;
+  ring: string;
+}
+
+const FIRE: Record<FirePalette, FireColors> = {
+  fire: {
+    ramp: [
+      [255, 248, 222],
+      [255, 206, 92],
+      [255, 128, 48],
+      [255, 61, 110],
+      [140, 40, 150],
+    ],
+    ember: [255, 214, 120],
+    smoke: [150, 132, 196],
+    spark: "rgb(255,226,150)",
+    ring: "rgb(255,200,110)",
+  },
+  // Hyperliquid mint: white-hot core cooling to teal.
+  mint: {
+    ramp: [
+      [244, 255, 251],
+      [184, 255, 240],
+      [80, 210, 193],
+      [31, 158, 138],
+      [12, 74, 66],
+    ],
+    ember: [200, 255, 242],
+    smoke: [110, 150, 142],
+    spark: "rgb(214,255,246)",
+    ring: "rgb(151,252,228)",
+  },
+};
 
 interface Spring {
   x: number;
@@ -115,6 +146,13 @@ function makeSprite([r, g, b]: RGB): HTMLCanvasElement {
   return c;
 }
 
+/** Dark or white text, whichever reads better on a hex background. */
+function readableOn(hex: string): string {
+  const n = parseInt(hex.replace("#", ""), 16);
+  const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return lum > 0.6 ? "#03201b" : "#ffffff";
+}
+
 function initialTransform(o: OrbSpec) {
   const rad = (o.angle * Math.PI) / 180;
   const x = (ORBIT_RADIUS * 100 * Math.cos(rad)).toFixed(3);
@@ -122,7 +160,20 @@ function initialTransform(o: OrbSpec) {
   return `translate(-50%, -50%) translate(${x}cqw, ${y}cqw)`;
 }
 
-export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: string; color: string }) {
+export function TokenArt({
+  logo,
+  symbol,
+  color,
+  orbs: orbColors = [],
+  fire = "fire",
+}: {
+  logo?: string;
+  symbol: string;
+  color: string;
+  /** [highlight, base] gradient of each sphere. */
+  orbs?: [string, string][];
+  fire?: FirePalette;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
@@ -136,9 +187,10 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
     const ctx = canvas?.getContext("2d");
     if (!root || !canvas || !ctx) return;
 
-    const flameSprites = FLAME_RAMP.map(makeSprite);
-    const emberSprite = makeSprite(EMBER);
-    const smokeSprite = makeSprite(SMOKE);
+    const palette = FIRE[fire];
+    const flameSprites = palette.ramp.map(makeSprite);
+    const emberSprite = makeSprite(palette.ember);
+    const smokeSprite = makeSprite(palette.smoke);
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motionQuery.matches;
@@ -430,7 +482,7 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
           case "spark": {
             // Streak along the velocity: reads as motion blur.
             c.globalAlpha = Math.pow(1 - t, 1.5);
-            c.strokeStyle = "rgb(255,226,150)";
+            c.strokeStyle = palette.spark;
             c.lineWidth = p.r;
             c.lineCap = "round";
             c.beginPath();
@@ -442,7 +494,7 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
           case "ring": {
             const e = 1 - Math.pow(1 - t, 3); // ease-out cubic
             c.globalAlpha = Math.pow(1 - t, 1.6) * 0.75;
-            c.strokeStyle = "rgb(255,200,110)";
+            c.strokeStyle = palette.ring;
             c.lineWidth = 2 * (1 - t) + 0.3;
             c.beginPath();
             c.arc(p.x, p.y, p.r * (1 + e * 0.95), 0, Math.PI * 2);
@@ -532,7 +584,7 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
       document.removeEventListener("visibilitychange", onVisibility);
       motionQuery.removeEventListener("change", onMotionChange);
     };
-  }, []);
+  }, [fire]);
 
   return (
     <div
@@ -542,15 +594,9 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
       style={{ containerType: "inline-size" }}
     >
       {/* Outer glow, plus a warm version that fades in with the fire. */}
-      <div
-        className="absolute inset-0 rounded-full blur-2xl"
-        style={{ background: "radial-gradient(circle, rgba(192,76,240,0.45), rgba(124,58,237,0.15) 55%, transparent 72%)" }}
-      />
+      <div className="art-glow absolute inset-0 rounded-full blur-2xl" />
       <div ref={hotRef} className="art-hot absolute inset-0" style={{ opacity: 0 }}>
-        <div
-          className="absolute inset-0 rounded-full blur-2xl"
-          style={{ background: "radial-gradient(circle, rgba(255,122,47,0.42), rgba(224,36,94,0.16) 55%, transparent 72%)" }}
-        />
+        <div className="art-glow-hot absolute inset-0 rounded-full blur-2xl" />
         <div className="art-halo-hot absolute inset-[22px] rounded-full" />
       </div>
       {/* Halo ring */}
@@ -561,14 +607,19 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
           // eslint-disable-next-line @next/next/no-img-element
           <img src={logo} alt="" draggable={false} className="size-full rounded-full" />
         ) : (
-          <span className="flex size-full items-center justify-center rounded-full text-3xl font-bold text-white" style={{ background: color }}>
+          <span
+            className="flex size-full items-center justify-center rounded-full text-[28px] font-extrabold tracking-tight"
+            style={{ background: `radial-gradient(circle at 35% 30%, #ffffff 0%, ${color} 70%)`, color: readableOn(color) }}
+          >
             {symbol}
           </span>
         )}
       </div>
 
       {/* Orbiting spheres; their positions are driven by the frame loop. */}
-      {ORBS.map((o, i) => (
+      {ORBS.map((o, i) => {
+        const [from, to] = orbColors[i] ?? DEFAULT_ORB;
+        return (
         <div
           key={i}
           ref={(el) => {
@@ -580,8 +631,8 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
           <span
             className="absolute inset-0 rounded-full"
             style={{
-              background: `radial-gradient(circle at 32% 28%, #ffffff 0%, ${o.from} 28%, ${o.to} 100%)`,
-              boxShadow: `0 8px 24px -6px ${o.to}`,
+              background: `radial-gradient(circle at 32% 28%, #ffffff 0%, ${from} 28%, ${to} 100%)`,
+              boxShadow: `0 8px 24px -6px ${to}`,
             }}
           />
           <span
@@ -592,7 +643,8 @@ export function TokenArt({ logo, symbol, color }: { logo?: string; symbol: strin
             style={{ opacity: 0 }}
           />
         </div>
-      ))}
+        );
+      })}
 
       {/* Fire, sparks and smoke. Bleeds past the box so flames can rise above it. */}
       <canvas

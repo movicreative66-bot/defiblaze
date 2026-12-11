@@ -58,7 +58,11 @@
     "dayOf": "{date} (UTC)",
     "sinceJan1": "Since January 1 (UTC)",
     "circulating": "Circulating supply: {value}",
-    "coverage": "Coverage {value}"
+    "coverage": "Coverage {value}",
+    "breakdownParts": "{a} {x} · {b} {y}",
+    "sinceMeasured": "Burned since {date}",
+    "measuredFromLine": "Measured daily since {date} (UTC)",
+    "basedOnDays": "Based on the {days} measured days"
   },
   "change": {
     "1d": "vs previous day",
@@ -112,7 +116,8 @@
       "title": "Annual projection",
       "ytd": "{year} cumulative",
       "projected": "Projected to year end",
-      "method": "Method: daily average of the last 30 full days × 365."
+      "method": "Method: daily average of the last 30 full days × 365.",
+      "methodDays": "Method: daily average of the {days} full days measured so far × 365."
     },
     "tvlVolume": {
       "title": "TVL and volume trend",
@@ -139,6 +144,26 @@
       "others": "Others"
     }
   },
+  "unlocks": {
+    "title": "Unlock calendar",
+    "subtitle": "{label}: {symbol} the locked wallet releases each month, measured on-chain",
+    "measured": "Unlocked (measured)",
+    "estimated": "Upcoming (estimated)",
+    "estimatedShort": "Estimated",
+    "median": "Recent median",
+    "range": "Range of recent months: {low} – {high}",
+    "noEstimate": "Not enough history to estimate",
+    "transfers": "{count} transfers to {recipients} wallets",
+    "lockedNow": "Still locked",
+    "ofGenesis": "Received {genesis} at genesis; the balance includes staking rewards",
+    "released": "Unlocked so far",
+    "months": "{count, plural, one {# month with an unlock} other {# months with an unlock}}",
+    "next": "Next unlock (estimated)",
+    "aroundMedian": "Around {value} (recent median)",
+    "upcomingTitle": "Upcoming months (estimated)",
+    "empty": "No unlocks recorded yet.",
+    "method": "Measured amounts are the wallet's outgoing transfers, summed per month. Hyperliquid publishes no official schedule: upcoming dates repeat the usual day of the month and the range comes from the last {months} months. Last unlock: {last}, {amount}."
+  },
   "ads": {
     "label": "Advertisement"
   },
@@ -147,6 +172,8 @@
     "sourceDefillama": "Volume, fees, TVL and price: DefiLlama",
     "sourceCmc": "Market cap and circulating supply: Data provided by CoinMarketCap.com",
     "sourceOnchain": "Burns: Ethereum on-chain data via Alchemy (fallback: Blockscout)",
+    "sourceDefillamaHyperliquid": "Fees, TVL and price history: DefiLlama",
+    "sourceHyperliquid": "Buybacks, supply, price, volume and unlocks: official Hyperliquid API",
     "methodology": "Methodology",
     "disclaimer": "For information only, not investment advice.",
     "privacy": "Privacy",
@@ -163,6 +190,16 @@
     "change": "Changes always state their period: “vs previous day” (24h) or “vs prior 30d”.",
     "coverage": "Fee coverage: protocol fees ÷ swap fees over the same period.",
     "missing": "A day with no recorded burn on a chain is left blank, not shown as zero."
+  },
+  "methodologyHyperliquid": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: HYPE the Assistance Fund bought on the last full UTC day, summing its spot market trades. The USD value uses that day's closing price.",
+    "total": "Total burned: the Assistance Fund's HYPE balance (treated as burned by validators) plus supply destroyed as gas (1,000M − total supply). The \"earlier balance + gas\" part is what had accumulated before daily measurement started.",
+    "ytd": "Burned since measurement started: sum of the fund's daily buys since the first measured day. The API only keeps recent trades, so the daily detail starts there.",
+    "projection": "Annual projection: average daily buys over the last 30 measured days (or as many as exist) × 365. Shown in {symbol}, in USD at the current price and as % of circulating supply.",
+    "unlocks": "Unlock calendar: monthly outflows of the wallet that received the 23.8% core contributors allocation at genesis. Future dates are estimates, not an official schedule.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\".",
+    "coverage": "Fee coverage: protocol revenue ÷ trading fees (DefiLlama), over the same period."
   },
   "legal": {
     "draft": "Draft pending review. This text is an editable starting point and is not legal advice.",

@@ -13,6 +13,7 @@
     "index:burns": "tsx scripts/index-burns.ts",
     "backfill": "tsx scripts/backfill-burns.ts",
     "build:kpis": "tsx scripts/build-kpis.ts",
+    "fetch:hyperliquid": "tsx scripts/fetch-hyperliquid.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

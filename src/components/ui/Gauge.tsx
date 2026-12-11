@@ -10,12 +10,12 @@ export function Gauge({ pct, id, size = 64, stroke = 7 }: { pct: number; id: str
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" className="shrink-0 -rotate-90">
       <defs>
         <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2EE6F0" />
-          <stop offset="0.5" stopColor="#7C8CFF" />
-          <stop offset="1" stopColor="#FF6FB5" />
+          <stop offset="0" style={{ stopColor: "var(--gauge-1)" }} />
+          <stop offset="0.5" style={{ stopColor: "var(--gauge-2)" }} />
+          <stop offset="1" style={{ stopColor: "var(--gauge-3)" }} />
         </linearGradient>
       </defs>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(196,181,253,0.10)" strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" style={{ stroke: "var(--gauge-track)" }} strokeWidth={stroke} />
       <circle
         cx={size / 2}
         cy={size / 2}

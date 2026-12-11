@@ -21,8 +21,8 @@ export function BurnByChainChart({ data, symbol }: { data: BurnByChainData; symb
       tooltip: {
         trigger: "item",
         confine: true,
-        backgroundColor: "rgba(23,23,28,0.96)",
-        borderColor: "rgba(255,255,255,0.08)",
+        backgroundColor: C.tooltipBg,
+        borderColor: C.tooltipBorder,
         textStyle: { color: C.text, fontSize: 12 },
         extraCssText: "border-radius:12px;",
         formatter: (p: unknown) => {

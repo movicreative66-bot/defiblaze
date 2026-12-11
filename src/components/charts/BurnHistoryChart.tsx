@@ -9,7 +9,7 @@ import type { ChartOption } from "./echarts-setup";
 import { BURN_RANGES, dailyStart, from, type RangeKey } from "./ranges";
 import { RangeTabs } from "./RangeTabs";
 import {
-  BLAZE_LINE,
+  blazeLine,
   C,
   baseOption,
   categoryXAxis,
@@ -99,7 +99,7 @@ export function BurnHistoryChart({ data, symbol, mechanism }: { data: BurnHistor
           symbol: "none",
           z: 5,
           // Thinner when there are many bars, so the dashes do not swamp them.
-          lineStyle: { type: "dashed" as const, width: dense ? 1.1 : 1.6, opacity: dense ? 0.85 : 1, color: BLAZE_LINE },
+          lineStyle: { type: "dashed" as const, width: dense ? 1.1 : 1.6, opacity: dense ? 0.85 : 1, color: blazeLine() },
           itemStyle: { color: C.blaze2 },
         },
         {

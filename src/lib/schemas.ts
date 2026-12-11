@@ -44,7 +44,7 @@ export const MarketSchema = z.object({
    * How marketCap was obtained: CoinMarketCap; DefiLlama's protocol `mcap` (circulating supply =
    * mcap ÷ price); or price × the last known circulating supply.
    */
-  marketCapMethod: z.enum(["cmc", "defillama", "price_x_supply"]),
+  marketCapMethod: z.enum(["cmc", "defillama", "price_x_supply", "official_supply"]),
   volume24h: NonNegative,
   volume24hPrev: NonNegative.nullable(),
   swapFees24h: NonNegative,
@@ -149,6 +149,11 @@ export const KpisSchema = z.object({
   /** Last full UTC day used for the burn cards. */
   asOfDay: IsoDate,
   burn: z.object({
+    /**
+     * First UTC day with daily burn data, when it is later than Jan 1 of `asOfDay`'s year: the
+     * year-to-date card then sums from this day, and the projection averages only measured days.
+     */
+    measuredFrom: IsoDate.nullable().optional(),
     lastDay: z.object({
       date: IsoDate,
       amount: NonNegative,
@@ -189,3 +194,73 @@ export const KpisSchema = z.object({
   }),
 });
 export type Kpis = z.infer<typeof KpisSchema>;
+
+// ---------- Hyperliquid (scripts/fetch-hyperliquid.ts) ----------
+const Decimal = z.string().regex(/^\d+(\.\d+)?$/);
+
+/** Assistance Fund buy of the token, one per order and timestamp (fills aggregated by time). */
+export const FundBuySchema = z.object({
+  /** `<time>:<oid>`: unique, used to deduplicate. */
+  id: z.string(),
+  time: z.number().int().nonnegative(),
+  date: IsoDate,
+  /** Tokens received (size minus any fee paid in the token), as a decimal string. */
+  amount: Decimal,
+});
+export const FundBuysSchema = z.array(FundBuySchema);
+export type FundBuy = z.infer<typeof FundBuySchema>;
+
+export const HyperliquidStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** First UTC day whose fund buys are complete in fund_buys.json. */
+  measuredFrom: IsoDate,
+  /** Time (ms) of the last fill read; the next run continues after it. */
+  lastFillTime: z.number().int().nonnegative(),
+  /** Last UTC day fully covered by the fill reads. */
+  coveredThrough: IsoDate,
+  /** Spans the API no longer served when a run resumed (those days have no daily burn row). */
+  gaps: z.array(z.object({ from: IsoDateTime, to: IsoDateTime })),
+  /** Fund balance and supply on the last run, for the "accumulated earlier" part of the total. */
+  fundBalance: NonNegative,
+  totalSupply: NonNegative,
+  /**
+   * Official rolling 24h volume read by the first run of each UTC day (between 00:00 and 03:00):
+   * stored as the volume of the previous day.
+   */
+  volumeSnapshots: z.array(z.object({ day: IsoDate, at: IsoDateTime, perp: NonNegative, spot: NonNegative })),
+});
+export type HyperliquidState = z.infer<typeof HyperliquidStateSchema>;
+
+// ---------- unlocks.json ----------
+export const UnlocksSchema = z.object({
+  asOf: IsoDateTime,
+  wallet: Hex,
+  genesisAmount: NonNegative,
+  /** Still locked: staked plus spot balance of the wallet. */
+  lockedNow: NonNegative,
+  /** Every unlock seen so far, one per month (sum of the wallet's outgoing transfers). */
+  history: z.array(
+    z.object({
+      month: z.string().regex(/^\d{4}-\d{2}$/),
+      /** Day of the first transfer of the month. */
+      date: IsoDate,
+      amount: NonNegative,
+      transfers: z.number().int().positive(),
+      recipients: z.number().int().positive(),
+    }),
+  ),
+  /** Upcoming months, estimated from the measured pattern; never official figures. */
+  upcoming: z.array(
+    z.object({
+      month: z.string().regex(/^\d{4}-\d{2}$/),
+      estimatedDate: IsoDate,
+      /** Range and median of the last measured months, or null without enough history. */
+      low: NonNegative.nullable(),
+      median: NonNegative.nullable(),
+      high: NonNegative.nullable(),
+    }),
+  ),
+  /** How many measured months the estimate uses. */
+  basisMonths: z.number().int().nonnegative(),
+});
+export type Unlocks = z.infer<typeof UnlocksSchema>;

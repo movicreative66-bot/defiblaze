@@ -1,4 +1,4 @@
-import { BookOpen, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
+import { BookOpen, CalendarClock, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import type { TokenConfig } from "@/tokens";
 
@@ -12,6 +12,7 @@ export async function Sidebar({ token }: { token: TokenConfig }) {
     { href: "#burn-history", label: t("charts.burnHistory.title"), icon: Flame, show: s.burnHistory },
     { href: "#burn-by-chain", label: t("charts.burnByChain.title"), icon: Network, show: s.burnByChain },
     { href: "#projection", label: t("charts.projection.title"), icon: TrendingUp, show: s.projection },
+    { href: "#unlocks", label: t("unlocks.title"), icon: CalendarClock, show: s.unlocks },
     { href: "#tvl-volume", label: t("charts.tvlVolume.title"), icon: Waves, show: s.tvlVolume },
     { href: "#fees-coverage", label: t("charts.fees.title"), icon: ChartColumnStacked, show: s.feesCoverage },
     { href: "#volume-by-chain", label: t("charts.volumeByChain.title"), icon: Network, show: s.volumeByChain },

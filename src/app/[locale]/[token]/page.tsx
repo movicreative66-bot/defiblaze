@@ -9,6 +9,7 @@ import { FeesCoverageChart } from "@/components/charts/FeesCoverageChart";
 import { ProjectionChart } from "@/components/charts/ProjectionChart";
 import { ProtocolFeeTrendChart } from "@/components/charts/ProtocolFeeTrendChart";
 import { TvlVolumeChart } from "@/components/charts/TvlVolumeChart";
+import { UnlocksChart } from "@/components/charts/UnlocksChart";
 import { VolumeByChainChart } from "@/components/charts/VolumeByChainChart";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -83,14 +84,26 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
     naLabel: t("change.na"),
   });
 
-  const { lastDay, ytd, total, projection } = kpis.burn;
+  const { lastDay, ytd, total, projection, measuredFrom } = kpis.burn;
   const m = kpis.market;
+  const measuredFromLabel = measuredFrom ? formatDay(measuredFrom, locale, "medium") : null;
+  const parts = token.burnParts;
+  const breakdown = parts
+    ? t("cards.breakdownParts", {
+        a: parts.programmatic[locale],
+        x: compact(total.programmatic),
+        b: parts.oneTime[locale],
+        y: compact(total.oneTime),
+      })
+    : t("cards.breakdown", { programmatic: compact(total.programmatic), oneTime: compact(total.oneTime) });
   const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
 
   return (
     <>
+      {/* Selects the page's color theme (see `[data-theme]` in globals.css). */}
+      <div data-theme={token.theme} hidden />
       <Header tokenId={token.id} meta={meta} />
       {meta.mock ? <MockBanner /> : null}
 
@@ -128,14 +141,14 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               locale={locale}
               icon={CalendarDays}
               accent="magenta"
-              label={t("cards.ytd", { year: ytd.year })}
+              label={measuredFromLabel ? t("cards.sinceMeasured", { date: measuredFromLabel }) : t("cards.ytd", { year: ytd.year })}
               value={ytd.amount}
               format={{ kind: "compact" }}
               unit={symbol}
               unitLogo={token.logo}
               lines={[
                 ytd.usd !== null ? t("cards.approxUsdNow", { value: usd(ytd.usd) }) : null,
-                t("cards.sinceJan1"),
+                measuredFromLabel ? t("cards.measuredFromLine", { date: measuredFromLabel }) : t("cards.sinceJan1"),
               ].filter(Boolean)}
             />
             <StatCard
@@ -149,7 +162,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               unit={symbol}
               unitLogo={token.logo}
               lines={[
-                t("cards.breakdown", { programmatic: compact(total.programmatic), oneTime: compact(total.oneTime) }),
+                breakdown,
                 total.usd !== null ? t("cards.approxUsdNow", { value: usd(total.usd) }) : null,
               ].filter(Boolean)}
             />
@@ -168,7 +181,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
                 projection.pctOfCirculating !== null
                   ? t("cards.ofCirculating", { pct: formatPct(projection.pctOfCirculating, locale, 2) })
                   : null,
-                t("cards.basedOn30d"),
+                projection.windowDays < 30 ? t("cards.basedOnDays", { days: projection.windowDays }) : t("cards.basedOn30d"),
               ].filter(Boolean)}
               change={changeProps(projection.change)}
               gauge={projection.pctOfCirculating !== null ? { id: "projection", pct: projection.pctOfCirculating } : undefined}
@@ -241,9 +254,13 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
             <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
               {s.burnByChain ? <BurnByChainChart data={buildBurnByChain(data.burns, day)} symbol={symbol} /> : null}
               {s.projection ? (
-                <ProjectionChart data={buildProjection(data.burns, day)} projection={projection} symbol={symbol} />
+                <ProjectionChart data={buildProjection(data.burns, day, projection.windowDays, measuredFrom)} projection={projection} symbol={symbol} />
               ) : null}
             </div>
+          ) : null}
+
+          {s.unlocks && data.unlocks && token.unlocks ? (
+            <UnlocksChart data={data.unlocks} symbol={symbol} label={token.unlocks.label[locale]} />
           ) : null}
 
           <AdSlot position="mid" />
@@ -264,7 +281,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
           {s.volumeByChain ? <VolumeByChainChart data={buildVolumeByChain(data.chains, day)} /> : null}
         </div>
       </main>
-      <Footer symbol={symbol} />
+      <Footer symbol={symbol} tokenId={token.id} />
       </div>
       </div>
     </>

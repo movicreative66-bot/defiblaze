@@ -4,9 +4,22 @@ import { AdSlot } from "../ads/AdSlot";
 import { Logo } from "../brand/Logo";
 
 /** Footer with sources, methodology (SPEC §4 definitions), disclaimer and legal links. */
-export async function Footer({ symbol = "UNI", showMethodology = true }: { symbol?: string; showMethodology?: boolean }) {
+export async function Footer({
+  symbol = "UNI",
+  tokenId = "uni",
+  showMethodology = true,
+}: {
+  symbol?: string;
+  tokenId?: string;
+  showMethodology?: boolean;
+}) {
   const t = await getTranslations("footer");
-  const tm = await getTranslations("methodology");
+  // Hyperliquid tokens have their own sources and burn definitions.
+  const hl = tokenId === "hype";
+  const tm = await getTranslations(hl ? "methodologyHyperliquid" : "methodology");
+  const methodKeys = hl
+    ? (["lastDay", "total", "ytd", "projection", "unlocks", "change", "coverage"] as const)
+    : (["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const);
   const year = new Date().getUTCFullYear();
 
   return (
@@ -18,7 +31,7 @@ export async function Footer({ symbol = "UNI", showMethodology = true }: { symbo
               {tm("title")}
             </h2>
             <div className="mt-4 grid gap-x-8 gap-y-3 text-[13px] leading-relaxed text-muted md:grid-cols-2">
-              {(["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const).map((k) => (
+              {methodKeys.map((k) => (
                 <p key={k}>{tm(k, { symbol })}</p>
               ))}
               <p>{t("allTimesUtc")}</p>
@@ -36,15 +49,25 @@ export async function Footer({ symbol = "UNI", showMethodology = true }: { symbo
             <ul className="mt-2 space-y-1 text-[13px] text-muted">
               <li>
                 <a className="hover:text-text" href="https://defillama.com" target="_blank" rel="noopener noreferrer">
-                  {t("sourceDefillama")}
+                  {t(hl ? "sourceDefillamaHyperliquid" : "sourceDefillama")}
                 </a>
               </li>
-              <li>
-                <a className="hover:text-text" href="https://coinmarketcap.com/" target="_blank" rel="noopener noreferrer">
-                  {t("sourceCmc")}
-                </a>
-              </li>
-              <li>{t("sourceOnchain")}</li>
+              {hl ? (
+                <li>
+                  <a className="hover:text-text" href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint" target="_blank" rel="noopener noreferrer">
+                    {t("sourceHyperliquid")}
+                  </a>
+                </li>
+              ) : (
+                <>
+                  <li>
+                    <a className="hover:text-text" href="https://coinmarketcap.com/" target="_blank" rel="noopener noreferrer">
+                      {t("sourceCmc")}
+                    </a>
+                  </li>
+                  <li>{t("sourceOnchain")}</li>
+                </>
+              )}
             </ul>
           </div>
           <nav aria-label="Footer" className="flex flex-col gap-1.5 text-[13px] text-muted md:items-end">

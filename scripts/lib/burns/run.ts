@@ -33,6 +33,9 @@ export async function runBurnIndexer(tokenId: string, mode: "incremental" | "bac
   const token = getToken(tokenId);
   if (!token) throw new Error(`Unknown token ${tokenId}`);
   const config = token.burn;
+  if (config.indexer !== "erc20-transfer-to-burn") {
+    throw new Error(`${tokenId} burns are read by scripts/fetch-hyperliquid.ts, not by this indexer`);
+  }
   const now = new Date();
   try {
     const state = readData(tokenId, "indexer_state.json", IndexerStateSchema);

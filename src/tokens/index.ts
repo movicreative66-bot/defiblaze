@@ -1,8 +1,9 @@
+import { hype } from "./hype";
 import type { TokenConfig } from "./types";
 import { uni } from "./uni";
 
 /** Every token known to the site. Only `enabled` tokens get pages. */
-export const TOKENS: TokenConfig[] = [uni];
+export const TOKENS: TokenConfig[] = [uni, hype];
 
 export const DEFAULT_TOKEN_ID = "uni";
 

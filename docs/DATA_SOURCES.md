@@ -128,6 +128,48 @@ Verificado con una llamada real el 2026-12-11.
 - CMC no da la variación 24h de la capitalización: se usa la del precio (el supply circulante casi no cambia en 24h).
 - Respaldo si CMC falla: `mcap` de `api.llama.fi/protocol/uniswap` (supply = mcap ÷ precio). `market.json` guarda el método usado en `marketCapMethod`.
 
+## HYPE (Hyperliquid) — API oficial `info` (gratis, sin clave)
+
+Verificado llamando a la API el 2026-12-11. Endpoint único: `POST https://api.hyperliquid.xyz/info` con cuerpo JSON `{"type": …}`. Documentación: [Info endpoint](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint). Script: `scripts/fetch-hyperliquid.ts` (`npm run fetch:hyperliquid -- hype`).
+
+| Dato | `type` | Campos usados |
+|---|---|---|
+| Supply, precio y variación 24h | `tokenDetails` con `tokenId` `0x0d01dc56dcaaca66ad901c959b4011ec` | `maxSupply` (1.000M), `totalSupply`, `circulatingSupply`, `midPx` (precio), `prevDayPx` (variación 24h) |
+| Saldo del Assistance Fund | `spotClearinghouseState` con `user` `0xfefefefefefefefefefefefefefefefefefefefe` | `balances[coin = "HYPE"].total` |
+| Compras del fondo (la quema diaria) | `userFillsByTime` con `user` = fondo, `aggregateByTime: true` | `coin` (`"@107"` = par spot HYPE/USDC), `side` (`"B"`), `sz`, `px`, `time`, `oid` |
+| Volumen 24h oficial | `metaAndAssetCtxs` (perps) y `spotMetaAndAssetCtxs` (spot) | `dayNtlVlm` de cada mercado, sumado |
+| Desbloqueos: salidas de la billetera | `userNonFundingLedgerUpdates` con `user` = billetera | `delta.type` `spotTransfer` / `send` con `token` HYPE y `user` = billetera (salientes), `amount`, `destination`, `time` |
+| Desbloqueos: saldo aún bloqueado | `delegatorSummary` + `spotClearinghouseState` de la billetera | `delegated + undelegated + totalPendingWithdrawal` + saldo spot HYPE |
+
+### Cómo se calcula la quema
+
+- Los validadores tratan los HYPE del Assistance Fund como quemados (el fondo no tiene clave privada utilizable). Además, el gas de HyperEVM/HyperCore destruye HYPE: `maxSupply − totalSupply`.
+- **Quema diaria** = HYPE que el fondo compró ese día UTC (suma de `sz` de sus compras en `@107`). Es exacta, operación por operación.
+- La API solo devuelve las **10.000 operaciones más recientes** del fondo (≈ 2 semanas). Por eso la medición diaria empieza el **2026-11-29** (`measuredFrom` en `hyperliquid_state.json`), y desde entonces se acumula en cada corrida. Si el workflow deja de correr más de ~2 semanas, queda un hueco (`gaps`), que no se rellena con datos inventados.
+- **Total quemado** = saldo del fondo + gas. Todo lo anterior a `measuredFrom` va en una fila única «Saldo previo + gas», así el total es exacto aunque falte el detalle diario.
+- «Quemado este año» y la proyección anual se cuentan **desde `measuredFrom`** y lo dicen en pantalla. La proyección promedia los días medidos (hasta 30).
+- No se usa `dailyHoldersRevenue` de DefiLlama para estimar la quema: no coincide con las compras reales (ej. 2026-12-09: compras $2,28M vs DefiLlama $3,32M).
+
+### Calendario de desbloqueos
+
+- Hyperliquid no publica un calendario oficial, y los trackers públicos se contradicen. El dueño eligió medirlo on-chain (2026-12-11).
+- Billetera: `0x43e9abea1910387c4292bca4b94de81462f8a251`. Recibió exactamente **238.000.000 HYPE** en el génesis (`spotGenesis`, 2024-11-29), igual al 23,8% asignado a contribuidores principales. The Block informó sus retiros de staking mensuales como pagos de Hyperliquid Labs.
+- Patrón observado: retira staking alrededor del día 4–5 de cada mes y distribuye por `spotTransfer` alrededor del día 6.
+- **Medido**: salidas de HYPE de la billetera sumadas por mes UTC.
+- **Estimado** (próximos 6 meses): fecha = día del mes mediano de los últimos 6 desbloqueos; monto = mínimo / mediana / máximo de esos 6. Se muestra siempre como «estimado», nunca como dato.
+
+### HYPE en DefiLlama
+
+| Dato | Endpoint | Campo |
+|---|---|---|
+| Tarifas e ingresos diarios | `https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyFees` / `dailyRevenue` | `totalDataChart` (desde 2024-12-23) |
+| TVL | `https://api.llama.fi/protocol/hyperliquid` | `tvl` |
+| Precio histórico | `https://coins.llama.fi/chart/coingecko:hyperliquid` | `coins["coingecko:hyperliquid"].prices` |
+
+- `https://api.llama.fi/summary/derivatives/hyperliquid` responde **402 (pago)**: no se usa. El volumen de perps viene de la API oficial (`dayNtlVlm`): el primer snapshot del día (00:00–03:00 UTC) se guarda en `volumeSnapshots`, así el historial de volumen se arma desde ahora hacia adelante.
+- `https://stats-data.hyperliquid.xyz` responde 403: no se usa.
+- Capitalización = precio × `circulatingSupply` oficial (`marketCapMethod: "official_supply"`).
+
 ## Validación contra DefiBurn (spec §2)
 
 Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:19 UTC (último bloque finalizado 26,604,532).

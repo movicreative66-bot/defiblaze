@@ -4,38 +4,99 @@
  */
 import type { ChartOption } from "./echarts-setup";
 
-export const C = {
+/**
+ * Theme colors, read from the CSS variables of the active page theme (globals.css), so a token
+ * page with its own theme recolors its charts too. Values are read on every access: charts build
+ * their options on the client, after the page (and its theme) is in the document.
+ */
+const FALLBACK = {
   text: "#F4F1FF",
   muted: "#A39CC0",
   faint: "#655D84",
   grid: "rgba(196,181,253,0.07)",
   axis: "rgba(196,181,253,0.14)",
+  pointer: "rgba(196,181,253,0.06)",
   surface: "#171129",
   surface2: "#201838",
   price: "#E9E4FF",
   metricA: "#7C8CFF",
   metricB: "#2EE6F0",
   bars: "#3B2F5E",
+  barsHover: "#4F426F",
+  volume: "#6B5F92",
+  inactive: "#4A4068",
+  tooltipBg: "rgba(32,24,56,0.97)",
+  tooltipBorder: "rgba(196,181,253,0.16)",
+  coverage: "rgb(110,231,210)",
   blaze1: "#7C3AED",
   blaze2: "#C04CF0",
   blaze3: "#FF6FB5",
-} as const;
+};
+type ColorKey = keyof typeof FALLBACK;
 
-export const BLAZE_LINE = {
-  type: "linear" as const,
-  x: 0,
-  y: 0,
-  x2: 1,
-  y2: 0,
-  colorStops: [
-    { offset: 0, color: C.blaze1 },
-    { offset: 0.55, color: C.blaze2 },
-    { offset: 1, color: C.blaze3 },
-  ],
+const VARS: Record<ColorKey, string> = {
+  text: "--color-text",
+  muted: "--color-muted",
+  faint: "--chart-faint",
+  grid: "--chart-grid",
+  axis: "--chart-axis",
+  pointer: "--chart-pointer",
+  surface: "--color-surface",
+  surface2: "--color-surface-2",
+  price: "--chart-price",
+  metricA: "--chart-metric-a",
+  metricB: "--chart-metric-b",
+  bars: "--chart-bars",
+  barsHover: "--chart-bars-hover",
+  volume: "--chart-volume",
+  inactive: "--chart-inactive",
+  tooltipBg: "--chart-tooltip-bg",
+  tooltipBorder: "--chart-tooltip-border",
+  coverage: "--chart-coverage",
+  blaze1: "--color-blaze-1",
+  blaze2: "--color-blaze-2",
+  blaze3: "--color-blaze-3",
 };
 
+function cssColor(key: ColorKey): string {
+  if (typeof window === "undefined") return FALLBACK[key];
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(VARS[key]).trim();
+  if (!raw) return FALLBACK[key];
+  // ECharts only parses the comma syntax: "rgb(1 2 3 / 0.5)" → "rgba(1,2,3,0.5)".
+  const m = raw.match(/^rgba?\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+%?))?\s*\)$/);
+  if (!m) return raw;
+  const a = m[4] === undefined ? 1 : m[4].endsWith("%") ? Number(m[4].slice(0, -1)) / 100 : Number(m[4]);
+  return `rgba(${m[1]},${m[2]},${m[3]},${a})`;
+}
+
+export const C = Object.defineProperties({} as Record<ColorKey, string>, Object.fromEntries(
+  (Object.keys(FALLBACK) as ColorKey[]).map((k) => [k, { get: () => cssColor(k), enumerable: true }]),
+)) as Readonly<Record<ColorKey, string>>;
+
+/** Burn line gradient (violet → pink, or the token theme's equivalent). */
+export function blazeLine() {
+  return {
+    type: "linear" as const,
+    x: 0,
+    y: 0,
+    x2: 1,
+    y2: 0,
+    colorStops: [
+      { offset: 0, color: C.blaze1 },
+      { offset: 0.55, color: C.blaze2 },
+      { offset: 1, color: C.blaze3 },
+    ],
+  };
+}
+
+/** `color` (hex, rgb() or rgba()) with the given alpha. */
+export function withAlpha(color: string, alpha: number): string {
+  const m = color.match(/rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/);
+  return `rgba(${m ? `${m[1]},${m[2]},${m[3]}` : hexToRgb(color)},${alpha})`;
+}
+
 export function verticalFade(color: string, from = 0.22, to = 0) {
-  const rgb = hexToRgb(color);
+  const rgb = withAlpha(color, 1).slice(5, -3);
   return {
     type: "linear" as const,
     x: 0,
@@ -91,7 +152,7 @@ export function categoryXAxis(dates: string[], formatter: AxisLabelFormatter) {
       hideOverlap: true,
       formatter,
     },
-    axisPointer: { type: "shadow" as const, shadowStyle: { color: "rgba(196,181,253,0.06)" } },
+    axisPointer: { type: "shadow" as const, shadowStyle: { color: C.pointer } },
   };
 }
 
@@ -124,9 +185,9 @@ export function legendBase(names: string[], selected: Record<string, boolean>) {
     itemHeight: 10,
     itemGap: 14,
     textStyle: { color: C.muted, fontSize: 12 },
-    inactiveColor: "#4A4068",
+    inactiveColor: C.inactive,
     pageIconColor: C.muted,
-    pageIconInactiveColor: "#4A4068",
+    pageIconInactiveColor: C.inactive,
     pageTextStyle: { color: C.muted },
   };
 }
@@ -135,8 +196,8 @@ export function tooltipBase(formatter: (params: unknown) => string) {
   return {
     trigger: "axis" as const,
     confine: true,
-    backgroundColor: "rgba(32,24,56,0.97)",
-    borderColor: "rgba(196,181,253,0.16)",
+    backgroundColor: C.tooltipBg,
+    borderColor: C.tooltipBorder,
     borderWidth: 1,
     padding: [10, 12],
     textStyle: { color: C.text },

@@ -32,11 +32,11 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
           })}
         </h1>
         <p className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-muted sm:text-base">
-          {t("subtitle", { symbol: token.symbol })}
+          {token.heroSubtitle ? token.heroSubtitle[locale] : t("subtitle", { symbol: token.symbol })}
         </p>
         <a
           href="#burn-history"
-          className="bg-blaze mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(192,76,240,0.8)] transition-transform hover:-translate-y-0.5"
+          className="bg-blaze mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-on-blaze shadow-[0_12px_30px_-10px_var(--blaze-shadow)] transition-transform hover:-translate-y-0.5"
         >
           {t("cta")}
           <ArrowDown className="size-4" aria-hidden="true" />
@@ -47,7 +47,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between xl:contents">
       <div className="panel w-full p-5 sm:w-[360px]">
         <div className="flex items-center gap-3.5">
-          <span className="bg-blaze flex size-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_24px_-8px_rgba(192,76,240,0.8)]">
+          <span className="bg-blaze flex size-12 shrink-0 items-center justify-center rounded-2xl text-on-blaze shadow-[0_10px_24px_-8px_var(--blaze-shadow)]">
             <Flame className="size-6" aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -79,7 +79,7 @@ export async function Hero({ token, market }: { token: TokenConfig; market: Kpis
       </div>
 
       <div className="hidden sm:block md:mr-6 xl:mr-0">
-        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} />
+        <TokenArt logo={token.logo} symbol={token.symbol} color={token.brandColor} orbs={token.artOrbs} fire={token.theme === "hype" ? "mint" : "fire"} />
       </div>
       </div>
     </section>

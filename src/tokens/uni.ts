@@ -1,4 +1,4 @@
-import type { TokenConfig } from "./types";
+import type { BurnConfig, TokenConfig } from "./types";
 
 /**
  * UNI (Uniswap). Every address, block and date here is verified; sources are in
@@ -14,12 +14,20 @@ const FIREPIT = "0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721"; // Releaser on Eth
 const NTT_MANAGER = "0x6569925Aac77D6B8Bb085F31F9828ff80D5a0c44"; // Wormhole NTT manager for UNI
 const NTT_TRANSCEIVER = "0x7597C40Fd3df66b750C14ad4D90524e247499011"; // Wormhole transceiver
 
-export const uni: TokenConfig = {
+export const uni: TokenConfig<BurnConfig> = {
   id: "uni",
   symbol: "UNI",
   name: "Uniswap",
   enabled: true,
   brandColor: "#FF007A",
+  theme: "violet",
+  artOrbs: [
+    ["#ff9ad0", "#c04cf0"],
+    ["#e9d5ff", "#8b5cf6"],
+    ["#ffb38a", "#ff6fb5"],
+    ["#a5f3fc", "#7c8cff"],
+    ["#f5d0fe", "#c04cf0"],
+  ],
   // Official token logo from github.com/Uniswap/assets (MIT), used only to identify the token.
   logo: "/tokens/uni.png",
   sources: {
@@ -79,6 +87,7 @@ export const uni: TokenConfig = {
     feesCoverage: true,
     protocolFeeTrend: true,
     volumeByChain: true,
+    unlocks: false,
   },
   description: {
     es: "Las tarifas de protocolo de Uniswap se usan para comprar UNI y quemarlo para siempre.",

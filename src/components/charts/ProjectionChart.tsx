@@ -9,7 +9,7 @@ import { Panel } from "../ui/Panel";
 import { EChart } from "./EChart";
 import type { ChartOption } from "./echarts-setup";
 import {
-  BLAZE_LINE,
+  blazeLine,
   C,
   baseOption,
   chartFonts,
@@ -28,7 +28,7 @@ export function ProjectionChart({
   symbol,
 }: {
   data: ProjectionData;
-  projection: { amount: number; usd: number | null; pctOfCirculating: number | null; change: Change };
+  projection: { amount: number; usd: number | null; pctOfCirculating: number | null; change: Change; windowDays: number };
   symbol: string;
 }) {
   const t = useTranslations("charts");
@@ -76,7 +76,7 @@ export function ProjectionChart({
           name: ytdName,
           data: data.cumulative,
           symbol: "none",
-          lineStyle: { width: 2, color: BLAZE_LINE },
+          lineStyle: { width: 2, color: blazeLine() },
           areaStyle: { color: verticalFade(C.blaze2, 0.2, 0) },
           itemStyle: { color: C.blaze2 },
         },
@@ -113,7 +113,7 @@ export function ProjectionChart({
         </div>
       </div>
       <EChart option={option} className="mt-3 h-[170px]" ariaLabel={title} />
-      <p className="mt-3 text-[13px] text-muted">{t("projection.method")}</p>
+      <p className="mt-3 text-[13px] text-muted">{projection.windowDays < 30 ? t("projection.methodDays", { days: projection.windowDays }) : t("projection.method")}</p>
     </Panel>
   );
 }

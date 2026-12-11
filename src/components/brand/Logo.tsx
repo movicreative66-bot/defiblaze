@@ -1,5 +1,5 @@
 /**
- * DefiBlaze logo: a violet flame drawn as two soft, layered tongues (no wordmark).
+ * DefiBlaze logo: a flame (violet by default, recolored by the page theme) drawn as two soft, layered tongues (no wordmark).
  * The same flame is used for the favicon (src/app/icon.svg) and the Open Graph image.
  */
 export const FLAME_OUTER =
@@ -14,13 +14,13 @@ export function FlameMark({ size = 24, idSuffix = "mark" }: { size?: number; idS
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={outer} x1="0.2" y1="1" x2="0.7" y2="0">
-          <stop offset="0" stopColor="#5B21B6" />
-          <stop offset="0.6" stopColor="#8B5CF6" />
-          <stop offset="1" stopColor="#C084FC" />
+          <stop offset="0" style={{ stopColor: "var(--logo-1)" }} />
+          <stop offset="0.6" style={{ stopColor: "var(--logo-2)" }} />
+          <stop offset="1" style={{ stopColor: "var(--logo-3)" }} />
         </linearGradient>
         <linearGradient id={inner} x1="0.5" y1="1" x2="0.5" y2="0">
-          <stop offset="0" stopColor="#F0ABFC" />
-          <stop offset="1" stopColor="#DDD6FE" />
+          <stop offset="0" style={{ stopColor: "var(--logo-4)" }} />
+          <stop offset="1" style={{ stopColor: "var(--logo-5)" }} />
         </linearGradient>
       </defs>
       <path fill={`url(#${outer})`} d={FLAME_OUTER} />

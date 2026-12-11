@@ -1,7 +1,8 @@
 # Updates the data, commits it when it changed, builds the static site and deploys it to
 # Cloudflare Pages (Direct Upload with Wrangler).
 #
-# - Every 2 hours: market and protocol (DefiLlama + CoinMarketCap) and KPIs.
+# - Every 2 hours: market and protocol (DefiLlama + CoinMarketCap) and KPIs for UNI, and every
+#   HYPE file (official Hyperliquid API + DefiLlama, scripts/fetch-hyperliquid.ts).
 # - Daily at 00:30 UTC: also the burn indexer, to close the previous UTC day.
 # - On push to main (code changes): build and deploy with the data already in the repo.
 # - Manually (Actions → Update data and deploy → Run workflow): choose what to update.
@@ -80,6 +81,18 @@ jobs:
         continue-on-error: true
         run: npm run build:kpis -- "$TOKEN_ID"
 
+      - name: HYPE (Hyperliquid)
+        id: hype
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run fetch:hyperliquid -- hype
+
+      - name: HYPE KPIs
+        id: hype_kpis
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run build:kpis -- hype
+
       - name: Commit data (only if it changed)
         if: github.event_name != 'push'
         run: |
@@ -115,7 +128,7 @@ jobs:
             --commit-message="$(git log -1 --pretty=%s)"
 
       - name: Report data source failures
-        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure'
+        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure' || steps.hype.outcome == 'failure' || steps.hype_kpis.outcome == 'failure'
         run: |
-          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}). The site kept the last good data; see data/$TOKEN_ID/meta.json."
+          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}, hype=${{ steps.hype.outcome }}, hype_kpis=${{ steps.hype_kpis.outcome }}). The site kept the last good data; see data/<token>/meta.json."
           exit 1

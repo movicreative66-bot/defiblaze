@@ -18,6 +18,11 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
   const symbol = token?.symbol ?? tokenId.toUpperCase();
   const name = token?.name ?? "";
   const tagline = locale === "es" ? "Quema de tokens en tiempo real" : "Token burn tracker";
+  // Same palettes as the page themes in globals.css.
+  const p =
+    token?.theme === "hype"
+      ? { glow: "rgba(31,158,138,0.4)", bg: "#06110F", bg0: "rgba(6,17,15,0)", text: "#ECFFFA", muted: "#8FB5AC", f1: "#0F6B5D", f2: "#2BB59F", f3: "#6EE7D0", f4: "#E6FFF9", bar: "linear-gradient(90deg,#7CC6FF,#50D2C1,#97FCE4,#C6F57A)" }
+      : { glow: "rgba(124,58,237,0.35)", bg: "#0E0A1C", bg0: "rgba(14,10,28,0)", text: "#F4F1FF", muted: "#A39CC0", f1: "#5B21B6", f2: "#8B5CF6", f3: "#C084FC", f4: "#E9D5FF", bar: "linear-gradient(90deg,#2EE6F0,#7C8CFF,#C04CF0,#FF6FB5)" };
 
   return new ImageResponse(
     (
@@ -29,8 +34,8 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "radial-gradient(90% 70% at 85% 0%, rgba(124,58,237,0.35), rgba(14,10,28,0) 60%), #0E0A1C",
-          color: "#F4F1FF",
+          background: `radial-gradient(90% 70% at 85% 0%, ${p.glow}, ${p.bg0} 60%), ${p.bg}`,
+          color: p.text,
           fontFamily: "sans-serif",
         }}
       >
@@ -38,9 +43,9 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           <svg width="64" height="64" viewBox="0 0 32 32">
             <defs>
               <linearGradient id="g" x1="0.2" y1="1" x2="0.7" y2="0">
-                <stop offset="0" stopColor="#5B21B6" />
-                <stop offset="0.55" stopColor="#8B5CF6" />
-                <stop offset="1" stopColor="#C084FC" />
+                <stop offset="0" stopColor={p.f1} />
+                <stop offset="0.55" stopColor={p.f2} />
+                <stop offset="1" stopColor={p.f3} />
               </linearGradient>
             </defs>
             <path
@@ -48,7 +53,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
               d="M16.4 1.6c.5 3.9 3.3 6.2 5.6 8.9 2.3 2.7 4 5.6 4 9.2 0 5.9-4.5 10.7-10 10.7S6 25.6 6 19.9c0-3.4 1.6-6.4 4.1-8.3-.2 2.3.5 4.4 2.2 5.6-.6-4.9 1.1-11.1 4.1-15.6Z"
             />
             <path
-              fill="#E9D5FF"
+              fill={p.f4}
               d="M16.6 13.6c3 2.6 5.2 5 5.2 8.3 0 3.4-2.6 6.1-5.8 6.1s-5.8-2.7-5.8-6.1c0-1.9.9-3.6 2.3-4.7.1 1.5.8 2.6 1.9 3.1-.2-2.4.6-4.8 2.2-6.7Z"
             />
           </svg>
@@ -60,11 +65,11 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ display: "flex", fontSize: 96, fontWeight: 700, letterSpacing: -3 }}>
             {symbol}
-            <span style={{ color: "#A39CC0", marginLeft: 24, fontWeight: 500 }}>{name}</span>
+            <span style={{ color: p.muted, marginLeft: 24, fontWeight: 500 }}>{name}</span>
           </div>
-          <div style={{ display: "flex", fontSize: 36, color: "#A39CC0" }}>{tagline}</div>
+          <div style={{ display: "flex", fontSize: 36, color: p.muted }}>{tagline}</div>
         </div>
-        <div style={{ display: "flex", height: 8, width: "100%", borderRadius: 8, background: "linear-gradient(90deg,#2EE6F0,#7C8CFF,#C04CF0,#FF6FB5)" }} />
+        <div style={{ display: "flex", height: 8, width: "100%", borderRadius: 8, background: p.bar }} />
       </div>
     ),
     size,

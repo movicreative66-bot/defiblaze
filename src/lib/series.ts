@@ -109,15 +109,22 @@ export interface ProjectionData {
   annual: number;
 }
 
-export function buildProjection(burns: BurnRow[], lastDay: string): ProjectionData {
+/** `measuredFrom`: first day with daily data; earlier days are left empty instead of drawn as zero. */
+export function buildProjection(
+  burns: BurnRow[],
+  lastDay: string,
+  windowDays = PROJECTION_WINDOW_DAYS,
+  measuredFrom?: string | null,
+): ProjectionData {
   const year = yearOf(lastDay);
   const totals = programmaticDailyTotals(burns);
-  const dailyRate = sumDays(totals, addDays(lastDay, -(PROJECTION_WINDOW_DAYS - 1)), lastDay) / PROJECTION_WINDOW_DAYS;
+  const dailyRate = sumDays(totals, addDays(lastDay, -(windowDays - 1)), lastDay) / windowDays;
   const dates = dayRange(`${year}-01-01`, `${year}-12-31`);
   let running = 0;
   let atLastDay = 0;
   const cumulative = dates.map((d) => {
     if (d > lastDay) return null;
+    if (measuredFrom && d < measuredFrom) return null;
     running += totals.get(d) ?? 0;
     atLastDay = running;
     return running;
