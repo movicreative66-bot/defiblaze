@@ -151,6 +151,6 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 
 ## Pendiente
 
-- **DefiLlama: permiso escrito para uso comercial** antes de publicar (Fase 3). Si no lo dan, hay que reemplazar la fuente.
+- **DefiLlama: uso comercial.** Decisión del dueño (2026-12-11): se sigue usando la API gratis. Si DefiLlama reclama o pide que se deje de usar, se pasa a su plan pago (requiere cambiar el endpoint y agregar una clave en los Secrets). Precio y condiciones del plan pago: sin verificar.
 - **X Layer:** tiene TokenJar y Releaser, pero no se encontró su puente L1 en documentación oficial. Hasta hoy no apareció ninguna quema sin atribuir que pueda venir de ahí (las 25 sin atribuir suman ≈ 5 UNI, de billeteras sueltas).
 - **Blockscout:** no se encontraron sus términos de uso de la API. Es solo respaldo.
