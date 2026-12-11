@@ -17,12 +17,15 @@ export async function Footer({
   // Hyperliquid and Solana tokens have their own sources and burn definitions.
   const hl = tokenId === "hype";
   const sol = tokenId === "pump";
-  const tm = await getTranslations(hl ? "methodologyHyperliquid" : sol ? "methodologyPump" : "methodology");
+  const eth = tokenId === "eth";
+  const tm = await getTranslations(hl ? "methodologyHyperliquid" : sol ? "methodologyPump" : eth ? "methodologyEth" : "methodology");
   const methodKeys = hl
     ? (["lastDay", "total", "ytd", "projection", "unlocks", "change", "coverage"] as const)
     : sol
       ? (["lastDay", "total", "ytd", "projection", "buybacks", "change", "coverage"] as const)
-      : (["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const);
+      : eth
+        ? (["lastDay", "total", "ytd", "projection", "issuance", "gas", "change"] as const)
+        : (["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const);
   const year = new Date().getUTCFullYear();
 
   return (
@@ -46,8 +49,10 @@ export async function Footer({
           <div>
             <Logo idSuffix="footer" />
             <p className="mt-3 max-w-sm text-[13px] text-muted">{t("disclaimer")}</p>
-            {hl || sol ? (
-              <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-muted/80">{t(hl ? "hyperliquidTrademark" : "pumpTrademark")}</p>
+            {hl || sol || eth ? (
+              <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-muted/80">
+                {t(hl ? "hyperliquidTrademark" : sol ? "pumpTrademark" : "ethTrademark")}
+              </p>
             ) : null}
           </div>
           <div>
@@ -55,7 +60,7 @@ export async function Footer({
             <ul className="mt-2 space-y-1 text-[13px] text-muted">
               <li>
                 <a className="hover:text-text" href="https://defillama.com" target="_blank" rel="noopener noreferrer">
-                  {t(hl ? "sourceDefillamaHyperliquid" : sol ? "sourceDefillamaPump" : "sourceDefillama")}
+                  {t(hl ? "sourceDefillamaHyperliquid" : sol ? "sourceDefillamaPump" : eth ? "sourceDefillamaEth" : "sourceDefillama")}
                 </a>
               </li>
               {hl ? (
@@ -71,7 +76,7 @@ export async function Footer({
                       {t("sourceCmc")}
                     </a>
                   </li>
-                  <li>{t(sol ? "sourceSolana" : "sourceOnchain")}</li>
+                  <li>{t(sol ? "sourceSolana" : eth ? "sourceEthereum" : "sourceOnchain")}</li>
                 </>
               )}
             </ul>

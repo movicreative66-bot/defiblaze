@@ -58,6 +58,28 @@ export async function fetchVolume(slug: string, today: string) {
   return { total, byChain };
 }
 
+/** DEX volume of a whole chain (sum of every DEX on it), per closed UTC day. */
+export async function fetchChainVolume(chain: string, today: string) {
+  const url = `https://api.llama.fi/overview/dexs/${encodeURIComponent(chain.toLowerCase())}?excludeTotalDataChartBreakdown=true`;
+  const res = await fetchJson(url, SummarySchema, { label: "DefiLlama chain dexs", timeoutMs: 120_000 });
+  return { total: closedDays(res.totalDataChart, today), byChain: new Map<string, Map<string, number>>() };
+}
+
+const ChainTvlSchema = z.array(z.object({ date: z.number(), tvl: z.number() }));
+
+/** TVL of a whole chain per UTC day (same shape as fetchProtocol; no mcap). */
+export async function fetchChainTvl(chain: string, today: string) {
+  const url = `https://api.llama.fi/v2/historicalChainTvl/${encodeURIComponent(chain)}`;
+  const res = await fetchJson(url, ChainTvlSchema, { label: "DefiLlama chain TVL", timeoutMs: 120_000 });
+  const tvl = new Map<string, number>();
+  for (const p of res) {
+    const day = toDay(new Date(p.date * 1000));
+    if (day < today) tvl.set(day, p.tvl);
+  }
+  const liveTvl = res.length ? res[res.length - 1].tvl : null;
+  return { tvl, liveTvl, mcap: null as number | null };
+}
+
 const ProtocolSchema = z.object({
   tvl: z.array(z.object({ date: z.number(), totalLiquidityUSD: z.number() })),
   mcap: z.number().nullable().optional(),

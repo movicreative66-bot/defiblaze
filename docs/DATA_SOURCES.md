@@ -212,6 +212,57 @@ Verificado el 2026-12-11 en la [página oficial del token](https://pump.fun/pump
 
 - Pump.fun no publica un kit de marca. Sus [Trademark Guidelines](https://intercom.help/pumpfun-web/en/articles/11397991-trademark-guidelines) piden permiso explícito para usar sus marcas. Por eso PUMP no usa logo: el distintivo muestra las letras del ticker.
 
+## ETH (Ethereum) — Alchemy (ejecución + Beacon) + DefiLlama + CoinMarketCap
+
+Verificado el 2026-12-11 llamando a cada API. Scripts: `scripts/fetch-market.ts` (`npm run fetch:market -- eth`) y `scripts/fetch-eth.ts` (`npm run fetch:eth -- eth`, después del de mercado).
+
+### Quema por bloque (exacta) — Alchemy `eth-mainnet`
+
+| Dato | Método (CU) | Campos |
+|---|---|---|
+| Tarifa base y de blobs de 1.024 bloques | `eth_feeHistory` (10) | `baseFeePerGas`, `gasUsedRatio`, `baseFeePerBlobGas`, `blobGasUsedRatio`, `oldestBlock` |
+| Límite de gas, gas usado, gas de blobs y hora de un bloque | `eth_getBlockByNumber` sin transacciones (20) | `gasLimit`, `gasUsed`, `blobGasUsed`, `baseFeePerGas`, `timestamp` |
+| Propina sugerida (termómetro) | `eth_maxPriorityFeePerGas` (10) | resultado en wei |
+
+- Quema de un bloque = `baseFeePerGas × gasUsed + baseFeePerBlobGas × blobGasUsed` (EIP-1559 y EIP-4844).
+- `gasUsed = gasUsedRatio × gasLimit` es exacto cuando el producto da entero con el límite de los bloques de las puntas del tramo; los bloques donde no da entero (≈15%: los validadores votan límites distintos) se leen uno por uno. Lo mismo con los blobs: el máximo por bloque se toma de bloques reales con blobs (21 blobs × 131.072 desde BPO2).
+- Control: el 10 dic 2026 dio **41,9373 ETH** con este método y exactamente lo mismo leyendo los 7.180 bloques uno por uno.
+- Costo: ≈ 21.000 CU por día (≈ 0,65M CU por mes). Medir exacto desde el Merge costaría ≈ 25M CU, por eso la medición exacta empieza el **2026-12-01**.
+- Costos de CU: [tabla de Alchemy](https://www.alchemy.com/docs/reference/compute-unit-costs).
+
+### Quema antes de la medición (estimada) — DefiLlama
+
+- `https://api.llama.fi/summary/fees/ethereum?dataType=dailyRevenue`: según su metodología, «Amount of ETH burned — base fees plus blob fees», en USD por día desde 2021.
+- ETH estimado de un día = USD quemado ÷ precio de cierre de ese día (`coins.llama.fi`, `coingecko:ethereum`). Se suma desde London (2021-08-05) hasta el día anterior a la medición exacta y se muestra como «2021–2026 (estimado)».
+
+### Emisión (estimada) — Alchemy `eth-mainnetbeacon` (Beacon API)
+
+| Dato | Endpoint | Campos |
+|---|---|---|
+| Recompensa de cada miembro del comité de sincronización en un slot | `POST /eth/v1/beacon/rewards/sync_committee/{slot}` con `[]` | `reward` por validador (512) |
+| Recompensas ideales de atestaciones de un epoch | `POST /eth/v1/beacon/rewards/attestations/{epoch}` con `["0"]` | `ideal_rewards[].{effective_balance, source, target, head}` |
+
+- Con la fórmula del protocolo: recompensa del participante = recompensas base totales × 2/64 ÷ 32 ÷ 512, así que la emisión por epoch con participación completa es B = recompensa × 524.288 gwei. Las recompensas ideales dan la participación de cada tarea (pesos 14/26/14 de 64). Emisión/epoch ≈ B × (14·ps + 26·pt + 14·ph + 2·psync) / 56; por día × 225 epochs. Un epoch por día (al mediodía UTC), desde el Merge (2022-09-16).
+- No descuenta penalizaciones ni propuestas perdidas: es una cota superior con un error de ~1%. Control: ≈ 1.660 ETH/día en sep 2022 y ≈ 3.000 ETH/día en dic 2026.
+
+### Mercado (DefiLlama, cadena)
+
+| Dato | Endpoint |
+|---|---|
+| Comisiones de red y quema en USD | `summary/fees/ethereum?dataType=dailyFees` / `dailyRevenue` |
+| Volumen DEX de Ethereum | `https://api.llama.fi/overview/dexs/ethereum?excludeTotalDataChartBreakdown=true` (`summary/dexs/ethereum` da 400) |
+| TVL de Ethereum | `https://api.llama.fi/v2/historicalChainTvl/Ethereum` (`protocol/ethereum` no tiene TVL) |
+| Capitalización y supply | CMC id 1027 «Ethereum» (`v1/cryptocurrency/map?symbol=ETH`) |
+
+### Descartados
+
+- **Etherscan** (`stats/ethsupply2` tiene `BurntFees`): según sus [términos](https://etherscan.io/apiterms), los planes Free/Lite/Standard son solo para uso personal o de investigación.
+- **Blockscout**: no publica el total quemado ni la emisión (su `ethsupply` no coincide con el supply real).
+
+### Logo
+
+- `https://ethereum.org/images/assets/svgs/eth-diamond-purple.svg` de [ethereum.org/assets](https://ethereum.org/en/assets/), sin alterar, sobre un círculo claro. Los [términos de ethereum.org](https://ethereum.org/en/terms-of-use/) licencian su material bajo CC BY 4.0 salvo indicación contraria; se acredita en el pie.
+
 ## Validación contra DefiBurn (spec §2)
 
 Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:19 UTC (último bloque finalizado 26,604,532).
@@ -233,6 +284,7 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 | Blockscout | **Sin confirmar** | No se encontraron términos de la API. Plan Free: 100.000 créditos/día, requiere clave. Es solo respaldo. |
 | Logo de HYPE (Hyper Foundation) | Permitido, con condiciones | Archivo `Hyperliquid_Blob_Green.svg` del [Brand kit oficial](https://hyperliquid.gitbook.io/hyperliquid-docs/brand-kit), sin modificar, sobre un círculo del color oscuro oficial (#011916): `public/tokens/hype.svg`. Las [Trademark Guidelines](https://hyperliquid.gitbook.io/hyperliquid-docs/brand-kit/foundation-trademark-guidelines) (14 nov 2026) permiten usar las marcas para referirse al ecosistema y en sitios informativos sobre Hyperliquid. Prohíben alterar, recolorear o deformar el logo, combinarlo con otras marcas, sugerir afiliación o respaldo y la explotación comercial que sugiera una conexión. Piden atribución: el pie de la página de HYPE dice que son marcas de Hyper Foundation y que DefiBlaze es independiente. La licencia es revocable: si Hyper Foundation lo pide, se vuelve a las letras. |
 | Solana RPC público (api.mainnet-beta.solana.com) | **Sin confirmar** | Gratis y sin clave, con límite de frecuencia. La documentación de Solana lo recomienda para pruebas, no para producción. Se usa solo mientras Solana no esté activado en la app de Alchemy (mismos términos que en Ethereum). |
+| Alchemy Beacon API (`eth-mainnetbeacon`, misma clave) | Mismos términos que Alchemy | Endpoints de recompensas de la Beacon chain, ≈ 2–3 llamadas por día. |
 | Cloudflare Pages (Free) | Permitido | El [Self-Serve Subscription Agreement](https://www.cloudflare.com/terms/) no prohíbe el uso comercial. Free: 500 builds/mes. |
 
 ## Pendiente

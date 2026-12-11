@@ -12,12 +12,14 @@ export type SectionKey =
   | "protocolFeeTrend"
   | "volumeByChain"
   | "unlocks"
-  | "buybacks";
+  | "buybacks"
+  | "supplyBalance"
+  | "gasMeter";
 
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -103,7 +105,23 @@ export interface SolanaBurnConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig;
+/**
+ * Ethereum: every block burns its base fee (EIP-1559, since London) and blob fee (EIP-4844).
+ * Read block by block with Alchemy; issuance estimated from the Beacon chain. See scripts/lib/eth.ts.
+ */
+export interface EthBurnConfig {
+  indexer: "eth-base-fee";
+  network: "ethereum";
+  /** London (first day with a burn): everything before measureFrom is estimated from DefiLlama. */
+  burnStart: string;
+  /** First UTC day with an issuance estimate (any day after the Merge, 2022-09-15). */
+  issuanceFrom: string;
+  /** First UTC day measured exactly, block by block. */
+  measureFrom: string;
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig;
 
 /** Locked allocation tracked on-chain for the unlock calendar. */
 export interface UnlockConfig {
@@ -116,7 +134,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump";
+export type ThemeId = "violet" | "hype" | "pump" | "eth";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -146,7 +164,14 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
     priceFrom: string;
     /** DefiLlama series with the USD spent on buybacks each day (buybacks section). */
     buybacks?: "dailyHoldersRevenue";
+    /**
+     * DefiLlama chain name when the token is a chain, not a protocol: TVL from historicalChainTvl
+     * and DEX volume from overview/dexs instead of the protocol endpoints.
+     */
+    defillamaChain?: string;
   };
+  /** Per-token names of the market cards (defaults: the generic DEX wording). */
+  cardLabels?: Partial<Record<"volume24h" | "swapFees24h" | "protocolFees24h" | "coverage", Localized>>;
   burn: B;
   /** Names of the two parts of "total burned" (defaults: programmatic / one-time). */
   burnParts?: { programmatic: Localized; oneTime: Localized };

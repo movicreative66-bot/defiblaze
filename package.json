@@ -15,6 +15,7 @@
     "build:kpis": "tsx scripts/build-kpis.ts",
     "fetch:hyperliquid": "tsx scripts/fetch-hyperliquid.ts",
     "fetch:solana-burns": "tsx scripts/fetch-solana-burns.ts",
+    "fetch:eth": "tsx scripts/fetch-eth.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

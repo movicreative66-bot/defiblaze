@@ -8,6 +8,7 @@ import { BurnHistoryChart } from "@/components/charts/BurnHistoryChart";
 import { FeesCoverageChart } from "@/components/charts/FeesCoverageChart";
 import { ProjectionChart } from "@/components/charts/ProjectionChart";
 import { ProtocolFeeTrendChart } from "@/components/charts/ProtocolFeeTrendChart";
+import { SupplyBalanceChart } from "@/components/charts/SupplyBalanceChart";
 import { TvlVolumeChart } from "@/components/charts/TvlVolumeChart";
 import { UnlocksChart } from "@/components/charts/UnlocksChart";
 import { VolumeByChainChart } from "@/components/charts/VolumeByChainChart";
@@ -15,6 +16,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MockBanner } from "@/components/layout/MockBanner";
 import { Sidebar } from "@/components/layout/Sidebar";
+import { GasMeter } from "@/components/token/GasMeter";
 import { Hero } from "@/components/token/Hero";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
@@ -25,8 +27,10 @@ import {
   buildBurnByChain,
   buildBurnHistory,
   buildFees,
+  buildGasMeter,
   buildProjection,
   buildProtocolFeeTrend,
+  buildSupplyBalance,
   buildTvlVolume,
   buildVolumeByChain,
 } from "@/lib/series";
@@ -96,7 +100,13 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         y: compact(total.oneTime),
       })
     : t("cards.breakdown", { programmatic: compact(total.programmatic), oneTime: compact(total.oneTime) });
+  // Market card names: per token when set (e.g. a chain has network fees, not swap fees).
+  const cl = token.cardLabels ?? {};
+  const cardLabel = (k: "volume24h" | "swapFees24h" | "protocolFees24h") => cl[k]?.[locale] ?? t(`cards.${k}`);
   const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
+
+  const supplyBalance = data.ethDaily ? buildSupplyBalance(data.ethDaily, m.circulatingSupply) : null;
+  const gasMeter = data.ethDaily && data.ethState ? buildGasMeter(data.ethDaily, data.ethState.gasNow, data.market.price) : null;
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
 
@@ -200,7 +210,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               locale={locale}
               icon={ArrowLeftRight}
               accent="cyan"
-              label={t("cards.volume24h")}
+              label={cardLabel("volume24h")}
               value={m.volume24h.value}
               format={{ kind: "usdCompact" }}
               change={changeProps(m.volume24h.change)}
@@ -210,7 +220,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               locale={locale}
               icon={Coins}
               accent="indigo"
-              label={t("cards.swapFees24h")}
+              label={cardLabel("swapFees24h")}
               value={m.swapFees24h.value}
               format={{ kind: "usdCompact" }}
               change={changeProps(m.swapFees24h.change)}
@@ -220,10 +230,18 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               locale={locale}
               icon={Landmark}
               accent="lime"
-              label={t("cards.protocolFees24h")}
+              label={cardLabel("protocolFees24h")}
               value={m.protocolFees24h.value}
               format={{ kind: "usdCompact" }}
-              lines={coverage24h !== null ? [t("cards.coverage", { value: formatPct(coverage24h, locale, 2) })] : []}
+              lines={
+                coverage24h !== null
+                  ? [
+                      cl.coverage
+                        ? cl.coverage[locale].replace("{value}", formatPct(coverage24h, locale, 2))
+                        : t("cards.coverage", { value: formatPct(coverage24h, locale, 2) }),
+                    ]
+                  : []
+              }
               change={changeProps(m.protocolFees24h.change)}
               gauge={coverage24h !== null ? { id: "coverage", pct: coverage24h } : undefined}
             />
@@ -242,12 +260,18 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         </section>
 
         <div className="mt-6 space-y-4 sm:space-y-5">
+          {s.gasMeter && gasMeter ? <GasMeter data={gasMeter} locale={locale} /> : null}
+
           {s.burnHistory ? (
             <BurnHistoryChart
               data={buildBurnHistory(data.burns, data.prices, day, milestones)}
               symbol={symbol}
               mechanism={token.mechanism[locale]}
             />
+          ) : null}
+
+          {s.supplyBalance && supplyBalance ? (
+            <SupplyBalanceChart data={supplyBalance.data} windows={supplyBalance.windows} symbol={symbol} />
           ) : null}
 
           {s.burnByChain || s.projection ? (

@@ -32,6 +32,7 @@
     "price": "Precio de {symbol}",
     "change24h": "24h",
     "headline": "Cada intercambio en {name} alimenta la quema de <hl>{symbol}</hl>",
+    "headlineChain": "Cada transacción en {name} quema <hl>{symbol}</hl>",
     "subtitle": "Tarifas de protocolo, quema por cadena y proyección anual: todo lo que se quema de {symbol}, leído directo de la blockchain.",
     "cta": "Ver el historial de quemas",
     "marketCap": "Capitalización",
@@ -189,7 +190,10 @@
     "privacy": "Privacidad",
     "terms": "Términos",
     "rights": "© {year} DefiBlaze",
-    "allTimesUtc": "Todas las fechas y cortes diarios son en UTC."
+    "allTimesUtc": "Todas las fechas y cortes diarios son en UTC.",
+    "sourceDefillamaEth": "Comisiones, quema en USD, TVL, volumen DEX y precio: DefiLlama",
+    "sourceEthereum": "Quema por bloque, emisión y comisiones: Ethereum y Beacon chain vía Alchemy",
+    "ethTrademark": "Logo de ETH: ethereum.org (CC BY 4.0). DefiBlaze es un sitio independiente, sin relación con la Ethereum Foundation."
   },
   "methodology": {
     "title": "Metodología",
@@ -261,5 +265,56 @@
   "redirect": {
     "title": "DefiBlaze",
     "choose": "Elegí un idioma"
+  },
+  "supplyBalance": {
+    "title": "Emisión vs quema",
+    "subtitle": "ETH nuevo que reciben los validadores contra ETH quemado, por día. Si la quema supera la emisión, el supply de {symbol} baja.",
+    "issuance": "Emisión",
+    "burn": "Quema",
+    "net": "Balance neto",
+    "estimatedShort": "estimada",
+    "inflationary": "Inflacionario",
+    "deflationary": "Deflacionario",
+    "perDay": "{symbol}/día",
+    "annual": "{pct} del supply por año a este ritmo",
+    "split": "Emitido {issued} · quemado {burned} por día",
+    "includesEstimate": "incluye quema estimada",
+    "window": {
+      "7d": "Últimos 7 días",
+      "30d": "Últimos 30 días",
+      "1y": "Último año",
+      "all": "Todo ({days} días)"
+    },
+    "note": "La emisión es una estimación con la fórmula de recompensas del protocolo, a partir de un epoch por día (no descuenta penalizaciones, por eso puede quedar hasta ~1% arriba). La quema es exacta desde que empezó la medición por bloque; antes es una estimación con datos de DefiLlama (barras más claras).",
+    "noData": "Todavía no hay datos."
+  },
+  "gasMeter": {
+    "title": "Termómetro de comisiones",
+    "subtitle": "Qué tan cara está la red ahora comparada con los últimos días",
+    "parts": "Tarifa base {base} gwei + propina sugerida {tip} gwei",
+    "aria": "Comisiones: {level}, percentil {pct}",
+    "reference": "Comparado con los bloques de los últimos {days} días medidos: el 10% más barato pagó menos de {p10} gwei, la mitad menos de {p50} y el 90% menos de {p90}.",
+    "transfer": "Enviar ETH",
+    "transferGas": "21.000 gas",
+    "swap": "Swap en un DEX",
+    "swapGas": "≈150.000 gas (aprox.)",
+    "asOf": "Medido en el bloque {block} ({when} UTC). El sitio se actualiza cada 2 horas, no en tiempo real.",
+    "level": {
+      "veryCheap": "Muy barata",
+      "cheap": "Barata",
+      "normal": "Normal",
+      "expensive": "Cara",
+      "veryExpensive": "Muy cara"
+    }
+  },
+  "methodologyEth": {
+    "title": "Metodología",
+    "lastDay": "Último día quemado: ETH quemado en el último día UTC completo, sumando en cada bloque la tarifa base × gas usado más la tarifa de blobs × gas de blobs. El valor en USD usa el precio de cierre de ese día.",
+    "total": "Total quemado: lo medido bloque por bloque desde el inicio de la medición, más lo quemado desde London (agosto de 2021) hasta ese día, estimado con el USD quemado por día según DefiLlama ÷ el precio de ese día.",
+    "ytd": "Quemado desde el inicio de la medición: suma exacta de las quemas diarias desde el primer día medido bloque por bloque.",
+    "projection": "Proyección anual: promedio diario de las quemas exactas de los últimos 30 días (o de los que haya) × 365, en {symbol}, en USD a precio actual y como % del supply circulante.",
+    "issuance": "Emisión: estimada para cada día con la fórmula de recompensas del protocolo (recompensas del comité de sincronización y recompensas ideales de atestaciones de un epoch por día, en la Beacon chain). Balance neto = emisión − quema: positivo es inflacionario, negativo deflacionario.",
+    "gas": "Termómetro: tarifa base del último bloque en la última actualización más la propina sugerida por la red, ubicada entre los deciles de la tarifa base de todos los bloques de los últimos 30 días medidos.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   }
 }

@@ -22,6 +22,8 @@ import {
 import { getToken } from "../src/tokens";
 import { fetchCmcQuote, type CmcQuote } from "./lib/cmc";
 import {
+  fetchChainTvl,
+  fetchChainVolume,
   fetchCurrentPrice,
   fetchFeesSeries,
   fetchPriceAt,
@@ -39,15 +41,15 @@ async function main() {
   if (!token) throw new Error(`Unknown token ${tokenId}`);
   const now = new Date();
   const today = toDay(now);
-  const { defillamaSlug, priceId, cmcId, priceFrom, buybacks: buybackSeries } = token.sources;
+  const { defillamaSlug, priceId, cmcId, priceFrom, buybacks: buybackSeries, defillamaChain } = token.sources;
 
   let result;
   try {
     const [swapFees, protocolFees, volume, protocol, priceHistory, current, price24hAgo, buybacks] = await Promise.all([
       fetchFeesSeries(defillamaSlug, "dailyFees", today),
       fetchFeesSeries(defillamaSlug, "dailyRevenue", today),
-      fetchVolume(defillamaSlug, today),
-      fetchProtocol(defillamaSlug, today),
+      defillamaChain ? fetchChainVolume(defillamaChain, today) : fetchVolume(defillamaSlug, today),
+      defillamaChain ? fetchChainTvl(defillamaChain, today) : fetchProtocol(defillamaSlug, today),
       fetchPriceHistory(priceId, priceFrom, today),
       fetchCurrentPrice(priceId),
       fetchPriceAt(priceId, new Date(now.getTime() - 86_400_000)),

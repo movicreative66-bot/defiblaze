@@ -5,7 +5,7 @@
 import { OTHERS_ID, chainInfo, sortByStackOrder } from "./chains";
 import { addDays, dayRange, monthKey, weekStart, yearOf } from "./dates";
 import { PROJECTION_WINDOW_DAYS, programmaticDailyTotals, sumDays } from "./metrics";
-import type { BurnRow, ChainDailyRow, PriceDailyRow, ProtocolDailyRow } from "./schemas";
+import type { BurnRow, ChainDailyRow, EthDayRow, EthState, PriceDailyRow, ProtocolDailyRow } from "./schemas";
 
 export type Granularity = "day" | "week" | "month";
 
@@ -328,4 +328,115 @@ export function buildVolumeByChain(rows: ChainDailyRow[], lastDay: string): Grou
     };
   };
   return { day: make("day"), week: make("week"), month: make("month") };
+}
+
+// ---------- Ethereum: issuance vs burn ----------
+export interface SupplyBalanceData {
+  dates: string[];
+  issuance: number[];
+  burn: number[];
+  /** issuance − burn (positive = supply grew). */
+  net: number[];
+  /** Burn of that day is an estimate (DefiLlama USD ÷ price), not summed block by block. */
+  estimated: boolean[];
+}
+
+export interface SupplyWindow {
+  key: "7d" | "30d" | "1y";
+  days: number;
+  /** Average ETH per day. */
+  issuance: number;
+  burn: number;
+  net: number;
+  /** Net change over a year at this pace, as % of the current supply. */
+  annualPct: number | null;
+  /** Some days of the window use the estimated burn. */
+  estimated: boolean;
+}
+
+export function buildSupplyBalance(rows: EthDayRow[], supply: number): { data: SupplyBalanceData; windows: SupplyWindow[] } {
+  const usable = rows.filter((r) => r.issuance != null && r.burned != null).sort((a, b) => a.date.localeCompare(b.date));
+  const data: SupplyBalanceData = {
+    dates: usable.map((r) => r.date),
+    issuance: usable.map((r) => r.issuance!),
+    burn: usable.map((r) => r.burned!),
+    net: usable.map((r) => r.issuance! - r.burned!),
+    estimated: usable.map((r) => r.burnMethod !== "exact"),
+  };
+  const windows: SupplyWindow[] = [];
+  const spans: [SupplyWindow["key"], number][] = [["7d", 7], ["30d", 30], ["1y", 365]];
+  for (const [key, n] of spans) {
+    if (usable.length < n) continue;
+    const part = usable.slice(-n);
+    const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    const issuance = avg(part.map((r) => r.issuance!));
+    const burn = avg(part.map((r) => r.burned!));
+    const net = issuance - burn;
+    windows.push({
+      key,
+      days: part.length,
+      issuance,
+      burn,
+      net,
+      annualPct: supply > 0 ? ((net * 365) / supply) * 100 : null,
+      estimated: part.some((r) => r.burnMethod !== "exact"),
+    });
+  }
+  return { data, windows };
+}
+
+// ---------- Ethereum: network fee thermometer ----------
+export type GasLevel = "veryCheap" | "cheap" | "normal" | "expensive" | "veryExpensive";
+
+export interface GasMeterData {
+  block: number;
+  time: string;
+  baseFeeGwei: number;
+  tipGwei: number;
+  /** Where the current fee falls among the reference days' blocks (0–100). */
+  percentile: number;
+  level: GasLevel;
+  /** Days the reference distribution comes from (up to 30, exact days only). */
+  referenceDays: number;
+  /** Average p10 / p50 / p90 of the base fee over those days (gwei). */
+  p10: number;
+  p50: number;
+  p90: number;
+  /** Cost in USD of a plain ETH transfer (21,000 gas) and of a typical DEX swap (~150,000 gas). */
+  transferUsd: number | null;
+  swapUsd: number | null;
+}
+
+export function buildGasMeter(rows: EthDayRow[], gasNow: EthState["gasNow"], price: number | null): GasMeterData | null {
+  if (!gasNow) return null;
+  const ref = rows.filter((r) => r.baseFeeDeciles).slice(-30);
+  if (ref.length === 0) return null;
+  // Average each decile over the reference days.
+  const d = Array.from({ length: 9 }, (_, k) => ref.reduce((s, r) => s + r.baseFeeDeciles![k], 0) / ref.length);
+  const fee = gasNow.baseFeeGwei;
+  let percentile: number;
+  if (fee <= d[0]) percentile = d[0] > 0 ? (fee / d[0]) * 10 : 0;
+  else if (fee >= d[8]) percentile = Math.min(100, 90 + (d[8] > 0 ? ((fee - d[8]) / d[8]) * 10 : 10));
+  else {
+    let k = 0;
+    while (k < 8 && fee > d[k + 1]) k++;
+    percentile = 10 * (k + 1) + (d[k + 1] > d[k] ? ((fee - d[k]) / (d[k + 1] - d[k])) * 10 : 0);
+  }
+  const level: GasLevel =
+    percentile < 20 ? "veryCheap" : percentile < 40 ? "cheap" : percentile < 60 ? "normal" : percentile < 80 ? "expensive" : "veryExpensive";
+  const perGasUsd = price ? ((gasNow.baseFeeGwei + gasNow.tipGwei) / 1e9) * price : null;
+  return {
+    block: gasNow.block,
+    time: gasNow.time,
+    baseFeeGwei: gasNow.baseFeeGwei,
+    tipGwei: gasNow.tipGwei,
+    percentile,
+    level,
+    referenceDays: ref.length,
+    p10: d[0],
+    p50: d[4],
+    p90: d[8],
+    transferUsd: perGasUsd === null ? null : perGasUsd * 21_000,
+    swapUsd: perGasUsd === null ? null : perGasUsd * 150_000,
+  };
 }

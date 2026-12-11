@@ -90,6 +90,8 @@ export const uni: TokenConfig<BurnConfig> = {
     protocolFeeTrend: true,
     volumeByChain: true,
     buybacks: false,
+    supplyBalance: false,
+    gasMeter: false,
     unlocks: false,
   },
   description: {

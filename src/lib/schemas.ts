@@ -314,3 +314,39 @@ export const SolanaStateSchema = z.object({
   earlier: NonNegative.nullable(),
 });
 export type SolanaState = z.infer<typeof SolanaStateSchema>;
+
+// ---------- Ethereum (EIP-1559 burn + issuance) ----------
+/** One UTC day of Ethereum supply flows. */
+export const EthDayRowSchema = z.object({
+  date: IsoDate,
+  /** ETH burned (base fees + blob fees). */
+  burned: NonNegative.nullable(),
+  /** `exact`: summed block by block on-chain; `estimated`: DefiLlama USD burned ÷ that day's price. */
+  burnMethod: z.enum(["exact", "estimated"]).nullable(),
+  /** ETH issued to validators (estimated with the protocol's reward formula, see scripts/lib/eth.ts). */
+  issuance: NonNegative.nullable(),
+  /** Base fee deciles of the day's blocks (p10…p90, gwei); exact days only. */
+  baseFeeDeciles: z.array(NonNegative).length(9).nullable(),
+});
+export const EthDailySchema = z.array(EthDayRowSchema);
+export type EthDayRow = z.infer<typeof EthDayRowSchema>;
+
+export const EthStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** First UTC day whose burn is exact (block by block). */
+  measuredFrom: IsoDate,
+  /** Last UTC day with an exact burn. */
+  coveredThrough: IsoDate.nullable(),
+  /** First block of recent UTC days (search cache). */
+  dayStarts: z.record(IsoDate, z.number().int().nonnegative()),
+  /** Network fee at the last run (the "gas thermometer"). */
+  gasNow: z
+    .object({
+      block: z.number().int().nonnegative(),
+      time: IsoDateTime,
+      baseFeeGwei: NonNegative,
+      tipGwei: NonNegative,
+    })
+    .nullable(),
+});
+export type EthState = z.infer<typeof EthStateSchema>;

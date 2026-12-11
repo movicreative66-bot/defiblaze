@@ -32,6 +32,7 @@
     "price": "{symbol} price",
     "change24h": "24h",
     "headline": "Every {name} trade fuels the <hl>{symbol}</hl> burn",
+    "headlineChain": "Every {name} transaction burns <hl>{symbol}</hl>",
     "subtitle": "Protocol fees, burns by chain and the yearly projection: every {symbol} burned, read straight from the blockchain.",
     "cta": "See the burn history",
     "marketCap": "Market cap",
@@ -189,7 +190,10 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "rights": "© {year} DefiBlaze",
-    "allTimesUtc": "All dates and daily cut-offs are in UTC."
+    "allTimesUtc": "All dates and daily cut-offs are in UTC.",
+    "sourceDefillamaEth": "Fees, USD burned, TVL, DEX volume and price: DefiLlama",
+    "sourceEthereum": "Per-block burn, issuance and fees: Ethereum and the Beacon chain via Alchemy",
+    "ethTrademark": "ETH logo: ethereum.org (CC BY 4.0). DefiBlaze is an independent site, not affiliated with the Ethereum Foundation."
   },
   "methodology": {
     "title": "Methodology",
@@ -261,5 +265,56 @@
   "redirect": {
     "title": "DefiBlaze",
     "choose": "Choose a language"
+  },
+  "supplyBalance": {
+    "title": "Issuance vs burn",
+    "subtitle": "New ETH paid to validators against ETH burned, per day. When the burn beats issuance, {symbol}'s supply goes down.",
+    "issuance": "Issuance",
+    "burn": "Burn",
+    "net": "Net change",
+    "estimatedShort": "estimated",
+    "inflationary": "Inflationary",
+    "deflationary": "Deflationary",
+    "perDay": "{symbol}/day",
+    "annual": "{pct} of supply per year at this pace",
+    "split": "Issued {issued} · burned {burned} per day",
+    "includesEstimate": "includes estimated burn",
+    "window": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "1y": "Last year",
+      "all": "All ({days} days)"
+    },
+    "note": "Issuance is an estimate with the protocol's reward formula, from one epoch per day (penalties are not subtracted, so it can be up to ~1% high). The burn is exact since block-by-block measurement started; before that it is estimated from DefiLlama data (lighter bars).",
+    "noData": "No data yet."
+  },
+  "gasMeter": {
+    "title": "Network fee thermometer",
+    "subtitle": "How expensive the network is now compared with the last few days",
+    "parts": "Base fee {base} gwei + suggested tip {tip} gwei",
+    "aria": "Fees: {level}, percentile {pct}",
+    "reference": "Compared with the blocks of the last {days} measured days: the cheapest 10% paid under {p10} gwei, half under {p50} and 90% under {p90}.",
+    "transfer": "Send ETH",
+    "transferGas": "21,000 gas",
+    "swap": "DEX swap",
+    "swapGas": "≈150,000 gas (approx.)",
+    "asOf": "Measured at block {block} ({when} UTC). The site updates every 2 hours, not in real time.",
+    "level": {
+      "veryCheap": "Very cheap",
+      "cheap": "Cheap",
+      "normal": "Normal",
+      "expensive": "Expensive",
+      "veryExpensive": "Very expensive"
+    }
+  },
+  "methodologyEth": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: ETH burned on the last full UTC day, adding up in every block base fee × gas used plus blob fee × blob gas. The USD value uses that day's closing price.",
+    "total": "Total burned: what was measured block by block since measurement started, plus what was burned from London (August 2021) until then, estimated as DefiLlama's USD burned per day ÷ that day's price.",
+    "ytd": "Burned since measurement started: exact sum of daily burns since the first day measured block by block.",
+    "projection": "Annual projection: average exact daily burn over the last 30 days (or as many as exist) × 365, in {symbol}, in USD at the current price and as % of circulating supply.",
+    "issuance": "Issuance: estimated for each day with the protocol's reward formula (sync committee rewards and ideal attestation rewards of one epoch per day, on the Beacon chain). Net change = issuance − burn: positive is inflationary, negative deflationary.",
+    "gas": "Thermometer: base fee of the latest block at the last update plus the network's suggested tip, placed among the base-fee deciles of every block of the last 30 measured days.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\"."
   }
 }

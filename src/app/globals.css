@@ -228,6 +228,74 @@
   --chart-total: #f0fff5;
 }
 
+/* ETH: Ethereum's periwinkle and slate (ethereum.org diamond) on a deep blue-black. */
+:root:has([data-theme="eth"]) {
+  --color-bg: #090a14;
+  --color-surface: #10121f;
+  --color-surface-2: #171a2b;
+  --color-border: rgb(160 170 230 / 0.09);
+  --color-border-strong: rgb(160 170 230 / 0.17);
+  --color-text: #eef0ff;
+  --color-muted: #9399b8;
+  --color-blaze-1: #454a75;
+  --color-blaze-2: #8a92d8;
+  --color-blaze-3: #c3ccff;
+  --color-cyan: #7dd3fc;
+  --color-lime: #d9f99d;
+  --color-on-blaze: #0d1030;
+  --blaze-gradient: linear-gradient(90deg, #627eea 0%, #8a92d8 50%, #c3ccff 100%);
+  --neon-gradient: linear-gradient(90deg, #7dd3fc 0%, #8a92d8 50%, #c3ccff 100%);
+  --blaze-shadow: rgb(138 146 216 / 0.55);
+  --glow-a: rgb(98 126 234 / 0.2);
+  --glow-b: rgb(195 204 255 / 0.06);
+  --focus: #8a92d8;
+  --body-strong: #d7dbf5;
+  --accent-violet: #8a92d8;
+  --accent-magenta: #627eea;
+  --accent-pink: #c3ccff;
+  --accent-indigo: #7dd3fc;
+  --accent-cyan: #93c5fd;
+  --accent-lime: #d9f99d;
+  --gauge-1: #454a75;
+  --gauge-2: #8a92d8;
+  --gauge-3: #c3ccff;
+  --gauge-track: rgb(195 204 255 / 0.1);
+  --logo-1: #343a6b;
+  --logo-2: #627eea;
+  --logo-3: #8a92d8;
+  --logo-4: #c3ccff;
+  --logo-5: #eef0ff;
+  --art-glow-1: rgb(138 146 216 / 0.4);
+  --art-glow-2: rgb(98 126 234 / 0.16);
+  --art-halo-1: rgb(195 204 255 / 0.09);
+  --art-halo-2: rgb(98 126 234 / 0.18);
+  --art-halo-ring: rgb(220 225 255 / 0.25);
+  --art-halo-glow: rgb(138 146 216 / 0.45);
+  --art-hot-1: rgb(195 204 255 / 0.4);
+  --art-hot-2: rgb(98 126 234 / 0.2);
+  --art-hot-ring: rgb(220 225 255 / 0.45);
+  --art-hot-glow: rgb(160 170 240 / 0.7);
+  --art-ember: radial-gradient(circle at 38% 32%, #ffffff 0%, #dfe3ff 26%, #8a92d8 58%, #343a6b 100%);
+  --art-ember-glow: rgb(160 170 240 / 0.8);
+  --chart-faint: #5f6585;
+  --chart-grid: rgb(160 170 230 / 0.07);
+  --chart-axis: rgb(160 170 230 / 0.14);
+  --chart-pointer: rgb(160 170 230 / 0.06);
+  /* Data keeps the periwinkle, paired with a warm amber (issuance, price) for contrast. */
+  --chart-price: #f6c177;
+  --chart-metric-a: #f6c177;
+  --chart-metric-b: #c3ccff;
+  --chart-bars: #23284a;
+  --chart-bars-hover: #2e3460;
+  --chart-volume: #4f63b8;
+  --chart-inactive: #3d4263;
+  --chart-tooltip-bg: rgb(18 20 36 / 0.97);
+  --chart-tooltip-border: rgb(160 170 230 / 0.18);
+  --chart-coverage: rgb(195 204 255);
+  --chart-contrast: #f6c177;
+  --chart-total: #eef0ff;
+}
+
 html {
   background: var(--color-bg);
 }

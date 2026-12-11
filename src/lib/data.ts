@@ -10,6 +10,8 @@ import type { z } from "zod";
 import {
   BurnsDailySchema,
   ChainsDailySchema,
+  EthDailySchema,
+  EthStateSchema,
   KpisSchema,
   MarketSchema,
   MetaSchema,
@@ -45,6 +47,13 @@ export function loadTokenData(tokenId: string) {
     unlocks: existsSync(path.join(process.cwd(), "data", tokenId, "unlocks.json"))
       ? readJson(tokenId, "unlocks.json", UnlocksSchema)
       : null,
+    // Ethereum only: issuance vs burn per day and the network fee.
+    ethDaily: existsSync(path.join(process.cwd(), "data", tokenId, "eth_daily.json"))
+      ? readJson(tokenId, "eth_daily.json", EthDailySchema)
+      : null,
+    ethState: existsSync(path.join(process.cwd(), "data", tokenId, "eth_state.json"))
+      ? readJson(tokenId, "eth_state.json", EthStateSchema)
+      : null,
   };
   cache.set(tokenId, data);
   return data;
@@ -59,4 +68,6 @@ export type TokenData = {
   chains: z.infer<typeof ChainsDailySchema>;
   prices: z.infer<typeof PriceDailySchema>;
   unlocks: z.infer<typeof UnlocksSchema> | null;
+  ethDaily: z.infer<typeof EthDailySchema> | null;
+  ethState: z.infer<typeof EthStateSchema> | null;
 };
