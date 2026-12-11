@@ -8,8 +8,9 @@ import type { SolanaBurnConfig, TokenConfig } from "./types";
  * from the two burn wallets the official page lists. The mint authority is revoked, so the
  * supply can only go down by burning.
  *
- * No logo: Pump.fun publishes no brand kit, and its trademark guidelines ask for explicit
- * permission before using its marks, so the badge shows the ticker letters.
+ * Logo: the official pump.fun logomark (vector from pump.fun's own site), unaltered, on a dark
+ * circle, used only to identify the token. Pump.fun publishes no brand kit and its trademark
+ * guidelines ask for permission; the site owner chose to use it anyway (2026-12-11).
  */
 export const pump: TokenConfig<SolanaBurnConfig> = {
   id: "pump",
@@ -18,6 +19,7 @@ export const pump: TokenConfig<SolanaBurnConfig> = {
   enabled: true,
   brandColor: "#66FF99",
   theme: "pump",
+  logo: "/tokens/pump.svg",
   artOrbs: [
     ["#eafff1", "#66ff99"],
     ["#d9ffe6", "#22c55e"],
