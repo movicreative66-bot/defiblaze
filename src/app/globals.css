@@ -675,7 +675,8 @@ body {
   }
 }
 
-/* Price ticker in the header (PriceStrip): slides left forever, pauses on hover/focus. */
+/* Price ticker in the header (PriceStrip): slides left forever, pauses on hover/focus.
+   Declared after the global reduced-motion rule (if any) so it still runs there. */
 .ticker {
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
@@ -695,12 +696,11 @@ body {
     transform: translateX(calc(-50% - 0.25rem));
   }
 }
+/* It keeps moving with "reduce motion" on (the owner's choice): it is slow and pauses on hover.
+   Beats the global reduced-motion reset (same !important, higher specificity). */
 @media (prefers-reduced-motion: reduce) {
-  .ticker {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .ticker-track {
-    animation: none;
+  .ticker .ticker-track {
+    animation-duration: 60s !important;
+    animation-iteration-count: infinite !important;
   }
 }
