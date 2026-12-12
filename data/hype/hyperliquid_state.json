@@ -1,10 +1,17 @@
 {
-  "updatedAt": "2026-12-11T22:56:37.994Z",
+  "updatedAt": "2026-12-12T01:08:17.339Z",
   "measuredFrom": "2026-11-29",
-  "lastFillTime": 1797023071004,
-  "coveredThrough": "2026-12-10",
+  "lastFillTime": 1797037486987,
+  "coveredThrough": "2026-12-11",
   "gaps": [],
-  "fundBalance": 50224210.97473923,
-  "totalSupply": 998569048.4547421,
-  "volumeSnapshots": []
+  "fundBalance": 50227373.65473923,
+  "totalSupply": 998568883.7622555,
+  "volumeSnapshots": [
+    {
+      "day": "2026-12-11",
+      "at": "2026-12-12T01:08:17.339Z",
+      "perp": 4364198233.4593935,
+      "spot": 139203795.34937704
+    }
+  ]
 }
