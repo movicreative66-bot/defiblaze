@@ -365,3 +365,7 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 
 - Sección «Ingresos»: `dailyFees` (tarifas que pagan los usuarios) y `dailyRevenue` (lo que se queda el protocolo) de DefiLlama `https://api.llama.fi/summary/fees/<slug>`, ya guardados en `protocol_daily.json` (`swapFees`, `protocolFees`). Se muestran por mes y en totales de 30 días, último año y desde el primer dato.
 - Para Ethereum y BNB Chain, DefiLlama publica su metodología: tarifas = gas/comisiones pagadas; ingresos = la parte quemada. Para Uniswap, Hyperliquid, Pump.fun, PancakeSwap y Chainlink la API devuelve `methodology: null`; se usan las definiciones generales de DefiLlama.
+
+## Google AdSense (verificación)
+
+- Publisher ID `ca-pub-4987826795827250` y la línea de `public/ads.txt` (`google.com, pub-4987826795827250, DIRECT, f08c47fec0942fa0`), copiadas de la pantalla «Verifica la propiedad del sitio» de AdSense el 2026-12-11. Además, la metaetiqueta `google-adsense-account` en todas las páginas. No carga anuncios ni cookies: los anuncios siguen apagados (`NEXT_PUBLIC_ADS_ENABLED=false`) hasta que AdSense apruebe el sitio.

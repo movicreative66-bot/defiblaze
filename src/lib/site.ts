@@ -3,6 +3,12 @@ import { locales, type AppLocale } from "../i18n/routing";
 /** Public site origin, used for canonical URLs, hreflang, sitemap and Open Graph. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 
+/**
+ * Google AdSense publisher ID (public: it appears in every page that shows ads). Used now only for
+ * site verification (meta tag + public/ads.txt); ads stay off until ADS_ENABLED.
+ */
+export const ADSENSE_CLIENT = "ca-pub-4987826795827250";
+
 /** Ads stay off unless NEXT_PUBLIC_ADS_ENABLED is exactly "true" (SPEC §8). */
 export const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === "true";
 
