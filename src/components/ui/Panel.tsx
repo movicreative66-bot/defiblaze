@@ -22,7 +22,7 @@ export function Panel({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`panel ${blaze ? "panel-blaze" : ""} scroll-mt-20 p-4 sm:p-6 ${className}`}
+      className={`panel ${blaze ? "panel-blaze" : ""} scroll-mt-32 p-4 sm:p-6 ${className}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">

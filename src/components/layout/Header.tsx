@@ -4,6 +4,7 @@ import type { Meta } from "@/lib/schemas";
 import { DEFAULT_TOKEN_ID, enabledTokens } from "@/tokens";
 import { Logo } from "../brand/Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { PriceStrip } from "./PriceStrip";
 import { TokenSelector } from "./TokenSelector";
 import { UpdatedBadge } from "./UpdatedBadge";
 
@@ -23,6 +24,7 @@ export async function Header({ tokenId = DEFAULT_TOKEN_ID, meta }: { tokenId?: s
           <LocaleSwitcher />
         </div>
       </div>
+      <PriceStrip current={tokenId} />
     </header>
   );
 }

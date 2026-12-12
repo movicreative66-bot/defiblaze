@@ -141,7 +141,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         <Hero token={token} market={m} />
 
         {/* Row 1: burn cards (blaze accent) */}
-        <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-20">
+        <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-32">
           <h2 id="burn-cards-title" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
             {w("burnGroup", t("cards.burnGroup", { symbol }), { symbol })}
           </h2>
@@ -242,7 +242,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         </section>
 
         {/* Row 2: protocol & market cards (neutral) */}
-        <section id="market" aria-labelledby="market-cards-title" className="mt-7 scroll-mt-20">
+        <section id="market" aria-labelledby="market-cards-title" className="mt-7 scroll-mt-32">
           <h2 id="market-cards-title" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
             {t("cards.marketGroup")}
           </h2>

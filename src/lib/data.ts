@@ -31,6 +31,11 @@ function readJson<T extends z.ZodType>(tokenId: string, file: string, schema: T)
   return parsed.data;
 }
 
+/** Market snapshot of one token (price strip in the header). */
+export function loadMarket(tokenId: string): z.infer<typeof MarketSchema> | null {
+  return existsSync(path.join(process.cwd(), "data", tokenId, "market.json")) ? readJson(tokenId, "market.json", MarketSchema) : null;
+}
+
 const cache = new Map<string, TokenData>();
 
 export function loadTokenData(tokenId: string) {

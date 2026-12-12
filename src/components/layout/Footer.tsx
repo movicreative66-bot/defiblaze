@@ -43,7 +43,7 @@ export async function Footer({
     <footer className="mt-12 border-t border-border">
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6">
         {showMethodology ? (
-          <section id="methodology" aria-labelledby="methodology-title" className="scroll-mt-20">
+          <section id="methodology" aria-labelledby="methodology-title" className="scroll-mt-32">
             <h2 id="methodology-title" className="text-[15px] font-semibold">
               {tm("title")}
             </h2>
