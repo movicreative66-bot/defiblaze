@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:16:01.777Z",
+  "generatedAt": "2026-12-13T03:34:52.367Z",
   "asOfDay": "2026-12-12",
   "burn": {
     "measuredFrom": "2026-11-29",
@@ -15,19 +15,19 @@
     "ytd": {
       "year": 2026,
       "amount": 838977.65,
-      "usd": 50165410.115275
+      "usd": 50823588.081700005
     },
     "total": {
-      "amount": 51670499.197086446,
+      "amount": 51670529.62912273,
       "programmatic": 838977.65,
-      "oneTime": 50831521.54708645,
-      "usd": 3089559993.7409887
+      "oneTime": 50831551.97912273,
+      "usd": 3130097343.872997
     },
     "projection": {
       "windowDays": 14,
       "amount": 21873345.875,
-      "usd": 1307883906.5768125,
-      "pctOfCirculating": 7.276441373230223,
+      "usd": 1325043546.41575,
+      "pctOfCirculating": 7.27640653663195,
       "change": {
         "pct": null,
         "period": "30d"
@@ -36,9 +36,9 @@
   },
   "market": {
     "price": {
-      "value": 59.7935,
+      "value": 60.578,
       "change": {
-        "pct": 0.459509408602148,
+        "pct": 2.2102989809003213,
         "period": "24h"
       }
     },
@@ -50,32 +50,32 @@
       }
     },
     "swapFees24h": {
-      "value": 0,
+      "value": 1504007,
       "change": {
-        "pct": -100,
+        "pct": -46.74814681580893,
         "period": "1d"
       }
     },
     "protocolFees24h": {
-      "value": 0,
+      "value": 1204279,
       "change": {
-        "pct": -100,
+        "pct": -42.94928399937088,
         "period": "1d"
       }
     },
     "marketCap": {
-      "value": 17974224479.956264,
+      "value": 18210136277.364685,
       "change": {
-        "pct": 0.459509408602148,
+        "pct": 2.2102989809003213,
         "period": "24h"
       }
     },
-    "circulatingSupply": 300604990.17378587
+    "circulatingSupply": 300606429.35330784
   },
   "coverage30d": {
-    "value": 0.7632803456732498,
+    "value": 0.763722022710132,
     "change": {
-      "pct": -2.2172811991416355,
+      "pct": -2.1606986056776845,
       "period": "30d"
     }
   }
