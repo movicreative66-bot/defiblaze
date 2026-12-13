@@ -18,7 +18,8 @@
       "burns": "Burns"
     },
     "language": "Language",
-    "prices": "Prices"
+    "prices": "Prices",
+    "compare": "Compare"
   },
   "nav": {
     "label": "Sections",
@@ -454,7 +455,10 @@
     "perDay": "+{issued} / −{burned} {symbol} per day",
     "coverage": "Burn covers {pct}",
     "netUsd": "{value}/day",
-    "note": "Each token is measured differently: ETH with issuance estimated from the Beacon chain and exact burn per block; CAKE with exact mint and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price. JUP has no issuance: it compares unlocks against buybacks (available supply). ASTER compares unlocks against burns. SKY compares unlocks against buybacks."
+    "note": "Each coin is measured differently: ETH with issuance estimated from the Beacon chain and burn exact per block; CAKE with exact issuance and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price.",
+    "noData": "No data",
+    "noDataLine": "No data for this period yet.",
+    "seeAll": "See the full comparison"
   },
   "methodologySol": {
     "title": "Methodology",
@@ -491,5 +495,36 @@
     "lastDay": "Last day burned: SKY burned by the treasury on the last closed UTC day. Burns are rare: most days are 0.",
     "total": "Total burned: sum of the treasury burns since the first buyback.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
+  },
+  "comparePage": {
+    "metaTitle": "Issuance vs burn comparison: ETH, SOL and CAKE | DefiBlaze",
+    "metaDescription": "Which coin inflates and which deflates: issuance against burn for ETH, SOL and CAKE, per day and as % of supply per year.",
+    "eyebrow": "Comparison",
+    "title": "Which one inflates and which one deflates?",
+    "intro": "The site's coins that issue and burn at the same time, side by side: how much is created per day, how much is burned and where the supply is heading. On-chain and DefiLlama data, updated every 2 hours.",
+    "barsTitle": "Supply change per year",
+    "barsSubtitle": "At the chosen period's pace, as % of supply",
+    "cardsTitle": "Per coin",
+    "inflationary": "Inflationary",
+    "deflationary": "Deflationary",
+    "perYearAt": "per year, at the last {days} days' pace",
+    "issued": "Issued per day",
+    "burned": "Burned per day",
+    "netUsd": "Net per day (USD)",
+    "coverage": "Burn covers of issuance",
+    "balance": "Balance (100%)",
+    "open": "Open the {symbol} page",
+    "method": {
+      "eth": "Issuance estimated from the Beacon chain; burn exact per block since Dec 1, 2026 (estimated before).",
+      "sol": "Issuance from the network's inflation rate; burn estimated with DefiLlama (half of the base fee). % of total supply.",
+      "cake": "Exact issuance and burn, measured between the weekly burns (gross amounts)."
+    },
+    "chartTitle": "Cumulative supply change",
+    "chartSubtitle": "How much each coin's supply grew (+) or shrank (−) since the start of the period, as % of its supply",
+    "chartNote": "CAKE is measured from weekly burn to weekly burn: its line only marks the days a week closed. ETH has data since November 2026.",
+    "howTitle": "How to read this comparison",
+    "how1": "The yearly % is the period's net change (issuance − burn), taken to a year and divided by the current supply. Positive: more coins every day (inflationary). Negative: fewer (deflationary).",
+    "how2": "Each coin is measured differently and with its own precision; the details are in each page's methodology. Periods a coin does not have yet show as \"no data\".",
+    "how3": "JUP, ASTER and SKY are not here: they do not issue, so their pages compare unlocks against buybacks or burns, which is a different measure."
   }
 }

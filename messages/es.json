@@ -18,7 +18,8 @@
       "burns": "Quemas"
     },
     "language": "Idioma",
-    "prices": "Precios"
+    "prices": "Precios",
+    "compare": "Comparativa"
   },
   "nav": {
     "label": "Secciones",
@@ -454,7 +455,10 @@
     "perDay": "+{issued} / −{burned} {symbol} por día",
     "coverage": "La quema cubre el {pct}",
     "netUsd": "{value}/día",
-    "note": "Cada moneda mide distinto: ETH con emisión estimada por la Beacon chain y quema exacta por bloque; CAKE con emisión y quema exactas medidas entre quemas semanales (montos brutos); SOL con la tasa de inflación de la red y quema estimada con DefiLlama. El valor en USD usa el precio actual. JUP no tiene emisión: compara desbloqueos contra recompras (oferta disponible). ASTER compara desbloqueos contra quemas. SKY compara desbloqueos contra recompras."
+    "note": "Cada moneda mide distinto: ETH con emisión estimada por la Beacon chain y quema exacta por bloque; CAKE con emisión y quema exactas medidas entre quemas semanales (montos brutos); SOL con la tasa de inflación de la red y quema estimada con DefiLlama. El valor en USD usa el precio actual.",
+    "noData": "Sin datos",
+    "noDataLine": "Todavía no hay datos para este período.",
+    "seeAll": "Ver la comparativa completa"
   },
   "methodologySol": {
     "title": "Metodología",
@@ -491,5 +495,36 @@
     "lastDay": "Último día quemado: SKY quemado por el tesoro el último día UTC cerrado. Las quemas son poco frecuentes: la mayoría de los días da 0.",
     "total": "Total quemado: suma de las quemas del tesoro desde la primera recompra.",
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
+  },
+  "comparePage": {
+    "metaTitle": "Comparativa de emisión y quema: ETH, SOL y CAKE | DefiBlaze",
+    "metaDescription": "Qué moneda se infla y cuál se desinfla: emisión contra quema de ETH, SOL y CAKE, por día y como % del supply por año.",
+    "eyebrow": "Comparativa",
+    "title": "¿Cuál se infla y cuál se desinfla?",
+    "intro": "Las monedas del sitio que emiten y queman a la vez, lado a lado: cuánto se crea por día, cuánto se quema y hacia dónde va el supply. Datos de la red y de DefiLlama, actualizados cada 2 horas.",
+    "barsTitle": "Cambio del supply por año",
+    "barsSubtitle": "Al ritmo del período elegido, como % del supply",
+    "cardsTitle": "Detalle por moneda",
+    "inflationary": "Inflacionario",
+    "deflationary": "Deflacionario",
+    "perYearAt": "por año, al ritmo de los últimos {days} días",
+    "issued": "Emitido por día",
+    "burned": "Quemado por día",
+    "netUsd": "Neto por día (USD)",
+    "coverage": "La quema cubre de la emisión",
+    "balance": "Equilibrio (100%)",
+    "open": "Ver la página de {symbol}",
+    "method": {
+      "eth": "Emisión estimada con la Beacon chain; quema exacta por bloque desde el 1 dic 2026 (estimada antes).",
+      "sol": "Emisión con la tasa de inflación de la red; quema estimada con DefiLlama (la mitad de la comisión base). % sobre el supply total.",
+      "cake": "Emisión y quema exactas, medidas entre las quemas semanales (montos brutos)."
+    },
+    "chartTitle": "Cambio acumulado del supply",
+    "chartSubtitle": "Cuánto creció (+) o se achicó (−) el supply de cada moneda desde el inicio del período, como % de su supply",
+    "chartNote": "CAKE se mide de quema semanal a quema semanal: su línea solo marca los días en que se cerró la semana. ETH tiene datos desde noviembre de 2026.",
+    "howTitle": "Cómo leer esta comparativa",
+    "how1": "El % por año es el cambio neto (emisión − quema) del período, llevado a un año y dividido por el supply actual. Positivo: hay más monedas cada día (inflacionario). Negativo: hay menos (deflacionario).",
+    "how2": "Cada moneda se mide distinto y con su propia precisión; el detalle está en la metodología de cada página. Los períodos que una moneda todavía no tiene aparecen como «sin datos».",
+    "how3": "JUP, ASTER y SKY no están acá: no emiten, así que en sus páginas se comparan desbloqueos contra recompras o quemas, que es otra medida."
   }
 }

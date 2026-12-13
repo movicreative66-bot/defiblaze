@@ -40,7 +40,7 @@ import {
   buildVolumeByChain,
 } from "@/lib/series";
 import { alternateLanguages, localePath } from "@/lib/site";
-import { buildSupplyCompare, supplyBalanceFor } from "@/lib/supply-compare";
+import { buildSupplyCompare, issuesAndBurns, supplyBalanceFor } from "@/lib/supply-compare";
 import { enabledTokens, getToken } from "@/tokens";
 import type { WordingKey } from "@/tokens/types";
 
@@ -150,7 +150,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
           ) : undefined
         }
       >
-        {token.supplyFirst ? <SupplyCompare rows={buildSupplyCompare()} current={token.id} locale={locale} /> : null}
+        {issuesAndBurns(token) ? <SupplyCompare rows={buildSupplyCompare()} current={token.id} locale={locale} /> : null}
       </SupplyBalanceChart>
     ) : null;
 

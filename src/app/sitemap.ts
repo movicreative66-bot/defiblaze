@@ -6,7 +6,7 @@ import { enabledTokens } from "@/tokens";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = [...enabledTokens().map((t) => t.id), "privacy", "terms"];
+  const pages = [...enabledTokens().map((t) => t.id), "compare", "privacy", "terms"];
   return pages.flatMap((page) =>
     locales.map((locale) => ({
       url: `${SITE_URL}${localePath(locale, page)}`,

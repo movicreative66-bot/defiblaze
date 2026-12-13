@@ -1,3 +1,4 @@
+import { Scale } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Meta } from "@/lib/schemas";
@@ -20,6 +21,13 @@ export async function Header({ tokenId = DEFAULT_TOKEN_ID, meta }: { tokenId?: s
         </Link>
         <TokenSelector current={tokenId} tokens={tokens} />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Link
+            href="/compare"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-surface-2 hover:text-text"
+          >
+            <Scale className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">{t("compare")}</span>
+          </Link>
           {meta ? <UpdatedBadge updatedAt={meta.updatedAt} /> : null}
           <LocaleSwitcher />
         </div>
