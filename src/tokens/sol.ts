@@ -6,7 +6,9 @@ import type { SolFeeBurnConfig, TokenConfig } from "./types";
  * base fees), market data from DefiLlama and CoinMarketCap (id 5426, checked in the map endpoint on
  * 2026-12-13). Sources in docs/DATA_SOURCES.md.
  *
- * No logo: the badge shows the letters (Solana's brand assets have their own terms).
+ * Logo: the SOL image of Solana Labs' official token list (github.com/solana-labs/token-list,
+ * assets/mainnet/So11111111111111111111111111111111111111112/logo.png), unaltered; trademark note
+ * in the footer.
  */
 export const sol: TokenConfig<SolFeeBurnConfig> = {
   id: "sol",
@@ -15,6 +17,7 @@ export const sol: TokenConfig<SolFeeBurnConfig> = {
   enabled: true,
   brandColor: "#9945FF",
   theme: "sol",
+  logo: "/tokens/sol.png",
   artOrbs: [
     ["#e8fff4", "#14f195"],
     ["#efe3ff", "#9945ff"],
