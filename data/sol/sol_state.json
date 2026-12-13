@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-13T20:43:27.065Z",
+  "coveredThrough": "2026-12-12",
+  "governor": {
+    "initial": 0.08,
+    "terminal": 0.015,
+    "taper": 0.15
+  },
+  "snapshots": {
+    "2026-12-13": {
+      "at": "2026-12-13T20:43:27.065Z",
+      "epoch": 1113,
+      "rate": 0.03514611989480257,
+      "totalSupply": 639194535.1316006,
+      "circulatingSupply": 594326828.3945223
+    }
+  }
+}

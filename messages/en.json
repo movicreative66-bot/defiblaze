@@ -220,7 +220,10 @@
     "cakeTrademark": "CAKE, PancakeSwap and its logo are trademarks of their owners. DefiBlaze is an independent site, not affiliated with PancakeSwap.",
     "linkTrademark": "Chainlink and LINK are trademarks of their respective owners. DefiBlaze is not affiliated with Chainlink.",
     "sourceDefillamaLink": "DefiLlama (Chainlink fees, revenue and price)",
-    "sourceLink": "LINK contract on Ethereum (Chainlink Reserve balance)"
+    "sourceLink": "LINK contract on Ethereum (Chainlink Reserve balance)",
+    "solTrademark": "DefiBlaze is an independent site, not affiliated with the Solana Foundation. Solana is a trademark of its respective owners.",
+    "sourceDefillamaSol": "Fees, burn in USD, TVL, DEX volume and price: DefiLlama",
+    "sourceSolanaChain": "Inflation and supply: Solana network via Alchemy"
   },
   "methodology": {
     "title": "Methodology",
@@ -314,7 +317,18 @@
       "all": "All ({days} days)"
     },
     "note": "Issuance is an estimate with the protocol's reward formula, from one epoch per day (penalties are not subtracted, so it can be up to ~1% high). The burn is exact since block-by-block measurement started; before that it is estimated from DefiLlama data (lighter bars).",
-    "noData": "No data yet."
+    "noData": "No data yet.",
+    "cumulative": "Cumulative supply change",
+    "cumulativeTitle": "Cumulative change of the {symbol} supply",
+    "dailyTitle": "Issuance and burn per day",
+    "verdictUp": "more {symbol} is issued than burned",
+    "verdictDown": "more {symbol} is burned than issued",
+    "perYearShort": "of supply per year",
+    "issuedPerDay": "Issued per day",
+    "burnedPerDay": "Burned per day",
+    "coverageLabel": "Burn covers of issuance",
+    "balancePoint": "Balance (100%)",
+    "per100": "For every 100 new {symbol}, {burned} are burned."
   },
   "gasMeter": {
     "title": "Network fee thermometer",
@@ -405,5 +419,27 @@
     "recent": "Latest weekly burns (click the date to see the transaction)",
     "date": "Date",
     "note": "PancakeSwap mints CAKE every week and burns what is not handed out, which is why gross amounts are so large. That CAKE barely reaches the market. What really reduces supply is buybacks (CAKE bought with its products' revenue) and minting less than is burned; the net balance is in \"Issuance vs burn\". Each burn is split in proportion to what the wallet received since the previous burn."
+  },
+  "supplyCompare": {
+    "title": "Comparison: which one inflates and which one deflates?",
+    "subtitle": "Pace of the last 30 days, as % of supply per year",
+    "shrinks": "Shrinks",
+    "grows": "Grows",
+    "inflationary": "Inflationary",
+    "deflationary": "Deflationary",
+    "perYear": "per year",
+    "perDay": "+{issued} / −{burned} {symbol} per day",
+    "coverage": "Burn covers {pct}",
+    "netUsd": "{value}/day",
+    "note": "Each token is measured differently: ETH with issuance estimated from the Beacon chain and exact burn per block; CAKE with exact mint and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price."
+  },
+  "methodologySol": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: SOL burned on the last full UTC day, estimated with the USD of burned fees per DefiLlama (half of the base fee) ÷ that day's price.",
+    "total": "Total burned: sum of the daily burn since DefiLlama has Solana data (January 2021), with the same estimate. Anything earlier is not included.",
+    "ytd": "Burned this year: sum of the estimated daily burns since January 1 (UTC).",
+    "projection": "30-day net balance: issuance − burn over the last 30 days. Positive is inflationary, negative deflationary.",
+    "issuance": "Issuance: the inflation rate the network reports (getInflationRate) times the total supply (getSupply), divided by 365.24 days; one reading per day. Days before the first reading follow the official schedule (getInflationGovernor): the rate falls 15% per year down to a 1.5% floor. The yearly % is over the total supply.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
   }
 }

@@ -20,6 +20,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { GasMeter } from "@/components/token/GasMeter";
 import { Hero } from "@/components/token/Hero";
 import { BurnSources } from "@/components/token/BurnSources";
+import { SupplyCompare } from "@/components/token/SupplyCompare";
 import { SupplyTarget } from "@/components/token/SupplyTarget";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
@@ -34,11 +35,11 @@ import {
   buildProjection,
   buildProtocolFeeTrend,
   buildRevenue,
-  buildSupplyBalance,
   buildTvlVolume,
   buildVolumeByChain,
 } from "@/lib/series";
 import { alternateLanguages, localePath } from "@/lib/site";
+import { buildSupplyCompare, supplyBalanceFor } from "@/lib/supply-compare";
 import { enabledTokens, getToken } from "@/tokens";
 import type { WordingKey } from "@/tokens/types";
 
@@ -110,8 +111,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const cardLabel = (k: "volume24h" | "swapFees24h" | "protocolFees24h") => cl[k]?.[locale] ?? t(`cards.${k}`);
   const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
 
-  const supplyRows = data.ethDaily ?? data.supplyDaily;
-  const supplyBalance = supplyRows ? buildSupplyBalance(supplyRows, m.circulatingSupply, token.burn.indexer === "bep20-mint-burn") : null;
+  const supplyBalance = supplyBalanceFor(token, data);
   const net30 = supplyBalance?.windows.find((w) => w.key === "30d") ?? null;
   const gasMeter = data.ethDaily && data.ethState ? buildGasMeter(data.ethDaily, data.ethState.gasNow, data.market.price) : null;
 
@@ -124,6 +124,21 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const sbLabels = token.supplyBalanceText?.labels
     ? Object.fromEntries(Object.entries(token.supplyBalanceText.labels).map(([k, v]) => [k, v[locale]]))
     : undefined;
+
+  const supplyBox =
+    s.supplyBalance && supplyBalance ? (
+      <SupplyBalanceChart
+        data={supplyBalance.data}
+        windows={supplyBalance.windows}
+        symbol={symbol}
+        subtitle={token.supplyBalanceText?.subtitle[locale]}
+        note={token.supplyBalanceText?.note[locale]}
+        labels={sbLabels}
+        featured={!!token.supplyFirst}
+      >
+        {token.supplyFirst ? <SupplyCompare rows={buildSupplyCompare()} current={token.id} locale={locale} /> : null}
+      </SupplyBalanceChart>
+    ) : null;
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
 
@@ -140,6 +155,9 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
       <main>
         <AdSlot position="top" />
         <Hero token={token} market={m} />
+
+        {/* Issuance vs burn is the main box of these tokens: first, before every other figure. */}
+        {token.supplyFirst && supplyBox ? <div className="mb-7">{supplyBox}</div> : null}
 
         {/* Row 1: burn cards (blaze accent) */}
         <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-32">
@@ -329,16 +347,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
             />
           ) : null}
 
-          {s.supplyBalance && supplyBalance ? (
-            <SupplyBalanceChart
-              data={supplyBalance.data}
-              windows={supplyBalance.windows}
-              symbol={symbol}
-              subtitle={token.supplyBalanceText?.subtitle[locale]}
-              note={token.supplyBalanceText?.note[locale]}
-              labels={sbLabels}
-            />
-          ) : null}
+          {!token.supplyFirst ? supplyBox : null}
 
           {s.burnByChain || s.projection ? (
             <div className={`grid gap-4 sm:gap-5 ${s.burnByChain && s.projection ? "lg:grid-cols-2" : ""}`}>

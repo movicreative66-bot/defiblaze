@@ -20,7 +20,7 @@ export type SectionKey =
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -176,7 +176,22 @@ export interface ReserveConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig;
+/**
+ * Solana's native token: new SOL is minted to stakers every epoch (inflation schedule read from
+ * getInflationGovernor / getInflationRate) and half of every base fee is burned. Daily issuance =
+ * inflation rate × total supply ÷ days per year (one RPC snapshot per day; earlier days follow the
+ * governor's taper from the first snapshot). Daily burn = DefiLlama's burned fees (USD) ÷ the
+ * day's price, an estimate.
+ */
+export interface SolFeeBurnConfig {
+  indexer: "sol-fee-burn";
+  network: "solana";
+  /** First UTC day of the daily rows. */
+  measureFrom: string;
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig;
 
 export type SupplyBalanceLabel = "title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split";
 
@@ -194,7 +209,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -237,6 +252,11 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
   };
   /** Burn history subtitle when the default ("per day and per chain") does not fit. */
   burnHistorySubtitle?: Localized;
+  /**
+   * Issuance vs burn is the page's main box: shown first, larger, with the comparison between all
+   * tokens that set this.
+   */
+  supplyFirst?: true;
   /** Issuance vs burn texts when the default (Ethereum validators) does not fit. */
   supplyBalanceText?: { subtitle: Localized; note: Localized; labels?: Partial<Record<SupplyBalanceLabel, Localized>> };
   /** Replaces the "burn" wording when the token is not burned (e.g. accumulated in a reserve). */

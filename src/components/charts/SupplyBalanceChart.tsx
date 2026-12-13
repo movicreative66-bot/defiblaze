@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { formatCompact, formatPct } from "@/lib/format";
 import type { SupplyBalanceData, SupplyWindow } from "@/lib/series";
 import { Panel } from "../ui/Panel";
@@ -25,8 +25,13 @@ import {
 import { useChartFormat } from "./useChartFormat";
 
 const HEIGHT = "h-[280px] sm:h-[320px]";
+const HEIGHT_FEATURED = "h-[300px] sm:h-[380px]";
 
-/** Issuance (up) against burn (down) per day, the net change, and averages over several windows. */
+/**
+ * Issuance (up) against burn (down) per day, the net change, and averages over several windows.
+ * `featured`: the page's main box (SOL, ETH, CAKE): a verdict with the yearly %, a meter of how much
+ * of the issuance the burn covers, the cumulative supply change and the token comparison (children).
+ */
 export function SupplyBalanceChart({
   data,
   windows,
@@ -34,6 +39,8 @@ export function SupplyBalanceChart({
   subtitle,
   note,
   labels = {},
+  featured = false,
+  children,
 }: {
   data: SupplyBalanceData;
   windows: SupplyWindow[];
@@ -43,6 +50,9 @@ export function SupplyBalanceChart({
   note?: string;
   /** Per-token names (e.g. "released" instead of "issuance"); `split` takes {issued} and {burned}. */
   labels?: Partial<Record<"title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split", string>>;
+  featured?: boolean;
+  /** Shown under the charts (the comparison between tokens). */
+  children?: ReactNode;
 }) {
   const t = useTranslations("supplyBalance");
   const locale = useLocale();
@@ -108,7 +118,54 @@ export function SupplyBalanceChart({
     } satisfies ChartOption;
   }, [data, range, selected, f, issName, burnName, netName, symbol, t]);
 
+  // Cumulative change of the supply over the selected range (featured box only).
+  const cumulative = useMemo<ChartOption | null>(() => {
+    if (!featured) return null;
+    const start = dailyStart(data.dates.length, range);
+    const dates = from(data.dates, start);
+    if (dates.length === 0) return null;
+    const sums: number[] = [];
+    for (const v of from(data.net, start)) sums.push((sums.at(-1) ?? 0) + v);
+    // Batch tokens: only the days a weekly burn closed the week (the rest is mid-week noise).
+    const settled = data.settled ? from(data.settled, start) : null;
+    // Start at 0 on the first closed week, so a range that opens mid-week does not shift the line.
+    const base = settled ? (sums[settled.indexOf(true)] ?? 0) : 0;
+    const values: (number | null)[] = settled ? sums.map((v, i) => (settled[i] ? v - base : null)) : sums;
+    const lastValue = [...values].reverse().find((v) => v != null) ?? 0;
+    const up = lastValue >= 0;
+    const color = up ? C.contrast : C.blaze2;
+    return {
+      ...baseOption(),
+      grid: gridBase(),
+      tooltip: tooltipBase((p) => {
+        const i = tooltipIndex(p);
+        const v = values[i];
+        if (v == null) return "";
+        return tooltipHtml(f.tooltipDate(dates[i]), [{ name: t("cumulative"), color, value: `${v >= 0 ? "+" : "−"}${f.axis(Math.abs(v))} ${symbol}`, line: true }]);
+      }),
+      xAxis: categoryXAxis(dates, (v) => f.axisDate(v)),
+      yAxis: valueYAxis((v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${f.axis(Math.abs(v))}`),
+      series: [
+        {
+          type: "line",
+          name: t("cumulative"),
+          data: values,
+          symbol: "none",
+          smooth: 0.2,
+          connectNulls: true,
+          lineStyle: { width: 2.2, color },
+          itemStyle: { color },
+          areaStyle: { color: withAlpha(color, 0.18) },
+        },
+      ],
+    } satisfies ChartOption;
+  }, [featured, data, range, f, symbol, t]);
+
   const fmt = (v: number) => formatCompact(Math.abs(v), locale);
+  const head = windows.find((w) => w.key === "30d") ?? windows[0] ?? null;
+  const coverage = head && head.issuance > 0 ? (head.burn / head.issuance) * 100 : null;
+  const headUp = head ? head.net > 0 : false;
+  const signedPct = (v: number) => `${v >= 0 ? "+" : "−"}${formatPct(Math.abs(v), locale, 2)}`;
 
   return (
     <Panel
@@ -116,7 +173,74 @@ export function SupplyBalanceChart({
       title={title}
       subtitle={subtitle ? subtitle.replace("{symbol}", symbol) : t("subtitle", { symbol })}
       actions={<RangeTabs options={GROUPED_RANGES} value={range} onChange={setRange} chartLabel={title} />}
+      blaze={featured}
     >
+      {featured && head ? (
+        <div className="mb-5 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="rounded-2xl border border-border bg-surface-2/60 p-4 sm:p-5">
+            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted">{t(`window.${head.key}`, { days: head.days })}</p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span
+                className="rounded-full px-3 py-1 text-[13px] font-semibold"
+                style={
+                  headUp
+                    ? { color: "var(--chart-contrast)", background: "color-mix(in srgb, var(--chart-contrast) 15%, transparent)" }
+                    : { color: "var(--color-blaze-3)", background: "color-mix(in srgb, var(--color-blaze-2) 18%, transparent)" }
+                }
+              >
+                {headUp ? (labels.inflationary ?? t("inflationary")) : (labels.deflationary ?? t("deflationary"))}
+              </span>
+              <span className="text-[13px] text-muted">{t(headUp ? "verdictUp" : "verdictDown", { symbol })}</span>
+            </p>
+            <p className="mt-3 text-[40px] font-semibold leading-none tracking-tight tabular-nums text-text sm:text-[52px]">
+              {head.annualPct !== null ? signedPct(head.annualPct) : "—"}
+              <span className="ml-2 text-[14px] font-medium tracking-normal text-muted">{t("perYearShort")}</span>
+            </p>
+            <p className="mt-2 text-[13px] tabular-nums text-muted">
+              {head.net >= 0 ? "+" : "−"}
+              {fmt(head.net)} {t("perDay", { symbol })}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-border bg-surface-2/60 p-4 sm:p-5">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <p className="text-[12px] text-muted">{t("issuedPerDay")}</p>
+                <p className="mt-1 text-[22px] font-semibold tabular-nums" style={{ color: "var(--chart-contrast)" }}>
+                  +{fmt(head.issuance)} <span className="text-[12px] font-medium text-muted">{symbol}</span>
+                </p>
+              </div>
+              <div>
+                <p className="text-[12px] text-muted">{t("burnedPerDay")}</p>
+                <p className="mt-1 text-[22px] font-semibold tabular-nums text-blaze-3">
+                  −{fmt(head.burn)} <span className="text-[12px] font-medium text-muted">{symbol}</span>
+                </p>
+              </div>
+            </div>
+            {coverage !== null ? (
+              <div className="mt-4">
+                <div className="flex items-baseline justify-between gap-2 text-[12px] text-muted">
+                  <span>{t("coverageLabel")}</span>
+                  <span className="text-[15px] font-semibold tabular-nums text-text">{formatPct(coverage, locale, coverage < 10 ? 2 : 1)}</span>
+                </div>
+                {/* 0–200%: the mark in the middle is where burn equals issuance. */}
+                <div className="relative mt-2 h-3 rounded-full" style={{ background: "var(--gauge-track)" }}>
+                  <div
+                    className="h-3 rounded-full"
+                    style={{ width: `${Math.max(1.5, Math.min(100, coverage / 2))}%`, background: "var(--blaze-gradient)" }}
+                  />
+                  <span className="absolute inset-y-[-4px] left-1/2 w-0.5 rounded bg-text/70" aria-hidden="true" />
+                </div>
+                <div className="mt-1 flex justify-between text-[11px] text-muted/80">
+                  <span>0%</span>
+                  <span>{t("balancePoint")}</span>
+                  <span>200%</span>
+                </div>
+                <p className="mt-2 text-[12px] text-muted">{t("per100", { symbol, burned: coverage.toLocaleString(locale, { maximumFractionDigits: coverage < 10 ? 2 : 1 }) })}</p>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {windows.map((w) => {
           const inflationary = w.net > 0;
@@ -150,12 +274,32 @@ export function SupplyBalanceChart({
           );
         })}
       </div>
-      {option ? (
+      {featured ? (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div>
+            <p className="mb-1 text-[12px] font-medium text-muted">{t("dailyTitle")}</p>
+            {option ? (
+              <EChart option={option} className={HEIGHT_FEATURED} ariaLabel={title} onLegendChange={setSelected} />
+            ) : (
+              <ChartEmpty message={t("noData")} className={HEIGHT_FEATURED} />
+            )}
+          </div>
+          <div>
+            <p className="mb-1 text-[12px] font-medium text-muted">{t("cumulativeTitle", { symbol })}</p>
+            {cumulative ? (
+              <EChart option={cumulative} className={HEIGHT_FEATURED} ariaLabel={t("cumulativeTitle", { symbol })} />
+            ) : (
+              <ChartEmpty message={t("noData")} className={HEIGHT_FEATURED} />
+            )}
+          </div>
+        </div>
+      ) : option ? (
         <EChart option={option} className={HEIGHT} ariaLabel={title} onLegendChange={setSelected} />
       ) : (
         <ChartEmpty message={t("noData")} className={HEIGHT} />
       )}
       <p className="mt-3 text-[12px] leading-relaxed text-muted">{note ?? t("note")}</p>
+      {children}
     </Panel>
   );
 }

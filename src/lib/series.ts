@@ -379,6 +379,11 @@ export interface SupplyBalanceData {
   net: number[];
   /** Burn of that day is an estimate (DefiLlama USD ÷ price), not summed block by block. */
   estimated: boolean[];
+  /**
+   * Batch tokens (CAKE): the day of each batch burn, when mint and burn of the week are both in.
+   * The cumulative chart only uses these days; in between, the week's mint is not burned yet.
+   */
+  settled?: boolean[];
 }
 
 export interface SupplyWindow {
@@ -439,6 +444,8 @@ export function buildSupplyBalance(
     return { data, windows };
   }
   const anchors = usable.map((r, i) => (supply > 0 && r.burned! >= supply * 0.02 ? i : -1)).filter((i) => i >= 0);
+  const anchorSet = new Set(anchors);
+  data.settled = usable.map((_, i) => anchorSet.has(i));
   const last = anchors.at(-1);
   if (last === undefined) return { data, windows };
   for (const [key, n] of spans) {

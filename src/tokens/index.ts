@@ -4,11 +4,12 @@ import { eth } from "./eth";
 import { hype } from "./hype";
 import { link } from "./link";
 import { pump } from "./pump";
+import { sol } from "./sol";
 import type { TokenConfig } from "./types";
 import { uni } from "./uni";
 
 /** Every token known to the site. Only `enabled` tokens get pages. */
-export const TOKENS: TokenConfig[] = [uni, hype, pump, eth, bnb, cake, link];
+export const TOKENS: TokenConfig[] = [uni, hype, pump, eth, sol, bnb, cake, link];
 
 export const DEFAULT_TOKEN_ID = "uni";
 

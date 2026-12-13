@@ -120,6 +120,21 @@ export const ProtocolDailyRowSchema = z.object({
 export const ProtocolDailySchema = z.array(ProtocolDailyRowSchema);
 export type ProtocolDailyRow = z.infer<typeof ProtocolDailyRowSchema>;
 
+// ---------- sol_state.json (SOL) ----------
+export const SolStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** Last UTC day with both issuance and burn. */
+  coveredThrough: IsoDate.nullable(),
+  /** getInflationGovernor: yearly rates (0.08 = 8%). */
+  governor: z.object({ initial: NonNegative, terminal: NonNegative, taper: NonNegative }),
+  /** One RPC reading per UTC day (first run of the day): inflation rate and supply in SOL. */
+  snapshots: z.record(
+    IsoDate,
+    z.object({ at: IsoDateTime, epoch: z.number().int().nonnegative(), rate: NonNegative, totalSupply: NonNegative, circulatingSupply: NonNegative }),
+  ),
+});
+export type SolState = z.infer<typeof SolStateSchema>;
+
 // ---------- burn_sources.json (CAKE) ----------
 const SourceSplit = z.object({ unused: NonNegative, minted: NonNegative, other: NonNegative });
 export const BurnSourcesSchema = z.object({

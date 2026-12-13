@@ -73,6 +73,7 @@ export const cake: TokenConfig<MintBurnConfig> = {
       en: "Both figures are exact and come from the CAKE contract on BNB Chain: the mint is how much the total supply grew that day and the burn is what the burn address (0x…dEaD) received. The amounts are large because much of what is minted is burned the same week; what matters is the net change. Since minting and burning come in weekly batches, each period runs between two moments right after a weekly burn, so it never mixes a week's mint with a burn that has not happened yet.",
     },
   },
+  supplyFirst: true,
   sections: {
     burnHistory: true,
     burnByChain: false,

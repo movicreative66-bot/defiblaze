@@ -192,6 +192,28 @@ jobs:
         continue-on-error: true
         run: npm run build:kpis -- cake
 
+      - name: SOL market and protocol
+        id: sol_market
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: npm run fetch:market -- sol
+
+      - name: SOL issuance and burn (Solana RPC via Alchemy, DefiLlama)
+        id: sol_burns
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
+        run: npm run fetch:sol -- sol
+
+      - name: SOL KPIs
+        id: sol_kpis
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run build:kpis -- sol
+
       - name: LINK market and protocol
         id: link_market
         if: github.event_name != 'push'
@@ -250,7 +272,7 @@ jobs:
             --commit-message="$(git log -1 --pretty=%s)"
 
       - name: Report data source failures
-        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure' || steps.hype.outcome == 'failure' || steps.hype_kpis.outcome == 'failure' || steps.pump_market.outcome == 'failure' || steps.pump_burns.outcome == 'failure' || steps.pump_kpis.outcome == 'failure' || steps.eth_market.outcome == 'failure' || steps.eth_burns.outcome == 'failure' || steps.eth_kpis.outcome == 'failure' || steps.bnb_market.outcome == 'failure' || steps.bnb_burns.outcome == 'failure' || steps.bnb_kpis.outcome == 'failure' || steps.cake_market.outcome == 'failure' || steps.cake_burns.outcome == 'failure' || steps.cake_kpis.outcome == 'failure' || steps.link_market.outcome == 'failure' || steps.link_reserve.outcome == 'failure' || steps.link_kpis.outcome == 'failure'
+        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure' || steps.hype.outcome == 'failure' || steps.hype_kpis.outcome == 'failure' || steps.pump_market.outcome == 'failure' || steps.pump_burns.outcome == 'failure' || steps.pump_kpis.outcome == 'failure' || steps.eth_market.outcome == 'failure' || steps.eth_burns.outcome == 'failure' || steps.eth_kpis.outcome == 'failure' || steps.bnb_market.outcome == 'failure' || steps.bnb_burns.outcome == 'failure' || steps.bnb_kpis.outcome == 'failure' || steps.cake_market.outcome == 'failure' || steps.cake_burns.outcome == 'failure' || steps.cake_kpis.outcome == 'failure' || steps.link_market.outcome == 'failure' || steps.link_reserve.outcome == 'failure' || steps.link_kpis.outcome == 'failure' || steps.sol_market.outcome == 'failure' || steps.sol_burns.outcome == 'failure' || steps.sol_kpis.outcome == 'failure'
         run: |
-          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}, hype=${{ steps.hype.outcome }}, hype_kpis=${{ steps.hype_kpis.outcome }}, pump_market=${{ steps.pump_market.outcome }}, pump_burns=${{ steps.pump_burns.outcome }}, pump_kpis=${{ steps.pump_kpis.outcome }}, eth_market=${{ steps.eth_market.outcome }}, eth_burns=${{ steps.eth_burns.outcome }}, eth_kpis=${{ steps.eth_kpis.outcome }}, bnb_market=${{ steps.bnb_market.outcome }}, bnb_burns=${{ steps.bnb_burns.outcome }}, bnb_kpis=${{ steps.bnb_kpis.outcome }}, cake_market=${{ steps.cake_market.outcome }}, cake_burns=${{ steps.cake_burns.outcome }}, cake_kpis=${{ steps.cake_kpis.outcome }}, link_market=${{ steps.link_market.outcome }}, link_reserve=${{ steps.link_reserve.outcome }}, link_kpis=${{ steps.link_kpis.outcome }}). The site kept the last good data; see data/<token>/meta.json."
+          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}, hype=${{ steps.hype.outcome }}, hype_kpis=${{ steps.hype_kpis.outcome }}, pump_market=${{ steps.pump_market.outcome }}, pump_burns=${{ steps.pump_burns.outcome }}, pump_kpis=${{ steps.pump_kpis.outcome }}, eth_market=${{ steps.eth_market.outcome }}, eth_burns=${{ steps.eth_burns.outcome }}, eth_kpis=${{ steps.eth_kpis.outcome }}, bnb_market=${{ steps.bnb_market.outcome }}, bnb_burns=${{ steps.bnb_burns.outcome }}, bnb_kpis=${{ steps.bnb_kpis.outcome }}, cake_market=${{ steps.cake_market.outcome }}, cake_burns=${{ steps.cake_burns.outcome }}, cake_kpis=${{ steps.cake_kpis.outcome }}, link_market=${{ steps.link_market.outcome }}, link_reserve=${{ steps.link_reserve.outcome }}, link_kpis=${{ steps.link_kpis.outcome }}, sol_market=${{ steps.sol_market.outcome }}, sol_burns=${{ steps.sol_burns.outcome }}, sol_kpis=${{ steps.sol_kpis.outcome }}). The site kept the last good data; see data/<token>/meta.json."
           exit 1

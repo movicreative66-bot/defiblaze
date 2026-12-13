@@ -17,6 +17,7 @@ import {
   MarketSchema,
   PriceDailySchema,
   ProtocolDailySchema,
+  SolStateSchema,
 } from "../src/lib/schemas";
 import { readData, writeData } from "./lib/io";
 import { z } from "zod";
@@ -40,6 +41,7 @@ function main() {
   const ethState = readData(tokenId, "eth_state.json", EthStateSchema);
   const bnbState = readData(tokenId, "bnb_state.json", BnbStateSchema);
   // CAKE: the mint/burn reader keeps the same two fields.
+  const solFeeState = readData(tokenId, "sol_state.json", SolStateSchema);
   const cakeState = readData(tokenId, "cake_state.json", MeasuredRangeSchema) ?? readData(tokenId, "reserve_state.json", MeasuredRangeSchema);
 
   // Last day the burn data fully covers: for the Ethereum indexer, the day before the day of its
@@ -56,7 +58,9 @@ function main() {
             ? bnbState.coveredThrough
             : cakeState?.coveredThrough
               ? cakeState.coveredThrough
-              : undefined;
+              : solFeeState?.coveredThrough
+                ? solFeeState.coveredThrough
+                : undefined;
   const measuredFrom = hlState?.measuredFrom ?? solState?.measuredFrom ?? ethState?.measuredFrom ?? bnbState?.measuredFrom ?? cakeState?.measuredFrom;
   const kpis = buildKpis({ now: new Date(), burns, protocol, prices, market, asOfDay, measuredFrom });
   writeData(tokenId, "kpis.json", KpisSchema, kpis);

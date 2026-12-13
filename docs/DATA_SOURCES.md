@@ -379,3 +379,18 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 - El tablero oficial de PancakeSwap en Dune (dune.com/pancakeswap/PancakeSwap-CAKE-Tokenomics) muestra la misma escala bruta: ~57,47M emitidos y ~57,68M quemados por semana (semana del 7 dic 2026: la quema de 57.675.051 CAKE es exactamente la transferencia de `0xceba…` a `0x…dEaD` de ese día que lee nuestro script).
 - La documentación cuenta además como quemado el CAKE bloqueado en el antiguo CAKE Pool, sin publicar dirección ni monto; no se incluye. Tope de supply: 400M (docs, propuesta aprobada en ene 2026).
 - El volumen 24h de CAKE es el de los intercambios de PancakeSwap (DefiLlama), no el volumen de trading del token.
+
+## SOL (Solana) — agregado el 2026-12-13
+
+- **CoinMarketCap id 5426** (endpoint `/v1/cryptocurrency/map?symbol=SOL`, "Solana", rank 7). Precio DefiLlama `coingecko:solana`.
+- **Emisión** (Solana JSON-RPC vía Alchemy, `scripts/fetch-sol.ts`):
+  - `getInflationGovernor` → `initial` 0.08, `taper` 0.15, `terminal` 0.015, `foundation` 0 (leído el 2026-12-13).
+  - `getInflationRate` → `total` 0.035146 en el epoch 1113.
+  - `getSupply` → `total` 639.194.536 SOL y `circulating` 594.326.828 SOL (lamports ÷ 1e9).
+  - Emisión del día = `rate.total` × `supply.total` ÷ 365,242199 (≈ 61.500 SOL/día). Se guarda una lectura por día en `sol_state.json`; los días anteriores a la primera lectura se reconstruyen con el calendario del governor (la tasa ÷ 0,85 por año hacia atrás, con piso `terminal`) y el supply hacia atrás (supply − emisión + quema).
+  - SIMD-0228 (emisión según el mercado): el PR #228 del repo solana-foundation/solana-improvement-documents figura cerrado y no hay archivo 0228 en `proposals/`. No se encontró otro cambio de emisión activado.
+- **Quema**:
+  - Comprobado en la cadena el 2026-12-13 con `getBlock` en los slots 481148035, 481148042 y 481148066 (`transactionDetails: full`, `rewards: true`): Σ `meta.fee` − recompensa `Fee` del líder = 1.252.500 / 1.190.000 / 1.102.500 lamports, ≈ la mitad de 5.000 lamports × firmas (1.250.000 / 1.175.000 / 1.100.000; la diferencia son firmas de precompilados). La comisión mínima por firma es 5.000 lamports. La comisión de prioridad va entera al líder.
+  - SIMD-0096 (prioridad 100% al validador): "Activated" en el repo de SIMDs. DefiLlama da la activación en el slot 320.112.000 (2025-02-12).
+  - SOL quemado por día = `dailyRevenue` de `https://api.llama.fi/summary/fees/solana` (USD; según la metodología de DefiLlama, lo quemado: 50% de la comisión base, y 50% de la de prioridad antes de la SIMD-0096) ÷ el precio del día. Es una estimación; la serie empieza el 2021-01-17.
+- **Comparativa SOL / ETH / CAKE** (`src/lib/supply-compare.ts`): ventana de 30 días de cada una (CAKE: entre quemas semanales). El % anual es sobre el supply total para SOL y sobre el circulante para ETH y CAKE.

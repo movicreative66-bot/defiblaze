@@ -8,14 +8,17 @@ export async function Sidebar({ token }: { token: TokenConfig }) {
   const t = await getTranslations();
   const locale = (await getLocale()) as AppLocale;
   const s = token.sections;
+  const supplyItem = { href: "#supply-balance", label: token.supplyBalanceText?.labels?.title?.[locale] ?? t("supplyBalance.title"), icon: Scale, show: s.supplyBalance };
   const items = [
+    // Tokens whose main box is issuance vs burn list it first, like the page.
+    ...(token.supplyFirst ? [supplyItem] : []),
     { href: "#overview", label: t("nav.overview"), icon: LayoutGrid, show: true },
     { href: "#market", label: t("cards.marketGroup"), icon: Landmark, show: true },
     { href: "#gas-meter", label: t("gasMeter.title"), icon: Gauge, show: s.gasMeter },
     { href: "#burn-history", label: token.wording?.historyTitle?.[locale] ?? t("charts.burnHistory.title"), icon: Flame, show: s.burnHistory },
     { href: "#burn-sources", label: t("burnSources.title"), icon: Recycle, show: token.burn.indexer === "bep20-mint-burn" && !!token.burn.burnSources },
     { href: "#supply-target", label: t("supplyTarget.title"), icon: Target, show: s.supplyTarget },
-    { href: "#supply-balance", label: token.supplyBalanceText?.labels?.title?.[locale] ?? t("supplyBalance.title"), icon: Scale, show: s.supplyBalance },
+    ...(token.supplyFirst ? [] : [supplyItem]),
     { href: "#burn-by-chain", label: t("charts.burnByChain.title"), icon: Network, show: s.burnByChain },
     { href: "#projection", label: t("charts.projection.title"), icon: TrendingUp, show: s.projection },
     { href: "#unlocks", label: t("unlocks.title"), icon: CalendarClock, show: s.unlocks },

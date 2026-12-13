@@ -220,7 +220,10 @@
     "cakeTrademark": "CAKE, PancakeSwap y su logo son marcas de sus dueños. DefiBlaze es un sitio independiente, sin relación con PancakeSwap.",
     "linkTrademark": "Chainlink y LINK son marcas de sus respectivos dueños. DefiBlaze no está afiliado a Chainlink.",
     "sourceDefillamaLink": "DefiLlama (tarifas, ingresos y precio de Chainlink)",
-    "sourceLink": "Contrato de LINK en Ethereum (saldo de la Chainlink Reserve)"
+    "sourceLink": "Contrato de LINK en Ethereum (saldo de la Chainlink Reserve)",
+    "solTrademark": "DefiBlaze es un sitio independiente, sin relación con la Solana Foundation. Solana es una marca de sus respectivos dueños.",
+    "sourceDefillamaSol": "Comisiones, quema en USD, TVL, volumen DEX y precio: DefiLlama",
+    "sourceSolanaChain": "Inflación y supply: red de Solana vía Alchemy"
   },
   "methodology": {
     "title": "Metodología",
@@ -314,7 +317,18 @@
       "all": "Todo ({days} días)"
     },
     "note": "La emisión es una estimación con la fórmula de recompensas del protocolo, a partir de un epoch por día (no descuenta penalizaciones, por eso puede quedar hasta ~1% arriba). La quema es exacta desde que empezó la medición por bloque; antes es una estimación con datos de DefiLlama (barras más claras).",
-    "noData": "Todavía no hay datos."
+    "noData": "Todavía no hay datos.",
+    "cumulative": "Cambio acumulado del supply",
+    "cumulativeTitle": "Cambio acumulado del supply de {symbol}",
+    "dailyTitle": "Emisión y quema por día",
+    "verdictUp": "se emite más {symbol} del que se quema",
+    "verdictDown": "se quema más {symbol} del que se emite",
+    "perYearShort": "del supply por año",
+    "issuedPerDay": "Emitido por día",
+    "burnedPerDay": "Quemado por día",
+    "coverageLabel": "La quema cubre de la emisión",
+    "balancePoint": "Equilibrio (100%)",
+    "per100": "Por cada 100 {symbol} nuevos se queman {burned}."
   },
   "gasMeter": {
     "title": "Termómetro de comisiones",
@@ -405,5 +419,27 @@
     "recent": "Últimas quemas semanales (clic en la fecha para ver la transacción)",
     "date": "Fecha",
     "note": "PancakeSwap emite CAKE cada semana y quema lo que no se reparte, por eso los montos brutos son tan grandes. Ese CAKE casi no llega al mercado. Lo que reduce el supply de verdad son las recompras (CAKE comprado con ingresos de sus productos) y que se emita menos de lo que se quema; el balance neto está en «Emisión vs quema». Cada quema se reparte en proporción a lo que la billetera recibió desde la quema anterior."
+  },
+  "supplyCompare": {
+    "title": "Comparativa: ¿cuál se infla y cuál se desinfla?",
+    "subtitle": "Ritmo de los últimos 30 días, como % del supply por año",
+    "shrinks": "Se achica",
+    "grows": "Crece",
+    "inflationary": "Inflacionario",
+    "deflationary": "Deflacionario",
+    "perYear": "por año",
+    "perDay": "+{issued} / −{burned} {symbol} por día",
+    "coverage": "La quema cubre el {pct}",
+    "netUsd": "{value}/día",
+    "note": "Cada moneda mide distinto: ETH con emisión estimada por la Beacon chain y quema exacta por bloque; CAKE con emisión y quema exactas medidas entre quemas semanales (montos brutos); SOL con la tasa de inflación de la red y quema estimada con DefiLlama. El valor en USD usa el precio actual."
+  },
+  "methodologySol": {
+    "title": "Metodología",
+    "lastDay": "Último día quemado: SOL quemado en el último día UTC completo, estimado con el USD de comisiones quemadas según DefiLlama (la mitad de la comisión base) ÷ el precio de ese día.",
+    "total": "Total quemado: suma de lo quemado por día desde que DefiLlama tiene datos de Solana (enero de 2021), con la misma estimación. Lo de antes no está incluido.",
+    "ytd": "Quemado en el año: suma de las quemas diarias estimadas desde el 1 de enero (UTC).",
+    "projection": "Balance neto de 30 días: emisión − quema de los últimos 30 días. Positivo es inflacionario, negativo deflacionario.",
+    "issuance": "Emisión: la tasa de inflación que publica la red (getInflationRate) por el supply total (getSupply), dividido por 365,24 días; una lectura por día. Para los días anteriores a la primera lectura se usa el calendario oficial (getInflationGovernor): la tasa baja un 15% por año hasta un piso de 1,5%. El % anual es sobre el supply total.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   }
 }

@@ -59,6 +59,7 @@ export const eth: TokenConfig<EthBurnConfig> = {
     protocolFees24h: { es: "Quemado 24h (USD)", en: "Burned 24h (USD)" },
     coverage: { es: "Se quema el {value} de las comisiones", en: "{value} of fees is burned" },
   },
+  supplyFirst: true,
   sections: {
     burnHistory: true,
     burnByChain: false,
