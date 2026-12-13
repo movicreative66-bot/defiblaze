@@ -498,6 +498,73 @@
   --chart-total: #effaf6;
 }
 
+:root:has([data-theme="sky"]) {
+  --color-bg: #07091a;
+  --color-surface: #0e1128;
+  --color-surface-2: #151938;
+  --color-border: rgb(27 201 255 / 0.1);
+  --color-border-strong: rgb(27 201 255 / 0.19);
+  --color-text: #f2f4ff;
+  --color-muted: #9a9fc4;
+  --color-blaze-1: #7b5cff;
+  --color-blaze-2: #1bc9ff;
+  --color-blaze-3: #ef7ad8;
+  --color-cyan: #ef7ad8;
+  --color-lime: #f6a8e6;
+  --color-on-blaze: #060818;
+  --blaze-gradient: linear-gradient(90deg, #3b2a9a 0%, #1bc9ff 50%, #f59ae3 100%);
+  --neon-gradient: linear-gradient(90deg, #1bc9ff 0%, #1bc9ff 50%, #ef7ad8 100%);
+  --blaze-shadow: rgb(27 201 255 / 0.55);
+  --glow-a: rgb(27 201 255 / 0.22);
+  --glow-b: rgb(239 122 216 / 0.07);
+  --focus: #1bc9ff;
+  --body-strong: #e2e5ff;
+  --accent-violet: #f59ae3;
+  --accent-magenta: #1bc9ff;
+  --accent-pink: #9b8bff;
+  --accent-indigo: #1bc9ff;
+  --accent-cyan: #ef7ad8;
+  --accent-lime: #f6a8e6;
+  --gauge-1: #3b2a9a;
+  --gauge-2: #1bc9ff;
+  --gauge-3: #ef7ad8;
+  --gauge-track: rgb(239 122 216 / 0.1);
+  --logo-1: #3b2a9a;
+  --logo-2: #1bc9ff;
+  --logo-3: #1bc9ff;
+  --logo-4: #ef7ad8;
+  --logo-5: #f2f4ff;
+  --art-glow-1: rgb(27 201 255 / 0.4);
+  --art-glow-2: rgb(59 42 154 / 0.3);
+  --art-halo-1: rgb(239 122 216 / 0.08);
+  --art-halo-2: rgb(27 201 255 / 0.18);
+  --art-halo-ring: rgb(210 230 255 / 0.25);
+  --art-halo-glow: rgb(239 122 216 / 0.45);
+  --art-hot-1: rgb(239 122 216 / 0.4);
+  --art-hot-2: rgb(27 201 255 / 0.22);
+  --art-hot-ring: rgb(210 230 255 / 0.45);
+  --art-hot-glow: rgb(120 200 255 / 0.7);
+  --art-ember: radial-gradient(circle at 38% 32%, #ffffff 0%, #e4f6ff 26%, #1bc9ff 58%, #3b2a9a 100%);
+  --art-ember-glow: rgb(120 200 255 / 0.8);
+  --chart-faint: #5e6390;
+  --chart-grid: rgb(27 201 255 / 0.08);
+  --chart-axis: rgb(27 201 255 / 0.15);
+  --chart-pointer: rgb(27 201 255 / 0.06);
+  /* Sky cyan, violet and pink. */
+  --chart-price: #5fd8ff;
+  --chart-metric-a: #5fd8ff;
+  --chart-metric-b: #f59ae3;
+  --chart-bars: #1a1f44;
+  --chart-bars-hover: #252b58;
+  --chart-volume: #1bc9ff;
+  --chart-inactive: #3d4370;
+  --chart-tooltip-bg: rgb(10 12 30 / 0.97);
+  --chart-tooltip-border: rgb(27 201 255 / 0.2);
+  --chart-coverage: rgb(239 122 216);
+  --chart-contrast: #ef7ad8;
+  --chart-total: #f2f4ff;
+}
+
 :root:has([data-theme="aster"]) {
   --color-bg: #0b0a09;
   --color-surface: #151310;

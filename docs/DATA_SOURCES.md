@@ -431,3 +431,21 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
   - `summary/derivatives/aster` responde HTTP 402 (pago): el volumen es el del token según CMC.
 - **Desbloqueos**: no hay calendario gratis (DefiLlama emissions es pago). Se guarda una lectura diaria del supply circulante de CMC (`aster_state.json`) desde el 2026-12-13.
 - **Logo**: `blockchains/smartchain/assets/0x000Ae314…556A/logo.png` del repositorio público trustwallet/assets, sin cambios.
+
+## SKY (Sky, ex MakerDAO) — agregado el 2026-12-13
+
+- **Contrato** `0x56072C95FAA701256059aa122697B133aDEd9279` (Ethereum), 18 decimales. Fuentes: developers.skyeco.com (guides/sky/token-governance-upgrade/key-info) y `Sky.sol` en github.com/sky-ecosystem/sky.
+  - `totalSupply` en la cadena el 2026-12-13: 23.444.661.705.
+  - CoinMarketCap id 33038 (mismo `token_address`): circulante 23.246.518.039.
+  - Precio DefiLlama: `coingecko:sky`.
+- **Emisión**: SKY acuñado (transferencias desde 0x0) por mes, leído con `alchemy_getAssetTransfers`. Hay acuñaciones hasta 2025-06 y ninguna después. El convertidor MKR→SKY (`0xA1Ea1bA1…3f9a`, chainlog `MKR_SKY`) ya tenía su SKY acuñado: según el repositorio, "burns it and sends the equivalent amount in Sky from the balance".
+- **Recompras (Smart Burn Engine)**: chainlog `0xdA0Ab1e0017DEbCd72Be8599041a2aa3bA7e740F`, `getAddress("MCD_FLAP")` = `0x374d9c3d…7407`.
+  - El flapper devuelve `gem()` = SKY, `pair()` = `0x2621cc0b3f3c079c1db0e80794aa24976f0b9e3c` (Uniswap v2 USDS/SKY) y `receiver()` = `0xbe8e3e3618f7474f8cb1d074a26affef007e98fb` = `MCD_PAUSE_PROXY` (tesoro).
+  - README de dss-flappers: el flapper "buys gem tokens on Uniswap v2. The acquired tokens are sent to a predefined receiver address".
+  - Recomprado = transferencias de SKY del par al tesoro (`scripts/fetch-sky.ts`): unas 21.000, de unos 100.000 SKY cada una, cada ~35 minutos.
+  - **Excluida** la tx `0x395e70df…27ef9` (2025-02-24, 990,1M SKY): en la misma tx el par emite el evento `Burn` de Uniswap v2. Fue un retiro de liquidez del protocolo, no una compra.
+  - Últimos 30 días al 2026-12-12: 200,1M SKY ≈ US$8,8M. DefiLlama `dailyHoldersRevenue` da US$11,8M, pero suma "SKY token buybacks + staking rewards".
+- **Quemas**: transferencias del tesoro a 0x0, 444,3M en total (la última el 2026-11-23). El tesoro tenía 198,1M SKY el 2026-12-13.
+- **DefiLlama** `sky` (`parent#maker`): tarifas y `dailyRevenue` ("Fees collected minus savings rate paid to DSR, sUSDS and stUSDS depositors") y TVL. El volumen es el del token según CMC.
+- **Desbloqueos**: no hay calendario gratis. Se guarda una lectura diaria del supply circulante de CMC (`sky_state.json`) desde el 2026-12-13.
+- **Logo**: `blockchains/ethereum/assets/0x56072C95…9279/logo.png` del repositorio público trustwallet/assets, sin cambios.

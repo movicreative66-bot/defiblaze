@@ -20,6 +20,7 @@ import {
   SolStateSchema,
   JupStateSchema,
   AsterStateSchema,
+  SkyStateSchema,
 } from "../src/lib/schemas";
 import { readData, writeData } from "./lib/io";
 import { z } from "zod";
@@ -48,7 +49,8 @@ function main() {
     readData(tokenId, "cake_state.json", MeasuredRangeSchema) ??
     readData(tokenId, "reserve_state.json", MeasuredRangeSchema) ??
     readData(tokenId, "jup_state.json", JupStateSchema) ??
-    readData(tokenId, "aster_state.json", AsterStateSchema);
+    readData(tokenId, "aster_state.json", AsterStateSchema) ??
+    readData(tokenId, "sky_state.json", SkyStateSchema);
 
   // Last day the burn data fully covers: for the Ethereum indexer, the day before the day of its
   // last block; for Hyperliquid, the last day its fill reads closed.

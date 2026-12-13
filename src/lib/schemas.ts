@@ -161,6 +161,26 @@ export const AsterStateSchema = z.object({
 });
 export type AsterState = z.infer<typeof AsterStateSchema>;
 
+// ---------- sky_state.json (SKY) ----------
+export const SkyStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** First UTC day with a buyback. */
+  measuredFrom: IsoDate,
+  /** Last closed UTC day covered by the scan. */
+  coveredThrough: IsoDate,
+  /** Last block read; the next run continues after it. */
+  scannedBlock: z.number().int().nonnegative(),
+  totalSupply: NonNegative,
+  /** Treasury (flapper receiver) balance at `scannedBlock`. */
+  treasury: NonNegative,
+  /** Tokens bought back per UTC day (pair → treasury). */
+  bought: z.record(IsoDate, NonNegative),
+  /** Tokens burned by the treasury per UTC day (treasury → 0x0). */
+  burned: z.record(IsoDate, NonNegative),
+  circulating: z.record(IsoDate, z.object({ at: IsoDateTime, supply: NonNegative })),
+});
+export type SkyState = z.infer<typeof SkyStateSchema>;
+
 // ---------- burn_sources.json (CAKE) ----------
 const SourceSplit = z.object({ unused: NonNegative, minted: NonNegative, other: NonNegative });
 export const BurnSourcesSchema = z.object({

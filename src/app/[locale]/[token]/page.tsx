@@ -22,7 +22,7 @@ import { Hero } from "@/components/token/Hero";
 import { BurnSources } from "@/components/token/BurnSources";
 import { SupplyCompare } from "@/components/token/SupplyCompare";
 import { SupplyTarget } from "@/components/token/SupplyTarget";
-import { BurnStatus, TrustStatus } from "@/components/token/TrustStatus";
+import { BurnStatus, BuybackStatus, TrustStatus } from "@/components/token/TrustStatus";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
 import { loadTokenData } from "@/lib/data";
@@ -100,7 +100,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const measuredFromLabel = measuredFrom ? formatDay(measuredFrom, locale, "medium") : null;
   const parts = token.burnParts;
   // Tokens whose burns are all read the same way (ASTER) have nothing to split.
-  const breakdown = !parts && token.burn.indexer === "bep20-burn-address"
+  const breakdown = !parts && (token.burn.indexer === "bep20-burn-address" || token.burn.indexer === "erc20-treasury-buyback")
     ? null
     : parts
     ? t("cards.breakdownParts", {
@@ -143,6 +143,8 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         pending={
           data.jupState && token.burn.indexer === "spl-buyback-trust" ? (
             <TrustStatus state={data.jupState} initialSupply={token.burn.initialSupply} price={data.market.price} symbol={symbol} locale={locale} />
+          ) : data.skyState && token.burn.indexer === "erc20-treasury-buyback" ? (
+            <BuybackStatus state={data.skyState} price={data.market.price} symbol={symbol} locale={locale} />
           ) : data.asterState && token.burn.indexer === "bep20-burn-address" ? (
             <BurnStatus state={data.asterState} maxSupply={token.burn.maxSupply} price={data.market.price} symbol={symbol} locale={locale} />
           ) : undefined

@@ -16,6 +16,7 @@ import {
   BurnSourcesSchema,
   JupStateSchema,
   AsterStateSchema,
+  SkyStateSchema,
   KpisSchema,
   MarketSchema,
   MetaSchema,
@@ -74,6 +75,9 @@ export function loadTokenData(tokenId: string) {
     asterState: existsSync(path.join(process.cwd(), "data", tokenId, "aster_state.json"))
       ? readJson(tokenId, "aster_state.json", AsterStateSchema)
       : null,
+    skyState: existsSync(path.join(process.cwd(), "data", tokenId, "sky_state.json"))
+      ? readJson(tokenId, "sky_state.json", SkyStateSchema)
+      : null,
     supplyDaily: existsSync(path.join(process.cwd(), "data", tokenId, "supply_daily.json"))
       ? readJson(tokenId, "supply_daily.json", EthDailySchema)
       : null,
@@ -102,4 +106,5 @@ export type TokenData = {
   burnSources: z.infer<typeof BurnSourcesSchema> | null;
   jupState: z.infer<typeof JupStateSchema> | null;
   asterState: z.infer<typeof AsterStateSchema> | null;
+  skyState: z.infer<typeof SkyStateSchema> | null;
 };

@@ -25,11 +25,14 @@ export async function Footer({
   const solana = tokenId === "sol";
   const jupiter = tokenId === "jup";
   const asterDex = tokenId === "aster";
+  const skyEco = tokenId === "sky";
   const tm = await getTranslations(
-    hl ? "methodologyHyperliquid" : asterDex ? "methodologyAster" : jupiter ? "methodologyJup" : solana ? "methodologySol" : sol ? "methodologyPump" : eth ? "methodologyEth" : bnb ? "methodologyBnb" : cake ? "methodologyCake" : link ? "methodologyLink" : "methodology",
+    hl ? "methodologyHyperliquid" : skyEco ? "methodologySky" : asterDex ? "methodologyAster" : jupiter ? "methodologyJup" : solana ? "methodologySol" : sol ? "methodologyPump" : eth ? "methodologyEth" : bnb ? "methodologyBnb" : cake ? "methodologyCake" : link ? "methodologyLink" : "methodology",
   );
   const methodKeys = hl
     ? (["lastDay", "total", "ytd", "projection", "unlocks", "change", "coverage"] as const)
+    : skyEco
+      ? (["buybacks", "unlocks", "burns", "lastDay", "total", "change"] as const)
     : asterDex
       ? (["burns", "unlocks", "buybacks", "lastDay", "total", "change"] as const)
     : jupiter
@@ -70,9 +73,9 @@ export async function Footer({
           <div>
             <Logo idSuffix="footer" />
             <p className="mt-3 max-w-sm text-[13px] text-muted">{t("disclaimer")}</p>
-            {hl || sol || solana || jupiter || asterDex || eth || bnb || cake || link ? (
+            {hl || sol || solana || jupiter || asterDex || skyEco || eth || bnb || cake || link ? (
               <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-muted/80">
-                {t(hl ? "hyperliquidTrademark" : asterDex ? "asterTrademark" : jupiter ? "jupTrademark" : solana ? "solTrademark" : sol ? "pumpTrademark" : eth ? "ethTrademark" : bnb ? "bnbTrademark" : cake ? "cakeTrademark" : "linkTrademark")}
+                {t(hl ? "hyperliquidTrademark" : skyEco ? "skyTrademark" : asterDex ? "asterTrademark" : jupiter ? "jupTrademark" : solana ? "solTrademark" : sol ? "pumpTrademark" : eth ? "ethTrademark" : bnb ? "bnbTrademark" : cake ? "cakeTrademark" : "linkTrademark")}
               </p>
             ) : null}
           </div>
@@ -81,7 +84,7 @@ export async function Footer({
             <ul className="mt-2 space-y-1 text-[13px] text-muted">
               <li>
                 <a className="hover:text-text" href="https://defillama.com" target="_blank" rel="noopener noreferrer">
-                  {t(hl ? "sourceDefillamaHyperliquid" : asterDex ? "sourceDefillamaAster" : jupiter ? "sourceDefillamaJup" : solana ? "sourceDefillamaSol" : sol ? "sourceDefillamaPump" : eth ? "sourceDefillamaEth" : bnb ? "sourceDefillamaBnb" : cake ? "sourceDefillamaCake" : link ? "sourceDefillamaLink" : "sourceDefillama")}
+                  {t(hl ? "sourceDefillamaHyperliquid" : skyEco ? "sourceDefillamaSky" : asterDex ? "sourceDefillamaAster" : jupiter ? "sourceDefillamaJup" : solana ? "sourceDefillamaSol" : sol ? "sourceDefillamaPump" : eth ? "sourceDefillamaEth" : bnb ? "sourceDefillamaBnb" : cake ? "sourceDefillamaCake" : link ? "sourceDefillamaLink" : "sourceDefillama")}
                 </a>
               </li>
               {hl ? (
@@ -97,7 +100,7 @@ export async function Footer({
                       {t("sourceCmc")}
                     </a>
                   </li>
-                  <li>{t(asterDex ? "sourceAsterChain" : jupiter ? "sourceJupChain" : solana ? "sourceSolanaChain" : sol ? "sourceSolana" : eth ? "sourceEthereum" : bnb ? "sourceBnbChain" : cake ? "sourceCake" : link ? "sourceLink" : "sourceOnchain")}</li>
+                  <li>{t(skyEco ? "sourceSkyChain" : asterDex ? "sourceAsterChain" : jupiter ? "sourceJupChain" : solana ? "sourceSolanaChain" : sol ? "sourceSolana" : eth ? "sourceEthereum" : bnb ? "sourceBnbChain" : cake ? "sourceCake" : link ? "sourceLink" : "sourceOnchain")}</li>
                 </>
               )}
             </ul>

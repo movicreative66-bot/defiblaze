@@ -22,6 +22,7 @@
     "fetch:sol": "tsx scripts/fetch-sol.ts",
     "fetch:jup": "tsx scripts/fetch-jup.ts",
     "fetch:aster": "tsx scripts/fetch-aster.ts",
+    "fetch:sky": "tsx scripts/fetch-sky.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
-import type { AsterState, JupState } from "@/lib/schemas";
+import { addDays } from "@/lib/dates";
+import type { AsterState, JupState, SkyState } from "@/lib/schemas";
 
 /**
  * Buyback-trust tokens (JUP) before the first measured day: what the trust holds and what has been
@@ -80,6 +81,37 @@ export async function BurnStatus({
     },
     {
       label: t("pendingMeasuringBurns"),
+      value: formatDay(since, locale, "medium"),
+      line: t("pendingMeasuringLine"),
+    },
+  ];
+  return <StatusTiles tiles={tiles} />;
+}
+
+/**
+ * Treasury-buyback tokens (SKY) before the first measured day of unlocks: SKY bought back in the
+ * last 30 days, the treasury's balance, and since when buybacks vs unlocks are measured.
+ */
+export async function BuybackStatus({ state, price, symbol, locale }: { state: SkyState; price: number; symbol: string; locale: AppLocale }) {
+  const t = await getTranslations("supplyBalance");
+  const from = addDays(state.coveredThrough, -30);
+  const bought30 = Object.entries(state.bought)
+    .filter(([d]) => d > from && d <= state.coveredThrough)
+    .reduce((s, [, v]) => s + v, 0);
+  const since = Object.keys(state.circulating).sort()[0] ?? state.coveredThrough;
+  const tiles = [
+    {
+      label: t("pendingBought30"),
+      value: `${formatCompact(bought30, locale)} ${symbol}`,
+      line: t("pendingBoughtLine", { perDay: formatCompact(bought30 / 30, locale), usd: formatUsdCompact(bought30 * price, locale) }),
+    },
+    {
+      label: t("pendingTreasury"),
+      value: `${formatCompact(state.treasury, locale)} ${symbol}`,
+      line: `${t("pendingOfSupply", { pct: formatPct((state.treasury / state.totalSupply) * 100, locale, 1) })} · ≈ ${formatUsdCompact(state.treasury * price, locale)}`,
+    },
+    {
+      label: t("pendingMeasuring"),
       value: formatDay(since, locale, "medium"),
       line: t("pendingMeasuringLine"),
     },

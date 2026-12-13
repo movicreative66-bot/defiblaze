@@ -20,7 +20,7 @@ export type SectionKey =
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn" | "spl-buyback-trust" | "bep20-burn-address";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn" | "spl-buyback-trust" | "bep20-burn-address" | "erc20-treasury-buyback";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -221,7 +221,28 @@ export interface Bep20BurnConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig | BuybackTrustConfig | Bep20BurnConfig;
+/**
+ * ERC-20 that the protocol buys back on a Uniswap v2 pair into its treasury (SKY: the Smart Burn
+ * Engine's flapper, receiver = Pause Proxy). Buybacks (pair → treasury) and burns (treasury → 0x0)
+ * are read transfer by transfer; CoinMarketCap's circulating supply is kept once per UTC day.
+ */
+export interface TreasuryBuybackConfig {
+  indexer: "erc20-treasury-buyback";
+  network: "ethereum";
+  tokenAddress: Address;
+  decimals: number;
+  /** Uniswap v2 pair the flapper buys on (its `pair()`). */
+  pair: Address;
+  /** Where bought tokens go (the flapper's `receiver()`). */
+  treasury: Address;
+  /** First block to read (before the token's first transfer). */
+  startBlock: number;
+  /** Pair → treasury transfers that were liquidity withdrawals (UniV2 Burn), not buybacks. */
+  liquidityWithdrawals: string[];
+  chain: string;
+}
+
+export type AnyBurnConfig = TreasuryBuybackConfig | BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig | BuybackTrustConfig | Bep20BurnConfig;
 
 export type SupplyBalanceLabel = "title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split";
 
@@ -239,7 +260,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol" | "jup" | "aster";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol" | "jup" | "aster" | "sky";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)

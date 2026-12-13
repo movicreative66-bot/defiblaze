@@ -41,7 +41,8 @@
     "volume24h": "Volumen 24h",
     "headlineReserve": "Chainlink compra <hl>LINK</hl> con sus ingresos y lo guarda",
     "ctaReserve": "Ver el historial de la Reserve",
-    "headlineBuyback": "Cada intercambio en {name} recompra <hl>{symbol}</hl>"
+    "headlineBuyback": "Cada intercambio en {name} recompra <hl>{symbol}</hl>",
+    "headlineRevenueBuyback": "Las ganancias de {name} recompran <hl>{symbol}</hl>"
   },
   "cards": {
     "burnGroup": "Quema de {symbol}",
@@ -230,7 +231,10 @@
     "sourceJupChain": "Supply, quema y Litterbox Trust: red de Solana vía Alchemy",
     "asterTrademark": "Logo de ASTER: Aster (tomado del repositorio público de Trust Wallet). DefiBlaze es un sitio independiente, sin relación con Aster. Aster y ASTER son marcas de sus respectivos dueños.",
     "sourceDefillamaAster": "Tarifas, recompras en USD y precio: DefiLlama",
-    "sourceAsterChain": "Quemas: BNB Chain vía Alchemy · Supply circulante y volumen: CoinMarketCap"
+    "sourceAsterChain": "Quemas: BNB Chain vía Alchemy · Supply circulante y volumen: CoinMarketCap",
+    "skyTrademark": "Logo de SKY: Sky (tomado del repositorio público de Trust Wallet). DefiBlaze es un sitio independiente, sin relación con Sky. Sky y SKY son marcas de sus respectivos dueños.",
+    "sourceDefillamaSky": "Tarifas, ingresos y precio: DefiLlama",
+    "sourceSkyChain": "Recompras, quemas y tesoro: Ethereum vía Alchemy · Supply circulante y volumen: CoinMarketCap"
   },
   "methodology": {
     "title": "Metodología",
@@ -343,7 +347,11 @@
     "pendingMeasuring": "Recompras vs desbloqueos desde",
     "pendingMeasuringLine": "Se lee en la red una vez por día; los promedios y el veredicto aparecen a partir de los 7 días medidos.",
     "pendingLastBurn": "Última quema",
-    "pendingMeasuringBurns": "Quemas vs desbloqueos desde"
+    "pendingMeasuringBurns": "Quemas vs desbloqueos desde",
+    "pendingBought30": "Recomprado en 30 días",
+    "pendingBoughtLine": "{perDay} por día · ≈ {usd}",
+    "pendingTreasury": "En el tesoro de Sky",
+    "pendingOfSupply": "{pct} del supply total"
   },
   "gasMeter": {
     "title": "Termómetro de comisiones",
@@ -446,7 +454,7 @@
     "perDay": "+{issued} / −{burned} {symbol} por día",
     "coverage": "La quema cubre el {pct}",
     "netUsd": "{value}/día",
-    "note": "Cada moneda mide distinto: ETH con emisión estimada por la Beacon chain y quema exacta por bloque; CAKE con emisión y quema exactas medidas entre quemas semanales (montos brutos); SOL con la tasa de inflación de la red y quema estimada con DefiLlama. El valor en USD usa el precio actual. JUP no tiene emisión: compara desbloqueos contra recompras (oferta disponible). ASTER compara desbloqueos contra quemas."
+    "note": "Cada moneda mide distinto: ETH con emisión estimada por la Beacon chain y quema exacta por bloque; CAKE con emisión y quema exactas medidas entre quemas semanales (montos brutos); SOL con la tasa de inflación de la red y quema estimada con DefiLlama. El valor en USD usa el precio actual. JUP no tiene emisión: compara desbloqueos contra recompras (oferta disponible). ASTER compara desbloqueos contra quemas. SKY compara desbloqueos contra recompras."
   },
   "methodologySol": {
     "title": "Metodología",
@@ -473,6 +481,15 @@
     "buybacks": "Recompras: USD que Aster gasta en comprar ASTER con sus tarifas, según DefiLlama (desde el 17 jun 2026, el 99% de las tarifas diarias). Ese ASTER se reparte entre quienes hacen staking (veASTER), por eso no se cuenta como quemado.",
     "lastDay": "Último día quemado: ASTER enviado a la dirección de quema el último día UTC cerrado. Las quemas no son diarias: muchos días dan 0.",
     "total": "Total quemado: suma de todos los envíos a la dirección de quema. El supply total (8.000M menos lo quemado) coincide con el de CoinMarketCap.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
+  },
+  "methodologySky": {
+    "title": "Metodología",
+    "buybacks": "Recompras: cada envío de SKY desde el par USDS/SKY de Uniswap v2 en el que compra el Smart Burn Engine hacia su receptor, el Pause Proxy (tesoro de Sky), leído en la red y sumado por día UTC. En USD, valuado al precio de ese día (DefiLlama).",
+    "unlocks": "Desbloqueos: lo que creció el supply circulante de CoinMarketCap entre dos días. Se mide desde que se agregó SKY; los días que baja cuentan como 0.",
+    "burns": "Quemas: SKY que el tesoro quemó (envíos del Pause Proxy a 0x0). Las conversiones MKR → SKY no crean SKY nuevo: el convertidor ya tenía el SKY acuñado.",
+    "lastDay": "Último día quemado: SKY quemado por el tesoro el último día UTC cerrado. Las quemas son poco frecuentes: la mayoría de los días da 0.",
+    "total": "Total quemado: suma de las quemas del tesoro desde la primera recompra.",
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   }
 }

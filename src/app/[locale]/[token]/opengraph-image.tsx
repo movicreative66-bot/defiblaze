@@ -20,7 +20,9 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
   const tagline = locale === "es" ? "Quema de tokens en tiempo real" : "Token burn tracker";
   // Same palettes as the page themes in globals.css.
   const p =
-    token?.theme === "aster"
+    token?.theme === "sky"
+      ? { glow: "rgba(27,201,255,0.3)", bg: "#07091A", bg0: "rgba(7,9,26,0)", text: "#F2F4FF", muted: "#9A9FC4", f1: "#3B2A9A", f2: "#1BC9FF", f3: "#EF7AD8", f4: "#F2F4FF", bar: "linear-gradient(90deg,#7B5CFF,#1BC9FF,#EF7AD8)" }
+      : token?.theme === "aster"
       ? { glow: "rgba(242,183,126,0.3)", bg: "#0B0A09", bg0: "rgba(11,10,9,0)", text: "#FFF6EC", muted: "#AB9F92", f1: "#7A3F14", f2: "#F2B77E", f3: "#FFE0BD", f4: "#FFF6EC", bar: "linear-gradient(90deg,#C9783A,#F2B77E,#FFE0BD)" }
       : token?.theme === "jup"
       ? { glow: "rgba(60,207,209,0.3)", bg: "#080B12", bg0: "rgba(8,11,18,0)", text: "#EFFAF6", muted: "#8FA0AD", f1: "#0D4A63", f2: "#3CCFD1", f3: "#C7F284", f4: "#EFFAF6", bar: "linear-gradient(90deg,#00BEF0,#3CCFD1,#C7F284)" }
