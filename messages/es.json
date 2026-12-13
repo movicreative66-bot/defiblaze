@@ -372,8 +372,8 @@
   },
   "methodologyCake": {
     "title": "Metodología",
-    "lastDay": "Último día quemado: CAKE que recibió la dirección de quema (0x…dEaD) en el último día UTC completo: su saldo en el contrato de CAKE al inicio del día siguiente − al inicio del día. El valor en USD usa el precio de cierre de ese día.",
-    "total": "Total quemado: saldo de la dirección de quema en el contrato de CAKE. Se divide en lo medido día por día desde diciembre de 2025 y lo que ya tenía antes.",
+    "lastDay": "Último día quemado (bruto): CAKE que recibió la dirección de quema (0x…dEaD) en el último día UTC completo. Las quemas son semanales, así que muchos días dan 0. El valor en USD usa el precio de cierre de ese día.",
+    "total": "Total quemado (bruto): saldo de la dirección de quema. Incluye el CAKE emitido que se quemó sin llegar a circular. La documentación de PancakeSwap también cuenta como quemado el CAKE bloqueado para siempre en el antiguo CAKE Pool; no está incluido acá porque no publica su dirección. El tope de supply es de 400M CAKE.",
     "ytd": "Quemado en el año: suma de las quemas diarias desde el 1 de enero (UTC) o desde el primer día medido.",
     "projection": "Proyección anual: promedio diario de las quemas de los últimos 30 días × 365, en {symbol}, en USD a precio actual y como % del supply circulante.",
     "mint": "Emisión: lo que creció el supply total del contrato de CAKE en el día (el contrato no destruye CAKE: lo quemado queda en 0x…dEaD). Balance neto = emisión − quema: positivo es inflacionario, negativo deflacionario.",
@@ -389,5 +389,21 @@
     "released": "Liberado: cuánto creció cada día el supply en circulación que informa CoinMarketCap. Se guarda una vez por día desde que empezó la medición, porque el historial de CoinMarketCap es pago.",
     "revenue": "Ingresos: datos de DefiLlama. Las tarifas son lo que pagan los usuarios y los ingresos lo que se queda el protocolo; para Chainlink, el LINK que pasa a la Reserve.",
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
+  },
+  "burnSources": {
+    "title": "De dónde sale el CAKE quemado",
+    "subtitle": "Casi todo lo que llega a la dirección de quema sale de una billetera que quema una vez por semana. Según lo que recibió esa billetera, cada quema se divide en tres partes.",
+    "last30d": "Últimos 30 días",
+    "since": "Desde el {date}",
+    "gross": "Quemado bruto",
+    "unused": "Emisión no repartida que volvió",
+    "minted": "Emitido directo para quemar",
+    "other": "Recompras y otras fuentes",
+    "unusedShort": "No repartido",
+    "mintedShort": "Emitido p/ quemar",
+    "otherShort": "Recompras y otros",
+    "recent": "Últimas quemas semanales (clic en la fecha para ver la transacción)",
+    "date": "Fecha",
+    "note": "PancakeSwap emite CAKE cada semana y quema lo que no se reparte, por eso los montos brutos son tan grandes. Ese CAKE casi no llega al mercado. Lo que reduce el supply de verdad son las recompras (CAKE comprado con ingresos de sus productos) y que se emita menos de lo que se quema; el balance neto está en «Emisión vs quema». Cada quema se reparte en proporción a lo que la billetera recibió desde la quema anterior."
   }
 }

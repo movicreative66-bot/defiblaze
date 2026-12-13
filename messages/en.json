@@ -372,8 +372,8 @@
   },
   "methodologyCake": {
     "title": "Methodology",
-    "lastDay": "Last day burned: CAKE received by the burn address (0x…dEaD) on the last full UTC day: its balance in the CAKE contract at the next day's start − at the day's start. The USD value uses that day's closing price.",
-    "total": "Total burned: the burn address balance in the CAKE contract. Split into what was measured day by day since December 2025 and what it already held before.",
+    "lastDay": "Last day burned (gross): CAKE the burn address (0x…dEaD) received on the last full UTC day. Burns are weekly, so many days show 0. The USD value uses that day's closing price.",
+    "total": "Total burned (gross): the burn address balance. It includes CAKE minted and burned without ever circulating. PancakeSwap's docs also count CAKE locked forever in the legacy CAKE Pool as burned; it is not included here because its address is not published. The supply cap is 400M CAKE.",
     "ytd": "Burned this year: sum of daily burns since January 1 (UTC) or since the first measured day.",
     "projection": "Annual projection: average daily burn over the last 30 days × 365, in {symbol}, in USD at the current price and as % of circulating supply.",
     "mint": "Mint: how much the CAKE contract's total supply grew that day (the contract never destroys CAKE: burned CAKE stays at 0x…dEaD). Net change = mint − burn: positive is inflationary, negative deflationary.",
@@ -389,5 +389,21 @@
     "released": "Released: how much the circulating supply reported by CoinMarketCap grew each day. It is saved once a day since measuring started, because CoinMarketCap's history is paid.",
     "revenue": "Revenue: DefiLlama data. Fees are what users pay and revenue is what the protocol keeps; for Chainlink, the LINK moved into the Reserve.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs prior 30d\"."
+  },
+  "burnSources": {
+    "title": "Where burned CAKE comes from",
+    "subtitle": "Almost everything that reaches the burn address comes from one wallet that burns once a week. Based on what that wallet received, each burn splits into three parts.",
+    "last30d": "Last 30 days",
+    "since": "Since {date}",
+    "gross": "Gross burned",
+    "unused": "Undistributed emission sent back",
+    "minted": "Minted straight to burn",
+    "other": "Buybacks and other sources",
+    "unusedShort": "Undistributed",
+    "mintedShort": "Minted to burn",
+    "otherShort": "Buybacks & other",
+    "recent": "Latest weekly burns (click the date to see the transaction)",
+    "date": "Date",
+    "note": "PancakeSwap mints CAKE every week and burns what is not handed out, which is why gross amounts are so large. That CAKE barely reaches the market. What really reduces supply is buybacks (CAKE bought with its products' revenue) and minting less than is burned; the net balance is in \"Issuance vs burn\". Each burn is split in proportion to what the wallet received since the previous burn."
   }
 }

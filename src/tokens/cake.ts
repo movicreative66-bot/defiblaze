@@ -38,14 +38,30 @@ export const cake: TokenConfig<MintBurnConfig> = {
     burnAddress: "0x000000000000000000000000000000000000dEaD",
     measureFrom: "2025-12-01",
     chain: "bnb",
+    burnSources: {
+      burnWallet: "0xceba60280fb0ecd9a5a26a1552b90944770a4a0e",
+      emissionsWallet: "0xa5f8c5dbd5f286960b9d90548680ae5ebff07652",
+    },
   },
   burnParts: {
     programmatic: { es: "Medido desde dic 2025", en: "Measured since Dec 2025" },
     oneTime: { es: "Antes de dic 2025", en: "Before Dec 2025" },
   },
+  // The dead address balance counts every burn, including CAKE minted and burned without ever
+  // circulating; the labels say "gross" and the burn-sources section shows the split.
+  wording: {
+    burnGroup: { es: "Quema bruta de CAKE", en: "Gross CAKE burn" },
+    lastDay: { es: "Último día quemado (bruto)", en: "Last day burned (gross)" },
+    sinceMeasured: { es: "Quemado bruto desde el {date}", en: "Gross burned since {date}" },
+    ytd: { es: "Quemado bruto en {year}", en: "Gross burned in {year}" },
+    total: { es: "Total quemado (bruto)", en: "Total burned (gross)" },
+  },
+  cardLabels: {
+    volume24h: { es: "Volumen de PancakeSwap 24h", en: "PancakeSwap volume 24h" },
+  },
   burnHistorySubtitle: {
-    es: "CAKE enviado a la dirección de quema por día",
-    en: "CAKE sent to the burn address per day",
+    es: "CAKE enviado a la dirección de quema por día (bruto: incluye emisión que se quemó sin circular)",
+    en: "CAKE sent to the burn address per day (gross: includes emission burned without circulating)",
   },
   supplyBalanceText: {
     subtitle: {
@@ -84,6 +100,10 @@ export const cake: TokenConfig<MintBurnConfig> = {
   mechanism: {
     es: "Cada barra es el CAKE que recibió ese día la dirección de quema (0x…dEaD), medido en el contrato al inicio de cada día UTC. Ese CAKE no se puede volver a usar.",
     en: "Each bar is the CAKE the burn address (0x…dEaD) received that day, measured on the contract at the start of each UTC day. That CAKE can never be used again.",
+  },
+  revenueNote: {
+    es: "Los ingresos del protocolo no equivalen al CAKE quemado: la parte de las recompras que termina en la quema se ve en «De dónde sale el CAKE quemado».",
+    en: "Protocol revenue is not the same as CAKE burned: the part of buybacks that ends up burned is shown in \"Where burned CAKE comes from\".",
   },
   milestones: [],
 };

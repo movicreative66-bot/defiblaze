@@ -152,6 +152,14 @@ export interface MintBurnConfig {
   burnAddress: Address;
   measureFrom: string;
   chain: string;
+  /**
+   * Where the burned tokens come from (CAKE, observed on-chain on 2026-12-13): nearly every burn is
+   * one transfer from `burnWallet` to the burn address; what that wallet received since the previous
+   * burn tells the burn's sources. `emissionsWallet` gets most of each weekly mint, and what it sends
+   * back is emission that was not handed out; tokens minted straight to `burnWallet` are emission
+   * burned on arrival; everything else is buybacks and other products.
+   */
+  burnSources?: { burnWallet: Address; emissionsWallet: Address };
 }
 
 /**

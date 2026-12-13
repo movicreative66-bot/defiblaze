@@ -15,11 +15,13 @@ import { z } from "zod";
 import { addDays, toDay } from "../src/lib/dates";
 import {
   BnbStateSchema,
+  BurnSourcesSchema,
   BurnsDailySchema,
   EthDailySchema,
   IsoDate,
   IsoDateTime,
   type BurnRow,
+  type BurnSources,
   type EthDayRow,
 } from "../src/lib/schemas";
 import { getToken } from "../src/tokens";
@@ -93,6 +95,17 @@ async function main() {
     throw e;
   }
 
+  // ---------- burn sources: where each burn's tokens came from ----------
+  let sources = readData(tokenId, "burn_sources.json", BurnSourcesSchema);
+  if (config.burnSources && Date.now() < deadline) {
+    try {
+      sources = await scanBurnSources(config.tokenAddress, config.burnAddress, config.burnSources, sources, days.get(measuredFrom)?.block ?? 0, deadline, now);
+      writeData(tokenId, "burn_sources.json", BurnSourcesSchema, sources);
+    } catch (e) {
+      recordError(tokenId, "burns", new Error(`Burn sources: ${(e as Error).message}`), now);
+    }
+  }
+
   let coveredThrough: string | null = null;
   for (let d = measuredFrom; d <= yesterday && days.has(d) && days.has(addDays(d, 1)); d = addDays(d, 1)) coveredThrough = d;
 
@@ -135,9 +148,94 @@ async function main() {
       lastDay: last ? { date: last.date, minted: Math.round(last.issuance ?? 0), burned: Math.round(last.burned ?? 0) } : null,
       last30: { minted: Math.round(sum("issuance", 30)), burned: Math.round(sum("burned", 30)) },
       burnedTotal: Math.round(Number(days.get(coveredThrough ? addDays(coveredThrough, 1) : measuredFrom)?.burned ?? 0)),
+      sources: sources ? { burns: sources.burns.length, scannedThrough: sources.scannedThrough } : null,
       rpcCalls,
     }),
   );
+}
+
+interface Transfer {
+  blockNum: string;
+  hash: string;
+  from: string;
+  to: string;
+  value: number | null;
+  metadata: { blockTimestamp: string };
+}
+
+/** All CAKE transfers matching `filter` between two blocks (Alchemy Transfers API, paged). */
+async function transfers(token: string, filter: Record<string, string>, fromBlock: number, toBlock: number): Promise<Transfer[]> {
+  const out: Transfer[] = [];
+  let pageKey: string | undefined;
+  do {
+    const r = await rpc<{ transfers: Transfer[]; pageKey?: string }>("alchemy_getAssetTransfers", [
+      {
+        fromBlock: hex(fromBlock),
+        toBlock: hex(toBlock),
+        contractAddresses: [token],
+        category: ["erc20"],
+        withMetadata: true,
+        maxCount: "0x3e8",
+        ...filter,
+        ...(pageKey ? { pageKey } : {}),
+      },
+    ]);
+    out.push(...r.transfers);
+    pageKey = r.pageKey;
+  } while (pageKey);
+  return out;
+}
+
+/**
+ * Reads what the burn wallet received and burned since the last run. Each burn takes its sources in
+ * proportion to what the wallet received since the previous burn (left over amounts carry on).
+ */
+async function scanBurnSources(
+  token: string,
+  burnAddress: string,
+  cfg: { burnWallet: string; emissionsWallet: string },
+  prev: BurnSources | null,
+  startBlock: number,
+  deadline: number,
+  now: Date,
+): Promise<BurnSources> {
+  const wallet = cfg.burnWallet.toLowerCase();
+  const emissions = cfg.emissionsWallet.toLowerCase();
+  const zero = "0x0000000000000000000000000000000000000000";
+  const state: BurnSources = prev ?? { updatedAt: now.toISOString(), scannedThrough: startBlock - 1, pending: { unused: 0, minted: 0, other: 0 }, burns: [] };
+  const head = (await blockNumber("latest")).number;
+  const STEP = 2_000_000; // blocks per request window
+  for (let from = state.scannedThrough + 1; from <= head && Date.now() < deadline; from += STEP) {
+    const to = Math.min(head, from + STEP - 1);
+    const [ins, outs] = await Promise.all([
+      transfers(token, { toAddress: wallet }, from, to),
+      transfers(token, { fromAddress: wallet, toAddress: burnAddress }, from, to),
+    ]);
+    const events = [
+      ...ins.map((t) => ({ t, burn: false })),
+      ...outs.map((t) => ({ t, burn: true })),
+    ].sort((a, b) => parseInt(a.t.blockNum, 16) - parseInt(b.t.blockNum, 16) || Number(a.burn) - Number(b.burn));
+    for (const { t, burn } of events) {
+      const v = t.value ?? 0;
+      const p = state.pending;
+      if (!burn) {
+        if (t.from.toLowerCase() === emissions) p.unused += v;
+        else if (t.from.toLowerCase() === zero) p.minted += v;
+        else p.other += v;
+        continue;
+      }
+      const total = p.unused + p.minted + p.other;
+      const share = (x: number) => (total > 0 ? (v * x) / total : 0);
+      const split = total > 0 ? { unused: share(p.unused), minted: share(p.minted), other: share(p.other) } : { unused: 0, minted: 0, other: v };
+      state.burns.push({ date: t.metadata.blockTimestamp.slice(0, 10), txHash: t.hash, amount: v, ...split });
+      p.unused = Math.max(0, p.unused - split.unused);
+      p.minted = Math.max(0, p.minted - split.minted);
+      p.other = Math.max(0, p.other - split.other);
+    }
+    state.scannedThrough = to;
+  }
+  state.updatedAt = now.toISOString();
+  return state;
 }
 
 main().catch((e) => {

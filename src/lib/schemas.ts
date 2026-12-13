@@ -120,6 +120,19 @@ export const ProtocolDailyRowSchema = z.object({
 export const ProtocolDailySchema = z.array(ProtocolDailyRowSchema);
 export type ProtocolDailyRow = z.infer<typeof ProtocolDailyRowSchema>;
 
+// ---------- burn_sources.json (CAKE) ----------
+const SourceSplit = z.object({ unused: NonNegative, minted: NonNegative, other: NonNegative });
+export const BurnSourcesSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** Last block read; the next run continues after it. */
+  scannedThrough: z.number().int().nonnegative(),
+  /** What the burn wallet received since its last burn, by source (not burned yet). */
+  pending: SourceSplit,
+  /** Each transfer from the burn wallet to the burn address, split by where its tokens came from. */
+  burns: z.array(SourceSplit.extend({ date: IsoDate, txHash: z.string(), amount: NonNegative })),
+});
+export type BurnSources = z.infer<typeof BurnSourcesSchema>;
+
 // ---------- chains_daily.json ----------
 export const ChainDailyRowSchema = z.object({
   date: IsoDate,

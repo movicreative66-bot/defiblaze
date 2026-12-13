@@ -13,6 +13,7 @@ import {
   EthDailySchema,
   EthStateSchema,
   BnbStateSchema,
+  BurnSourcesSchema,
   KpisSchema,
   MarketSchema,
   MetaSchema,
@@ -61,6 +62,9 @@ export function loadTokenData(tokenId: string) {
       ? readJson(tokenId, "eth_state.json", EthStateSchema)
       : null,
     // Mint/burn tokens (CAKE): minted vs burned per day, same shape as eth_daily.json.
+    burnSources: existsSync(path.join(process.cwd(), "data", tokenId, "burn_sources.json"))
+      ? readJson(tokenId, "burn_sources.json", BurnSourcesSchema)
+      : null,
     supplyDaily: existsSync(path.join(process.cwd(), "data", tokenId, "supply_daily.json"))
       ? readJson(tokenId, "supply_daily.json", EthDailySchema)
       : null,
@@ -86,4 +90,5 @@ export type TokenData = {
   ethState: z.infer<typeof EthStateSchema> | null;
   bnbState: z.infer<typeof BnbStateSchema> | null;
   supplyDaily: z.infer<typeof EthDailySchema> | null;
+  burnSources: z.infer<typeof BurnSourcesSchema> | null;
 };

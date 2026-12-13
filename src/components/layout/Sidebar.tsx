@@ -1,4 +1,4 @@
-import { BookOpen, CalendarClock, Banknote, Gauge, HandCoins, Scale, Target, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
+import { BookOpen, CalendarClock, Banknote, Recycle, Gauge, HandCoins, Scale, Target, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import type { TokenConfig } from "@/tokens";
@@ -13,6 +13,7 @@ export async function Sidebar({ token }: { token: TokenConfig }) {
     { href: "#market", label: t("cards.marketGroup"), icon: Landmark, show: true },
     { href: "#gas-meter", label: t("gasMeter.title"), icon: Gauge, show: s.gasMeter },
     { href: "#burn-history", label: token.wording?.historyTitle?.[locale] ?? t("charts.burnHistory.title"), icon: Flame, show: s.burnHistory },
+    { href: "#burn-sources", label: t("burnSources.title"), icon: Recycle, show: token.burn.indexer === "bep20-mint-burn" && !!token.burn.burnSources },
     { href: "#supply-target", label: t("supplyTarget.title"), icon: Target, show: s.supplyTarget },
     { href: "#supply-balance", label: token.supplyBalanceText?.labels?.title?.[locale] ?? t("supplyBalance.title"), icon: Scale, show: s.supplyBalance },
     { href: "#burn-by-chain", label: t("charts.burnByChain.title"), icon: Network, show: s.burnByChain },

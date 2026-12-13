@@ -369,3 +369,13 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 ## Google AdSense (verificación)
 
 - Publisher ID `ca-pub-4987826795827250` y la línea de `public/ads.txt` (`google.com, pub-4987826795827250, DIRECT, f08c47fec0942fa0`), copiadas de la pantalla «Verifica la propiedad del sitio» de AdSense el 2026-12-11. Además, la metaetiqueta `google-adsense-account` en todas las páginas. No carga anuncios ni cookies: los anuncios siguen apagados (`NEXT_PUBLIC_ADS_ENABLED=false`) hasta que AdSense apruebe el sitio.
+
+### CAKE: de dónde sale lo quemado (revisado el 2026-12-13)
+
+- Casi todo lo que llega a `0x…dEaD` sale de la billetera `0xceba60280fb0ecd9a5a26a1552b90944770a4a0e`, que quema una vez por semana (desde dic 2025, 3.042M CAKE enviados ≈ todo el crecimiento del saldo de quema).
+- Esa billetera recibe CAKE de: `0xa5f8c5dbd5f286960b9d90548680ae5ebff07652` (recibe el ~90% de cada emisión semanal; lo que devuelve es emisión no repartida), de `0x0` (el ~10% de cada emisión se emite directo a ella) y de otras direcciones (recompras y productos). Direcciones observadas en la cadena con `alchemy_getAssetTransfers` (Alchemy, BNB), no publicadas en la documentación.
+- `scripts/fetch-cake.ts` guarda cada quema en `burn_sources.json`, repartida en proporción a lo recibido desde la quema anterior.
+- Resultado desde dic 2025: 2.738M emisión no repartida, 274M emitido para quemar, 29,4M recompras y otros (~2,4M por mes). Es del mismo orden que los ingresos para holders de PancakeSwap en DefiLlama (dailyHoldersRevenue ≈ US$2,0M en 30 días ≈ 1,4M CAKE).
+- El tablero oficial de PancakeSwap en Dune (dune.com/pancakeswap/PancakeSwap-CAKE-Tokenomics) muestra la misma escala bruta: ~57,47M emitidos y ~57,68M quemados por semana (semana del 7 dic 2026: la quema de 57.675.051 CAKE es exactamente la transferencia de `0xceba…` a `0x…dEaD` de ese día que lee nuestro script).
+- La documentación cuenta además como quemado el CAKE bloqueado en el antiguo CAKE Pool, sin publicar dirección ni monto; no se incluye. Tope de supply: 400M (docs, propuesta aprobada en ene 2026).
+- El volumen 24h de CAKE es el de los intercambios de PancakeSwap (DefiLlama), no el volumen de trading del token.
