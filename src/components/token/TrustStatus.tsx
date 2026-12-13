@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
-import type { JupState } from "@/lib/schemas";
+import type { AsterState, JupState } from "@/lib/schemas";
 
 /**
  * Buyback-trust tokens (JUP) before the first measured day: what the trust holds and what has been
@@ -45,6 +45,49 @@ export async function TrustStatus({
       line: t("pendingMeasuringLine"),
     },
   ];
+  return <StatusTiles tiles={tiles} />;
+}
+
+/**
+ * Burn-address tokens (ASTER) before the first measured day of unlocks: total burned, the last
+ * burn, and since when burns vs unlocks are measured.
+ */
+export async function BurnStatus({
+  state,
+  maxSupply,
+  price,
+  symbol,
+  locale,
+}: {
+  state: AsterState;
+  maxSupply: number;
+  price: number;
+  symbol: string;
+  locale: AppLocale;
+}) {
+  const t = await getTranslations("supplyBalance");
+  const since = Object.keys(state.circulating).sort()[0] ?? state.coveredThrough;
+  const tiles = [
+    {
+      label: t("pendingBurned"),
+      value: `${formatCompact(state.burnedTotal, locale)} ${symbol}`,
+      line: `${t("pendingOfInitial", { pct: formatPct((state.burnedTotal / maxSupply) * 100, locale, 1), initial: formatCompact(maxSupply, locale) })} · ≈ ${formatUsdCompact(state.burnedTotal * price, locale)}`,
+    },
+    {
+      label: t("pendingLastBurn"),
+      value: state.lastBurn ? `${formatCompact(state.lastBurn.amount, locale)} ${symbol}` : "—",
+      line: state.lastBurn ? formatDay(state.lastBurn.date, locale, "medium") : "",
+    },
+    {
+      label: t("pendingMeasuringBurns"),
+      value: formatDay(since, locale, "medium"),
+      line: t("pendingMeasuringLine"),
+    },
+  ];
+  return <StatusTiles tiles={tiles} />;
+}
+
+function StatusTiles({ tiles }: { tiles: { label: string; value: string; line: string }[] }) {
   return (
     <div className="mb-5 grid gap-3 md:grid-cols-3">
       {tiles.map((x) => (

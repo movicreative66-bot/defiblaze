@@ -147,6 +147,20 @@ export const JupStateSchema = z.object({
 });
 export type JupState = z.infer<typeof JupStateSchema>;
 
+// ---------- aster_state.json (ASTER) ----------
+export const AsterStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** First UTC day with a burn transfer (the scan covers the token's whole history). */
+  measuredFrom: IsoDate,
+  /** Last closed UTC day the burn scan covers. */
+  coveredThrough: IsoDate,
+  burnedTotal: NonNegative,
+  lastBurn: z.object({ date: IsoDate, amount: NonNegative, txHash: z.string() }).nullable(),
+  /** CoinMarketCap circulating supply, one reading per UTC day (first run of the day). */
+  circulating: z.record(IsoDate, z.object({ at: IsoDateTime, supply: NonNegative })),
+});
+export type AsterState = z.infer<typeof AsterStateSchema>;
+
 // ---------- burn_sources.json (CAKE) ----------
 const SourceSplit = z.object({ unused: NonNegative, minted: NonNegative, other: NonNegative });
 export const BurnSourcesSchema = z.object({

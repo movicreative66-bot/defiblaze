@@ -21,6 +21,7 @@
     "fetch:cake": "tsx scripts/fetch-cake.ts",
     "fetch:sol": "tsx scripts/fetch-sol.ts",
     "fetch:jup": "tsx scripts/fetch-jup.ts",
+    "fetch:aster": "tsx scripts/fetch-aster.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

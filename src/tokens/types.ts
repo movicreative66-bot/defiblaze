@@ -20,7 +20,7 @@ export type SectionKey =
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn" | "spl-buyback-trust";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn" | "spl-buyback-trust" | "bep20-burn-address";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -207,7 +207,21 @@ export interface BuybackTrustConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig | BuybackTrustConfig;
+/**
+ * BEP-20 token on BNB Chain with a fixed supply that is burned by sending it to a burn address
+ * (ASTER). Every transfer of the token to the burn address is read (exact, full history), and
+ * CoinMarketCap's circulating supply is kept once per UTC day: burned vs unlocked per day.
+ */
+export interface Bep20BurnConfig {
+  indexer: "bep20-burn-address";
+  network: "bsc";
+  tokenAddress: Address;
+  burnAddress: Address;
+  maxSupply: number;
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig | BuybackTrustConfig | Bep20BurnConfig;
 
 export type SupplyBalanceLabel = "title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split";
 
@@ -225,7 +239,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol" | "jup";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol" | "jup" | "aster";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -267,6 +281,8 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
     tokenVolume?: true;
     /** DEX aggregator: the 24h volume is the aggregator's routed volume (DefiLlama summary/aggregators/<slug>). */
     aggregatorVolume?: string;
+    /** DefiLlama series used as "revenue" when the protocol publishes no dailyRevenue (ASTER: buybacks). */
+    revenueSeries?: "dailyHoldersRevenue";
   };
   /** Burn history subtitle when the default ("per day and per chain") does not fit. */
   burnHistorySubtitle?: Localized;

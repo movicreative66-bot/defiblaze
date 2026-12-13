@@ -22,7 +22,7 @@ import { Hero } from "@/components/token/Hero";
 import { BurnSources } from "@/components/token/BurnSources";
 import { SupplyCompare } from "@/components/token/SupplyCompare";
 import { SupplyTarget } from "@/components/token/SupplyTarget";
-import { TrustStatus } from "@/components/token/TrustStatus";
+import { BurnStatus, TrustStatus } from "@/components/token/TrustStatus";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
 import { loadTokenData } from "@/lib/data";
@@ -99,7 +99,10 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const m = kpis.market;
   const measuredFromLabel = measuredFrom ? formatDay(measuredFrom, locale, "medium") : null;
   const parts = token.burnParts;
-  const breakdown = parts
+  // Tokens whose burns are all read the same way (ASTER) have nothing to split.
+  const breakdown = !parts && token.burn.indexer === "bep20-burn-address"
+    ? null
+    : parts
     ? t("cards.breakdownParts", {
         a: parts.programmatic[locale],
         x: compact(total.programmatic),
@@ -110,7 +113,8 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   // Market card names: per token when set (e.g. a chain has network fees, not swap fees).
   const cl = token.cardLabels ?? {};
   const cardLabel = (k: "volume24h" | "swapFees24h" | "protocolFees24h") => cl[k]?.[locale] ?? t(`cards.${k}`);
-  const coverage24h = m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
+  // No coverage when "revenue" is really another series (ASTER: buybacks, which can exceed the fees DefiLlama counts).
+  const coverage24h = !token.sources.revenueSeries && m.swapFees24h.value > 0 ? (m.protocolFees24h.value / m.swapFees24h.value) * 100 : null;
 
   const supplyBalance = supplyBalanceFor(token, data);
   const net30 = supplyBalance?.windows.find((w) => w.key === "30d") ?? null;
@@ -139,6 +143,8 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         pending={
           data.jupState && token.burn.indexer === "spl-buyback-trust" ? (
             <TrustStatus state={data.jupState} initialSupply={token.burn.initialSupply} price={data.market.price} symbol={symbol} locale={locale} />
+          ) : data.asterState && token.burn.indexer === "bep20-burn-address" ? (
+            <BurnStatus state={data.asterState} maxSupply={token.burn.maxSupply} price={data.market.price} symbol={symbol} locale={locale} />
           ) : undefined
         }
       >

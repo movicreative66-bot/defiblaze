@@ -410,3 +410,24 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
   - La serie de recompras tenía días en 0 después del 2026-12-08 (atraso de DefiLlama). En la cadena el Litterbox siguió recibiendo compras.
 - **Gobernanza 2026** (sin resultado oficial encontrado): votación "Net-Zero Emissions" (17–21 feb 2026, discuss.jup.ag/t/…/39948) para postergar Jupuary y pausar emisiones del equipo. Un posteo posterior ("Following the latest vote we have postponed this", 16 may 2026) sugiere que ganó; no se usa como dato.
 - **Logo**: ícono que sirve la API de tokens de Jupiter (`icon` en lite-api.jup.ag/tokens/v2), convertido a PNG sin cambios.
+
+## ASTER (Aster) — agregado el 2026-12-13
+
+- Los documentos oficiales (docs.asterdex.com, asterdex.com y su blog de Medium) responden HTTP 403 a la lectura automática. Todo lo de abajo se verificó en la cadena, en CoinMarketCap o en DefiLlama.
+- **Contrato** `0x000Ae314E2A2172a039B26378814C252734f556A` (BNB Chain).
+  - En la cadena (`eth_call`): name "Aster", symbol "ASTER", 18 decimales, `totalSupply` 8.000.000.000.
+  - CoinMarketCap id 36341 ("Aster", `aster`) tiene el mismo `platform.token_address`, max_supply 8.000M y total_supply 7.735.001.908.
+  - Precio DefiLlama: `coingecko:aster-2`.
+- **Quemas**: envíos del token a `0x000000000000000000000000000000000000dEaD`, leídos con `alchemy_getAssetTransfers` (`scripts/fetch-aster.ts`).
+  - Al 2026-12-13 eran 165 envíos (el primero el 2025-09-24), en total 264.998.092 ASTER. 8.000M − 265,0M = 7.735M, el supply total de CMC.
+  - Quemas grandes: 77,9M el 2025-12-05 (tx `0xfda509f35c…`), 98,4M el 2026-02-05 (tres tx) y 43,9M el 2026-12-08.
+  - Cada dos semanas desde el 2026-06-29, la billetera `0x59d851621827dc1dd9e74d13b36d6de1abc03b19` envía de 2M a 5M. Coincide con la metodología de DefiLlama: "an equal amount which is burned from reserve".
+  - A `0x0000…0000` no se envió nada.
+- **DefiLlama**:
+  - Protocolo padre `aster` (`parent#astherus`; hijos Aster Perps y Aster Spot): tarifas (`dailyFees`) y recompras (`dailyHoldersRevenue`).
+  - Metodología: "from Jun 17th 2026, 99% of daily platform fees buy back ASTER via TWAP on Aster Spot (wallet 0xa0edBaBcb48034e368de286b49F9603C7AfA1b60) and are distributed to veASTER stakers".
+  - Esa billetera está en la cadena propia de Aster: en BNB Chain tiene unos 30 ASTER, así que las recompras no se leen en la cadena.
+  - `dailyRevenue` de `aster` responde "not found", por eso la tarjeta de ingresos usa las recompras (`sources.revenueSeries`).
+  - `summary/derivatives/aster` responde HTTP 402 (pago): el volumen es el del token según CMC.
+- **Desbloqueos**: no hay calendario gratis (DefiLlama emissions es pago). Se guarda una lectura diaria del supply circulante de CMC (`aster_state.json`) desde el 2026-12-13.
+- **Logo**: `blockchains/smartchain/assets/0x000Ae314…556A/logo.png` del repositorio público trustwallet/assets, sin cambios.

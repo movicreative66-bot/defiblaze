@@ -227,7 +227,10 @@
     "sourceSolanaChain": "Inflation and supply: Solana network via Alchemy",
     "jupTrademark": "JUP logo: Jupiter. DefiBlaze is an independent site, not affiliated with Jupiter. Jupiter and JUP are trademarks of their respective owners.",
     "sourceDefillamaJup": "Fees, revenue, buybacks in USD, TVL, volume and price: DefiLlama",
-    "sourceJupChain": "Supply, burn and Litterbox Trust: Solana network via Alchemy"
+    "sourceJupChain": "Supply, burn and Litterbox Trust: Solana network via Alchemy",
+    "asterTrademark": "ASTER logo: Aster (from the public Trust Wallet assets repository). DefiBlaze is an independent site, not affiliated with Aster. Aster and ASTER are trademarks of their respective owners.",
+    "sourceDefillamaAster": "Fees, buybacks in USD and price: DefiLlama",
+    "sourceAsterChain": "Burns: BNB Chain via Alchemy · Circulating supply and volume: CoinMarketCap"
   },
   "methodology": {
     "title": "Methodology",
@@ -338,7 +341,9 @@
     "pendingBurned": "Burned in total",
     "pendingOfInitial": "{pct} of the initial {initial}",
     "pendingMeasuring": "Buybacks vs unlocks since",
-    "pendingMeasuringLine": "Read on-chain once a day; averages and the verdict appear after 7 measured days."
+    "pendingMeasuringLine": "Read on-chain once a day; averages and the verdict appear after 7 measured days.",
+    "pendingLastBurn": "Last burn",
+    "pendingMeasuringBurns": "Burns vs unlocks since"
   },
   "gasMeter": {
     "title": "Network fee thermometer",
@@ -441,7 +446,7 @@
     "perDay": "+{issued} / −{burned} {symbol} per day",
     "coverage": "Burn covers {pct}",
     "netUsd": "{value}/day",
-    "note": "Each token is measured differently: ETH with issuance estimated from the Beacon chain and exact burn per block; CAKE with exact mint and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price. JUP has no issuance: it compares unlocks against buybacks (available supply)."
+    "note": "Each token is measured differently: ETH with issuance estimated from the Beacon chain and exact burn per block; CAKE with exact mint and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price. JUP has no issuance: it compares unlocks against buybacks (available supply). ASTER compares unlocks against burns."
   },
   "methodologySol": {
     "title": "Methodology",
@@ -459,6 +464,15 @@
     "ytd": "Burned since measuring: sum of the daily supply drops since the first reading.",
     "buybacks": "Buybacks: USD that half of the on-chain revenue spends buying JUP for the Litterbox Trust, per DefiLlama (since Feb 17, 2025). In the main box, bought back is measured on-chain: growth of the Litterbox balance plus what was burned.",
     "unlocks": "Unlocks: growth of CoinMarketCap's circulating supply between two days (it matches the one Jupiter publishes). Days when it falls count as 0.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
+  },
+  "methodologyAster": {
+    "title": "Methodology",
+    "burns": "Burns: every transfer of ASTER to the burn address 0x…dEaD on BNB Chain, read on-chain transfer by transfer since the first one (Sep 24, 2025) and summed per UTC day. Includes the fortnightly reserve burns (equal to the buybacks, per DefiLlama) and the extraordinary ones.",
+    "unlocks": "Unlocks: growth of CoinMarketCap's circulating supply between two days. There is no free unlock calendar, so it is measured since ASTER was added. Days when it falls count as 0.",
+    "buybacks": "Buybacks: USD Aster spends buying ASTER with its fees, per DefiLlama (since Jun 17, 2026, 99% of daily fees). That ASTER is shared among stakers (veASTER), so it is not counted as burned.",
+    "lastDay": "Last day burned: ASTER sent to the burn address on the last closed UTC day. Burns are not daily: many days are 0.",
+    "total": "Total burned: sum of every transfer to the burn address. The total supply (8B minus what was burned) matches CoinMarketCap's.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
   }
 }
