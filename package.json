@@ -20,6 +20,7 @@
     "fetch:reserve": "tsx scripts/fetch-reserve.ts",
     "fetch:cake": "tsx scripts/fetch-cake.ts",
     "fetch:sol": "tsx scripts/fetch-sol.ts",
+    "fetch:jup": "tsx scripts/fetch-jup.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

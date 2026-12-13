@@ -22,6 +22,7 @@ import { Hero } from "@/components/token/Hero";
 import { BurnSources } from "@/components/token/BurnSources";
 import { SupplyCompare } from "@/components/token/SupplyCompare";
 import { SupplyTarget } from "@/components/token/SupplyTarget";
+import { TrustStatus } from "@/components/token/TrustStatus";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
 import { loadTokenData } from "@/lib/data";
@@ -135,6 +136,11 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
         note={token.supplyBalanceText?.note[locale]}
         labels={sbLabels}
         featured={!!token.supplyFirst}
+        pending={
+          data.jupState && token.burn.indexer === "spl-buyback-trust" ? (
+            <TrustStatus state={data.jupState} initialSupply={token.burn.initialSupply} price={data.market.price} symbol={symbol} locale={locale} />
+          ) : undefined
+        }
       >
         {token.supplyFirst ? <SupplyCompare rows={buildSupplyCompare()} current={token.id} locale={locale} /> : null}
       </SupplyBalanceChart>
@@ -235,7 +241,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
                   }),
                 ]}
               />
-            ) : (
+            ) : !s.projection ? null : (
             <StatCard
               variant="blaze"
               locale={locale}
@@ -367,6 +373,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               data={buildProtocolFeeTrend(data.protocol, data.protocol.at(-1)?.date ?? day, "buybacks")}
               symbol={symbol}
               variant="buybacks"
+              note={token.buybacksNote?.[locale]}
             />
           ) : null}
 

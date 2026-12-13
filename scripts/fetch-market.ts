@@ -41,7 +41,7 @@ async function main() {
   if (!token) throw new Error(`Unknown token ${tokenId}`);
   const now = new Date();
   const today = toDay(now);
-  const { defillamaSlug, priceId, cmcId, priceFrom, buybacks: buybackSeries, defillamaChain, tokenVolume } = token.sources;
+  const { defillamaSlug, priceId, cmcId, priceFrom, buybacks: buybackSeries, defillamaChain, tokenVolume, aggregatorVolume } = token.sources;
 
   let result;
   try {
@@ -52,7 +52,9 @@ async function main() {
         ? Promise.resolve({ total: new Map<string, number>(), byChain: new Map<string, Map<string, number>>() })
         : defillamaChain
           ? fetchChainVolume(defillamaChain, today)
-          : fetchVolume(defillamaSlug, today),
+          : aggregatorVolume
+            ? fetchVolume(aggregatorVolume, today, "aggregators")
+            : fetchVolume(defillamaSlug, today),
       defillamaChain ? fetchChainTvl(defillamaChain, today) : fetchProtocol(defillamaSlug, today),
       fetchPriceHistory(priceId, priceFrom, today),
       fetchCurrentPrice(priceId),

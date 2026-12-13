@@ -37,8 +37,8 @@ export async function fetchFeesSeries(
 }
 
 /** Daily volume and per-chain volume (DefiLlama chain names, summed over protocol versions). */
-export async function fetchVolume(slug: string, today: string) {
-  const url = `https://api.llama.fi/summary/dexs/${encodeURIComponent(slug)}`;
+export async function fetchVolume(slug: string, today: string, kind: "dexs" | "aggregators" = "dexs") {
+  const url = `https://api.llama.fi/summary/${kind}/${encodeURIComponent(slug)}`;
   const res = await fetchJson(url, SummarySchema, { label: "DefiLlama dexs", timeoutMs: 120_000 });
   const total = closedDays(res.totalDataChart, today);
   const byChain = new Map<string, Map<string, number>>(); // day -> chain -> usd

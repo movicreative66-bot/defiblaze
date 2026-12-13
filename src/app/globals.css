@@ -430,6 +430,73 @@
   --chart-contrast: #14f195;
   --chart-total: #f5f0ff;
 }
+
+:root:has([data-theme="jup"]) {
+  --color-bg: #080b12;
+  --color-surface: #0e1320;
+  --color-surface-2: #151b2c;
+  --color-border: rgb(60 207 209 / 0.1);
+  --color-border-strong: rgb(60 207 209 / 0.19);
+  --color-text: #effaf6;
+  --color-muted: #8fa0ad;
+  --color-blaze-1: #1aa3c9;
+  --color-blaze-2: #3ccfd1;
+  --color-blaze-3: #c7f284;
+  --color-cyan: #c7f284;
+  --color-lime: #d9f99d;
+  --color-on-blaze: #06121a;
+  --blaze-gradient: linear-gradient(90deg, #0d4a63 0%, #3ccfd1 50%, #d8fb9b 100%);
+  --neon-gradient: linear-gradient(90deg, #3ccfd1 0%, #3ccfd1 50%, #c7f284 100%);
+  --blaze-shadow: rgb(60 207 209 / 0.55);
+  --glow-a: rgb(60 207 209 / 0.22);
+  --glow-b: rgb(199 242 132 / 0.07);
+  --focus: #3ccfd1;
+  --body-strong: #dbf2ea;
+  --accent-violet: #d8fb9b;
+  --accent-magenta: #3ccfd1;
+  --accent-pink: #5fe0c0;
+  --accent-indigo: #3ccfd1;
+  --accent-cyan: #c7f284;
+  --accent-lime: #d9f99d;
+  --gauge-1: #0d4a63;
+  --gauge-2: #3ccfd1;
+  --gauge-3: #c7f284;
+  --gauge-track: rgb(199 242 132 / 0.1);
+  --logo-1: #0d4a63;
+  --logo-2: #3ccfd1;
+  --logo-3: #3ccfd1;
+  --logo-4: #c7f284;
+  --logo-5: #effaf6;
+  --art-glow-1: rgb(60 207 209 / 0.4);
+  --art-glow-2: rgb(13 74 99 / 0.3);
+  --art-halo-1: rgb(199 242 132 / 0.08);
+  --art-halo-2: rgb(60 207 209 / 0.18);
+  --art-halo-ring: rgb(200 245 230 / 0.25);
+  --art-halo-glow: rgb(199 242 132 / 0.45);
+  --art-hot-1: rgb(199 242 132 / 0.4);
+  --art-hot-2: rgb(60 207 209 / 0.22);
+  --art-hot-ring: rgb(200 245 230 / 0.45);
+  --art-hot-glow: rgb(90 220 210 / 0.7);
+  --art-ember: radial-gradient(circle at 38% 32%, #ffffff 0%, #dcf7ee 26%, #3ccfd1 58%, #0d4a63 100%);
+  --art-ember-glow: rgb(90 220 210 / 0.8);
+  --chart-faint: #5b6d7a;
+  --chart-grid: rgb(60 207 209 / 0.08);
+  --chart-axis: rgb(60 207 209 / 0.15);
+  --chart-pointer: rgb(60 207 209 / 0.06);
+  /* Jupiter lime to cyan. */
+  --chart-price: #00bef0;
+  --chart-metric-a: #00bef0;
+  --chart-metric-b: #d8fb9b;
+  --chart-bars: #14202e;
+  --chart-bars-hover: #1c2c3f;
+  --chart-volume: #3ccfd1;
+  --chart-inactive: #36495a;
+  --chart-tooltip-bg: rgb(10 16 26 / 0.97);
+  --chart-tooltip-border: rgb(60 207 209 / 0.2);
+  --chart-coverage: rgb(199 242 132);
+  --chart-contrast: #c7f284;
+  --chart-total: #effaf6;
+}
 /* BNB: BNB yellow and gold on a warm near-black. */
 :root:has([data-theme="bnb"]) {
   --color-bg: #0c0b07;

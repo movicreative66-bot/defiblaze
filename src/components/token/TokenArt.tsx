@@ -43,7 +43,7 @@ const COOL_STAGGER = 0.07; // s between spheres when cooling down (reverse order
 
 type RGB = readonly [number, number, number];
 
-export type FirePalette = "fire" | "mint" | "green" | "ice" | "gold" | "cake" | "link" | "sol";
+export type FirePalette = "fire" | "mint" | "green" | "ice" | "gold" | "cake" | "link" | "sol" | "jup";
 
 interface FireColors {
   /** Flame colour ramp, from the hot core to the cooling tip. */
@@ -81,6 +81,20 @@ const FIRE: Record<FirePalette, FireColors> = {
     smoke: [110, 150, 142],
     spark: "rgb(214,255,246)",
     ring: "rgb(151,252,228)",
+  },
+  // Jupiter: white core through lime and teal to deep blue.
+  jup: {
+    ramp: [
+      [245, 255, 235],
+      [199, 242, 132],
+      [60, 207, 209],
+      [0, 150, 210],
+      [10, 50, 80],
+    ],
+    ember: [200, 245, 170],
+    smoke: [100, 140, 150],
+    spark: "rgb(225,255,200)",
+    ring: "rgb(60,207,209)",
   },
   // Solana: white core through green and purple to deep violet.
   sol: {

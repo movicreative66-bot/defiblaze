@@ -394,3 +394,19 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
   - SIMD-0096 (prioridad 100% al validador): "Activated" en el repo de SIMDs. DefiLlama da la activación en el slot 320.112.000 (2025-02-12).
   - SOL quemado por día = `dailyRevenue` de `https://api.llama.fi/summary/fees/solana` (USD; según la metodología de DefiLlama, lo quemado: 50% de la comisión base, y 50% de la de prioridad antes de la SIMD-0096) ÷ el precio del día. Es una estimación; la serie empieza el 2021-01-17.
 - **Comparativa SOL / ETH / CAKE** (`src/lib/supply-compare.ts`): ventana de 30 días de cada una (CAKE: entre quemas semanales). El % anual es sobre el supply total para SOL y sobre el circulante para ETH y CAKE.
+
+## JUP (Jupiter) — agregado el 2026-12-13
+
+- **CoinMarketCap id 29210** ("Jupiter", `jupiter-ag`, `platform.token_address` = el mint de abajo). Precio DefiLlama `coingecko:jupiter-exchange-solana`.
+- **Mint** `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` (docs.jup.ag/user-docs/more/jup-token, "Contract address"). En la cadena (`getAccountInfo`, jsonParsed): `mintAuthority: null`, 6 decimales. Por eso el supply no puede crecer.
+- **Supply inicial 10.000M**: la propuesta de reducción de supply (discuss.jup.ag/t/…/20919, 1 ago 2024) propone pasar "from 10B to 7B". La documentación la describe como "community-approved". `getTokenSupply` el 2026-12-13: 6.861.485.326 JUP, así que lo quemado es 3.138.514.674.
+- **Litterbox Trust**: billetera `6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX`, publicada en docs.jup.ag/user-docs/more/jup-token/transparency ("50% of onchain revenue is sent to the Litterbox Trust"; "has burned approximately 134 million JUP"). Su cuenta de token `DpVH8xQZ4aapxwZ6KW9nuEUs9zEePa8HQvXny9Ajj93T` (`getTokenAccountsByOwner`) tenía 202.167.494 JUP el 2026-12-13. Recibe compras chicas todo el día: 111.493 firmas desde el 2025-02-17, unas 150–250 por día.
+- **Lectura diaria** (`scripts/fetch-jup.ts`, `jup_state.json`): supply, saldo del Litterbox y supply circulante de CMC. Entre dos días: quemado = baja del supply; recomprado = suba del Litterbox + quemado; desbloqueado = suba del circulante (mínimo 0).
+  - El circulante de CMC (3.319.369.204) coincide con `circSupply` de la API de tokens de Jupiter (lite-api.jup.ag/tokens/v2/search).
+  - No hay historia gratis de desbloqueos: `api.llama.fi/emission/jupiter` responde HTTP 402 (pago). El cuadro arranca el 2026-12-13.
+- **DefiLlama**:
+  - Protocolo padre `jupiter`: TVL, tarifas e ingresos, y `dailyHoldersRevenue` = "JUP bought back into the Jupiter Litterbox wallet since 2025-02-17" (USD).
+  - Volumen: `summary/aggregators/jupiter-aggregator` (volumen enrutado).
+  - La serie de recompras tenía días en 0 después del 2026-12-08 (atraso de DefiLlama). En la cadena el Litterbox siguió recibiendo compras.
+- **Gobernanza 2026** (sin resultado oficial encontrado): votación "Net-Zero Emissions" (17–21 feb 2026, discuss.jup.ag/t/…/39948) para postergar Jupuary y pausar emisiones del equipo. Un posteo posterior ("Following the latest vote we have postponed this", 16 may 2026) sugiere que ganó; no se usa como dato.
+- **Logo**: ícono que sirve la API de tokens de Jupiter (`icon` en lite-api.jup.ag/tokens/v2), convertido a PNG sin cambios.

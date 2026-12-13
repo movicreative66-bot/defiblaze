@@ -20,7 +20,7 @@ export type SectionKey =
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn" | "spl-buyback-trust";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -191,7 +191,23 @@ export interface SolFeeBurnConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig;
+/**
+ * SPL token with a fixed supply (no mint authority) whose protocol buys it back into a trust wallet
+ * (JUP: the Litterbox Trust). One on-chain reading per UTC day: total supply (getTokenSupply; what
+ * is missing from `initialSupply` was burned), the trust's balance, and the circulating supply
+ * (CoinMarketCap). Bought per day = growth of the trust + burned; unlocked = growth of circulating.
+ */
+export interface BuybackTrustConfig {
+  indexer: "spl-buyback-trust";
+  network: "solana";
+  mint: string;
+  initialSupply: number;
+  /** Wallet that owns the trust's token account(s). */
+  trust: string;
+  chain: string;
+}
+
+export type AnyBurnConfig = BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig | BuybackTrustConfig;
 
 export type SupplyBalanceLabel = "title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split";
 
@@ -209,7 +225,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol" | "jup";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)
@@ -249,6 +265,8 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
      * from CoinMarketCap (`volume_24h`), and there is no daily volume history.
      */
     tokenVolume?: true;
+    /** DEX aggregator: the 24h volume is the aggregator's routed volume (DefiLlama summary/aggregators/<slug>). */
+    aggregatorVolume?: string;
   };
   /** Burn history subtitle when the default ("per day and per chain") does not fit. */
   burnHistorySubtitle?: Localized;
@@ -261,6 +279,8 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
   supplyBalanceText?: { subtitle: Localized; note: Localized; labels?: Partial<Record<SupplyBalanceLabel, Localized>> };
   /** Replaces the "burn" wording when the token is not burned (e.g. accumulated in a reserve). */
   wording?: Partial<Record<WordingKey, Localized>>;
+  /** Subtitle of the daily buybacks chart when the default (bought to burn) does not fit. */
+  buybacksNote?: Localized;
   /** One line under the revenue section: what DefiLlama counts as fees and revenue for this token. */
   revenueNote?: Localized;
   /** Per-token names of the market cards (defaults: the generic DEX wording). */

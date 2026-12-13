@@ -18,6 +18,7 @@ import {
   PriceDailySchema,
   ProtocolDailySchema,
   SolStateSchema,
+  JupStateSchema,
 } from "../src/lib/schemas";
 import { readData, writeData } from "./lib/io";
 import { z } from "zod";
@@ -42,7 +43,10 @@ function main() {
   const bnbState = readData(tokenId, "bnb_state.json", BnbStateSchema);
   // CAKE: the mint/burn reader keeps the same two fields.
   const solFeeState = readData(tokenId, "sol_state.json", SolStateSchema);
-  const cakeState = readData(tokenId, "cake_state.json", MeasuredRangeSchema) ?? readData(tokenId, "reserve_state.json", MeasuredRangeSchema);
+  const cakeState =
+    readData(tokenId, "cake_state.json", MeasuredRangeSchema) ??
+    readData(tokenId, "reserve_state.json", MeasuredRangeSchema) ??
+    readData(tokenId, "jup_state.json", JupStateSchema);
 
   // Last day the burn data fully covers: for the Ethereum indexer, the day before the day of its
   // last block; for Hyperliquid, the last day its fill reads closed.

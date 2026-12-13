@@ -40,7 +40,8 @@
     "circulating": "Circulating supply",
     "volume24h": "24h volume",
     "headlineReserve": "Chainlink buys <hl>LINK</hl> with its revenue and keeps it",
-    "ctaReserve": "See the Reserve history"
+    "ctaReserve": "See the Reserve history",
+    "headlineBuyback": "Every trade on {name} buys back <hl>{symbol}</hl>"
   },
   "cards": {
     "burnGroup": "{symbol} burn",
@@ -223,7 +224,10 @@
     "sourceLink": "LINK contract on Ethereum (Chainlink Reserve balance)",
     "solTrademark": "SOL logo: Solana Labs’ official token list. DefiBlaze is an independent site, not affiliated with the Solana Foundation. Solana is a trademark of its respective owners.",
     "sourceDefillamaSol": "Fees, burn in USD, TVL, DEX volume and price: DefiLlama",
-    "sourceSolanaChain": "Inflation and supply: Solana network via Alchemy"
+    "sourceSolanaChain": "Inflation and supply: Solana network via Alchemy",
+    "jupTrademark": "JUP logo: Jupiter. DefiBlaze is an independent site, not affiliated with Jupiter. Jupiter and JUP are trademarks of their respective owners.",
+    "sourceDefillamaJup": "Fees, revenue, buybacks in USD, TVL, volume and price: DefiLlama",
+    "sourceJupChain": "Supply, burn and Litterbox Trust: Solana network via Alchemy"
   },
   "methodology": {
     "title": "Methodology",
@@ -328,7 +332,13 @@
     "burnedPerDay": "Burned per day",
     "coverageLabel": "Burn covers of issuance",
     "balancePoint": "Balance (100%)",
-    "per100": "For every 100 new {symbol}, {burned} are burned."
+    "per100": "For every 100 new {symbol}, {burned} are burned.",
+    "pendingTrust": "In the Litterbox Trust",
+    "pendingOfCirculating": "{pct} of circulating supply",
+    "pendingBurned": "Burned in total",
+    "pendingOfInitial": "{pct} of the initial {initial}",
+    "pendingMeasuring": "Buybacks vs unlocks since",
+    "pendingMeasuringLine": "Read on-chain once a day; averages and the verdict appear after 7 measured days."
   },
   "gasMeter": {
     "title": "Network fee thermometer",
@@ -431,7 +441,7 @@
     "perDay": "+{issued} / −{burned} {symbol} per day",
     "coverage": "Burn covers {pct}",
     "netUsd": "{value}/day",
-    "note": "Each token is measured differently: ETH with issuance estimated from the Beacon chain and exact burn per block; CAKE with exact mint and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price."
+    "note": "Each token is measured differently: ETH with issuance estimated from the Beacon chain and exact burn per block; CAKE with exact mint and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price. JUP has no issuance: it compares unlocks against buybacks (available supply)."
   },
   "methodologySol": {
     "title": "Methodology",
@@ -440,6 +450,15 @@
     "ytd": "Burned this year: sum of the estimated daily burns since January 1 (UTC).",
     "projection": "30-day net balance: issuance − burn over the last 30 days. Positive is inflationary, negative deflationary.",
     "issuance": "Issuance: the inflation rate the network reports (getInflationRate) times the total supply (getSupply), divided by 365.24 days; one reading per day. Days before the first reading follow the official schedule (getInflationGovernor): the rate falls 15% per year down to a 1.5% floor. The yearly % is over the total supply.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
+  },
+  "methodologyJup": {
+    "title": "Methodology",
+    "lastDay": "Last day burned: JUP removed from the supply between two daily on-chain readings (getTokenSupply). The token has no mint authority, so the supply can only go down.",
+    "total": "Total burned: 10B (initial supply) − the current supply. Includes the 3B of the community-approved reduction (a 2024 proposal) and what the Litterbox Trust burned.",
+    "ytd": "Burned since measuring: sum of the daily supply drops since the first reading.",
+    "buybacks": "Buybacks: USD that half of the on-chain revenue spends buying JUP for the Litterbox Trust, per DefiLlama (since Feb 17, 2025). In the main box, bought back is measured on-chain: growth of the Litterbox balance plus what was burned.",
+    "unlocks": "Unlocks: growth of CoinMarketCap's circulating supply between two days (it matches the one Jupiter publishes). Days when it falls count as 0.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
   }
 }

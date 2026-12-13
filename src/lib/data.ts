@@ -14,6 +14,7 @@ import {
   EthStateSchema,
   BnbStateSchema,
   BurnSourcesSchema,
+  JupStateSchema,
   KpisSchema,
   MarketSchema,
   MetaSchema,
@@ -65,6 +66,10 @@ export function loadTokenData(tokenId: string) {
     burnSources: existsSync(path.join(process.cwd(), "data", tokenId, "burn_sources.json"))
       ? readJson(tokenId, "burn_sources.json", BurnSourcesSchema)
       : null,
+    // Buyback-trust tokens (JUP): daily readings of supply, trust balance and circulating supply.
+    jupState: existsSync(path.join(process.cwd(), "data", tokenId, "jup_state.json"))
+      ? readJson(tokenId, "jup_state.json", JupStateSchema)
+      : null,
     supplyDaily: existsSync(path.join(process.cwd(), "data", tokenId, "supply_daily.json"))
       ? readJson(tokenId, "supply_daily.json", EthDailySchema)
       : null,
@@ -91,4 +96,5 @@ export type TokenData = {
   bnbState: z.infer<typeof BnbStateSchema> | null;
   supplyDaily: z.infer<typeof EthDailySchema> | null;
   burnSources: z.infer<typeof BurnSourcesSchema> | null;
+  jupState: z.infer<typeof JupStateSchema> | null;
 };

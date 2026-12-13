@@ -29,11 +29,14 @@ export function ProtocolFeeTrendChart({
   data,
   symbol,
   variant = "protocolFeeTrend",
+  note,
 }: {
   data: ProtocolFeeTrendData;
   symbol: string;
   /** Same chart for protocol fees or for USD spent on buybacks (texts and section id). */
   variant?: "protocolFeeTrend" | "buybacks";
+  /** Per-token subtitle (`{symbol}` is filled in). */
+  note?: string;
 }) {
   const t = useTranslations("charts");
   const f = useChartFormat();
@@ -90,7 +93,7 @@ export function ProtocolFeeTrendChart({
     <Panel
       id={variant === "buybacks" ? "buybacks" : "protocol-fee-trend"}
       title={title}
-      subtitle={t(`${variant}.note`, { symbol })}
+      subtitle={note ? note.replace("{symbol}", symbol) : t(`${variant}.note`, { symbol })}
       actions={<RangeTabs options={GROUPED_RANGES} value={range} onChange={setRange} chartLabel={title} />}
     >
       {option ? (

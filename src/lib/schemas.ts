@@ -135,6 +135,18 @@ export const SolStateSchema = z.object({
 });
 export type SolState = z.infer<typeof SolStateSchema>;
 
+// ---------- jup_state.json (JUP) ----------
+export const JupStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** First UTC day with a reading. */
+  measuredFrom: IsoDate,
+  /** Last UTC day closed by the next day's reading. */
+  coveredThrough: IsoDate.nullable(),
+  /** One reading per UTC day (first run of the day), in tokens. */
+  snapshots: z.record(IsoDate, z.object({ at: IsoDateTime, supply: NonNegative, trust: NonNegative, circulating: NonNegative.nullable() })),
+});
+export type JupState = z.infer<typeof JupStateSchema>;
+
 // ---------- burn_sources.json (CAKE) ----------
 const SourceSplit = z.object({ unused: NonNegative, minted: NonNegative, other: NonNegative });
 export const BurnSourcesSchema = z.object({

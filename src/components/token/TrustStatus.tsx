@@ -1,0 +1,59 @@
+import { getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
+import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
+import type { JupState } from "@/lib/schemas";
+
+/**
+ * Buyback-trust tokens (JUP) before the first measured day: what the trust holds and what has been
+ * burned, from the latest on-chain reading, and since when buybacks vs unlocks are measured.
+ */
+export async function TrustStatus({
+  state,
+  initialSupply,
+  price,
+  symbol,
+  locale,
+}: {
+  state: JupState;
+  initialSupply: number;
+  price: number;
+  symbol: string;
+  locale: AppLocale;
+}) {
+  const t = await getTranslations("supplyBalance");
+  const last = state.snapshots[Object.keys(state.snapshots).sort().at(-1)!];
+  const burned = initialSupply - last.supply;
+  const tiles = [
+    {
+      label: t("pendingTrust"),
+      value: `${formatCompact(last.trust, locale)} ${symbol}`,
+      line: [
+        last.circulating ? t("pendingOfCirculating", { pct: formatPct((last.trust / last.circulating) * 100, locale, 1) }) : null,
+        `≈ ${formatUsdCompact(last.trust * price, locale)}`,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    },
+    {
+      label: t("pendingBurned"),
+      value: `${formatCompact(burned, locale)} ${symbol}`,
+      line: t("pendingOfInitial", { pct: formatPct((burned / initialSupply) * 100, locale, 1), initial: formatCompact(initialSupply, locale) }),
+    },
+    {
+      label: t("pendingMeasuring"),
+      value: formatDay(state.measuredFrom, locale, "medium"),
+      line: t("pendingMeasuringLine"),
+    },
+  ];
+  return (
+    <div className="mb-5 grid gap-3 md:grid-cols-3">
+      {tiles.map((x) => (
+        <div key={x.label} className="rounded-2xl border border-border bg-surface-2/60 p-4 sm:p-5">
+          <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted">{x.label}</p>
+          <p className="mt-2 text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-text">{x.value}</p>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{x.line}</p>
+        </div>
+      ))}
+    </div>
+  );
+}

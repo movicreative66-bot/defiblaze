@@ -40,6 +40,7 @@ export function SupplyBalanceChart({
   note,
   labels = {},
   featured = false,
+  pending,
   children,
 }: {
   data: SupplyBalanceData;
@@ -51,6 +52,8 @@ export function SupplyBalanceChart({
   /** Per-token names (e.g. "released" instead of "issuance"); `split` takes {issued} and {burned}. */
   labels?: Partial<Record<"title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split", string>>;
   featured?: boolean;
+  /** Featured box with no measured days yet: shown instead of the verdict and the charts. */
+  pending?: ReactNode;
   /** Shown under the charts (the comparison between tokens). */
   children?: ReactNode;
 }) {
@@ -175,6 +178,7 @@ export function SupplyBalanceChart({
       actions={<RangeTabs options={GROUPED_RANGES} value={range} onChange={setRange} chartLabel={title} />}
       blaze={featured}
     >
+      {featured && pending && data.dates.length === 0 ? pending : null}
       {featured && head ? (
         <div className="mb-5 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className="rounded-2xl border border-border bg-surface-2/60 p-4 sm:p-5">
@@ -274,7 +278,7 @@ export function SupplyBalanceChart({
           );
         })}
       </div>
-      {featured ? (
+      {featured && pending && data.dates.length === 0 ? null : featured ? (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
             <p className="mb-1 text-[12px] font-medium text-muted">{t("dailyTitle")}</p>
