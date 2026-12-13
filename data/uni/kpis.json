@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:44:23.024Z",
+  "generatedAt": "2026-12-13T09:36:08.082Z",
   "asOfDay": "2026-12-12",
   "burn": {
     "measuredFrom": null,
@@ -15,19 +15,19 @@
     "ytd": {
       "year": 2026,
       "amount": 15632000,
-      "usd": 63006029.686400004
+      "usd": 62460487.893120006
     },
     "total": {
       "amount": 115660000,
       "programmatic": 15660000,
       "oneTime": 100000000,
-      "usd": 466176905.93200004
+      "usd": 462140482.9656
     },
     "projection": {
       "windowDays": 30,
       "amount": 20318333.333333332,
-      "usd": 81894672.03033333,
-      "pctOfCirculating": 3.2664007995356257,
+      "usd": 81185581.7026,
+      "pctOfCirculating": 3.2667579138486413,
       "change": {
         "pct": 41.28595600676818,
         "period": "30d"
@@ -36,9 +36,9 @@
   },
   "market": {
     "price": {
-      "value": 4.0305802,
+      "value": 3.99568116,
       "change": {
-        "pct": 5.791798572036769,
+        "pct": 5.2560788864404415,
         "period": "24h"
       }
     },
@@ -64,13 +64,13 @@
       }
     },
     "marketCap": {
-      "value": 2508569018.0908628,
+      "value": 2480915202.1026125,
       "change": {
-        "pct": 5.791798572036769,
+        "pct": 5.2560788864404415,
         "period": "24h"
       }
     },
-    "circulatingSupply": 622040422.480362
+    "circulatingSupply": 621972422.480362
   },
   "coverage30d": {
     "value": 0.12992862459664295,
