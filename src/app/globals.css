@@ -950,7 +950,8 @@ body {
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 .ticker-track {
-  animation: ticker-scroll 60s linear infinite;
+  /* Set per page by PriceStrip from the number of cards, so the speed stays the same as cards are added. */
+  animation: ticker-scroll var(--ticker-duration, 60s) linear infinite;
 }
 .ticker:hover .ticker-track,
 .ticker:focus-within .ticker-track {
@@ -968,7 +969,7 @@ body {
    Beats the global reduced-motion reset (same !important, higher specificity). */
 @media (prefers-reduced-motion: reduce) {
   .ticker .ticker-track {
-    animation-duration: 60s !important;
+    animation-duration: var(--ticker-duration, 60s) !important;
     animation-iteration-count: infinite !important;
   }
 }

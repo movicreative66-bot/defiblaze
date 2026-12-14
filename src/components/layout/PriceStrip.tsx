@@ -85,7 +85,8 @@ export async function PriceStrip({ current }: { current?: string }) {
 
   return (
     <nav aria-label={t("prices")} className="ticker border-t border-border/60">
-      <div className="ticker-track flex w-max gap-2 py-2">
+      {/* About 3 s per card, as when the strip had only the 10 tokens (20 cards in 60 s). */}
+      <div className="ticker-track flex w-max gap-2 py-2" style={{ ["--ticker-duration" as string]: `${group.length * 3}s` }}>
         <ul className="flex shrink-0 gap-2">{group.map((x, i) => card(x, `a${i}`, i >= items.length))}</ul>
         <ul className="flex shrink-0 gap-2" aria-hidden="true">
           {group.map((x, i) => card(x, `b${i}`, true))}
