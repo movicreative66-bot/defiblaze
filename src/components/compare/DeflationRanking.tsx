@@ -59,16 +59,48 @@ export async function DeflationRanking({ ranking, locale }: { ranking: Ranking; 
           ) : null}
         </span>
         <span className="col-span-2 flex justify-between text-[13px] tabular-nums md:col-span-1 md:block md:text-right">
-          <span className="text-muted md:hidden">{t("burned", { year })}</span>
+          <span className="text-muted md:hidden">{t("out")}</span>
           <span>
-            <span className="block text-text">{r.burned > 0 ? `${formatCompact(r.burned, locale)} ${r.symbol}` : t("none")}</span>
-            {r.burned > 0 ? <span className="block text-[11px] text-muted">≈ {formatUsdCompact(r.burnedUsd, locale)}</span> : null}
+            {r.bought > 0 ? (
+              <>
+                <span className="block text-text">≈ {formatCompact(r.bought + r.burned, locale)} {r.symbol}</span>
+                <span className="block text-[11px] text-muted">{t("boughtLine")}</span>
+              </>
+            ) : (
+              <>
+                <span className="block text-text">{r.burned > 0 ? `${formatCompact(r.burned, locale)} ${r.symbol}` : t("none")}</span>
+                <span className="block text-[11px] text-muted">
+                  {r.burned > 0 ? t("burnedLine", { value: formatUsdCompact(r.burnedUsd, locale) }) : ""}
+                </span>
+              </>
+            )}
           </span>
         </span>
         <span className="col-span-2 flex justify-between text-[13px] tabular-nums md:col-span-1 md:block md:text-right">
-          <span className="text-muted md:hidden">{t("issued", { year })}</span>
-          <span className={r.net ? "text-text" : "text-muted"}>
-            {r.net ? `${r.id === "eth" ? "≈ " : ""}${formatCompact(r.issued, locale)} ${r.symbol}` : t("noIssuance")}
+          <span className="text-muted md:hidden">{t("in")}</span>
+          <span>
+            {r.net ? (
+              <>
+                <span className="block text-text">
+                  {r.id === "eth" ? "≈ " : ""}
+                  {formatCompact(r.issued, locale)} {r.symbol}
+                </span>
+                <span className="block text-[11px] text-muted">{t("issuanceLine")}</span>
+              </>
+            ) : r.unlocked !== null && r.unlockedFrom ? (
+              <>
+                <span className="block text-text">
+                  {formatCompact(r.unlocked, locale)} {r.symbol}
+                </span>
+                <span className="block text-[11px] text-muted">
+                  {r.unlockSource === "wallet"
+                    ? t("unlockWallet", { date: formatDay(r.unlockedFrom, locale, "medium") })
+                    : t("unlockSince", { date: formatDay(r.unlockedFrom, locale, "medium") })}
+                </span>
+              </>
+            ) : (
+              <span className="text-muted">{t("nothingIn")}</span>
+            )}
           </span>
         </span>
       </a>
@@ -86,8 +118,8 @@ export async function DeflationRanking({ ranking, locale }: { ranking: Ranking; 
         <span>#</span>
         <span>{t("coin")}</span>
         <span>{t("change", { year })}</span>
-        <span className="text-right">{t("burned", { year })}</span>
-        <span className="text-right">{t("issued", { year })}</span>
+        <span className="text-right">{t("out")}</span>
+        <span className="text-right">{t("in")}</span>
       </div>
       <ol className="mt-2 space-y-1">
         {ranked.map((r, i) => (

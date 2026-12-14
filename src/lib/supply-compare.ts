@@ -180,6 +180,16 @@ export interface DeflationRow {
   burnedUsd: number;
   /** Issued in the year so far (ETH, SOL, CAKE), else 0. */
   issued: number;
+  /** Bought back and kept, not burned (JUP), approx. at each day's price; counts as out of circulation. */
+  bought: number;
+  /**
+   * Unlocked into circulation: HYPE from its locked wallet (exact), the rest from the rise of the
+   * CoinMarketCap circulating supply since the site saves it daily. Null when the coin has no
+   * pending supply or no reading yet.
+   */
+  unlocked: number | null;
+  unlockedFrom: string | null;
+  unlockSource: "wallet" | "cmc" | null;
   /** Supply change over the year so far as % of the supply on Jan 1 (negative = shrank). */
   changePct: number;
   /** The change is net of issuance (ETH, SOL, CAKE) rather than burn only. */
@@ -255,6 +265,10 @@ export function buildDeflationRanking(): DeflationRanking {
         burned,
         burnedUsd: burned * m.price,
         issued,
+        bought: 0,
+        unlocked: null,
+        unlockedFrom: null,
+        unlockSource: null,
         changePct: (netChange / (supplyNow - netChange)) * 100,
         net: true,
         estimated,
@@ -266,17 +280,56 @@ export function buildDeflationRanking(): DeflationRanking {
 
     const measuredFrom = data.kpis.burn.measuredFrom;
     const firstDay = data.burns.map((b) => b.date).sort()[0];
-    const full = !measuredFrom && firstDay !== undefined && firstDay <= start;
+    // JUP: the Litterbox Trust burned nothing since Oct 2025 (checked on-chain, 2026-12-13) and its
+    // buybacks have daily history, so its year is complete apart from the earlier lump sum.
+    const trust = token.burn.indexer === "spl-buyback-trust";
+    const full = trust || (!measuredFrom && firstDay !== undefined && firstDay <= start);
     const from = full ? start : (measuredFrom ?? firstDay ?? to);
     // Lump sums dated on the first measured day stand for everything before it: never this year's.
-    const rows = data.burns.filter((b) => b.date >= from && b.date <= to && (full || b.type === "programmatic"));
+    const rows = data.burns.filter((b) => b.date >= from && b.date <= to && ((full && !trust) || b.type === "programmatic"));
     const burned = sumOf(rows.map((b) => b.amount ?? 0));
+
+    // Buyback-trust tokens (JUP): what was bought and kept also leaves circulation.
+    let bought = 0;
+    if (token.burn.indexer === "spl-buyback-trust") {
+      const price = new Map(data.prices.map((p) => [p.date, p.price]));
+      for (const r of data.protocol) {
+        const px = price.get(r.date);
+        if (r.date >= from && r.date <= to && r.buybacks && px) bought += r.buybacks / px;
+      }
+    }
+
+    // Unlocks: only coins with supply still to enter circulation.
+    let unlocked: number | null = null;
+    let unlockedFrom: string | null = null;
+    let unlockSource: DeflationRow["unlockSource"] = null;
+    const pendingShare = m.totalSupply != null && m.totalSupply > 0 ? (m.totalSupply - m.circulatingSupply) / m.totalSupply : 0;
+    if (data.unlocks) {
+      unlocked = sumOf(data.unlocks.history.filter((h) => h.date >= from && h.date <= to).map((h) => h.amount));
+      unlockedFrom = from;
+      unlockSource = "wallet";
+    } else if (pendingShare > 0.0005 && data.circulatingDaily) {
+      const days = data.circulatingDaily.filter((r) => r.date >= from);
+      const first = days[0];
+      if (first) {
+        unlocked = Math.max(0, m.circulatingSupply - first.circulating);
+        unlockedFrom = first.date;
+        unlockSource = "cmc";
+      }
+    }
+
+    const netChange = (unlocked ?? 0) - burned - bought;
+    const startSupply = m.circulatingSupply - netChange;
     const row: DeflationRow = {
       ...base,
       burned,
       burnedUsd: burned * m.price,
       issued: 0,
-      changePct: m.circulatingSupply + burned > 0 ? (-burned / (m.circulatingSupply + burned)) * 100 : 0,
+      bought,
+      unlocked,
+      unlockedFrom,
+      unlockSource,
+      changePct: startSupply > 0 ? (netChange / startSupply) * 100 : 0,
       net: false,
       estimated: false,
       from,

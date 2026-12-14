@@ -564,19 +564,24 @@
   },
   "deflationRanking": {
     "title": "Which one is the most deflationary of {year}?",
-    "subtitle": "How much each coin's supply changed from Jan 1, {year} to {date}. It starts over every Jan 1.",
+    "subtitle": "How much each coin's circulating supply changed from Jan 1, {year} to {date}: what went out (burns and buybacks kept) against what came in (issuance and unlocks). It starts over every Jan 1.",
     "coin": "Coin",
     "change": "Supply change in {year}",
-    "burned": "Burned in {year}",
-    "issued": "Issued in {year}",
     "shrank": "shrank",
     "grew": "grew",
     "flat": "no change",
     "none": "No burns",
-    "noIssuance": "No issuance",
     "measuredSince": "Measured only since {date}",
     "partialTitle": "Partial measurement",
     "partialSubtitle": "These coins are measured day by day only since later in {year}: they show what was measured since then and are not ranked.",
-    "note": "The change is how much the supply grew or shrank since Jan 1, as % of that day's supply. For ETH, SOL and CAKE it is net: issuance minus burn. For the rest it is burn only, unlocks not counted (those are in the pending unlocks box). CAKE is counted up to its last weekly burn. ETH is approximate: burn before December 2026 is an estimate and the year's issuance uses the average of the measured days. BNB burns include the quarterly Auto-Burns of {year}. LINK is not here: it builds a reserve, it does not burn. USD values use the current price."
+    "note": "The change is how much the circulating supply grew or shrank since Jan 1, as % of that day's. Out: what was burned and, for JUP, what the Litterbox Trust bought back and keeps (≈, DefiLlama USD ÷ each day's price; the Litterbox burned nothing in {year}, checked on-chain). In: issuance for ETH, SOL and CAKE; for coins with unlocks, the rise of CoinMarketCap's circulating supply. Its history is paid, so unlocks only count since Dec 13, 2026, when the site began saving it daily: from 2027 they cover the whole year. For HYPE they are the exact outflows of the contributors' wallet. CAKE is counted up to its last weekly burn. ETH is approximate: burn before December 2026 is an estimate and the year's issuance uses the average of the measured days. BNB burns include the quarterly Auto-Burns. LINK is not here: it builds a reserve, it does not burn. USD values use the current price.",
+    "out": "Out of circulation",
+    "in": "Into circulation",
+    "burnedLine": "burned · ≈ {value}",
+    "boughtLine": "bought back and kept (not burned)",
+    "issuanceLine": "issuance",
+    "unlockSince": "unlocks since {date}",
+    "unlockWallet": "unlocks from the locked wallet, since {date}",
+    "nothingIn": "None: no issuance or unlocks"
   }
 }

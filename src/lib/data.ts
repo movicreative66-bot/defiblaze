@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
 import {
+  CirculatingDailySchema,
   BurnsDailySchema,
   ChainsDailySchema,
   EthDailySchema,
@@ -81,6 +82,9 @@ export function loadTokenData(tokenId: string) {
     supplyDaily: existsSync(path.join(process.cwd(), "data", tokenId, "supply_daily.json"))
       ? readJson(tokenId, "supply_daily.json", EthDailySchema)
       : null,
+    circulatingDaily: existsSync(path.join(process.cwd(), "data", tokenId, "circulating_daily.json"))
+      ? readJson(tokenId, "circulating_daily.json", CirculatingDailySchema)
+      : null,
     // BNB only: burn address balances and Auto-Burns.
     bnbState: existsSync(path.join(process.cwd(), "data", tokenId, "bnb_state.json"))
       ? readJson(tokenId, "bnb_state.json", BnbStateSchema)
@@ -107,4 +111,5 @@ export type TokenData = {
   jupState: z.infer<typeof JupStateSchema> | null;
   asterState: z.infer<typeof AsterStateSchema> | null;
   skyState: z.infer<typeof SkyStateSchema> | null;
+  circulatingDaily: z.infer<typeof CirculatingDailySchema> | null;
 };

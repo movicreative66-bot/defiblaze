@@ -11,6 +11,7 @@ import { chainIdFromDefillama } from "../src/lib/chains";
 import { addDays, toDay } from "../src/lib/dates";
 import {
   ChainsDailySchema,
+  CirculatingDailySchema,
   MarketSchema,
   PriceDailySchema,
   ProtocolDailySchema,
@@ -159,6 +160,15 @@ async function main() {
   writeData(tokenId, "chains_daily.json", ChainsDailySchema, chainRows);
   writeData(tokenId, "price_daily.json", PriceDailySchema, priceRows);
   writeData(tokenId, "market.json", MarketSchema, market);
+  // Daily circulating supply from CoinMarketCap, kept to measure unlocks (its history is paid).
+  if (cmc) {
+    const day = toDay(now);
+    const prev = readData(tokenId, "circulating_daily.json", CirculatingDailySchema) ?? [];
+    const rows = [...prev.filter((r) => r.date !== day), { date: day, circulating: cmc.circulatingSupply }].sort((a, b) =>
+      a.date.localeCompare(b.date),
+    );
+    writeData(tokenId, "circulating_daily.json", CirculatingDailySchema, rows);
+  }
   markUpdated(tokenId, ["market", "protocol"], now);
 
   console.log(

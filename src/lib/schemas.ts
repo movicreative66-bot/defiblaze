@@ -211,6 +211,13 @@ export const PriceDailyRowSchema = z.object({
 export const PriceDailySchema = z.array(PriceDailyRowSchema);
 export type PriceDailyRow = z.infer<typeof PriceDailyRowSchema>;
 
+// ---------- circulating_daily.json ----------
+/**
+ * CoinMarketCap circulating supply, one reading per UTC day (the last run of the day wins). Its
+ * history is paid, so it starts when the site began saving it (2026-12-14); used to measure unlocks.
+ */
+export const CirculatingDailySchema = z.array(z.object({ date: IsoDate, circulating: NonNegative }));
+
 // ---------- kpis.json ----------
 export const ChangePeriod = z.enum(["1d", "24h", "30d"]);
 export type ChangePeriod = z.infer<typeof ChangePeriod>;

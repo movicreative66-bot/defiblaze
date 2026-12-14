@@ -564,19 +564,24 @@
   },
   "deflationRanking": {
     "title": "¿Cuál es la más deflacionaria de {year}?",
-    "subtitle": "Cuánto cambió el supply de cada moneda desde el 1 de enero de {year} hasta el {date}. Se reinicia cada 1 de enero.",
+    "subtitle": "Cuánto cambió el supply en circulación de cada moneda desde el 1 de enero de {year} hasta el {date}: lo que salió (quemas y recompras guardadas) contra lo que entró (emisión y desbloqueos). Se reinicia cada 1 de enero.",
     "coin": "Moneda",
     "change": "Cambio del supply en {year}",
-    "burned": "Quemado en {year}",
-    "issued": "Emitido en {year}",
     "shrank": "se achicó",
     "grew": "creció",
     "flat": "sin cambios",
     "none": "Sin quemas",
-    "noIssuance": "No emite",
     "measuredSince": "Medido solo desde el {date}",
     "partialTitle": "Medición parcial",
     "partialSubtitle": "Estas monedas se miden día a día desde más tarde en {year}: muestran lo medido desde entonces y no entran en el ranking.",
-    "note": "El cambio es lo que creció o se achicó el supply desde el 1 de enero, como % del supply de ese día. En ETH, SOL y CAKE es neto: emisión menos quema. En las demás es solo la quema, sin contar desbloqueos (esos están en el cuadro de desbloqueos pendientes). CAKE se cuenta hasta su última quema semanal. ETH es aproximado: la quema antes de diciembre de 2026 es una estimación y la emisión del año se calcula con el promedio de los días medidos. Las quemas de BNB incluyen las Auto-Burn trimestrales de {year}. LINK no aparece: acumula una reserva, no quema. El valor en USD usa el precio actual."
+    "note": "El cambio es lo que creció o se achicó el supply en circulación desde el 1 de enero, como % del de ese día. Salió: lo quemado y, en JUP, lo que el Litterbox Trust recompró y guarda (≈, USD de DefiLlama ÷ precio de cada día; el Litterbox no quemó nada en {year}, verificado en la red). Entró: en ETH, SOL y CAKE la emisión; en las monedas con desbloqueos, lo que creció el circulante de CoinMarketCap. Su historial es pago, así que los desbloqueos se cuentan solo desde el 13 dic 2026, cuando el sitio empezó a guardarlo cada día: desde 2027 cubren el año completo. En HYPE son las salidas exactas de la billetera de los colaboradores. CAKE se cuenta hasta su última quema semanal. ETH es aproximado: la quema antes de diciembre de 2026 es una estimación y la emisión del año usa el promedio de los días medidos. Las quemas de BNB incluyen las Auto-Burn trimestrales. LINK no aparece: acumula una reserva, no quema. El valor en USD usa el precio actual.",
+    "out": "Salió de circulación",
+    "in": "Entró en circulación",
+    "burnedLine": "quemado · ≈ {value}",
+    "boughtLine": "recomprado y guardado (no quemado)",
+    "issuanceLine": "emisión",
+    "unlockSince": "desbloqueos desde el {date}",
+    "unlockWallet": "desbloqueos de la billetera bloqueada, desde el {date}",
+    "nothingIn": "Nada: no emite ni desbloquea"
   }
 }

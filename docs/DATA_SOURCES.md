@@ -449,3 +449,10 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 - **DefiLlama** `sky` (`parent#maker`): tarifas y `dailyRevenue` ("Fees collected minus savings rate paid to DSR, sUSDS and stUSDS depositors") y TVL. El volumen es el del token según CMC.
 - **Desbloqueos**: no hay calendario gratis. Se guarda una lectura diaria del supply circulante de CMC (`sky_state.json`) desde el 2026-12-13.
 - **Logo**: `blockchains/ethereum/assets/0x56072C95…9279/logo.png` del repositorio público trustwallet/assets, sin cambios.
+
+## Circulante diario (desbloqueos) — `circulating_daily.json`
+
+- Fuente: `circulating_supply` de CoinMarketCap (`/v2/cryptocurrency/quotes/latest`, el mismo pedido que `market.json`), guardado una vez por día UTC por `scripts/fetch-market.ts` para cada moneda con `cmcId`.
+- El historial de CoinMarketCap es pago y el plan gratis (Demo) de CoinGecko no cubre uso comercial (su página de precios pone la licencia comercial en Basic/Analyst y planes pagos), así que la serie empieza el 2026-12-13 (sembrada con el `market.json` de ese día).
+- Uso: en la Comparativa, «Entró en circulación» = circulante de hoy − la primera lectura del año, solo para monedas con supply pendiente (total − circulante > 0,05%). HYPE usa en cambio las salidas de su billetera bloqueada (`unlocks.json`).
+- JUP: «Salió de circulación» suma las recompras del Litterbox Trust (`protocol_daily.json` → `buybacks`, USD de DefiLlama ÷ precio de cada día). El Litterbox no quemó JUP desde octubre de 2025 (revisadas ~2.100 transacciones de su dueño `6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX` el 2026-12-13).
