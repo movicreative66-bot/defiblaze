@@ -128,6 +128,33 @@ interface Candidate {
   sectorRevenue: Map<string, number>;
 }
 
+const MeasuredSupplySchema = z.object({
+  coveredThrough: z.string().nullable(),
+  days: z.record(z.string(), z.object({ totalSupply: z.string(), burned: z.string() })),
+});
+
+/**
+ * Circulating supply (total − burned) now vs 52 weeks earlier, from a site token's on-chain day
+ * snapshots (data/<id>/cake_state.json; only CAKE has them). Weekly burn cycles make single days
+ * swing by ~±30M, so each side takes the lowest value of a 14-day window (right after a burn).
+ */
+function netSupplyYearOf(siteId: string): number | null {
+  const file = path.join(process.cwd(), "data", siteId, "cake_state.json");
+  if (!existsSync(file)) return null;
+  const parsed = MeasuredSupplySchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+  if (!parsed.success || !parsed.data.coveredThrough) return null;
+  const { days, coveredThrough } = parsed.data;
+  const low = (end: string): number | null => {
+    const values = Array.from({ length: 14 }, (_, i) => days[addDays(end, -i)])
+      .filter((d): d is NonNullable<typeof d> => d !== undefined)
+      .map((d) => Number(d.totalSupply) - Number(d.burned));
+    return values.length >= 7 ? Math.min(...values) : null;
+  };
+  const now = low(coveredThrough);
+  const before = low(addDays(coveredThrough, -364));
+  return now !== null && before !== null && before > 0 ? now / before - 1 : null;
+}
+
 function readJsonFile<T extends z.ZodType>(file: string, schema: T, fallback: z.infer<T>): z.infer<T> {
   const full = path.join(DIR, file);
   if (!existsSync(full)) return fallback;
@@ -376,6 +403,14 @@ async function main() {
   for (const r of universe) bySector.set(r.sector, [...(bySector.get(r.sector) ?? []), r]);
   const values = (rows: Row[], k: "mcRev" | "fdvRev") => rows.map((r) => r[k]).filter((v): v is number => v !== null);
 
+  // Net supply change over 52 weeks for site tokens measured on-chain (issued − burned per day).
+  const netYear = new Map<string, number>();
+  for (const r of universe) {
+    if (!r.siteId) continue;
+    const v = netSupplyYearOf(r.siteId);
+    if (v !== null) netYear.set(r.id, v);
+  }
+
   const items: CryptoItem[] = universe.map((r) => {
     const sectorRows = bySector.get(r.sector) ?? [];
     const peers = sectorRows.length >= RULES.minSectorPeers ? sectorRows : universe;
@@ -389,7 +424,7 @@ async function main() {
     const bases = {
       revenue: r.revenueAnnual >= RULES.minRevenueAnnual,
       burn: r.holderYield >= RULES.minHolderYield,
-      supply: (r.circulatingRatio ?? 0) >= RULES.minCirculatingRatio || r.id in VESTING_DONE,
+      supply: (r.circulatingRatio ?? 0) >= RULES.minCirculatingRatio || r.id in VESTING_DONE || (netYear.get(r.id) ?? 0) < 0,
       cheap: valuationScore !== null && valuationScore <= RULES.maxCheapScore && r.mcRev !== null && r.mcRev <= RULES.maxCheapMcRev,
     };
     const { circulating: _c, logoUrl: _l, ...rest } = r;
@@ -405,6 +440,7 @@ async function main() {
       sectorPeers: peers === universe ? 0 : peers.length,
       bases,
       ...(r.id in VESTING_DONE ? { vestingDone: true } : {}),
+      ...(netYear.has(r.id) ? { netSupplyYear: netYear.get(r.id) } : {}),
       status: statusFor(bases),
     };
   });

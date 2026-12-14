@@ -500,6 +500,10 @@ La base "Supply desbloqueado" pasa también para los tokens de `VESTING_DONE` (`
 | UNI (`uniswap`) | Último desbloqueo el 2024-09-16, 100% desbloqueado; la DAO quemó 100M UNI de la tesorería en dic-2025 | https://tokenomist.ai/uniswap/unlock-events · https://www.fxstreet.com/cryptocurrencies/news/uniswap-token-fully-unlocked-but-only-25-of-the-supply-is-in-circulation-whats-next-for-uni-202409181411 · https://cointelegraph.com/news/uniswap-executes-100m-uni-burn-after-fee-switch-approval |
 | LDO (`lido-dao`) | Vesting de equipo, inversores y tesorería terminado; la tesorería no tiene calendario de emisión y se mueve por votos de la DAO | https://thedefiant.io/news/defi/lido-set-to-complete-final-token-unlock · https://blog.lido.fi/introducing-ldo/ |
 
+### Radar cripto: supply neto en baja (revisado 2026-12-14)
+
+La base "Supply desbloqueado" pasa también si el supply en circulación (emitido − quemado) bajó en las últimas 52 semanas, medido en la red por el propio sitio. Hoy solo CAKE tiene esa medición diaria (`data/cake/cake_state.json`: `totalSupply()` del contrato y saldo de `0x…dEaD` al inicio de cada día, ver la sección de CAKE). Como la emisión y la quema son semanales, cada lado toma el valor más bajo de una ventana de 14 días (justo después de una quema). Medido el 2026-12-14: 356,4M CAKE (9 dic 2025) → 334,1M (8 dic 2026), −6,3%. Campo `netSupplyYear` en `crypto.json`.
+
 ### Indicador de oportunidades: acciones (fase 2)
 
 El precio de cada acción sale de su versión tokenizada en CoinMarketCap: el plan Basic permite uso comercial, el mismo permiso que ya usamos para cripto. Los números del negocio salen de la SEC. Script: `scripts/fetch-stocks.ts` (`npm run fetch:stocks`), con cada actualización de datos.

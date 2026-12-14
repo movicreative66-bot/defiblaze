@@ -34,7 +34,7 @@ export const RULES = {
   minRevenueAnnual: 10_000_000,
   /** Burn/buyback: value returned to holders per year ÷ market cap. */
   minHolderYield: 0.02,
-  /** Supply: circulating ÷ max (or total) supply, or a finished vesting (VESTING_DONE). */
+  /** Supply: circulating ÷ max (or total) supply, a finished vesting (VESTING_DONE) or a net shrinking supply (netSupplyYear < 0). */
   minCirculatingRatio: 0.9,
   /** Cheap: valuation score (percentile of MC/Revenue and FDV/Revenue in the sector, 0 = cheapest)… */
   maxCheapScore: 35,
@@ -91,6 +91,11 @@ export const CryptoItemSchema = z.object({
   bases: z.object({ revenue: z.boolean(), burn: z.boolean(), supply: z.boolean(), cheap: z.boolean() }),
   /** Vesting finished (VESTING_DONE): the supply base passes even if the treasury keeps tokens out of circulation. */
   vestingDone: z.boolean().optional(),
+  /**
+   * Change of the circulating supply (issued − burned) over 52 weeks, measured on-chain by the site
+   * (today only CAKE, from data/cake/cake_state.json). Negative = it burns more than it issues.
+   */
+  netSupplyYear: Num.nullable().optional(),
   status: z.enum(STATUSES),
 });
 export type CryptoItem = z.infer<typeof CryptoItemSchema>;

@@ -127,6 +127,12 @@ export async function OpportunityCard({ item, index, compact = false }: { item: 
             {t(`valuation.${item.valuation}`)}
           </span>
         ) : null}
+        {item.netSupplyYear != null && item.netSupplyYear < 0 ? (
+          <p className="mt-2 text-[11.5px] leading-snug text-muted">
+            <Check className="mr-1 inline size-3 text-emerald-300" aria-hidden="true" />
+            {t("netSupplyDown", { value: formatPct(Math.abs(item.netSupplyYear) * 100, locale, 1) })}
+          </p>
+        ) : null}
         {item.vestingDone ? (
           <p className="mt-2 text-[11.5px] leading-snug text-muted">
             <Check className="mr-1 inline size-3 text-emerald-300" aria-hidden="true" />

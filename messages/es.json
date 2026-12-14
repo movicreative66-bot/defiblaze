@@ -772,7 +772,7 @@
       "supply": {
         "title": "Supply desbloqueado",
         "short": "Supply",
-        "rule": "Ya circula al menos el {min} del supply máximo (o total, si no tiene máximo), o el token ya terminó su vesting y lo que no circula es tesorería de la DAO."
+        "rule": "Ya circula al menos el {min} del supply máximo (o total, si no tiene máximo), el token ya terminó su vesting y lo que no circula es tesorería de la DAO, o quema más de lo que emite y su supply en circulación bajó en el último año."
       },
       "cheap": {
         "title": "Barato",
@@ -840,7 +840,8 @@
       "mcRev": "MC/Ingresos",
       "valuation": "Valuación",
       "marketCap": "Market cap",
-      "vestingDone": "Vesting terminado: el resto es tesorería de la DAO"
+      "vestingDone": "Vesting terminado: el resto es tesorería de la DAO",
+      "netSupplyDown": "Supply neto en baja: quema más de lo que emite"
     },
     "excludedTitle": "Excluidos por seguridad ({count})",
     "excludedNote": "Para entrar al análisis, un token necesita market cap de al menos {mcap}, volumen de al menos {volume} en 24 h, {years} año de vida en DefiLlama y ningún hackeo de US$1M o más sin devolver en el último año.",
@@ -965,6 +966,7 @@
         "cheap": "Están baratas"
       }
     },
-    "vestingDone": "Vesting terminado: lo que no circula es tesorería de la DAO, que solo se mueve por votación."
+    "vestingDone": "Vesting terminado: lo que no circula es tesorería de la DAO, que solo se mueve por votación.",
+    "netSupplyDown": "Supply neto en baja: el que circula bajó {value} en el último año (quema más de lo que emite, medido en la red)."
   }
 }

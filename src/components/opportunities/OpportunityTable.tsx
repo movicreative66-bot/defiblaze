@@ -113,6 +113,11 @@ export function OpportunityTable({ items }: { items: CryptoItem[] }) {
               <td className="px-3 py-2.5 text-right tabular-nums">{pct(i.holderYield)}</td>
               <td className="px-3 py-2.5 text-right tabular-nums">
                 {pct(i.circulatingRatio, 0)}
+                {i.netSupplyYear != null && i.netSupplyYear < 0 ? (
+                  <span className="ml-1 text-emerald-300" title={t("table.netSupplyDown")} aria-label={t("table.netSupplyDown")}>
+                    ✓
+                  </span>
+                ) : null}
                 {i.vestingDone ? (
                   <span className="ml-1 text-emerald-300" title={t("table.vestingDone")} aria-label={t("table.vestingDone")}>
                     ✓
