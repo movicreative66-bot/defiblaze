@@ -332,13 +332,13 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
             <ol className="mt-5 space-y-3">
               {data.ranking.rows.slice(0, 5).map((r, i) => (
                 <li key={r.id}>
-                  <a href={localePath(locale, r.id)} className="grid grid-cols-[22px_110px_minmax(0,1fr)_90px] items-center gap-3 rounded-lg px-1 py-1 hover:bg-surface-2 sm:grid-cols-[22px_150px_minmax(0,1fr)_100px]">
+                  <a href={localePath(locale, r.id)} className="grid grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-lg px-1 py-1.5 hover:bg-surface-2 sm:grid-cols-[22px_150px_minmax(0,1fr)_100px] sm:gap-y-0 sm:py-1">
                     <span className="text-[13px] font-semibold tabular-nums text-muted">{i + 1}</span>
                     <span className="flex items-center gap-2">
                       <TokenBadge symbol={r.symbol} color={r.color} logo={r.logo} size={24} />
                       <span className="text-[14px] font-semibold text-text">{r.symbol}</span>
                     </span>
-                    <span className="h-2.5 rounded-full bg-surface-2">
+                    <span className="order-last col-span-3 col-start-1 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:col-start-auto">
                       <span
                         className="grow-x block h-2.5 rounded-full"
                         style={{
