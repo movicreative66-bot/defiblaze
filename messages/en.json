@@ -772,7 +772,7 @@
       "supply": {
         "title": "Unlocked supply",
         "short": "Supply",
-        "rule": "At least {min} of max supply (or total, if there is no max) already circulates."
+        "rule": "At least {min} of the max supply (or total, with no max) already circulates, or the token finished its vesting and what does not circulate is DAO treasury."
       },
       "cheap": {
         "title": "Cheap",
@@ -839,7 +839,8 @@
       "circulating": "Circulating",
       "mcRev": "MC/Revenue",
       "valuation": "Valuation",
-      "marketCap": "Market cap"
+      "marketCap": "Market cap",
+      "vestingDone": "Vesting finished: the rest is DAO treasury"
     },
     "excludedTitle": "Excluded for safety ({count})",
     "excludedNote": "To be analyzed, a token needs a market cap of at least {mcap}, 24 h volume of at least {volume}, {years} year on DefiLlama and no unreturned hack of $1M or more in the last year.",
@@ -963,6 +964,7 @@
         "healthy": "Healthy supply or debt",
         "cheap": "Look cheap"
       }
-    }
+    },
+    "vestingDone": "Vesting finished: what does not circulate is DAO treasury, which moves only by vote."
   }
 }

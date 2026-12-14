@@ -491,6 +491,15 @@ Fuentes verificadas con llamadas reales para el indicador de cripto y acciones.
 - Logos: solo los de las monedas que ya tienen página en el sitio. Las demás usan letras, para no cargar imágenes de terceros en el navegador del visitante (política de privacidad).
 - Logos (2026-12-14, pedido del dueño): campo `logo` de DefiLlama (`https://icons.llamao.fi/icons/protocols/<x>?w=64&h=64`, webp de ~1 KB). Se descargan una vez a `data/opportunities/logos/` y `scripts/copy-opportunity-logos.mjs` los copia a `public/opp-logos/` antes del build: el visitante no carga imágenes de terceros. Son marcas de sus dueños; la página lo aclara. Las monedas con página propia usan el mismo logo que su página.
 
+### Radar cripto: vesting terminado (revisado 2026-12-14)
+
+La base "Supply desbloqueado" pasa también para los tokens de `VESTING_DONE` (`src/lib/opportunities.ts`): ya no les queda ningún tramo de equipo, inversores o tesorería por desbloquear, y lo que no circula está en la tesorería de la DAO, que solo se mueve por votación. Cada token se revisa a mano; no hay fuente gratis que lo informe automáticamente (las APIs de desbloqueos de DefiLlama son pagas).
+
+| Token | Dato | Fuente |
+| --- | --- | --- |
+| UNI (`uniswap`) | Último desbloqueo el 2024-09-16, 100% desbloqueado; la DAO quemó 100M UNI de la tesorería en dic-2025 | https://tokenomist.ai/uniswap/unlock-events · https://www.fxstreet.com/cryptocurrencies/news/uniswap-token-fully-unlocked-but-only-25-of-the-supply-is-in-circulation-whats-next-for-uni-202409181411 · https://cointelegraph.com/news/uniswap-executes-100m-uni-burn-after-fee-switch-approval |
+| LDO (`lido-dao`) | Vesting de equipo, inversores y tesorería terminado; la tesorería no tiene calendario de emisión y se mueve por votos de la DAO | https://thedefiant.io/news/defi/lido-set-to-complete-final-token-unlock · https://blog.lido.fi/introducing-ldo/ |
+
 ### Indicador de oportunidades: acciones (fase 2)
 
 El precio de cada acción sale de su versión tokenizada en CoinMarketCap: el plan Basic permite uso comercial, el mismo permiso que ya usamos para cripto. Los números del negocio salen de la SEC. Script: `scripts/fetch-stocks.ts` (`npm run fetch:stocks`), con cada actualización de datos.

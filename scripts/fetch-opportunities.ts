@@ -16,6 +16,7 @@ import {
   CryptoOpportunitiesSchema,
   OpportunityHistorySchema,
   RULES,
+  VESTING_DONE,
   SupplySnapshotsSchema,
   percentileRank,
   statusFor,
@@ -388,7 +389,7 @@ async function main() {
     const bases = {
       revenue: r.revenueAnnual >= RULES.minRevenueAnnual,
       burn: r.holderYield >= RULES.minHolderYield,
-      supply: (r.circulatingRatio ?? 0) >= RULES.minCirculatingRatio,
+      supply: (r.circulatingRatio ?? 0) >= RULES.minCirculatingRatio || r.id in VESTING_DONE,
       cheap: valuationScore !== null && valuationScore <= RULES.maxCheapScore && r.mcRev !== null && r.mcRev <= RULES.maxCheapMcRev,
     };
     const { circulating: _c, logoUrl: _l, ...rest } = r;
@@ -403,6 +404,7 @@ async function main() {
       valuation: valuationFor(valuationScore),
       sectorPeers: peers === universe ? 0 : peers.length,
       bases,
+      ...(r.id in VESTING_DONE ? { vestingDone: true } : {}),
       status: statusFor(bases),
     };
   });

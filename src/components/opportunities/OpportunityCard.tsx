@@ -127,6 +127,12 @@ export async function OpportunityCard({ item, index, compact = false }: { item: 
             {t(`valuation.${item.valuation}`)}
           </span>
         ) : null}
+        {item.vestingDone ? (
+          <p className="mt-2 text-[11.5px] leading-snug text-muted">
+            <Check className="mr-1 inline size-3 text-emerald-300" aria-hidden="true" />
+            {t("vestingDone")}
+          </p>
+        ) : null}
         {reasons.length ? (
           <ul className="mt-2 space-y-0.5 text-[11.5px] leading-snug text-muted">
             {reasons.map((r, i) => (

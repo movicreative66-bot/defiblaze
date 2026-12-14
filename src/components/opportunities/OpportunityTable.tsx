@@ -111,7 +111,14 @@ export function OpportunityTable({ items }: { items: CryptoItem[] }) {
                 {i.revenueTrend === null ? "—" : formatPct((i.revenueTrend - 1) * 100, locale, 0, true)}
               </td>
               <td className="px-3 py-2.5 text-right tabular-nums">{pct(i.holderYield)}</td>
-              <td className="px-3 py-2.5 text-right tabular-nums">{pct(i.circulatingRatio, 0)}</td>
+              <td className="px-3 py-2.5 text-right tabular-nums">
+                {pct(i.circulatingRatio, 0)}
+                {i.vestingDone ? (
+                  <span className="ml-1 text-emerald-300" title={t("table.vestingDone")} aria-label={t("table.vestingDone")}>
+                    ✓
+                  </span>
+                ) : null}
+              </td>
               <td className="px-3 py-2.5 text-right tabular-nums">{i.mcRev === null ? "—" : `${formatNumber(i.mcRev, locale, 1)}x`}</td>
               <td className={`whitespace-nowrap px-3 py-2.5 text-right text-[12px] font-medium ${i.valuation ? VALUATION_TEXT[i.valuation] : "text-muted"}`}>
                 {i.valuation ? t(`valuation.${i.valuation}`) : "—"}
