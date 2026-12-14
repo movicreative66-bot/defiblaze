@@ -24,7 +24,8 @@
     "fetch:aster": "tsx scripts/fetch-aster.ts",
     "fetch:sky": "tsx scripts/fetch-sky.ts",
     "test": "tsx --test tests/*.test.ts",
-    "fetch:opportunities": "tsx scripts/fetch-opportunities.ts"
+    "fetch:opportunities": "tsx scripts/fetch-opportunities.ts",
+    "prebuild": "node scripts/copy-opportunity-logos.mjs"
   },
   "dependencies": {
     "echarts": "^6.1.0",

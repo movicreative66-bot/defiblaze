@@ -489,3 +489,4 @@ Fuentes verificadas con llamadas reales para el indicador de cripto y acciones.
 - Antigüedad: `listedAt` de DefiLlama; un protocolo sin `listedAt` se tomó antes de que DefiLlama guardara esa fecha y se considera antiguo.
 - Las cadenas (ETH, SOL, BNB) no entran: sus ingresos están en DefiLlama como cadena, no como protocolo.
 - Logos: solo los de las monedas que ya tienen página en el sitio. Las demás usan letras, para no cargar imágenes de terceros en el navegador del visitante (política de privacidad).
+- Logos (2026-12-14, pedido del dueño): campo `logo` de DefiLlama (`https://icons.llamao.fi/icons/protocols/<x>?w=64&h=64`, webp de ~1 KB). Se descargan una vez a `data/opportunities/logos/` y `scripts/copy-opportunity-logos.mjs` los copia a `public/opp-logos/` antes del build: el visitante no carga imágenes de terceros. Son marcas de sus dueños; la página lo aclara. Las monedas con página propia usan el mismo logo que su página.

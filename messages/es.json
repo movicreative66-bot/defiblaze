@@ -878,7 +878,7 @@
       "cheap": "Valuación: percentil de MC/Ingresos y FDV/Ingresos dentro del sector (0 = el más barato). Hasta 15 es Muy infravalorada, hasta 35 Infravalorada, hasta 65 Precio justo y más de 65 Cara.",
       "sources": "Fuentes: DefiLlama (ingresos, sectores, hackeos y precio por hora), CoinMarketCap (precio, market cap, FDV, supply y volumen)."
     },
-    "disclaimer": "Las etiquetas describen cómo se ve cada token según estas métricas, no una recomendación. No es consejo de inversión: los datos pueden tener errores o demoras, y un token barato puede seguir bajando.",
+    "disclaimer": "Las etiquetas describen cómo se ve cada token según estas métricas, no una recomendación. No es consejo de inversión: los datos pueden tener errores o demoras, y un token barato puede seguir bajando. Los nombres y logos pertenecen a sus dueños y se usan solo para identificar cada token: DefiBlaze no está afiliado a ellos.",
     "nav": "Oportunidades",
     "nearEmpty": "Hoy ningún token cumple exactamente tres bases."
   }

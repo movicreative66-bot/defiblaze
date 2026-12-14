@@ -7,15 +7,8 @@ import { formatNumber, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, type Base, type CryptoItem } from "@/lib/opportunities";
 import { localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
+import { tokenColor } from "./tokenColor";
 
-const PALETTE = ["#9f6bff", "#d45cf5", "#ff6fb5", "#7c8cff", "#2ee6f0", "#f5a524", "#4ade80", "#f87171"];
-
-/** Stable badge color for tokens without a logo on the site. */
-export function tokenColor(id: string): string {
-  let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return PALETTE[h % PALETTE.length];
-}
 
 export function formatPrice(value: number, locale: string): string {
   const digits = value >= 1 ? 2 : value >= 0.01 ? 4 : 6;
@@ -69,7 +62,7 @@ export async function OpportunityCard({ item, index, compact = false }: { item: 
   const body = (
     <>
       <div className="flex items-center gap-3">
-        <TokenBadge symbol={item.symbol} color={site?.brandColor ?? tokenColor(item.id)} logo={site?.logo} size={34} />
+        <TokenBadge symbol={item.symbol} color={site?.brandColor ?? tokenColor(item.id)} logo={site ? site.logo : (item.logo ?? undefined)} size={34} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-semibold text-text">{item.symbol}</p>
           <p className="truncate text-[11px] text-muted">

@@ -43,3 +43,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated from data/opportunities/logos by scripts/copy-opportunity-logos.mjs
+/public/opp-logos/

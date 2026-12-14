@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { formatNumber, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, STATUSES, type CryptoItem } from "@/lib/opportunities";
+import { TokenBadge } from "@/components/ui/TokenBadge";
+import { tokenColor } from "./tokenColor";
 
 type SortKey = "status" | "symbol" | "revenueAnnual" | "revenueTrend" | "holderYield" | "circulatingRatio" | "mcRev" | "valuationScore" | "marketCap";
 
@@ -76,8 +78,11 @@ export function OpportunityTable({ items }: { items: CryptoItem[] }) {
           {rows.map((i) => (
             <tr key={i.id} className="border-b border-border/60 last:border-0 hover:bg-white/[0.02]">
               <td className="px-3 py-2.5">
-                <span className="font-semibold text-text">{i.symbol}</span>
-                <span className="ml-2 text-[11px] text-muted">{i.sector}</span>
+                <span className="flex items-center gap-2">
+                  <TokenBadge symbol={i.symbol} color={tokenColor(i.id)} logo={i.logo ?? undefined} size={22} />
+                  <span className="font-semibold text-text">{i.symbol}</span>
+                  <span className="text-[11px] text-muted">{i.sector}</span>
+                </span>
               </td>
               <td className="whitespace-nowrap px-3 py-2.5">
                 <span className={`inline-flex items-center gap-1 text-[12px] font-medium ${i.status === "hot" ? "text-orange-200" : i.status === "near" ? "text-amber-200" : "text-muted"}`}>

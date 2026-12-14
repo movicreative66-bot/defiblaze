@@ -50,6 +50,7 @@ const ProtocolsSchema = z.array(
     gecko_id: z.string().nullable().optional(),
     cmcId: z.union([z.string(), z.number()]).nullable().optional(),
     mcap: z.number().nullable().optional(),
+    logo: z.string().nullable().optional(),
     listedAt: z.number().nullable().optional(),
     parentProtocol: z.string().nullable().optional(),
   }),
@@ -64,6 +65,7 @@ const LiteSchema = z.object({
       gecko_id: z.string().nullable().optional(),
       cmcId: z.union([z.string(), z.number()]).nullable().optional(),
       mcap: z.number().nullable().optional(),
+      logo: z.string().nullable().optional(),
     }),
   ),
 });
@@ -112,6 +114,7 @@ interface Candidate {
   cmcId: number | null;
   symbol: string | null;
   llamaMcap: number | null;
+  logoUrl: string | null;
   /** True when some member protocol has no listing date (listed before DefiLlama recorded it: old). */
   listedUnknown: boolean;
   name: string;
@@ -181,6 +184,7 @@ async function main() {
         cmcId: cmcId !== null && Number.isFinite(cmcId) ? cmcId : null,
         symbol: owner.symbol && owner.symbol !== "-" ? owner.symbol : null,
         llamaMcap: owner.mcap ?? null,
+        logoUrl: owner.logo ?? null,
         listedUnknown: false,
         name: owner.name,
         sector: "",
@@ -260,7 +264,10 @@ async function main() {
       .map((h) => String(h.defillamaId)),
   );
 
-  type Row = Omit<CryptoItem, "valuationScore" | "valuation" | "sectorPeers" | "bases" | "status" | "unlock30d" | "spark"> & { circulating: number | null };
+  type Row = Omit<CryptoItem, "valuationScore" | "valuation" | "sectorPeers" | "bases" | "status" | "unlock30d" | "spark" | "logo"> & {
+    circulating: number | null;
+    logoUrl: string | null;
+  };
   const passed: Row[] = [];
   const excluded: z.infer<typeof CryptoOpportunitiesSchema>["excluded"] = [];
   const siteIds = new Map(TOKENS.filter((t) => t.enabled).map((t) => [t.sources.priceId.replace("coingecko:", ""), t.id]));
@@ -295,6 +302,7 @@ async function main() {
       name: c.name,
       sector: c.sector,
       siteId: siteIds.get(c.id) ?? null,
+      logoUrl: c.logoUrl,
       price: usd.price,
       change24hPct: usd.percent_change_24h ?? null,
       marketCap,
@@ -340,6 +348,28 @@ async function main() {
     }
   }
 
+  // Logos: DefiLlama's icon CDN at 64 px, saved once under data/opportunities/logos so visitors'
+  // browsers never load third-party images (copied into the site by scripts/copy-opportunity-logos.mjs).
+  const logoDir = path.join(DIR, "logos");
+  mkdirSync(logoDir, { recursive: true });
+  const logos = new Map<string, string>();
+  const safeId = (id: string) => id.replace(/[^a-z0-9-]/gi, "_");
+  await Promise.all(
+    universe.map(async (r) => {
+      const file = path.join(logoDir, `${safeId(r.id)}.webp`);
+      if (!existsSync(file) && r.logoUrl?.startsWith("https://icons.llamao.fi/")) {
+        try {
+          const res = await fetch(`${r.logoUrl}?w=64&h=64`, { signal: AbortSignal.timeout(30_000) });
+          const type = res.headers.get("content-type") ?? "";
+          if (res.ok && type.startsWith("image/webp")) writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+        } catch (e) {
+          console.warn(`logo ${r.id}: ${String(e)}`);
+        }
+      }
+      if (existsSync(file)) logos.set(r.id, `/opp-logos/${safeId(r.id)}.webp`);
+    }),
+  );
+
   // Valuation: percentile of MC/Revenue and FDV/Revenue among sector peers (or the whole universe).
   const bySector = new Map<string, Row[]>();
   for (const r of universe) bySector.set(r.sector, [...(bySector.get(r.sector) ?? []), r]);
@@ -361,10 +391,12 @@ async function main() {
       supply: (r.circulatingRatio ?? 0) >= RULES.minCirculatingRatio,
       cheap: valuationScore !== null && valuationScore <= RULES.maxCheapScore && r.mcRev !== null && r.mcRev <= RULES.maxCheapMcRev,
     };
-    const { circulating: _c, ...rest } = r;
+    const { circulating: _c, logoUrl: _l, ...rest } = r;
     void _c;
+    void _l;
     return {
       ...rest,
+      logo: logos.get(r.id) ?? null,
       spark: spark.get(r.id) ?? [],
       unlock30d,
       valuationScore,

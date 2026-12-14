@@ -50,6 +50,8 @@ export const CryptoItemSchema = z.object({
   sector: z.string(),
   /** Page of this token on DefiBlaze, when it has one. */
   siteId: z.string().nullable(),
+  /** Self-hosted logo path (/opp-logos/…), or null when the source has none. */
+  logo: z.string().nullable().default(null),
   price: Pos,
   change24hPct: Num.nullable(),
   /** Hourly prices of the last 24 h (oldest first); empty when the source had none. */

@@ -878,7 +878,7 @@
       "cheap": "Valuation: percentile of MC/Revenue and FDV/Revenue within the sector (0 = cheapest). Up to 15 is Very undervalued, up to 35 Undervalued, up to 65 Fair price and above 65 Expensive.",
       "sources": "Sources: DefiLlama (revenue, sectors, hacks and hourly price), CoinMarketCap (price, market cap, FDV, supply and volume)."
     },
-    "disclaimer": "Labels describe how each token looks on these metrics, not a recommendation. Not investment advice: data can have errors or delays, and a cheap token can keep falling.",
+    "disclaimer": "Labels describe how each token looks on these metrics, not a recommendation. Not investment advice: data can have errors or delays, and a cheap token can keep falling. Names and logos belong to their owners and are used only to identify each token: DefiBlaze is not affiliated with them.",
     "nav": "Opportunities",
     "nearEmpty": "No token meets exactly three bases today."
   }

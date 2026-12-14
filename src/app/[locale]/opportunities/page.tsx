@@ -10,6 +10,7 @@ import { loadCryptoOpportunities } from "@/lib/data";
 import { formatDateTimeUtc, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, hotWithin, movesWithin, type CryptoItem } from "@/lib/opportunities";
 import { alternateLanguages, localePath } from "@/lib/site";
+import { TOKENS } from "@/tokens";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/opportunities">): Promise<Metadata> {
   const { locale } = await params;
@@ -201,7 +202,13 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
               {t("tableTitle")}
             </h2>
             <p className="px-3 pb-2 pt-1 text-[12.5px] text-muted">{t("tableNote", { discarded, total: items.length })}</p>
-            <OpportunityTable items={listed} />
+            <OpportunityTable
+              items={listed.map((i) => {
+                // Tokens with a page here use the same logo as that page.
+                const site = i.siteId ? TOKENS.find((tk) => tk.id === i.siteId) : undefined;
+                return { ...i, logo: site ? (site.logo ?? null) : i.logo };
+              })}
+            />
           </section>
 
           {/* ---------- Excluded ---------- */}
