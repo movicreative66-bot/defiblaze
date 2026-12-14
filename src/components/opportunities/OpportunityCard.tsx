@@ -43,16 +43,12 @@ export async function missingReason(item: CryptoItem, base: Base): Promise<strin
   const pct = (v: number, d = 0) => formatPct(v * 100, locale, d);
   switch (base) {
     case "revenue":
-      return item.revenueAnnual < RULES.minRevenueAnnual
-        ? t("revenueLow", { value: formatUsdCompact(item.revenueAnnual, locale), min: formatUsdCompact(RULES.minRevenueAnnual, locale) })
-        : t("revenueFalling", { value: pct((item.revenueTrend ?? 0) - 1) });
+      return t("revenueLow", { value: formatUsdCompact(item.revenueAnnual, locale), min: formatUsdCompact(RULES.minRevenueAnnual, locale) });
     case "burn":
       return t("burnLow", { value: pct(item.holderYield, 1), min: pct(RULES.minHolderYield) });
     case "supply":
       if (item.circulatingRatio === null) return t("supplyUnknown");
-      if (item.circulatingRatio < RULES.minCirculatingRatio)
-        return t("supplyLocked", { value: pct(item.circulatingRatio), min: pct(RULES.minCirculatingRatio) });
-      return t("supplyUnlocking", { value: pct(item.unlock30d ?? 0, 1) });
+      return t("supplyLocked", { value: pct(item.circulatingRatio), min: pct(RULES.minCirculatingRatio) });
     case "cheap":
       if (item.mcRev === null) return t("cheapUnknown");
       if (item.mcRev > RULES.maxCheapMcRev)

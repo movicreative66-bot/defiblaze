@@ -34,18 +34,20 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
     items.filter((i) => i.status === status).sort((a, b) => (a.valuationScore ?? 100) - (b.valuationScore ?? 100));
   const hot = of("hot");
   const near = of("near");
-  const watch = of("watch");
+  // Only tokens that meet at least three bases are shown; they come and go with each update.
+  const listed = [...hot, ...near];
+  const discarded = items.length - listed.length;
   const week = hotWithin(history, 7);
   const month = hotWithin(history, 30);
-  const moves = movesWithin(history, 7);
+  const moves = movesWithin(history, 7, "listed");
   const days = history.length;
   const pct = (v: number) => formatPct(v * 100, locale, 0);
   const symbol = (id: string) => byId.get(id)?.symbol ?? id;
 
   const ruleText: Record<(typeof BASES)[number], string> = {
-    revenue: t("bases.revenue.rule", { min: formatUsdCompact(RULES.minRevenueAnnual, locale), trend: pct(RULES.minRevenueTrend) }),
+    revenue: t("bases.revenue.rule", { min: formatUsdCompact(RULES.minRevenueAnnual, locale) }),
     burn: t("bases.burn.rule", { min: formatPct(RULES.minHolderYield * 100, locale, 0) }),
-    supply: t("bases.supply.rule", { min: pct(RULES.minCirculatingRatio), unlock: formatPct(RULES.maxUnlock30d * 100, locale, 0) }),
+    supply: t("bases.supply.rule", { min: pct(RULES.minCirculatingRatio) }),
     cheap: t("bases.cheap.rule", { max: RULES.maxCheapMcRev, peers: RULES.minSectorPeers }),
   };
 
@@ -68,7 +70,7 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
           <a href="#crypto" className="flex items-center gap-2 rounded-xl bg-[var(--accent-violet)]/15 px-4 py-3 text-[14px] font-semibold text-text ring-1 ring-[var(--accent-violet)]/50">
             <Coins className="size-4 text-[var(--accent-violet)]" aria-hidden="true" />
             {t("markets.crypto")}
-            <span className="ml-auto rounded-full bg-[var(--accent-violet)]/25 px-2 py-0.5 text-[11px] tabular-nums">{items.length}</span>
+            <span className="ml-auto rounded-full bg-[var(--accent-violet)]/25 px-2 py-0.5 text-[11px] tabular-nums">{listed.length}</span>
           </a>
           <a href="#stocks" className="flex items-center gap-2 rounded-xl bg-teal-400/[0.06] px-4 py-3 text-[14px] font-semibold text-teal-100/80 ring-1 ring-teal-400/25 hover:ring-teal-400/50">
             <Building2 className="size-4 text-teal-300" aria-hidden="true" />
@@ -98,7 +100,7 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
               {[
                 { k: "hot", v: hot.length, cls: "text-orange-200" },
                 { k: "near", v: near.length, cls: "text-amber-200" },
-                { k: "watch", v: watch.length, cls: "text-text" },
+                { k: "discarded", v: discarded, cls: "text-muted" },
                 { k: "universe", v: items.length, cls: "text-text" },
               ].map((s) => (
                 <div key={s.k}>
@@ -177,32 +179,29 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
           </section>
 
           {/* ---------- Near / watch ---------- */}
-          {[
-            { key: "near", list: near, compact: false },
-            { key: "watch", list: watch, compact: true },
-          ].map((group) =>
-            group.list.length ? (
-              <section key={group.key} aria-labelledby={`${group.key}-title`}>
-                <h2 id={`${group.key}-title`} className="text-xl font-semibold">
-                  {t(`${group.key}Title`)} <span className="text-muted">· {group.list.length}</span>
-                </h2>
-                <p className="mt-1 text-[13px] text-muted">{t(`${group.key}Note`)}</p>
-                <div className={`mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3`}>
-                  {group.list.map((i, n) => (
-                    <OpportunityCard key={i.id} item={i} index={n} compact={group.compact} />
-                  ))}
-                </div>
-              </section>
-            ) : null,
-          )}
+          <section aria-labelledby="near-title">
+            <h2 id="near-title" className="text-xl font-semibold">
+              {t("nearTitle")} <span className="text-muted">· {near.length}</span>
+            </h2>
+            <p className="mt-1 text-[13px] text-muted">{t("nearNote")}</p>
+            {near.length ? (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {near.map((i, n) => (
+                  <OpportunityCard key={i.id} item={i} index={n} />
+                ))}
+              </div>
+            ) : (
+              <p className="panel mt-4 p-5 text-[14px] text-muted">{t("nearEmpty")}</p>
+            )}
+          </section>
 
           {/* ---------- Full table ---------- */}
           <section className="panel p-2 sm:p-3" aria-labelledby="table-title">
             <h2 id="table-title" className="px-3 pt-3 text-[15px] font-semibold">
               {t("tableTitle")}
             </h2>
-            <p className="px-3 pb-2 pt-1 text-[12.5px] text-muted">{t("tableNote")}</p>
-            <OpportunityTable items={items} />
+            <p className="px-3 pb-2 pt-1 text-[12.5px] text-muted">{t("tableNote", { discarded, total: items.length })}</p>
+            <OpportunityTable items={listed} />
           </section>
 
           {/* ---------- Excluded ---------- */}

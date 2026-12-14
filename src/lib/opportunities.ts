@@ -17,16 +17,12 @@ export type Valuation = (typeof VALUATIONS)[number];
 
 /** Thresholds of each base (kept here so the page can print the same numbers it uses). */
 export const RULES = {
-  /** Revenue: at least this much per year (last 30 days × 365/30)… */
+  /** Revenue: at least this much per year (last 30 days × 365/30). A falling trend does not fail it. */
   minRevenueAnnual: 10_000_000,
-  /** …and the last 30 days at least this share of the 30 days before (stable or growing). */
-  minRevenueTrend: 0.85,
   /** Burn/buyback: value returned to holders per year ÷ market cap. */
   minHolderYield: 0.02,
   /** Supply: circulating ÷ max (or total) supply. */
   minCirculatingRatio: 0.9,
-  /** Supply: measured circulating growth over 30 days that fails the base (unlocks in progress). */
-  maxUnlock30d: 0.01,
   /** Cheap: valuation score (percentile of MC/Revenue and FDV/Revenue in the sector, 0 = cheapest)… */
   maxCheapScore: 35,
   /** …and never more than this MC/Revenue, whatever the sector. */
@@ -133,13 +129,17 @@ export function hotWithin(history: OpportunityHistory, days: number): Streak[] {
   return [...count].map(([id, d]) => ({ id, days: d })).sort((a, b) => b.days - a.days);
 }
 
-/** HOT today but not on the first day of the window (entered), and the reverse (left). */
-export function movesWithin(history: OpportunityHistory, days: number): { entered: string[]; left: string[] } {
+/**
+ * In the list today but not on the first day of the window (entered), and the reverse (left).
+ * `hot` follows HOT only; `listed` follows every token shown on the page (HOT or one base missing).
+ */
+export function movesWithin(history: OpportunityHistory, days: number, scope: "hot" | "listed" = "hot"): { entered: string[]; left: string[] } {
   if (history.length < 2) return { entered: [], left: [] };
-  const today = new Set(history[history.length - 1].hot);
+  const ids = (r: OpportunityHistory[number]) => (scope === "hot" ? r.hot : [...r.hot, ...r.near]);
+  const today = new Set(ids(history[history.length - 1]));
   const window = history.slice(-days - 1, -1);
-  const before = new Set(window.flatMap((r) => r.hot));
-  const start = new Set(window[0]?.hot ?? []);
+  const before = new Set(window.flatMap(ids));
+  const start = new Set(window[0] ? ids(window[0]) : []);
   return {
     entered: [...today].filter((id) => !start.has(id)),
     left: [...before].filter((id) => !today.has(id)),

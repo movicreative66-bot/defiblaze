@@ -744,7 +744,7 @@
     "metaDescription": "Which tokens meet four bases: high revenue, buybacks or burns, supply already unlocked and a cheap price for their revenue. Updated every day.",
     "eyebrow": "Opportunity indicator",
     "title": "What looks cheap on fundamentals?",
-    "lead": "Each token is measured on four bases: revenue, burn or buyback, unlocked supply and price versus revenue. Meeting all four makes it HOT. It is recomputed every day, so coins come and go as they get cheaper or rise.",
+    "lead": "Each token is measured on four bases: revenue, burn or buyback, unlocked supply and price versus revenue. Only those meeting at least three are shown; all four makes it HOT. It is recomputed every day, so tokens come and go on their own as they get cheaper or rise.",
     "updated": "Updated: {date}",
     "marketsLabel": "Markets",
     "markets": {
@@ -762,7 +762,7 @@
       "revenue": {
         "title": "High revenue",
         "short": "Revenue",
-        "rule": "At least {min} of revenue per year (last 30 days annualized), and the latest 30 days at least {trend} of the 30 before."
+        "rule": "At least {min} of revenue per year (last 30 days annualized). A recent drop does not turn it off."
       },
       "burn": {
         "title": "Burn or buyback",
@@ -772,7 +772,7 @@
       "supply": {
         "title": "Unlocked supply",
         "short": "Supply",
-        "rule": "At least {min} of max supply already circulates, and no more than {unlock} was unlocked in the last 30 days."
+        "rule": "At least {min} of max supply (or total, if there is no max) already circulates."
       },
       "cheap": {
         "title": "Cheap",
@@ -795,8 +795,8 @@
     "counts": {
       "hot": "HOT",
       "near": "Close (1 missing)",
-      "watch": "Watchlist (2 missing)",
-      "universe": "Tokens analyzed"
+      "universe": "Tokens analyzed",
+      "discarded": "Discarded (under 3)"
     },
     "metric": {
       "revenue": "Revenue/yr",
@@ -806,11 +806,9 @@
     "missingPrefix": "Missing:",
     "missing": {
       "revenueLow": "revenue of {value}/yr (minimum {min})",
-      "revenueFalling": "revenue falling: {value} versus the previous 30 days",
       "burnLow": "returns {value} of market cap per year (minimum {min})",
       "supplyUnknown": "no max supply data",
       "supplyLocked": "{value} of supply circulates (minimum {min})",
-      "supplyUnlocking": "{value} unlocked in 30 days",
       "cheapUnknown": "no revenue to value it on",
       "cheapMultiple": "MC/Revenue of {value}x (maximum {max}x)",
       "cheapPeers": "MC/Revenue of {value}x: pricier than {pct}% of its peers"
@@ -823,16 +821,14 @@
     "monthTitle": "HOT this month",
     "daysHot": "{days} of {of} days",
     "noneYet": "None yet.",
-    "movesTitle": "In and out (7 days)",
+    "movesTitle": "In and out of the list (7 days)",
     "movesFilling": "Fills in as days go by: the history started today.",
     "entered": "In:",
     "left": "Out:",
     "nearTitle": "Close: one base missing",
     "nearNote": "Meet three of the four bases. Each card says what is missing.",
-    "watchTitle": "Watchlist: two bases missing",
-    "watchNote": "Meet two bases.",
-    "tableTitle": "Every token analyzed",
-    "tableNote": "Tap a header to sort.",
+    "tableTitle": "Qualifying tokens, compared",
+    "tableNote": "Only tokens with 3 or 4 bases are shown: {discarded} of {total} were left out today. They come and go on their own with each update. Tap a header to sort.",
     "table": {
       "token": "Token",
       "status": "Status",
@@ -876,13 +872,14 @@
     "methodTitle": "How it is computed",
     "method": {
       "universe": "Universe: tokens of protocols with at least $1M of yearly revenue on DefiLlama ({candidates} today) that pass the safety filter, up to {max} by market cap.",
-      "revenue": "Revenue: DefiLlama revenue, what stays with the protocol or its holders (not total fees). Last 30 days × 365/30.",
+      "revenue": "Revenue: DefiLlama revenue, what stays with the protocol or its holders (not total fees). Last 30 days × 365/30. The 30d vs. prior column is for information only.",
       "burn": "To holders: DefiLlama holders revenue (buybacks, burns and distributions) annualized, divided by market cap.",
-      "supply": "Supply: circulating ÷ max supply (or total, if there is no max), from CoinMarketCap. The 30-day unlock is measured with our daily snapshots and kicks in once there are 30 days of history.",
+      "supply": "Supply: circulating ÷ max supply (or total, if there is no max), from CoinMarketCap.",
       "cheap": "Valuation: percentile of MC/Revenue and FDV/Revenue within the sector (0 = cheapest). Up to 15 is Very undervalued, up to 35 Undervalued, up to 65 Fair price and above 65 Expensive.",
       "sources": "Sources: DefiLlama (revenue, sectors, hacks and hourly price), CoinMarketCap (price, market cap, FDV, supply and volume)."
     },
     "disclaimer": "Labels describe how each token looks on these metrics, not a recommendation. Not investment advice: data can have errors or delays, and a cheap token can keep falling.",
-    "nav": "Opportunities"
+    "nav": "Opportunities",
+    "nearEmpty": "No token meets exactly three bases today."
   }
 }

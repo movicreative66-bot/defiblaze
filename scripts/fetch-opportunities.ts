@@ -356,9 +356,9 @@ async function main() {
     const past = base30?.supply[r.id];
     const unlock30d = past && r.circulating ? r.circulating / past - 1 : null;
     const bases = {
-      revenue: r.revenueAnnual >= RULES.minRevenueAnnual && (r.revenueTrend ?? 0) >= RULES.minRevenueTrend,
+      revenue: r.revenueAnnual >= RULES.minRevenueAnnual,
       burn: r.holderYield >= RULES.minHolderYield,
-      supply: (r.circulatingRatio ?? 0) >= RULES.minCirculatingRatio && (unlock30d === null || unlock30d <= RULES.maxUnlock30d),
+      supply: (r.circulatingRatio ?? 0) >= RULES.minCirculatingRatio,
       cheap: valuationScore !== null && valuationScore <= RULES.maxCheapScore && r.mcRev !== null && r.mcRev <= RULES.maxCheapMcRev,
     };
     const { circulating: _c, ...rest } = r;

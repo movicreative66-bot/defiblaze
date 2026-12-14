@@ -744,7 +744,7 @@
     "metaDescription": "Qué tokens cumplen cuatro bases: ingresos altos, recompras o quemas, supply ya desbloqueado y precio barato frente a sus ingresos. Se actualiza todos los días.",
     "eyebrow": "Indicador de oportunidades",
     "title": "¿Qué está barato según sus fundamentales?",
-    "lead": "Cada token se mide con cuatro bases: ingresos, quema o recompra, supply desbloqueado y precio frente a sus ingresos. Si cumple las cuatro es HOT. Se recalcula todos los días, así que las monedas entran y salen a medida que se abaratan o suben.",
+    "lead": "Cada token se mide con cuatro bases: ingresos, quema o recompra, supply desbloqueado y precio frente a sus ingresos. Solo se muestran los que cumplen al menos tres: con las cuatro es HOT. Se recalcula todos los días, así que los tokens entran y salen solos a medida que se abaratan o suben.",
     "updated": "Actualizado: {date}",
     "marketsLabel": "Mercados",
     "markets": {
@@ -762,7 +762,7 @@
       "revenue": {
         "title": "Ingresos altos",
         "short": "Ingresos",
-        "rule": "Ingresos de al menos {min} por año (últimos 30 días anualizados) y los 30 días recientes en al menos el {trend} de los 30 anteriores."
+        "rule": "Ingresos de al menos {min} por año (últimos 30 días anualizados). Una baja reciente no la desactiva."
       },
       "burn": {
         "title": "Quema o recompra",
@@ -772,7 +772,7 @@
       "supply": {
         "title": "Supply desbloqueado",
         "short": "Supply",
-        "rule": "Ya circula al menos el {min} del supply máximo, y no se desbloqueó más del {unlock} en los últimos 30 días."
+        "rule": "Ya circula al menos el {min} del supply máximo (o total, si no tiene máximo)."
       },
       "cheap": {
         "title": "Barato",
@@ -795,8 +795,8 @@
     "counts": {
       "hot": "HOT",
       "near": "Cerca (falta 1)",
-      "watch": "En observación (faltan 2)",
-      "universe": "Tokens analizados"
+      "universe": "Tokens analizados",
+      "discarded": "Descartadas (menos de 3)"
     },
     "metric": {
       "revenue": "Ingresos/año",
@@ -806,11 +806,9 @@
     "missingPrefix": "Falta:",
     "missing": {
       "revenueLow": "ingresos de {value}/año (mínimo {min})",
-      "revenueFalling": "ingresos en baja: {value} frente a los 30 días anteriores",
       "burnLow": "devuelve {value} del market cap por año (mínimo {min})",
       "supplyUnknown": "no hay dato de supply máximo",
       "supplyLocked": "circula el {value} del supply (mínimo {min})",
-      "supplyUnlocking": "se desbloqueó {value} en 30 días",
       "cheapUnknown": "sin ingresos para valuar",
       "cheapMultiple": "MC/Ingresos de {value}x (máximo {max}x)",
       "cheapPeers": "MC/Ingresos de {value}x: más caro que el {pct}% de sus pares"
@@ -823,16 +821,14 @@
     "monthTitle": "HOT del mes",
     "daysHot": "{days} de {of} días",
     "noneYet": "Ninguno todavía.",
-    "movesTitle": "Entraron y salieron (7 días)",
+    "movesTitle": "Entraron y salieron de la lista (7 días)",
     "movesFilling": "Se completa a medida que pasan los días: el historial empezó hoy.",
     "entered": "Entraron:",
     "left": "Salieron:",
     "nearTitle": "Cerca: les falta una base",
     "nearNote": "Cumplen tres de las cuatro bases. Abajo de cada una dice qué le falta.",
-    "watchTitle": "En observación: les faltan dos",
-    "watchNote": "Cumplen dos bases.",
-    "tableTitle": "Todos los tokens analizados",
-    "tableNote": "Tocá un encabezado para ordenar.",
+    "tableTitle": "Las que califican, comparadas",
+    "tableNote": "Solo se muestran los tokens con 3 o 4 bases: hoy {discarded} de {total} quedaron afuera. Entran y salen solos con cada actualización. Tocá un encabezado para ordenar.",
     "table": {
       "token": "Token",
       "status": "Estado",
@@ -876,13 +872,14 @@
     "methodTitle": "Cómo se calcula",
     "method": {
       "universe": "Universo: tokens de protocolos con al menos US$1M de ingresos por año en DefiLlama ({candidates} hoy) que pasan el filtro de seguridad, hasta {max} por market cap.",
-      "revenue": "Ingresos: el revenue de DefiLlama, lo que queda para el protocolo o sus holders (no las tarifas totales). Últimos 30 días × 365/30.",
+      "revenue": "Ingresos: el revenue de DefiLlama, lo que queda para el protocolo o sus holders (no las tarifas totales). Últimos 30 días × 365/30. La columna 30d vs. anteriores es solo informativa.",
       "burn": "Al holder: el holders revenue de DefiLlama (recompras, quemas y reparto) anualizado, dividido por el market cap.",
-      "supply": "Supply: circulante ÷ supply máximo (o total, si no hay máximo), de CoinMarketCap. El desbloqueo de 30 días se mide con nuestras fotos diarias y se activa cuando haya 30 días de historial.",
+      "supply": "Supply: circulante ÷ supply máximo (o total, si no hay máximo), de CoinMarketCap.",
       "cheap": "Valuación: percentil de MC/Ingresos y FDV/Ingresos dentro del sector (0 = el más barato). Hasta 15 es Muy infravalorada, hasta 35 Infravalorada, hasta 65 Precio justo y más de 65 Cara.",
       "sources": "Fuentes: DefiLlama (ingresos, sectores, hackeos y precio por hora), CoinMarketCap (precio, market cap, FDV, supply y volumen)."
     },
     "disclaimer": "Las etiquetas describen cómo se ve cada token según estas métricas, no una recomendación. No es consejo de inversión: los datos pueden tener errores o demoras, y un token barato puede seguir bajando.",
-    "nav": "Oportunidades"
+    "nav": "Oportunidades",
+    "nearEmpty": "Hoy ningún token cumple exactamente tres bases."
   }
 }

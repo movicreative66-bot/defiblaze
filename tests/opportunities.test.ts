@@ -38,3 +38,12 @@ test("HOT of the week counts days, moves compare against the start of the window
   ]);
   assert.deepEqual(movesWithin(history, 7), { entered: ["c"], left: ["b"] });
 });
+
+test("listed moves follow HOT and near together", () => {
+  const history = [
+    { date: "2026-12-01", hot: ["a"], near: ["b"] },
+    { date: "2026-12-02", hot: ["b"], near: ["c"] },
+  ];
+  // a left the list, c entered it; b moved from near to HOT, so it stayed listed.
+  assert.deepEqual(movesWithin(history, 7, "listed"), { entered: ["c"], left: ["a"] });
+});
