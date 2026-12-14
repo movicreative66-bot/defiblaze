@@ -5,6 +5,7 @@ import { TokenBadge } from "@/components/ui/TokenBadge";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, type Base, type CryptoItem } from "@/lib/opportunities";
+import { cryptoSlugs } from "@/lib/radar-pages";
 import { localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
 import { STATUS_STYLE } from "./statusStyle";
@@ -148,8 +149,9 @@ export async function OpportunityCard({ item, index, compact = false }: { item: 
     </>
   );
 
-  return site ? (
-    <a href={localePath(locale, site.id)} className="lift panel flex h-full flex-col p-4">
+  const slug = cryptoSlugs().get(item.id);
+  return slug ? (
+    <a href={localePath(locale, "radar", "token", slug)} className="lift panel flex h-full flex-col p-4">
       {body}
     </a>
   ) : (

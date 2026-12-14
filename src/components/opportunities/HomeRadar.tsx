@@ -5,6 +5,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { loadCryptoOpportunities, loadStockOpportunities } from "@/lib/data";
 import { formatPct } from "@/lib/format";
 import type { Valuation } from "@/lib/opportunities";
+import { cryptoSlugs, stockSlugs } from "@/lib/radar-pages";
 import { localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
 import { formatPrice } from "./OpportunityCard";
@@ -141,7 +142,13 @@ export async function HomeRadar() {
             const violet = r.kind === "crypto";
             return (
               <li key={`${r.kind}-${r.id}`}>
-                <a href={`${radar}#${r.kind}`} className="lift flex items-center gap-3 rounded-2xl border border-border bg-bg/45 p-2.5 backdrop-blur">
+                <a
+                  href={
+                    r.kind === "crypto"
+                      ? localePath(locale, "radar", "token", cryptoSlugs().get(r.id) ?? "")
+                      : localePath(locale, "radar", "stock", stockSlugs().get(r.id) ?? "")
+                  }
+                  className="lift flex items-center gap-3 rounded-2xl border border-border bg-bg/45 p-2.5 backdrop-blur">
                   <span className={`h-7 w-1 shrink-0 rounded-full ${violet ? "bg-[var(--accent-violet)]" : "bg-teal-300"}`} aria-hidden="true" />
                   <TokenBadge symbol={r.label} color={r.color} logo={r.logo} size={28} />
                   <span className="min-w-0 flex-1">

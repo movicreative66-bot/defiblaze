@@ -4,6 +4,9 @@ import { Spark } from "@/components/ui/Spark";
 import { TokenBadge } from "@/components/ui/TokenBadge";
 import { formatNumber, formatPct, formatUsdCompact } from "@/lib/format";
 import { STOCK_BASES, STOCK_RULES, type StockBase, type StockItem } from "@/lib/opportunities";
+import type { AppLocale } from "@/i18n/routing";
+import { stockSlugs } from "@/lib/radar-pages";
+import { localePath } from "@/lib/site";
 import { STATUS_STYLE, VALUATION_STYLE, formatPrice } from "./OpportunityCard";
 import { tokenColor } from "./tokenColor";
 
@@ -39,7 +42,7 @@ export async function StockCard({ item, index }: { item: StockItem; index: numbe
   const reasons = await Promise.all(missing.map((b) => stockMissingReason(item, b)));
 
   return (
-    <article className="flex h-full flex-col rounded-[1.125rem] border border-teal-400/20 bg-[linear-gradient(180deg,rgba(45,212,191,0.06),rgba(45,212,191,0.015))] p-4">
+    <a href={localePath(locale as AppLocale, "radar", "stock", stockSlugs().get(item.id) ?? "")} className="lift flex h-full flex-col rounded-[1.125rem] border border-teal-400/20 bg-[linear-gradient(180deg,rgba(45,212,191,0.06),rgba(45,212,191,0.015))] p-4">
       <div className="flex items-center gap-3">
         <TokenBadge symbol={item.id} color={tokenColor(item.id)} logo={item.logo ?? undefined} size={34} />
         <div className="min-w-0 flex-1">
@@ -116,6 +119,6 @@ export async function StockCard({ item, index }: { item: StockItem; index: numbe
           </ul>
         ) : null}
       </div>
-    </article>
+    </a>
   );
 }

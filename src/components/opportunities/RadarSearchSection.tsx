@@ -1,6 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
 import { formatPct } from "@/lib/format";
 import { BASES, STOCK_BASES, type CryptoOpportunities, type StockOpportunities } from "@/lib/opportunities";
+import { cryptoSlugs, stockSlugs } from "@/lib/radar-pages";
+import { localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
 import { missingReason } from "./OpportunityCard";
 import { RadarSearch, type SearchEntry } from "./RadarSearch";
@@ -25,6 +28,7 @@ export async function RadarSearchSection({ crypto, stocks }: { crypto: CryptoOpp
     if (item.vestingDone) notes.push(t("vestingDone"));
     entries.push({
       key: `c-${item.id}`,
+      href: localePath(locale as AppLocale, "radar", "token", cryptoSlugs().get(item.id) ?? ""),
       market: "crypto",
       symbol: item.symbol,
       name: item.name,
@@ -41,6 +45,7 @@ export async function RadarSearchSection({ crypto, stocks }: { crypto: CryptoOpp
   for (const ex of crypto?.excluded ?? []) {
     entries.push({
       key: `cx-${ex.id}`,
+      href: null,
       market: "crypto",
       symbol: ex.symbol,
       name: ex.name,
@@ -58,6 +63,7 @@ export async function RadarSearchSection({ crypto, stocks }: { crypto: CryptoOpp
     const missing = STOCK_BASES.filter((b) => !item.bases[b]);
     entries.push({
       key: `s-${item.id}`,
+      href: localePath(locale as AppLocale, "radar", "stock", stockSlugs().get(item.id) ?? ""),
       market: "stocks",
       symbol: item.id,
       name: item.name,
@@ -74,6 +80,7 @@ export async function RadarSearchSection({ crypto, stocks }: { crypto: CryptoOpp
   for (const ex of stocks?.excluded ?? []) {
     entries.push({
       key: `sx-${ex.id}`,
+      href: null,
       market: "stocks",
       symbol: ex.id,
       name: ex.name,

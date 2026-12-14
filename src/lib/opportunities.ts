@@ -265,3 +265,12 @@ export function movesWithin(history: OpportunityHistory, days: number, scope: "h
     left: [...before].filter((id) => !today.has(id)),
   };
 }
+
+/**
+ * Last snapshot of every asset the radar has analyzed (id → last day seen and its row, without the
+ * 24 h line). Keeps each asset's page alive after it leaves the analysis, so links do not break.
+ */
+export const CryptoSeenSchema = z.record(z.string(), z.object({ lastSeen: IsoDate, item: CryptoItemSchema }));
+export type CryptoSeen = z.infer<typeof CryptoSeenSchema>;
+export const StockSeenSchema = z.record(z.string(), z.object({ lastSeen: IsoDate, item: StockItemSchema }));
+export type StockSeen = z.infer<typeof StockSeenSchema>;

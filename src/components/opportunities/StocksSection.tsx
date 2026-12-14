@@ -4,6 +4,8 @@ import type { AppLocale } from "@/i18n/routing";
 import { loadStockOpportunities } from "@/lib/data";
 import { formatDateTimeUtc, formatPct, formatUsdCompact } from "@/lib/format";
 import { STOCK_BASES, STOCK_RULES, hotWithin, movesWithin, type StockItem } from "@/lib/opportunities";
+import { localePath } from "@/lib/site";
+import { stockSlugs } from "@/lib/radar-pages";
 import { StockCard } from "./StockCard";
 import { StockTable } from "./StockTable";
 
@@ -161,7 +163,7 @@ export async function StocksSection({ data }: { data: ReturnType<typeof loadStoc
           {t("tableTitle")}
         </h3>
         <p className="px-3 pb-2 pt-1 text-[12.5px] text-muted">{t("stocks.tableNote", { discarded, total: items.length })}</p>
-        <StockTable items={listed} />
+        <StockTable items={listed} hrefs={Object.fromEntries(listed.map((i) => [i.id, localePath(locale, "radar", "stock", stockSlugs().get(i.id) ?? "")]))} />
       </section>
 
       {/* ---------- Excluded ---------- */}

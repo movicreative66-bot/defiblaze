@@ -21,7 +21,7 @@ const VALUATION_TEXT: Record<NonNullable<StockItem["valuation"]>, string> = {
 };
 
 /** Listed stocks, sortable by each metric. */
-export function StockTable({ items }: { items: StockItem[] }) {
+export function StockTable({ items, hrefs }: { items: StockItem[]; hrefs: Record<string, string> }) {
   const t = useTranslations("opportunities");
   const locale = useLocale();
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "status", desc: false });
@@ -87,7 +87,13 @@ export function StockTable({ items }: { items: StockItem[] }) {
               <td className="px-3 py-2.5">
                 <span className="flex items-center gap-2">
                   <TokenBadge symbol={i.id} color={tokenColor(i.id)} logo={i.logo ?? undefined} size={22} />
-                  <span className="font-semibold text-text">{i.id}</span>
+                  {hrefs[i.id] ? (
+                    <a href={hrefs[i.id]} className="font-semibold text-text hover:underline">
+                      {i.id}
+                    </a>
+                  ) : (
+                    <span className="font-semibold text-text">{i.id}</span>
+                  )}
                   <span className="max-w-[140px] truncate text-[11px] text-muted">{t(`stocks.sector.${i.sector}`)}</span>
                 </span>
               </td>

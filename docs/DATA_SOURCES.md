@@ -504,6 +504,10 @@ La base "Supply desbloqueado" pasa también para los tokens de `VESTING_DONE` (`
 
 La base "Supply desbloqueado" pasa también si el supply en circulación (emitido − quemado) bajó en las últimas 52 semanas, medido en la red por el propio sitio. Hoy solo CAKE tiene esa medición diaria (`data/cake/cake_state.json`: `totalSupply()` del contrato y saldo de `0x…dEaD` al inicio de cada día, ver la sección de CAKE). Como la emisión y la quema son semanales, cada lado toma el valor más bajo de una ventana de 14 días (justo después de una quema). Medido el 2026-12-14: 356,4M CAKE (9 dic 2025) → 334,1M (8 dic 2026), −6,3%. Campo `netSupplyYear` en `crypto.json`.
 
+### Radar: páginas por token y por acción (2026-12-14)
+
+Cada token y cada acción del Radar tiene su página (`/[locale]/radar/token/<slug>` y `/[locale]/radar/stock/<slug>`), generada solo con los archivos de `data/opportunities/` (sin llamadas nuevas a APIs). `crypto_seen.json` y `stocks_seen.json` guardan, para cada activo analizado alguna vez, el último día visto y su fila (sin la línea de 24 h): así la página sigue existiendo, con el aviso "fuera del análisis desde…", si un token o una acción deja de pasar los filtros. El slug es el símbolo en minúsculas; si dos activos comparten símbolo, se usa su id. Los excluidos no tienen página (solo aparecen en el buscador con su motivo).
+
 ### Indicador de oportunidades: acciones (fase 2)
 
 El precio de cada acción sale de su versión tokenizada en CoinMarketCap: el plan Basic permite uso comercial, el mismo permiso que ya usamos para cripto. Los números del negocio salen de la SEC. Script: `scripts/fetch-stocks.ts` (`npm run fetch:stocks`), con cada actualización de datos.

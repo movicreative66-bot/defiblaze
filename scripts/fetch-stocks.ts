@@ -17,6 +17,7 @@ import {
   OpportunityHistorySchema,
   STOCK_RULES,
   StockOpportunitiesSchema,
+  StockSeenSchema,
   percentileRank,
   sectorForSic,
   statusFor,
@@ -442,6 +443,9 @@ async function main() {
     excluded: excluded.sort((a, b) => a.id.localeCompare(b.id)),
   });
   writeJsonFile("stocks_history.json", OpportunityHistorySchema, history.filter((h) => h.date >= addDays(today, -HISTORY_DAYS)));
+  const seen = readJsonFile("stocks_seen.json", StockSeenSchema, {});
+  for (const item of items) seen[item.id] = { lastSeen: today, item: { ...item, spark: [] } };
+  writeJsonFile("stocks_seen.json", StockSeenSchema, seen, true);
 
   const count = (s: string) => items.filter((i) => i.status === s).length;
   console.log(`stocks ${items.length} · hot ${count("hot")} · near ${count("near")} · watch ${count("watch")} · excluded ${excluded.length} · with 24 h line ${spark.size}`);

@@ -18,7 +18,7 @@ const VALUATION_TEXT: Record<NonNullable<CryptoItem["valuation"]>, string> = {
 };
 
 /** Every token of the universe, sortable by each metric. */
-export function OpportunityTable({ items }: { items: CryptoItem[] }) {
+export function OpportunityTable({ items, hrefs }: { items: CryptoItem[]; hrefs: Record<string, string> }) {
   const t = useTranslations("opportunities");
   const locale = useLocale();
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "status", desc: false });
@@ -80,7 +80,13 @@ export function OpportunityTable({ items }: { items: CryptoItem[] }) {
               <td className="px-3 py-2.5">
                 <span className="flex items-center gap-2">
                   <TokenBadge symbol={i.symbol} color={tokenColor(i.id)} logo={i.logo ?? undefined} size={22} />
-                  <span className="font-semibold text-text">{i.symbol}</span>
+                  {hrefs[i.id] ? (
+                    <a href={hrefs[i.id]} className="font-semibold text-text hover:underline">
+                      {i.symbol}
+                    </a>
+                  ) : (
+                    <span className="font-semibold text-text">{i.symbol}</span>
+                  )}
                   <span className="text-[11px] text-muted">{i.sector}</span>
                 </span>
               </td>

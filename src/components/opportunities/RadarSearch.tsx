@@ -9,6 +9,8 @@ import { STATUS_STYLE } from "./statusStyle";
 /** One searchable row, built on the server (texts already translated and formatted). */
 export interface SearchEntry {
   key: string;
+  /** Radar page of the asset (null for the ones left out of the analysis). */
+  href: string | null;
   market: "crypto" | "stocks";
   symbol: string;
   name: string;
@@ -100,7 +102,13 @@ export function RadarSearch({ entries }: { entries: SearchEntry[] }) {
                     <TokenBadge symbol={e.symbol} color={e.color} logo={e.logo ?? undefined} size={30} />
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-1.5 truncate text-[14px] font-semibold text-text">
-                        {e.symbol}
+                        {e.href ? (
+                          <a href={e.href} className="hover:underline">
+                            {e.symbol}
+                          </a>
+                        ) : (
+                          e.symbol
+                        )}
                         {stock ? <Building2 className="size-3.5 text-teal-300" aria-hidden="true" /> : <Coins className="size-3.5 text-[var(--accent-violet)]" aria-hidden="true" />}
                       </p>
                       <p className="truncate text-[11.5px] text-muted">

@@ -11,6 +11,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { loadCryptoOpportunities, loadStockOpportunities } from "@/lib/data";
 import { formatDateTimeUtc, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, STOCK_RULES, hotWithin, movesWithin, type CryptoItem } from "@/lib/opportunities";
+import { cryptoSlugs } from "@/lib/radar-pages";
 import { alternateLanguages, localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
 
@@ -209,6 +210,7 @@ export default async function RadarPage({ params }: PageProps<"/[locale]/radar">
             </h2>
             <p className="px-3 pb-2 pt-1 text-[12.5px] text-muted">{t("tableNote", { discarded, total: items.length })}</p>
             <OpportunityTable
+              hrefs={Object.fromEntries(listed.map((i) => [i.id, localePath(locale, "radar", "token", cryptoSlugs().get(i.id) ?? "")]))}
               items={listed.map((i) => {
                 // Tokens with a page here use the same logo as that page.
                 const site = i.siteId ? TOKENS.find((tk) => tk.id === i.siteId) : undefined;
@@ -247,7 +249,7 @@ export default async function RadarPage({ params }: PageProps<"/[locale]/radar">
         <StocksSection data={stocks} />
 
         {/* ---------- Method + disclaimer ---------- */}
-        <section className="mt-10 panel p-5 text-[13px] leading-relaxed text-muted sm:p-6" aria-labelledby="method-title">
+        <section id="method" className="mt-10 scroll-mt-28 panel p-5 text-[13px] leading-relaxed text-muted sm:p-6" aria-labelledby="method-title">
           <h2 id="method-title" className="flex items-center gap-2 text-[15px] font-semibold text-text">
             <Info className="size-4" aria-hidden="true" />
             {t("methodTitle")}

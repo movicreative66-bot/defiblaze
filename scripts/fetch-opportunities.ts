@@ -16,6 +16,7 @@ import {
   CryptoOpportunitiesSchema,
   OpportunityHistorySchema,
   RULES,
+  CryptoSeenSchema,
   VESTING_DONE,
   SupplySnapshotsSchema,
   percentileRank,
@@ -450,6 +451,9 @@ async function main() {
 
   writeJsonFile("crypto.json", CryptoOpportunitiesSchema, { updatedAt: now.toISOString(), date: today, candidates: pool.length, items, excluded });
   writeJsonFile("crypto_history.json", OpportunityHistorySchema, history.filter((h) => h.date >= addDays(today, -HISTORY_DAYS)));
+  const seen = readJsonFile("crypto_seen.json", CryptoSeenSchema, {});
+  for (const item of items) seen[item.id] = { lastSeen: today, item: { ...item, spark: [] } };
+  writeJsonFile("crypto_seen.json", CryptoSeenSchema, seen);
   writeJsonFile("crypto_supply.json", SupplySnapshotsSchema, keptSnapshots);
 
   const count = (s: string) => items.filter((i) => i.status === s).length;
