@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T22:56:48.691Z",
+  "generatedAt": "2026-12-14T01:14:02.344Z",
   "asOfDay": "2026-12-12",
   "burn": {
     "measuredFrom": null,
@@ -15,19 +15,19 @@
     "ytd": {
       "year": 2026,
       "amount": 239434.8672939831,
-      "usd": 13801025.750825185
+      "usd": 13734490.632162064
     },
     "total": {
       "amount": 3809713.0633718045,
       "programmatic": 258681.77388419415,
       "oneTime": 3551031.2894876106,
-      "usd": 219591860.9727508
+      "usd": 218533202.6678488
     },
     "projection": {
       "windowDays": 30,
       "amount": 147681.2632580877,
-      "usd": 8512348.014196176,
-      "pctOfCirculating": 0.02484849492177905,
+      "usd": 8471309.754036965,
+      "pctOfCirculating": 0.02484849623589994,
       "change": {
         "pct": -28.253483027915294,
         "period": "30d"
@@ -36,41 +36,41 @@
   },
   "market": {
     "price": {
-      "value": 57.64,
+      "value": 57.362116,
       "change": {
-        "pct": 0.04646015980961107,
+        "pct": 0.056019536019539566,
         "period": "24h"
       }
     },
     "volume24h": {
-      "value": 684138301.38,
+      "value": 234862943.18,
       "change": {
-        "pct": -38.23683801375961,
+        "pct": -65.67025370363719,
         "period": "1d"
       }
     },
     "swapFees24h": {
-      "value": 256281,
+      "value": 0,
       "change": {
-        "pct": -18.411468447761003,
+        "pct": -100,
         "period": "1d"
       }
     },
     "protocolFees24h": {
-      "value": 20353,
+      "value": 0,
       "change": {
-        "pct": -15.670188522892065,
+        "pct": -100,
         "period": "1d"
       }
     },
     "marketCap": {
-      "value": 34261753532.00963,
+      "value": 34127885465.866524,
       "change": {
-        "pct": 0.04646015980961107,
+        "pct": 0.056019536019539566,
         "period": "24h"
       }
     },
-    "circulatingSupply": 594326794.1296878
+    "circulatingSupply": 594326762.6985201
   },
   "coverage30d": {
     "value": 0.07463183258376949,
