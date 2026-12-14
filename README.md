@@ -107,7 +107,7 @@ Pestaña **Variables** (opcional, solo si cambia algo) → *New repository varia
 
 | Nombre | Valor |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | si no está, se usa `https://defiblaze.pages.dev`; cargala si usás otro dominio |
+| `NEXT_PUBLIC_SITE_URL` | si no está, se usa `https://defiblaze.online` (el dominio propio); cargala si usás otro |
 | `CLOUDFLARE_PAGES_PROJECT` | si querés otro nombre que `defiblaze` |
 
 ### 5. Primer deploy
