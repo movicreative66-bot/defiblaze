@@ -1,4 +1,4 @@
-import { Scale, Target } from "lucide-react";
+import { Radar as RadarIcon, Scale } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Meta } from "@/lib/schemas";
@@ -21,13 +21,21 @@ export async function Header({ tokenId = DEFAULT_TOKEN_ID, meta }: { tokenId?: s
         </Link>
         <TokenSelector current={tokenId} tokens={tokens} />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          {/* Radar pill: same gradient ring as Compare, in the radar's own violet→teal (crypto→stocks), with a live dot. */}
           <Link
             href="/radar"
             aria-label={t("opportunities")}
-            className="flex items-center gap-2 rounded-full border border-border bg-surface/70 px-2.5 py-1.5 text-[13px] font-semibold text-text transition-colors hover:border-white/25 hover:bg-surface sm:px-3.5"
+            className="group relative rounded-full p-px transition-[box-shadow,transform] duration-300 hover:-translate-y-px hover:shadow-[0_0_22px_-4px_rgba(45,212,191,0.55)] focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_rgba(45,212,191,0.6)]"
+            style={{ background: "linear-gradient(135deg, var(--accent-violet), #2dd4bf)" }}
           >
-            <Target className="size-4 text-[var(--accent-magenta)]" aria-hidden="true" />
-            <span className="hidden sm:inline">{t("opportunities")}</span>
+            <span className="flex items-center gap-2 rounded-full bg-bg/90 px-2.5 py-1.5 text-[13px] font-semibold tracking-[0.01em] text-text transition-colors duration-300 group-hover:bg-bg/70 sm:px-3.5">
+              <RadarIcon className="size-4 text-teal-300 transition-transform duration-700 group-hover:rotate-[360deg]" aria-hidden="true" />
+              <span className="hidden sm:inline">{t("opportunities")}</span>
+              <span aria-hidden="true" className="relative hidden size-2 sm:inline-flex">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-teal-300/60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-teal-300" />
+              </span>
+            </span>
           </Link>
           {/* Gradient-ring pill: 1px of the theme's blaze gradient around a dark core, glowing on hover. */}
           <Link
