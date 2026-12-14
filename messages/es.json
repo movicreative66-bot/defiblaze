@@ -583,5 +583,77 @@
     "unlockSince": "desbloqueos desde el {date}",
     "unlockWallet": "desbloqueos de la billetera bloqueada, desde el {date}",
     "exactSince": "exacto desde el {date}; antes, por recompras"
+  },
+  "today": {
+    "metaTitle": "Quemas cripto de hoy: ETH, BNB, HYPE, PUMP y más | DefiBlaze",
+    "metaDescription": "Cuánto se quemó hoy en 10 criptomonedas, quién quemó más, el ranking deflacionario del año y los próximos eventos de quema y desbloqueo. Datos de la red, cada 2 horas.",
+    "live": "En vivo · {date}",
+    "title": "Lo que se quemó hoy en cripto",
+    "intro": "Quemas y recompras de {count} monedas, leídas en la red y en DefiLlama. Quién quemó más, quién se achica en el año y lo que viene.",
+    "total24": "Quemado en el último día",
+    "total7": "Últimos 7 días",
+    "totalNote": "Suma en USD del último día cerrado de cada moneda, al precio de ese día. Incluye las recompras de JUP.",
+    "podium": "Las que más quemaron",
+    "highlights": "Destacados del día",
+    "hl": {
+      "top": "Más quemó hoy",
+      "topLine": "{amount} {symbol} el {date}.",
+      "leader": "La más deflacionaria de {year}",
+      "leaderLine": "La que más achicó su supply desde el 1 de enero.",
+      "inflating": "La que más se infló en {year}",
+      "inflatingLine": "Emite más de lo que quema: su supply crece."
+    },
+    "coinsTitle": "Todas las monedas hoy",
+    "coinsNote": "Línea: quemas de los últimos 30 días",
+    "coin": {
+      "burnedOn": "Quemado el {date}",
+      "lastBurn": "Última quema: {date}",
+      "bought": "Recompra del Litterbox",
+      "week": "7 días: {value}",
+      "burnTag": "Quema",
+      "weeklyTag": "Semanal",
+      "buybackTag": "Recompra",
+      "burnedShort": "quemado",
+      "boughtShort": "recomprado"
+    },
+    "events": {
+      "title": "Próximos eventos",
+      "subtitle": "Quemas y desbloqueos que vienen",
+      "estimatedOn": "Estimado: {date}",
+      "note": "Las fechas estimadas salen del ritmo medido de cada moneda (cada cuánto quemó o desbloqueó), no de anuncios oficiales: pueden moverse unos días.",
+      "cakeWeekly": {
+        "title": "Quema semanal de CAKE",
+        "body": "PancakeSwap quema CAKE cada lunes. La anterior: {amount} CAKE."
+      },
+      "asterBiweekly": {
+        "title": "Quema quincenal de ASTER",
+        "body": "Aster quema ASTER cada 14 días, además de quemas extraordinarias."
+      },
+      "bnbQuarterly": {
+        "title": "Auto-Burn trimestral de BNB",
+        "body": "BNB Chain quema BNB cada trimestre según su fórmula. La anterior: {amount} BNB."
+      },
+      "hypeUnlock": {
+        "title": "Desbloqueo de HYPE",
+        "body": "Salida mensual de la billetera de los colaboradores. Mediana de los meses medidos: ~{amount} HYPE."
+      },
+      "yearReset": {
+        "title": "Arranca el ranking {year}",
+        "body": "El ranking deflacionario se reinicia y empieza a contar el año nuevo."
+      }
+    },
+    "countdown": {
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "due": "Pendiente",
+      "days": "en {n} días",
+      "dhm": "{d} d {h} h {m} m",
+      "hm": "{h} h {m} m"
+    },
+    "ranking": {
+      "title": "Ranking deflacionario {year}",
+      "subtitle": "Cuánto se achicó el supply de cada moneda desde el 1 de enero",
+      "cta": "Ver la comparativa completa"
+    }
   }
 }

@@ -583,5 +583,77 @@
     "unlockSince": "unlocks since {date}",
     "unlockWallet": "unlocks from the locked wallet, since {date}",
     "exactSince": "exact since {date}; before, from buybacks"
+  },
+  "today": {
+    "metaTitle": "Today's crypto burns: ETH, BNB, HYPE, PUMP and more | DefiBlaze",
+    "metaDescription": "How much 10 cryptocurrencies burned today, who burned the most, the year's deflation ranking and upcoming burn and unlock events. On-chain data, every 2 hours.",
+    "live": "Live · {date}",
+    "title": "What crypto burned today",
+    "intro": "Burns and buybacks of {count} coins, read on-chain and from DefiLlama. Who burned the most, who is shrinking this year and what is coming.",
+    "total24": "Burned on the last day",
+    "total7": "Last 7 days",
+    "totalNote": "USD sum of each coin's last closed day, at that day's price. Includes JUP's buybacks.",
+    "podium": "Top burners",
+    "highlights": "Today's highlights",
+    "hl": {
+      "top": "Burned the most today",
+      "topLine": "{amount} {symbol} on {date}.",
+      "leader": "Most deflationary of {year}",
+      "leaderLine": "The one that shrank its supply the most since Jan 1.",
+      "inflating": "Most inflationary of {year}",
+      "inflatingLine": "It issues more than it burns: its supply grows."
+    },
+    "coinsTitle": "Every coin today",
+    "coinsNote": "Line: burns over the last 30 days",
+    "coin": {
+      "burnedOn": "Burned on {date}",
+      "lastBurn": "Last burn: {date}",
+      "bought": "Litterbox buyback",
+      "week": "7 days: {value}",
+      "burnTag": "Burn",
+      "weeklyTag": "Weekly",
+      "buybackTag": "Buyback",
+      "burnedShort": "burned",
+      "boughtShort": "bought back"
+    },
+    "events": {
+      "title": "Upcoming events",
+      "subtitle": "Burns and unlocks coming up",
+      "estimatedOn": "Estimated: {date}",
+      "note": "Estimated dates come from each coin's measured pace (how often it burned or unlocked), not official announcements: they may move a few days.",
+      "cakeWeekly": {
+        "title": "CAKE weekly burn",
+        "body": "PancakeSwap burns CAKE every Monday. The last one: {amount} CAKE."
+      },
+      "asterBiweekly": {
+        "title": "ASTER biweekly burn",
+        "body": "Aster burns ASTER every 14 days, plus extraordinary burns."
+      },
+      "bnbQuarterly": {
+        "title": "BNB quarterly Auto-Burn",
+        "body": "BNB Chain burns BNB every quarter by formula. The last one: {amount} BNB."
+      },
+      "hypeUnlock": {
+        "title": "HYPE unlock",
+        "body": "Monthly outflow from the contributors' wallet. Median of the measured months: ~{amount} HYPE."
+      },
+      "yearReset": {
+        "title": "The {year} ranking starts",
+        "body": "The deflation ranking starts over and counts the new year."
+      }
+    },
+    "countdown": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "due": "Pending",
+      "days": "in {n} days",
+      "dhm": "{d}d {h}h {m}m",
+      "hm": "{h}h {m}m"
+    },
+    "ranking": {
+      "title": "{year} deflation ranking",
+      "subtitle": "How much each coin's supply shrank since Jan 1",
+      "cta": "See the full comparison"
+    }
   }
 }

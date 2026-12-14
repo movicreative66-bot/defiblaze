@@ -16,7 +16,7 @@ export async function Header({ tokenId = DEFAULT_TOKEN_ID, meta }: { tokenId?: s
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/65">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <Link href={`/${tokenId}`} aria-label={t("home")} className="mr-1 shrink-0 rounded-md">
+        <Link href="/" aria-label={t("home")} className="mr-1 shrink-0 rounded-md">
           <Logo idSuffix="header" />
         </Link>
         <TokenSelector current={tokenId} tokens={tokens} />
