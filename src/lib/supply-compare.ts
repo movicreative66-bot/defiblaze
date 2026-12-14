@@ -168,3 +168,65 @@ export function buildPendingUnlocks(): PendingRow[] {
   }
   return rows.sort((a, b) => b.pendingPct - a.pendingPct);
 }
+
+export interface DeflationRow {
+  id: string;
+  symbol: string;
+  name: string;
+  color: string;
+  logo?: string;
+  /** Everything burned so far (tokens) and its value at today's price. */
+  burned: number;
+  burnedUsd: number;
+  /** Tokens ever created: the fixed initial or max supply, else today's total supply + burned. */
+  created: number;
+  /** `burned` as % of `created`. */
+  burnedPct: number;
+  /** Supply change per year at the last 30 days' pace, as % of circulating (negative = shrinking). */
+  pacePct: number | null;
+  /** The pace is net of issuance (ETH, SOL, CAKE) rather than burn only. */
+  net: boolean;
+}
+
+/** Fixed amount the token started with, when its config says it. */
+function createdFixed(token: TokenConfig): number | null {
+  const b = token.burn as unknown as Record<string, unknown>;
+  for (const k of ["initialSupply", "maxSupply"]) if (typeof b[k] === "number") return b[k] as number;
+  return null;
+}
+
+/**
+ * Every coin on the site that burns, ranked by how much of all the tokens it ever had is already
+ * burned; with today's pace (net of issuance for the coins that issue). LINK is left out: it builds a
+ * reserve, it does not burn.
+ */
+export function buildDeflationRanking(): DeflationRow[] {
+  const nets = new Map(buildSupplyCompare("30d").map((r) => [r.id, r.annualPct]));
+  const rows: DeflationRow[] = [];
+  for (const token of enabledTokens()) {
+    if (token.burn.indexer === "erc20-reserve") continue;
+    const data = loadTokenData(token.id);
+    const m = data.market;
+    const burned = data.kpis.burn.total.amount;
+    const created = createdFixed(token) ?? (m.totalSupply ?? m.circulatingSupply) + burned;
+    if (!(created > 0)) continue;
+    const last = data.kpis.asOfDay;
+    const from = new Date(Date.parse(`${last}T00:00:00Z`) - 30 * 86_400_000).toISOString().slice(0, 10);
+    const burned30 = data.burns.filter((b) => b.type === "programmatic" && b.date > from && b.date <= last).reduce((s, b) => s + (b.amount ?? 0), 0);
+    const isNet = issuesAndBurns(token) && nets.get(token.id) != null;
+    rows.push({
+      id: token.id,
+      symbol: token.symbol,
+      name: token.name,
+      color: token.brandColor,
+      logo: token.logo,
+      burned,
+      burnedUsd: burned * m.price,
+      created,
+      burnedPct: (burned / created) * 100,
+      pacePct: isNet ? (nets.get(token.id) as number) : m.circulatingSupply > 0 ? -((burned30 / 30) * 365 * 100) / m.circulatingSupply : null,
+      net: isNet,
+    });
+  }
+  return rows.sort((a, b) => b.burnedPct - a.burnedPct);
+}

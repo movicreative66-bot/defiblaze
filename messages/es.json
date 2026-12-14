@@ -561,5 +561,17 @@
     "underYear": "Menos de 1 año",
     "overThousand": "Más de 1.000 años",
     "note": "«Por entrar en circulación» es lo que todavía no circula: tokens bloqueados, en calendario de desbloqueo o en reservas del proyecto (CoinMarketCap no separa cada caso). En HYPE es el saldo de la billetera de los colaboradores, leído en la red; su próximo desbloqueo es una estimación con los meses ya medidos, no un dato oficial. Los años para compensarlo usan la quema de los últimos 30 días: cuánto tardarían las quemas en sacar del mercado lo mismo que falta entrar. ETH, SOL y CAKE además emiten todos los días: eso está en los cuadros de arriba."
+  },
+  "deflationRanking": {
+    "title": "¿Cuál es la más deflacionaria en total?",
+    "subtitle": "Todas las monedas del sitio que queman, ordenadas por cuánto de todo lo que existió ya se quemó",
+    "coin": "Moneda",
+    "burnedShare": "Quemado del total que existió",
+    "burnedValue": "Valor de lo quemado hoy",
+    "pace": "Ritmo actual por año",
+    "ofCreated": "{burned} de {created} {symbol}",
+    "paceNet": "neto, con emisión",
+    "paceBurn": "solo quema",
+    "note": "«Total que existió» es el supply inicial o máximo fijo de cada moneda (BNB 200M, HYPE 1.000M, JUP 10.000M, PUMP 1 billón, ASTER 8.000M); para las demás, el supply total de hoy más todo lo quemado. ETH, SOL y CAKE emiten todos los días, así que su % quemado cuenta también lo que se emitió y se volvió a quemar (CAKE con montos brutos), y su ritmo es neto: emisión menos quema de los últimos 30 días. En las demás el ritmo es solo la quema de 30 días como % del supply circulante, sin contar desbloqueos. Cada total usa la metodología de su página (ETH desde London, SOL desde 2021, UNI, HYPE y SKY desde que hay datos). LINK no aparece: acumula una reserva, no quema. El valor en USD usa el precio actual."
   }
 }

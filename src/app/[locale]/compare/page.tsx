@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { CompareCumulative, CompareWindows } from "@/components/compare/CompareView";
+import { DeflationRanking } from "@/components/compare/DeflationRanking";
 import { PendingUnlocks } from "@/components/compare/PendingUnlocks";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -9,7 +10,7 @@ import { TokenBadge } from "@/components/ui/TokenBadge";
 import type { AppLocale } from "@/i18n/routing";
 import { formatCompact, formatPct, formatUsdCompact } from "@/lib/format";
 import { alternateLanguages, localePath } from "@/lib/site";
-import { buildCompareSeries, buildPendingUnlocks, buildSupplyCompare } from "@/lib/supply-compare";
+import { buildCompareSeries, buildDeflationRanking, buildPendingUnlocks, buildSupplyCompare } from "@/lib/supply-compare";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/compare">): Promise<Metadata> {
   const { locale } = await params;
@@ -46,6 +47,8 @@ export default async function ComparePage({ params }: PageProps<"/[locale]/compa
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-[44px] sm:leading-[1.1]">{t("title")}</h1>
           <p className="mt-3 max-w-[720px] text-[15px] leading-relaxed text-muted">{t("intro")}</p>
         </section>
+
+        <DeflationRanking rows={buildDeflationRanking()} locale={locale} />
 
         <CompareWindows rowsByWindow={rowsByWindow} />
 

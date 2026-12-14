@@ -21,12 +21,20 @@ export async function Header({ tokenId = DEFAULT_TOKEN_ID, meta }: { tokenId?: s
         </Link>
         <TokenSelector current={tokenId} tokens={tokens} />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          {/* Gradient-ring pill: 1px of the theme's blaze gradient around a dark core, glowing on hover. */}
           <Link
             href="/compare"
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-surface-2 hover:text-text"
+            aria-label={t("compare")}
+            className="group relative mr-1 rounded-full p-px transition-[box-shadow,transform] duration-300 hover:-translate-y-px hover:shadow-[0_0_22px_-4px_var(--blaze-shadow)] focus-visible:outline-none focus-visible:shadow-[0_0_0_2px_var(--blaze-shadow)]"
+            style={{ background: "var(--blaze-gradient)" }}
           >
-            <Scale className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">{t("compare")}</span>
+            <span className="flex items-center gap-2 rounded-full bg-bg/90 px-2.5 py-1.5 text-[13px] font-semibold tracking-[0.01em] text-text transition-colors duration-300 group-hover:bg-bg/70 sm:px-3.5">
+              <Scale className="size-4 text-blaze-3 transition-transform duration-300 group-hover:rotate-[-8deg]" aria-hidden="true" />
+              <span className="hidden sm:inline">{t("compare")}</span>
+              <span aria-hidden="true" className="hidden translate-x-0 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-text sm:inline">
+                →
+              </span>
+            </span>
           </Link>
           {meta ? <UpdatedBadge updatedAt={meta.updatedAt} /> : null}
           <LocaleSwitcher />

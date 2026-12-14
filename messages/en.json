@@ -561,5 +561,17 @@
     "underYear": "Under 1 year",
     "overThousand": "Over 1,000 years",
     "note": "\"Still to enter circulation\" is what does not circulate yet: locked tokens, tokens on an unlock schedule or held in project reserves (CoinMarketCap does not split each case). For HYPE it is the contributors' wallet balance, read on-chain; its next unlock is an estimate from the months already measured, not an official figure. Years to offset use the last 30 days of burns: how long burns would take to remove from the market as much as is still to come in. ETH, SOL and CAKE also issue every day: that is in the boxes above."
+  },
+  "deflationRanking": {
+    "title": "Which one is the most deflationary in total?",
+    "subtitle": "Every coin on the site that burns, ranked by how much of everything that existed is already burned",
+    "coin": "Coin",
+    "burnedShare": "Burned of all that existed",
+    "burnedValue": "Value of what was burned today",
+    "pace": "Current pace per year",
+    "ofCreated": "{burned} of {created} {symbol}",
+    "paceNet": "net, with issuance",
+    "paceBurn": "burn only",
+    "note": "\"All that existed\" is each coin's fixed initial or max supply (BNB 200M, HYPE 1B, JUP 10B, PUMP 1T, ASTER 8B); for the rest, today's total supply plus everything burned. ETH, SOL and CAKE issue every day, so their burned % also counts what was issued and burned again (CAKE in gross amounts), and their pace is net: issuance minus burn over the last 30 days. For the others the pace is only the 30-day burn as % of circulating supply, unlocks not counted. Each total follows its page's methodology (ETH since London, SOL since 2021, UNI, HYPE and SKY since data exists). LINK is not here: it builds a reserve, it does not burn. USD values use the current price."
   }
 }
