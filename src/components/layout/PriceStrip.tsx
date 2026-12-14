@@ -1,40 +1,72 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { loadMarket } from "@/lib/data";
+import { tokenColor } from "@/components/opportunities/tokenColor";
+import { loadMarket, loadStockOpportunities } from "@/lib/data";
 import { formatPct, formatUsd } from "@/lib/format";
 import { enabledTokens } from "@/tokens";
 import { TokenBadge } from "../ui/TokenBadge";
 
+/** Well-known stocks shown after the tokens (price of their tokenized version, from the radar's data). */
+const STRIP_STOCKS = ["NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA"];
+
+interface StripItem {
+  id: string;
+  href: string;
+  symbol: string;
+  logo: string | undefined;
+  color: string;
+  price: number;
+  change: number | null;
+  stock: boolean;
+}
+
 /**
  * Row of small cards under the header: every token on the site with its logo, price and 24 h
- * change (from each token's market.json, refreshed by the data workflow). Scrolls sideways on
- * narrow screens; the current token is highlighted.
+ * change (from each token's market.json, refreshed by the data workflow), then a few well-known
+ * stocks (teal accent, linking to the radar). Scrolls sideways on narrow screens; the current token
+ * is highlighted.
  */
 export async function PriceStrip({ current }: { current?: string }) {
   const locale = await getLocale();
   const t = await getTranslations("header");
-  const items = enabledTokens()
-    .map((tk) => ({ tk, m: loadMarket(tk.id) }))
-    .filter((x): x is { tk: (typeof x)["tk"]; m: NonNullable<(typeof x)["m"]> } => x.m !== null);
+  const tokens: StripItem[] = enabledTokens().flatMap((tk) => {
+    const m = loadMarket(tk.id);
+    return m
+      ? [{ id: tk.id, href: `/${tk.id}`, symbol: tk.symbol, logo: tk.logo, color: tk.brandColor, price: m.price, change: m.priceChange24hPct, stock: false }]
+      : [];
+  });
+  const stockData = new Map((loadStockOpportunities()?.data.items ?? []).map((i) => [i.id, i]));
+  const stocks: StripItem[] = STRIP_STOCKS.flatMap((ticker) => {
+    const s = stockData.get(ticker);
+    return s
+      ? [{ id: `stock-${ticker}`, href: "/radar#stocks", symbol: ticker, logo: s.logo ?? undefined, color: tokenColor(ticker), price: s.price, change: s.change24hPct, stock: true }]
+      : [];
+  });
+  const items = [...tokens, ...stocks];
   if (items.length === 0) return null;
 
-  const card = ({ tk, m }: (typeof items)[number], key: string, hidden: boolean) => {
-    const ch = m.priceChange24hPct;
+  const card = (it: StripItem, key: string, hidden: boolean) => {
+    const ch = it.change;
     const up = ch !== null && ch >= 0;
-    const active = tk.id === current;
+    const active = it.id === current;
     return (
       <li key={key} className="shrink-0">
         <Link
-          href={`/${tk.id}`}
+          href={it.href}
           tabIndex={hidden ? -1 : undefined}
           aria-current={active && !hidden ? "page" : undefined}
+          title={it.stock ? t("stockTitle") : undefined}
           className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[12.5px] transition-colors ${
-            active ? "border-border-strong bg-surface-2" : "border-border bg-surface/60 hover:bg-surface-2"
+            active
+              ? "border-border-strong bg-surface-2"
+              : it.stock
+                ? "border-teal-400/25 bg-teal-400/[0.05] hover:bg-teal-400/10"
+                : "border-border bg-surface/60 hover:bg-surface-2"
           }`}
         >
-          <TokenBadge symbol={tk.symbol} color={tk.brandColor} logo={tk.logo} size={18} />
-          <span className="font-semibold text-text">{tk.symbol}</span>
-          <span className="num text-text/85">{formatUsd(m.price, locale, m.price < 1 ? 4 : 2)}</span>
+          <TokenBadge symbol={it.symbol} color={it.color} logo={it.logo} size={18} />
+          <span className="font-semibold text-text">{it.symbol}</span>
+          <span className="num text-text/85">{formatUsd(it.price, locale, it.price < 1 ? 4 : 2)}</span>
           {ch !== null ? (
             <span className={`num font-medium ${up ? "text-emerald-400" : "text-rose-400"}`}>
               {up ? "▲" : "▼"} {formatPct(Math.abs(ch), locale, 2)}
