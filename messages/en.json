@@ -20,7 +20,7 @@
     "language": "Language",
     "prices": "Prices",
     "compare": "Compare",
-    "opportunities": "Opportunities"
+    "opportunities": "Radar"
   },
   "nav": {
     "label": "Sections",
@@ -243,7 +243,7 @@
     "sourceSkyChain": "Buybacks, burns and treasury: Ethereum via Alchemy · Circulating supply and volume: CoinMarketCap",
     "about": "About",
     "contact": "Contact",
-    "opportunities": "Opportunities"
+    "opportunities": "Radar"
   },
   "methodology": {
     "title": "Methodology",
@@ -740,9 +740,9 @@
     "safetyBody": "DefiBlaze will never ask for private keys, seed phrases or for you to send funds. If someone writes to you in our name asking for that, it is a scam. We are also not part of the projects we track: for problems with your account or funds, contact their official support."
   },
   "opportunities": {
-    "metaTitle": "Crypto and stock opportunities by fundamentals | DefiBlaze",
-    "metaDescription": "Which tokens and stocks meet four bases: profitability, buybacks or dividends, healthy debt or unlocked supply, and a cheap price versus their sector. Updated every day.",
-    "eyebrow": "Opportunity indicator",
+    "metaTitle": "Fundamentals radar: crypto and stocks | DefiBlaze",
+    "metaDescription": "How tokens and stocks look on four bases: profitability, buybacks or dividends, healthy debt or unlocked supply, and price versus their sector. Data, not recommendations. Updated every day.",
+    "eyebrow": "Fundamentals radar",
     "title": "What looks cheap on fundamentals?",
     "lead": "Each token and each stock is measured on four bases. Only those meeting at least three are shown; all four makes it HOT. It is recomputed every day, so they come and go on their own as they get cheaper or rise.",
     "updated": "Updated: {date}",
@@ -881,7 +881,7 @@
       "sources": "Sources: DefiLlama (revenue, sectors, hacks and hourly price), CoinMarketCap (price, market cap, FDV, supply and volume)."
     },
     "disclaimer": "Labels describe how each token or company looks on these metrics, not a recommendation. Not investment advice: data can have errors or delays, and something cheap can keep falling. Stock prices are those of their tokenized version, which can differ slightly from the exchange. Names and logos belong to their owners and are used only to identify them: DefiBlaze is not affiliated with them.",
-    "nav": "Opportunities",
+    "nav": "Radar",
     "nearEmpty": "No token meets exactly three bases today.",
     "stocks": {
       "lead": "US companies with a tokenized version on CoinMarketCap (Ondo, xStock, Robinhood, Coinbase and others). The price comes from that token and the business figures from their SEC filings. Banks, insurers and real estate are left out because they are measured differently.",
@@ -944,6 +944,16 @@
         "cheap": "Valuation: average of the P/E, EV/EBITDA and P/FCF percentiles within the sector (0 = cheapest). Without earnings or cash flow that multiple counts as the worst.",
         "sources": "Sources: CoinMarketCap (token price, change and logo), SEC EDGAR (filings and sector) and DefiLlama (hourly token price)."
       }
+    },
+    "home": {
+      "title": "HOT today on the radar",
+      "subtitle": "Tokens and stocks meeting all four fundamental bases today.",
+      "cta": "See the full radar",
+      "count": "{count} HOT",
+      "empty": "None meets all four bases today.",
+      "see": "See on the radar",
+      "more": "See {count} more on the radar",
+      "note": "Describes metrics, not a recommendation or investment advice. Stock prices: their tokenized version."
     }
   }
 }

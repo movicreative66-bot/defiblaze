@@ -13,18 +13,18 @@ import { BASES, RULES, STOCK_RULES, hotWithin, movesWithin, type CryptoItem } fr
 import { alternateLanguages, localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/opportunities">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/radar">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "opportunities" });
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: { canonical: localePath(locale as AppLocale, "opportunities"), languages: alternateLanguages("opportunities") },
+    alternates: { canonical: localePath(locale as AppLocale, "radar"), languages: alternateLanguages("radar") },
   };
 }
 
 /** Crypto (violet) and stocks (teal) opportunity indicator, from fundamentals. */
-export default async function OpportunitiesPage({ params }: PageProps<"/[locale]/opportunities">) {
+export default async function RadarPage({ params }: PageProps<"/[locale]/radar">) {
   const { locale: l } = await params;
   const locale = l as AppLocale;
   const t = await getTranslations("opportunities");

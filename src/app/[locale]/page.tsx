@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { HomeRadar } from "@/components/opportunities/HomeRadar";
 import { Countdown } from "@/components/today/Countdown";
 import { Reveal } from "@/components/today/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
@@ -281,6 +282,11 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
             </Reveal>
           </aside>
         </div>
+
+        {/* ---------- Radar: today's HOT tokens and stocks ---------- */}
+        <Reveal>
+          <HomeRadar />
+        </Reveal>
 
         {/* ---------- Year ranking (top 5) ---------- */}
         <Reveal>
