@@ -79,6 +79,17 @@ async function main() {
     tvl: protocol.tvl.get(date) ?? null,
     ...(buybacks ? { buybacks: buybacks.get(date) ?? null } : {}),
   }));
+  // DefiLlama fills the newest days of a buyback series with 0 until the adapter reports them
+  // (JUP, Dec 2026: 0 from 12-09 while the Litterbox balance kept growing on-chain). A trailing
+  // run of zeros on days that still had fees is "not reported yet", so it is stored as null.
+  if (buybacks) {
+    for (let i = protocolRows.length - 1; i >= 0; i--) {
+      const r = protocolRows[i];
+      if (r.buybacks === null || r.buybacks === undefined) continue;
+      if (r.buybacks > 0 || !(r.protocolFees && r.protocolFees > 0)) break;
+      r.buybacks = null;
+    }
+  }
 
   // ---------- chains_daily.json ----------
   const chainRows: ChainDailyRow[] = [];
