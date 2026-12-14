@@ -946,14 +946,16 @@
       }
     },
     "home": {
-      "title": "HOT hoy en el radar",
-      "subtitle": "Tokens y acciones que hoy cumplen las cuatro bases de fundamentales.",
+      "title": "HOT hoy en el Radar",
+      "subtitle": "Tokens y acciones que hoy cumplen las cuatro bases: ganan o generan ingresos, devuelven al holder, y están baratos frente a su sector.",
       "cta": "Ver el radar completo",
-      "count": "{count} HOT",
-      "empty": "Hoy ninguno cumple las cuatro bases.",
-      "see": "Ver en el radar",
-      "more": "Ver {count} más en el radar",
-      "note": "Describe métricas, no es una recomendación ni consejo de inversión. Precio de acciones: su versión tokenizada."
+      "note": "Describe métricas, no es una recomendación ni consejo de inversión. Precio de acciones: su versión tokenizada.",
+      "eyebrow": "Radar de fundamentales · hoy",
+      "podium": "Las más baratas que cumplen las cuatro bases",
+      "kind": {
+        "crypto": "Cripto",
+        "stocks": "Acción"
+      }
     }
   }
 }

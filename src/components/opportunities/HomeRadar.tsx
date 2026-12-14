@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Coins, Flame } from "lucide-react";
+import { ArrowRight, Building2, Coins } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TokenBadge } from "@/components/ui/TokenBadge";
 import type { AppLocale } from "@/i18n/routing";
@@ -10,12 +10,10 @@ import { TOKENS } from "@/tokens";
 import { formatPrice } from "./OpportunityCard";
 import { tokenColor } from "./tokenColor";
 
-const SHOWN = 6;
-
 interface Row {
+  kind: "crypto" | "stocks";
   id: string;
   label: string;
-  sub: string;
   logo: string | undefined;
   color: string;
   price: number;
@@ -30,7 +28,10 @@ const VALUATION_TEXT: Record<Valuation, string> = {
   expensive: "text-rose-300",
 };
 
-/** Home block: today's HOT tokens and stocks from the radar, side by side (violet and teal). */
+/**
+ * Home block under the burn hero, in the same style but smaller: how many tokens and stocks are HOT
+ * on the radar today, and the cheapest of each (violet = crypto, teal = stocks).
+ */
 export async function HomeRadar() {
   const t = await getTranslations("opportunities");
   const locale = (await getLocale()) as AppLocale;
@@ -42,12 +43,12 @@ export async function HomeRadar() {
   const cryptoHot = (crypto?.data.items ?? []).filter((i) => i.status === "hot").sort(byScore);
   const stockHot = (stocks?.data.items ?? []).filter((i) => i.status === "hot").sort(byScore);
 
-  const cryptoRows: Row[] = cryptoHot.map((i) => {
+  const cryptoRows: Row[] = cryptoHot.slice(0, 2).map((i) => {
     const site = i.siteId ? TOKENS.find((tk) => tk.id === i.siteId) : undefined;
     return {
+      kind: "crypto",
       id: i.id,
       label: i.symbol,
-      sub: i.name,
       logo: site ? site.logo : (i.logo ?? undefined),
       color: site?.brandColor ?? tokenColor(i.id),
       price: i.price,
@@ -55,89 +56,85 @@ export async function HomeRadar() {
       valuation: i.valuation,
     };
   });
-  const stockRows: Row[] = stockHot.map((i) => ({
+  const stockRows: Row[] = stockHot.slice(0, 4 - cryptoRows.length).map((i) => ({
+    kind: "stocks",
     id: i.id,
     label: i.id,
-    sub: i.name,
     logo: i.logo ?? undefined,
     color: tokenColor(i.id),
     price: i.price,
     change: i.change24hPct,
     valuation: i.valuation,
   }));
-
-  const column = (kind: "crypto" | "stocks", rows: Row[]) => {
-    const violet = kind === "crypto";
-    return (
-      <div className={`flex flex-col rounded-[1.125rem] border p-4 sm:p-5 ${violet ? "border-[var(--accent-violet)]/30 bg-[var(--accent-violet)]/[0.05]" : "border-teal-400/25 bg-teal-400/[0.04]"}`}>
-        <div className="flex items-center gap-2">
-          {violet ? <Coins className="size-4 text-[var(--accent-violet)]" aria-hidden="true" /> : <Building2 className="size-4 text-teal-300" aria-hidden="true" />}
-          <h3 className="text-[14px] font-semibold text-text">{t(`markets.${kind}`)}</h3>
-          <span className={`ml-auto inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${violet ? "bg-[var(--accent-violet)]/20 text-text" : "bg-teal-400/15 text-teal-100"}`}>
-            <Flame className="size-3 text-orange-300" aria-hidden="true" />
-            {t("home.count", { count: rows.length })}
-          </span>
-        </div>
-        {rows.length ? (
-          <ul className="mt-3 divide-y divide-border/60">
-            {rows.slice(0, SHOWN).map((r) => {
-              const up = (r.change ?? 0) >= 0;
-              return (
-                <li key={r.id} className="flex items-center gap-3 py-2.5">
-                  <TokenBadge symbol={r.label} color={r.color} logo={r.logo} size={28} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[14px] font-semibold text-text">{r.label}</p>
-                    <p className="truncate text-[11px] text-muted">{r.sub}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-[13px] font-semibold tabular-nums text-text">{formatPrice(r.price, locale)}</p>
-                    {r.change !== null ? (
-                      <p className={`text-[11px] tabular-nums ${up ? "text-emerald-300" : "text-rose-300"}`}>
-                        {up ? "▲" : "▼"} {formatPct(Math.abs(r.change), locale, 2)}
-                      </p>
-                    ) : null}
-                  </div>
-                  {r.valuation ? (
-                    <span className={`hidden w-[118px] shrink-0 text-right text-[11px] font-medium sm:block ${VALUATION_TEXT[r.valuation]}`}>{t(`valuation.${r.valuation}`)}</span>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="mt-3 text-[13px] text-muted">{t("home.empty")}</p>
-        )}
-        <a
-          href={`${localePath(locale, "radar")}#${kind}`}
-          className={`mt-auto inline-flex items-center gap-1 pt-3 text-[13px] font-medium hover:text-text ${violet ? "text-[var(--accent-violet)]" : "text-teal-300"}`}
-        >
-          {rows.length > SHOWN ? t("home.more", { count: rows.length - SHOWN }) : t("home.see")}
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </a>
-      </div>
-    );
-  };
+  const radar = localePath(locale, "radar");
 
   return (
-    <section className="panel p-5 sm:p-6" aria-labelledby="home-radar-title">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <section className="today-hero panel relative px-5 py-6 sm:px-8 sm:py-7" aria-labelledby="home-radar-title">
+      <span className="today-glow today-glow-a" style={{ background: "var(--accent-violet)", width: 320, height: 320, opacity: 0.35 }} aria-hidden="true" />
+      <span className="today-glow today-glow-b" style={{ background: "#2dd4bf", width: 300, height: 300, opacity: 0.22 }} aria-hidden="true" />
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
-          <h2 id="home-radar-title" className="flex items-center gap-2 text-[15px] font-semibold text-text">
-            <Flame className="size-4 text-orange-300" aria-hidden="true" />
-            {t("home.title")}
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-bg/40 px-3 py-1 text-[12px] font-medium text-muted backdrop-blur">
+            <span className="live-dot size-2 rounded-full bg-teal-300" aria-hidden="true" />
+            {t("home.eyebrow")}
+          </p>
+          <h2 id="home-radar-title" className="mt-3 text-[26px] font-semibold leading-tight tracking-tight sm:text-[34px]">
+            <span className="bg-[linear-gradient(90deg,var(--accent-violet),#2dd4bf)] bg-clip-text text-transparent">{t("home.title")}</span>
           </h2>
-          <p className="mt-0.5 text-[13px] text-muted">{t("home.subtitle")}</p>
+          <p className="mt-2 max-w-[520px] text-[14px] leading-relaxed text-muted">{t("home.subtitle")}</p>
+          <div className="mt-5 flex flex-wrap items-end gap-x-8 gap-y-3">
+            {[
+              { kind: "crypto" as const, n: cryptoHot.length, icon: <Coins className="size-3.5 text-[var(--accent-violet)]" aria-hidden="true" /> },
+              { kind: "stocks" as const, n: stockHot.length, icon: <Building2 className="size-3.5 text-teal-300" aria-hidden="true" /> },
+            ].map((c) => (
+              <a key={c.kind} href={`${radar}#${c.kind}`} className="group">
+                <p className="flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-muted group-hover:text-text">
+                  {c.icon}
+                  {t(`markets.${c.kind}`)}
+                </p>
+                <p className="mt-1 text-[34px] font-semibold leading-none tabular-nums text-text sm:text-[40px]">
+                  {c.n}
+                  <span className="ml-1.5 text-[14px] font-semibold text-orange-200">HOT</span>
+                </p>
+              </a>
+            ))}
+            <a href={radar} className="inline-flex items-center gap-1 pb-1 text-[13px] font-medium text-teal-300 hover:text-text">
+              {t("home.cta")}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
-        <a href={localePath(locale, "radar")} className="inline-flex items-center gap-1 text-[13px] font-medium text-blaze-2 hover:text-text">
-          {t("home.cta")}
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </a>
+
+        <ol className="space-y-2" aria-label={t("home.podium")}>
+          {[...cryptoRows, ...stockRows].map((r) => {
+            const up = (r.change ?? 0) >= 0;
+            const violet = r.kind === "crypto";
+            return (
+              <li key={`${r.kind}-${r.id}`}>
+                <a href={`${radar}#${r.kind}`} className="lift flex items-center gap-3 rounded-2xl border border-border bg-bg/45 p-2.5 backdrop-blur">
+                  <span className={`h-7 w-1 shrink-0 rounded-full ${violet ? "bg-[var(--accent-violet)]" : "bg-teal-300"}`} aria-hidden="true" />
+                  <TokenBadge symbol={r.label} color={r.color} logo={r.logo} size={28} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[14px] font-semibold text-text">{r.label}</span>
+                    <span className={`block truncate text-[11px] ${r.valuation ? VALUATION_TEXT[r.valuation] : "text-muted"}`}>
+                      {t(`home.kind.${r.kind}`)} · {r.valuation ? t(`valuation.${r.valuation}`) : "—"}
+                    </span>
+                  </span>
+                  <span className="text-right">
+                    <span className="block text-[14px] font-semibold tabular-nums text-text">{formatPrice(r.price, locale)}</span>
+                    {r.change !== null ? (
+                      <span className={`block text-[11px] tabular-nums ${up ? "text-emerald-300" : "text-rose-300"}`}>
+                        {up ? "▲" : "▼"} {formatPct(Math.abs(r.change), locale, 2)}
+                      </span>
+                    ) : null}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
       </div>
-      <div className="mt-4 grid gap-3 lg:grid-cols-2">
-        {column("crypto", cryptoRows)}
-        {column("stocks", stockRows)}
-      </div>
-      <p className="mt-3 text-[11.5px] text-muted/80">{t("home.note")}</p>
+      <p className="mt-4 text-[11.5px] text-muted/80">{t("home.note")}</p>
     </section>
   );
 }

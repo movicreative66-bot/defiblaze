@@ -118,6 +118,9 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
 
+        {/* ---------- Radar: today's HOT tokens and stocks (smaller box in the hero's style) ---------- */}
+        <HomeRadar />
+
         {/* ---------- Highlights ---------- */}
         <section aria-label={t("highlights")} className="grid gap-4 md:grid-cols-3">
           {[
@@ -282,11 +285,6 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
             </Reveal>
           </aside>
         </div>
-
-        {/* ---------- Radar: today's HOT tokens and stocks ---------- */}
-        <Reveal>
-          <HomeRadar />
-        </Reveal>
 
         {/* ---------- Year ranking (top 5) ---------- */}
         <Reveal>
