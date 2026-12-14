@@ -1111,5 +1111,11 @@
 {"date":"2026-12-12","chain":"bnb","amount":4000,"type":"programmatic"},
 {"date":"2026-12-12","chain":"ethereum","amount":8000,"type":"programmatic"},
 {"date":"2026-12-12","chain":"optimism","amount":2000,"type":"programmatic"},
-{"date":"2026-12-12","chain":"robinhood","amount":8000,"type":"programmatic"}
+{"date":"2026-12-12","chain":"robinhood","amount":8000,"type":"programmatic"},
+{"date":"2026-12-13","chain":"arbitrum","amount":4000,"type":"programmatic"},
+{"date":"2026-12-13","chain":"base","amount":54000,"type":"programmatic"},
+{"date":"2026-12-13","chain":"bnb","amount":4000,"type":"programmatic"},
+{"date":"2026-12-13","chain":"ethereum","amount":8000,"type":"programmatic"},
+{"date":"2026-12-13","chain":"optimism","amount":2000,"type":"programmatic"},
+{"date":"2026-12-13","chain":"robinhood","amount":4000,"type":"programmatic"}
 ]
