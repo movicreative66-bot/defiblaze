@@ -479,3 +479,13 @@ Fuentes verificadas con llamadas reales para el indicador de cripto y acciones.
 
 - **Fundamentales: SEC EDGAR**, `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json`. Gratis, sin clave. Pide un User-Agent que identifique al cliente y un máximo de 10 pedidos por segundo ([Developer Resources](https://www.sec.gov/developer)). La reutilización está permitida: "All Government-created content on sec.gov and EDGAR public filing content are free to access and reuse" ([Webmaster FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions)). Verificado con Apple (CIK 320193): ingresos, ganancia neta, flujo operativo, capex, recompras (`PaymentsForRepurchaseOfCommonStock`), dividendos, deuda, caja, intereses, D&A y acciones en circulación. Cubre solo empresas que presentan ante la SEC (EE.UU.).
 - **Precios: sin fuente gratis con uso comercial.** Los planes gratis de Massive (ex Polygon), Finnhub, Alpha Vantage, Tiingo, Twelve Data, EODHD, Marketstack y FMP son de uso personal, o piden un plan pago o un acuerdo de licencia para mostrar los datos en un sitio. Ver [Massive](https://massive.com/stocks) y el resumen de licencias de [moneyflock](https://www.moneyflock.com/contents/articles/free-stock-api-commercial-use-licensing). Las bolsas suman sus propias reglas de redistribución. **Bloqueado por la regla de costo $0: decide el dueño.**
+
+### Implementación (fase 1, cripto)
+
+- Script: `scripts/fetch-opportunities.ts` (`npm run fetch:opportunities`), en cada corrida del robot. Escribe `data/opportunities/crypto.json`, `crypto_history.json` (una fila por día UTC) y `crypto_supply.json` (circulante diario por token, para medir desbloqueos a 30 días).
+- Tokens sin `cmcId` en DefiLlama se emparejan con `https://pro-api.coinmarketcap.com/v1/cryptocurrency/map?listing_status=active&limit=5000&sort=cmc_rank` (0 créditos, verificado): por slug igual al id de CoinGecko, o por símbolo único cuando el market cap de CMC coincide ±50% con el de DefiLlama.
+- Precio por hora: `https://coins.llama.fi/chart/coingecko:a,coingecko:b?span=24&period=1h` en tandas de 20; si una moneda no existe la tanda da 400 y se reintenta una por una.
+- Hackeo: cuenta si perdió al menos US$1M no devuelto (`amount − returnedFunds`) en los últimos 365 días.
+- Antigüedad: `listedAt` de DefiLlama; un protocolo sin `listedAt` se tomó antes de que DefiLlama guardara esa fecha y se considera antiguo.
+- Las cadenas (ETH, SOL, BNB) no entran: sus ingresos están en DefiLlama como cadena, no como protocolo.
+- Logos: solo los de las monedas que ya tienen página en el sitio. Las demás usan letras, para no cargar imágenes de terceros en el navegador del visitante (política de privacidad).

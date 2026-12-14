@@ -1,4 +1,4 @@
-import { Scale } from "lucide-react";
+import { Scale, Target } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Meta } from "@/lib/schemas";
@@ -21,6 +21,14 @@ export async function Header({ tokenId = DEFAULT_TOKEN_ID, meta }: { tokenId?: s
         </Link>
         <TokenSelector current={tokenId} tokens={tokens} />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Link
+            href="/opportunities"
+            aria-label={t("opportunities")}
+            className="flex items-center gap-2 rounded-full border border-border bg-surface/70 px-2.5 py-1.5 text-[13px] font-semibold text-text transition-colors hover:border-white/25 hover:bg-surface sm:px-3.5"
+          >
+            <Target className="size-4 text-[var(--accent-magenta)]" aria-hidden="true" />
+            <span className="hidden sm:inline">{t("opportunities")}</span>
+          </Link>
           {/* Gradient-ring pill: 1px of the theme's blaze gradient around a dark core, glowing on hover. */}
           <Link
             href="/compare"

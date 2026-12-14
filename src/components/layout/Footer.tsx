@@ -111,6 +111,9 @@ export async function Footer({
                 {t("methodology")}
               </a>
             ) : null}
+            <Link className="hover:text-text" href="/opportunities">
+              {t("opportunities")}
+            </Link>
             <Link className="hover:text-text" href="/about">
               {t("about")}
             </Link>

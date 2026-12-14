@@ -13,6 +13,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
 import { alternateLanguages, localePath } from "@/lib/site";
 import { buildToday, type TodayCoin } from "@/lib/today";
+import { Spark } from "@/components/ui/Spark";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -24,39 +25,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   };
 }
 
-/** 30-day sparkline of a coin's daily burns, drawn in on load. */
-function Spark({ values, color, delay }: { values: number[]; color: string; delay: number }) {
-  const max = Math.max(...values, 0);
-  if (max <= 0) return <div className="h-10" aria-hidden="true" />;
-  const w = 120;
-  const h = 40;
-  const pts = values.map((v, i) => [(i / (values.length - 1)) * w, h - 3 - (v / max) * (h - 6)] as const);
-  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-  const id = `spark-${color.replace("#", "")}-${delay}`;
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-10 w-full" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.35" />
-          <stop offset="100%" stopColor={color} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={`${line} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} />
-      <path
-        d={line}
-        fill="none"
-        stroke={color}
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        pathLength={1}
-        vectorEffect="non-scaling-stroke"
-        className="spark-line"
-        style={{ ["--d" as string]: `${delay + 250}ms` }}
-      />
-    </svg>
-  );
-}
 
 export default async function TodayPage({ params }: PageProps<"/[locale]">) {
   const { locale: l } = await params;

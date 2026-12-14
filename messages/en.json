@@ -19,7 +19,8 @@
     },
     "language": "Language",
     "prices": "Prices",
-    "compare": "Compare"
+    "compare": "Compare",
+    "opportunities": "Opportunities"
   },
   "nav": {
     "label": "Sections",
@@ -241,7 +242,8 @@
     "sourceDefillamaSky": "Fees, revenue and price: DefiLlama",
     "sourceSkyChain": "Buybacks, burns and treasury: Ethereum via Alchemy · Circulating supply and volume: CoinMarketCap",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "opportunities": "Opportunities"
   },
   "methodology": {
     "title": "Methodology",
@@ -736,5 +738,151 @@
     "githubBody": "If you have a GitHub account, you can open a <issues>public report in the repository</issues>, so the fix is visible to everyone.",
     "safetyTitle": "Watch out for scams",
     "safetyBody": "DefiBlaze will never ask for private keys, seed phrases or for you to send funds. If someone writes to you in our name asking for that, it is a scam. We are also not part of the projects we track: for problems with your account or funds, contact their official support."
+  },
+  "opportunities": {
+    "metaTitle": "Crypto opportunities by fundamentals | DefiBlaze",
+    "metaDescription": "Which tokens meet four bases: high revenue, buybacks or burns, supply already unlocked and a cheap price for their revenue. Updated every day.",
+    "eyebrow": "Opportunity indicator",
+    "title": "What looks cheap on fundamentals?",
+    "lead": "Each token is measured on four bases: revenue, burn or buyback, unlocked supply and price versus revenue. Meeting all four makes it HOT. It is recomputed every day, so coins come and go as they get cheaper or rise.",
+    "updated": "Updated: {date}",
+    "marketsLabel": "Markets",
+    "markets": {
+      "crypto": "Crypto",
+      "stocks": "Stocks"
+    },
+    "soon": "Coming soon",
+    "basesTitle": "The 4 bases",
+    "basesLabel": "Bases",
+    "baseOn": "{base}: met",
+    "baseOff": "{base}: not met",
+    "yes": "met",
+    "no": "not met",
+    "bases": {
+      "revenue": {
+        "title": "High revenue",
+        "short": "Revenue",
+        "rule": "At least {min} of revenue per year (last 30 days annualized), and the latest 30 days at least {trend} of the 30 before."
+      },
+      "burn": {
+        "title": "Burn or buyback",
+        "short": "Burn",
+        "rule": "What the protocol returns to holders (buybacks, burns and distributions) is at least {min} of market cap per year."
+      },
+      "supply": {
+        "title": "Unlocked supply",
+        "short": "Supply",
+        "rule": "At least {min} of max supply already circulates, and no more than {unlock} was unlocked in the last 30 days."
+      },
+      "cheap": {
+        "title": "Cheap",
+        "short": "Cheap",
+        "rule": "Market cap and FDV versus revenue in the cheapest third of its sector (or of all tokens, if the sector has fewer than {peers}), and never above {max}x."
+      }
+    },
+    "status": {
+      "hot": "HOT",
+      "near": "Close",
+      "watch": "Watchlist",
+      "none": "Doesn't qualify"
+    },
+    "valuation": {
+      "veryUnder": "Very undervalued",
+      "under": "Undervalued",
+      "fair": "Fair price",
+      "expensive": "Expensive"
+    },
+    "counts": {
+      "hot": "HOT",
+      "near": "Close (1 missing)",
+      "watch": "Watchlist (2 missing)",
+      "universe": "Tokens analyzed"
+    },
+    "metric": {
+      "revenue": "Revenue/yr",
+      "holderYield": "To holders/yr",
+      "mcRev": "MC/Revenue"
+    },
+    "missingPrefix": "Missing:",
+    "missing": {
+      "revenueLow": "revenue of {value}/yr (minimum {min})",
+      "revenueFalling": "revenue falling: {value} versus the previous 30 days",
+      "burnLow": "returns {value} of market cap per year (minimum {min})",
+      "supplyUnknown": "no max supply data",
+      "supplyLocked": "{value} of supply circulates (minimum {min})",
+      "supplyUnlocking": "{value} unlocked in 30 days",
+      "cheapUnknown": "no revenue to value it on",
+      "cheapMultiple": "MC/Revenue of {value}x (maximum {max}x)",
+      "cheapPeers": "MC/Revenue of {value}x: pricier than {pct}% of its peers"
+    },
+    "hotTitle": "HOT today",
+    "hotNote": "Meet all four bases. Sorted from cheapest to least cheap versus their peers.",
+    "hotEmpty": "No token meets all four bases today.",
+    "historyLabel": "History",
+    "weekTitle": "HOT this week",
+    "monthTitle": "HOT this month",
+    "daysHot": "{days} of {of} days",
+    "noneYet": "None yet.",
+    "movesTitle": "In and out (7 days)",
+    "movesFilling": "Fills in as days go by: the history started today.",
+    "entered": "In:",
+    "left": "Out:",
+    "nearTitle": "Close: one base missing",
+    "nearNote": "Meet three of the four bases. Each card says what is missing.",
+    "watchTitle": "Watchlist: two bases missing",
+    "watchNote": "Meet two bases.",
+    "tableTitle": "Every token analyzed",
+    "tableNote": "Tap a header to sort.",
+    "table": {
+      "token": "Token",
+      "status": "Status",
+      "bases": "Bases",
+      "revenue": "Revenue/yr",
+      "trend": "30d vs. prior",
+      "holderYield": "To holders/yr",
+      "circulating": "Circulating",
+      "mcRev": "MC/Revenue",
+      "valuation": "Valuation",
+      "marketCap": "Market cap"
+    },
+    "excludedTitle": "Excluded for safety ({count})",
+    "excludedNote": "To be analyzed, a token needs a market cap of at least {mcap}, 24 h volume of at least {volume}, {years} year on DefiLlama and no unreturned hack of $1M or more in the last year.",
+    "excludedReason": {
+      "marketCap": "low market cap",
+      "volume": "low volume",
+      "age": "under 1 year",
+      "hack": "recent hack"
+    },
+    "stocksTitle": "Stocks",
+    "stocksBody": "The stocks side uses the reports companies file with the SEC (revenue, debt, cash flow, buybacks and dividends). It will be added once we have a price source that allows showing prices here.",
+    "stockBases": {
+      "profit": {
+        "title": "Profitability",
+        "rule": "Growing revenue, positive net margin and free cash flow."
+      },
+      "shareholder": {
+        "title": "Shareholder return",
+        "rule": "Buys back shares (share count falls) or pays dividends."
+      },
+      "debt": {
+        "title": "Low or medium debt",
+        "rule": "Net debt / EBITDA below 3x."
+      },
+      "cheap": {
+        "title": "Cheap",
+        "rule": "P/E, EV/EBITDA and P/FCF cheap versus its sector."
+      }
+    },
+    "methodTitle": "How it is computed",
+    "method": {
+      "universe": "Universe: tokens of protocols with at least $1M of yearly revenue on DefiLlama ({candidates} today) that pass the safety filter, up to {max} by market cap.",
+      "revenue": "Revenue: DefiLlama revenue, what stays with the protocol or its holders (not total fees). Last 30 days × 365/30.",
+      "burn": "To holders: DefiLlama holders revenue (buybacks, burns and distributions) annualized, divided by market cap.",
+      "supply": "Supply: circulating ÷ max supply (or total, if there is no max), from CoinMarketCap. The 30-day unlock is measured with our daily snapshots and kicks in once there are 30 days of history.",
+      "cheap": "Valuation: percentile of MC/Revenue and FDV/Revenue within the sector (0 = cheapest). Up to 15 is Very undervalued, up to 35 Undervalued, up to 65 Fair price and above 65 Expensive.",
+      "sources": "Sources: DefiLlama (revenue, sectors, hacks and hourly price), CoinMarketCap (price, market cap, FDV, supply and volume)."
+    },
+    "disclaimer": "Labels describe how each token looks on these metrics, not a recommendation. Not investment advice: data can have errors or delays, and a cheap token can keep falling.",
+    "nav": "Opportunities"
   }
 }

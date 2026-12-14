@@ -26,6 +26,7 @@ import {
   ProtocolDailySchema,
   UnlocksSchema,
 } from "./schemas";
+import { CryptoOpportunitiesSchema, OpportunityHistorySchema } from "./opportunities";
 
 function readJson<T extends z.ZodType>(tokenId: string, file: string, schema: T): z.infer<T> {
   const full = path.join(process.cwd(), "data", tokenId, file);
@@ -119,3 +120,17 @@ export type TokenData = {
   circulatingDaily: z.infer<typeof CirculatingDailySchema> | null;
   trustDaily: z.infer<typeof TrustDailySchema> | null;
 };
+
+/** Crypto opportunities indicator (data/opportunities), or null before the first run. */
+export function loadCryptoOpportunities() {
+  const dir = path.join(process.cwd(), "data", "opportunities");
+  const file = path.join(dir, "crypto.json");
+  if (!existsSync(file)) return null;
+  const parse = <T extends z.ZodType>(name: string, schema: T): z.infer<T> => {
+    const parsed = schema.safeParse(JSON.parse(readFileSync(path.join(dir, name), "utf8")));
+    if (!parsed.success) throw new Error(`Invalid data file data/opportunities/${name}: ${parsed.error.message}`);
+    return parsed.data;
+  };
+  const history = existsSync(path.join(dir, "crypto_history.json")) ? parse("crypto_history.json", OpportunityHistorySchema) : [];
+  return { data: parse("crypto.json", CryptoOpportunitiesSchema), history };
+}

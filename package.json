@@ -23,7 +23,8 @@
     "fetch:jup": "tsx scripts/fetch-jup.ts",
     "fetch:aster": "tsx scripts/fetch-aster.ts",
     "fetch:sky": "tsx scripts/fetch-sky.ts",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "fetch:opportunities": "tsx scripts/fetch-opportunities.ts"
   },
   "dependencies": {
     "echarts": "^6.1.0",

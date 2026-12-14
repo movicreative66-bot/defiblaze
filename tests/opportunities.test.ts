@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { hotWithin, movesWithin, percentileRank, statusFor, valuationFor } from "../src/lib/opportunities";
+
+test("status counts missing bases", () => {
+  assert.equal(statusFor({ revenue: true, burn: true, supply: true, cheap: true }), "hot");
+  assert.equal(statusFor({ revenue: true, burn: true, supply: false, cheap: true }), "near");
+  assert.equal(statusFor({ revenue: true, burn: false, supply: false, cheap: true }), "watch");
+  assert.equal(statusFor({ revenue: false, burn: false, supply: false, cheap: true }), "none");
+});
+
+test("percentile rank: lowest is 0, highest is 100, ties share the middle", () => {
+  const values = [1, 2, 3, 4, 5];
+  assert.equal(percentileRank(1, values), 0);
+  assert.equal(percentileRank(5, values), 100);
+  assert.equal(percentileRank(3, values), 50);
+  assert.equal(percentileRank(2, [2, 2, 9]), 25);
+});
+
+test("valuation labels by score", () => {
+  assert.equal(valuationFor(10), "veryUnder");
+  assert.equal(valuationFor(30), "under");
+  assert.equal(valuationFor(50), "fair");
+  assert.equal(valuationFor(80), "expensive");
+  assert.equal(valuationFor(null), null);
+});
+
+test("HOT of the week counts days, moves compare against the start of the window", () => {
+  const history = [
+    { date: "2026-12-01", hot: ["a", "b"], near: [] },
+    { date: "2026-12-02", hot: ["a"], near: [] },
+    { date: "2026-12-03", hot: ["a", "c"], near: [] },
+  ];
+  assert.deepEqual(hotWithin(history, 7), [
+    { id: "a", days: 3 },
+    { id: "b", days: 1 },
+    { id: "c", days: 1 },
+  ]);
+  assert.deepEqual(movesWithin(history, 7), { entered: ["c"], left: ["b"] });
+});
