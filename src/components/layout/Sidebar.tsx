@@ -1,4 +1,4 @@
-import { BookOpen, CalendarClock, Banknote, Recycle, Gauge, HandCoins, Scale, Target, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
+import { BookOpen, CalendarClock, Banknote, Recycle, Gauge, HandCoins, Scale, Target, Vault, ChartColumnStacked, Flame, Landmark, LayoutGrid, Network, TrendingUp, Waves } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import type { TokenConfig } from "@/tokens";
@@ -8,7 +8,10 @@ export async function Sidebar({ token }: { token: TokenConfig }) {
   const t = await getTranslations();
   const locale = (await getLocale()) as AppLocale;
   const s = token.sections;
-  const supplyItem = { href: "#supply-balance", label: token.supplyBalanceText?.labels?.title?.[locale] ?? t("supplyBalance.title"), icon: Scale, show: s.supplyBalance };
+  const supplyItem =
+    token.burn.indexer === "spl-buyback-trust"
+      ? { href: "#trust", label: t("trust.title"), icon: Vault, show: true }
+      : { href: "#supply-balance", label: token.supplyBalanceText?.labels?.title?.[locale] ?? t("supplyBalance.title"), icon: Scale, show: s.supplyBalance };
   const items = [
     // Tokens whose main box is issuance vs burn list it first, like the page.
     ...(token.supplyFirst ? [supplyItem] : []),

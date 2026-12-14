@@ -109,6 +109,12 @@ async function main() {
   const lastDay = addDays(today, -1);
   const prevDay = addDays(today, -2);
   const previousMarket = readData(tokenId, "market.json", MarketSchema);
+  // DefiLlama closes a day some hours after UTC midnight: until then yesterday is missing, and
+  // reading it as 0 showed "$0" cards. Use the newest closed day (yesterday, else the day before).
+  const latest = (series: Map<string, number>) => {
+    const day = series.has(lastDay) ? lastDay : prevDay;
+    return { value: series.get(day) ?? 0, prev: series.get(addDays(day, -1)) ?? null };
+  };
 
   let cmc: CmcQuote | null = null;
   const cmcKey = optionalEnv("CMC_API_KEY");
@@ -153,12 +159,12 @@ async function main() {
     circulatingSupply,
     ...(cmc?.totalSupply ? { totalSupply: cmc.totalSupply } : {}),
     marketCapMethod,
-    volume24h: tokenVolume ? (cmc?.volume24h ?? previousMarket?.volume24h ?? 0) : (volume.total.get(lastDay) ?? 0),
-    volume24hPrev: tokenVolume ? (cmc?.volume24hPrev ?? null) : (volume.total.get(prevDay) ?? null),
-    swapFees24h: swapFees.get(lastDay) ?? 0,
-    swapFees24hPrev: swapFees.get(prevDay) ?? null,
-    protocolFees24h: protocolFees.get(lastDay) ?? 0,
-    protocolFees24hPrev: protocolFees.get(prevDay) ?? null,
+    volume24h: tokenVolume ? (cmc?.volume24h ?? previousMarket?.volume24h ?? 0) : latest(volume.total).value,
+    volume24hPrev: tokenVolume ? (cmc?.volume24hPrev ?? null) : latest(volume.total).prev,
+    swapFees24h: latest(swapFees).value,
+    swapFees24hPrev: latest(swapFees).prev,
+    protocolFees24h: latest(protocolFees).value,
+    protocolFees24hPrev: latest(protocolFees).prev,
     tvl: protocol.liveTvl,
   };
 

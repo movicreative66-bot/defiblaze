@@ -655,5 +655,19 @@
       "subtitle": "How much each coin's supply shrank since Jan 1",
       "cta": "See the full comparison"
     }
+  },
+  "trust": {
+    "title": "In the Litterbox Trust",
+    "subtitle": "JUP the Litterbox Trust bought with Jupiter revenue and keeps off the market, at the end of each day",
+    "now": "In the Litterbox now",
+    "grew30": "Grew in 30 days",
+    "burned": "Total burned",
+    "balance": "Balance",
+    "dayIn": "In that day",
+    "dayOut": "Out that day",
+    "ofCirculating": "{pct} of circulating",
+    "ofInitial": "{pct} of the initial {initial}",
+    "empty": "No Litterbox history yet.",
+    "note": "JUP balance of the Litterbox Trust (6tZT…NsFX) at the end of each UTC day, read on Solana transaction by transaction since the first one. Days without activity repeat the previous balance. Drops are JUP that left the Litterbox (burns). Total burned is what is missing from the initial 10B: it includes the 3B supply reduction approved in 2024."
   }
 }

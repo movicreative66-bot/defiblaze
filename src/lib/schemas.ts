@@ -218,6 +218,10 @@ export type PriceDailyRow = z.infer<typeof PriceDailyRowSchema>;
  */
 export const CirculatingDailySchema = z.array(z.object({ date: IsoDate, circulating: NonNegative }));
 
+// ---------- trust_daily.json ----------
+/** JUP held by a buyback trust (Litterbox) at the end of each UTC day with a transaction, read on Solana. */
+export const TrustDailySchema = z.array(z.object({ date: IsoDate, trust: NonNegative }));
+
 // ---------- kpis.json ----------
 export const ChangePeriod = z.enum(["1d", "24h", "30d"]);
 export type ChangePeriod = z.infer<typeof ChangePeriod>;

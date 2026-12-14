@@ -9,6 +9,7 @@ import path from "node:path";
 import type { z } from "zod";
 import {
   CirculatingDailySchema,
+  TrustDailySchema,
   BurnsDailySchema,
   ChainsDailySchema,
   EthDailySchema,
@@ -85,6 +86,10 @@ export function loadTokenData(tokenId: string) {
     circulatingDaily: existsSync(path.join(process.cwd(), "data", tokenId, "circulating_daily.json"))
       ? readJson(tokenId, "circulating_daily.json", CirculatingDailySchema)
       : null,
+    // Buyback-trust tokens (JUP): the trust's balance at the end of each day with a transaction.
+    trustDaily: existsSync(path.join(process.cwd(), "data", tokenId, "trust_daily.json"))
+      ? readJson(tokenId, "trust_daily.json", TrustDailySchema)
+      : null,
     // BNB only: burn address balances and Auto-Burns.
     bnbState: existsSync(path.join(process.cwd(), "data", tokenId, "bnb_state.json"))
       ? readJson(tokenId, "bnb_state.json", BnbStateSchema)
@@ -112,4 +117,5 @@ export type TokenData = {
   asterState: z.infer<typeof AsterStateSchema> | null;
   skyState: z.infer<typeof SkyStateSchema> | null;
   circulatingDaily: z.infer<typeof CirculatingDailySchema> | null;
+  trustDaily: z.infer<typeof TrustDailySchema> | null;
 };

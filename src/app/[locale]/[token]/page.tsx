@@ -23,6 +23,8 @@ import { BurnSources } from "@/components/token/BurnSources";
 import { SupplyCompare } from "@/components/token/SupplyCompare";
 import { SupplyTarget } from "@/components/token/SupplyTarget";
 import { BurnStatus, BuybackStatus, TrustStatus } from "@/components/token/TrustStatus";
+import { TrustChart } from "@/components/charts/TrustChart";
+import { buildTrustSeries } from "@/lib/trust";
 import { BuybackBox } from "@/components/token/BuybackBox";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
@@ -139,7 +141,23 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
     ? Object.fromEntries(Object.entries(token.supplyBalanceText.labels).map(([k, v]) => [k, v[locale]]))
     : undefined;
 
-  const supplyBox =
+  // JUP: the Litterbox Trust's balance replaces "buybacks vs unlocks" as the main box.
+  const trustSeries = trustMode && data.trustDaily && data.jupState ? buildTrustSeries(data.trustDaily, data.jupState) : null;
+  const trustBox =
+    trustSeries && trustNow && token.burn.indexer === "spl-buyback-trust" ? (
+      <TrustChart
+        series={trustSeries}
+        now={trustNow.trust}
+        circulating={trustNow.circulating ?? null}
+        burned={token.burn.initialSupply - trustNow.supply}
+        initialSupply={token.burn.initialSupply}
+        price={data.market.price}
+        symbol={symbol}
+        logo={token.logo}
+      />
+    ) : null;
+
+  const supplyBox = trustBox ?? (
     s.supplyBalance && supplyBalance ? (
       <SupplyBalanceChart
         data={supplyBalance.data}
@@ -161,7 +179,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
       >
         {issuesAndBurns(token) ? <SupplyCompare rows={buildSupplyCompare()} current={token.id} locale={locale} /> : null}
       </SupplyBalanceChart>
-    ) : null;
+    ) : null);
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
 

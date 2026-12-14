@@ -296,10 +296,11 @@ async function main() {
     // Last closed day when its snapshot exists; otherwise the live rolling 24h.
     volume24h: closedVolume ?? vol.perp + vol.spot,
     volume24hPrev: closedVolume !== undefined ? (volumeByDay.get(addDays(yesterday, -1)) ?? null) : null,
-    swapFees24h: fees.get(yesterday) ?? 0,
-    swapFees24hPrev: fees.get(addDays(yesterday, -1)) ?? null,
-    protocolFees24h: revenue.get(yesterday) ?? 0,
-    protocolFees24hPrev: revenue.get(addDays(yesterday, -1)) ?? null,
+    // DefiLlama closes a day hours after UTC midnight: use the newest closed day, never a missing one as 0.
+    swapFees24h: fees.get(fees.has(yesterday) ? yesterday : addDays(yesterday, -1)) ?? 0,
+    swapFees24hPrev: fees.get(addDays(fees.has(yesterday) ? yesterday : addDays(yesterday, -1), -1)) ?? null,
+    protocolFees24h: revenue.get(revenue.has(yesterday) ? yesterday : addDays(yesterday, -1)) ?? 0,
+    protocolFees24hPrev: revenue.get(addDays(revenue.has(yesterday) ? yesterday : addDays(yesterday, -1), -1)) ?? null,
     tvl: protocol.liveTvl,
   };
 

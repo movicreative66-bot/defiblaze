@@ -655,5 +655,19 @@
       "subtitle": "Cuánto se achicó el supply de cada moneda desde el 1 de enero",
       "cta": "Ver la comparativa completa"
     }
+  },
+  "trust": {
+    "title": "En el Litterbox Trust",
+    "subtitle": "JUP que el Litterbox Trust compró con las ganancias de Jupiter y guarda fuera del mercado, al cierre de cada día",
+    "now": "En el Litterbox ahora",
+    "grew30": "Creció en 30 días",
+    "burned": "Total quemado",
+    "balance": "Saldo",
+    "dayIn": "Entró ese día",
+    "dayOut": "Salió ese día",
+    "ofCirculating": "{pct} del circulante",
+    "ofInitial": "{pct} de los {initial} iniciales",
+    "empty": "Todavía no hay historial del Litterbox.",
+    "note": "Saldo de JUP del Litterbox Trust (6tZT…NsFX) al cierre de cada día UTC, leído en la red de Solana transacción por transacción desde la primera. Los días sin movimientos repiten el saldo anterior. Las caídas son JUP que salió del Litterbox (quemas). El total quemado es lo que falta de los 10.000M iniciales: incluye los 3.000M de la reducción aprobada en 2024."
   }
 }

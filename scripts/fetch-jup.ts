@@ -14,7 +14,7 @@
  * Run: npm run fetch:jup [-- <tokenId>]
  */
 import { addDays, toDay } from "../src/lib/dates";
-import { BurnsDailySchema, EthDailySchema, JupStateSchema, MarketSchema, type BurnRow, type EthDayRow, type JupState } from "../src/lib/schemas";
+import { BurnsDailySchema, EthDailySchema, JupStateSchema, MarketSchema, TrustDailySchema, type BurnRow, type EthDayRow, type JupState } from "../src/lib/schemas";
 import { getToken } from "../src/tokens";
 import { readData, writeData } from "./lib/io";
 import { markUpdated, recordError } from "./lib/meta";
@@ -90,6 +90,13 @@ async function main() {
   writeData(tokenId, "burns_daily.json", BurnsDailySchema, burnRows);
   writeData(tokenId, "supply_daily.json", EthDailySchema, supplyRows);
   writeData(tokenId, "jup_state.json", JupStateSchema, state);
+  // trust_daily.json (history from scripts/backfill-jup-trust.ts): today's reading of the trust.
+  const trustDaily = readData(tokenId, "trust_daily.json", TrustDailySchema);
+  if (trustDaily && snapshots[today]) {
+    const rows = trustDaily.filter((r) => r.date !== today);
+    rows.push({ date: today, trust: snapshots[today].trust });
+    writeData(tokenId, "trust_daily.json", TrustDailySchema, rows.sort((a, b) => a.date.localeCompare(b.date)));
+  }
   if (snapshots[today]) markUpdated(tokenId, ["burns"], now);
 
   console.log(
