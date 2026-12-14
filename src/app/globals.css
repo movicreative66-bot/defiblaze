@@ -1195,3 +1195,9 @@ body {
     animation: none;
   }
 }
+
+/* Radar search: hide the browser's own clear button (the box has its own). */
+.radar-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}

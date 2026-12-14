@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { OpportunityCard } from "@/components/opportunities/OpportunityCard";
 import { OpportunityTable } from "@/components/opportunities/OpportunityTable";
+import { RadarSearchSection } from "@/components/opportunities/RadarSearchSection";
 import { StocksSection } from "@/components/opportunities/StocksSection";
 import type { AppLocale } from "@/i18n/routing";
 import { loadCryptoOpportunities, loadStockOpportunities } from "@/lib/data";
@@ -82,6 +83,8 @@ export default async function RadarPage({ params }: PageProps<"/[locale]/radar">
             <span className="ml-auto rounded-full bg-teal-400/20 px-2 py-0.5 text-[11px] tabular-nums text-teal-100">{stocksListed}</span>
           </a>
         </nav>
+
+        <RadarSearchSection crypto={loaded?.data ?? null} stocks={stocks?.data ?? null} />
 
         <div id="crypto" className="mt-8 scroll-mt-28 space-y-10">
           {/* ---------- Bases legend + counts ---------- */}

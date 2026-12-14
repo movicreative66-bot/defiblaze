@@ -967,6 +967,22 @@
       }
     },
     "vestingDone": "Vesting finished: what does not circulate is DAO treasury, which moves only by vote.",
-    "netSupplyDown": "Net supply shrinking: circulating supply fell {value} over the last year (it burns more than it issues, measured on-chain)."
+    "netSupplyDown": "Net supply shrinking: circulating supply fell {value} over the last year (it burns more than it issues, measured on-chain).",
+    "search": {
+      "title": "Search a token or a stock",
+      "note": "See which bases any of the {count} the Radar analyzes meets, and what it lacks.",
+      "label": "Search the Radar",
+      "placeholder": "E.g.: UNI, Hyperliquid, AAPL, Nvidia",
+      "clear": "Clear search",
+      "empty": "“{query}” is not on the Radar. We analyze tokens with at least US$1M a year of revenue on DefiLlama and tokenized stocks of companies that file with the SEC.",
+      "excluded": "Excluded",
+      "excludedPrefix": "Left out:",
+      "missingPrefix": "Missing:",
+      "allBases": "Meets all four bases.",
+      "basesLabel": "Bases",
+      "yes": "met",
+      "no": "not met",
+      "stock": "Stock"
+    }
   }
 }

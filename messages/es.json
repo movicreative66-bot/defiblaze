@@ -967,6 +967,22 @@
       }
     },
     "vestingDone": "Vesting terminado: lo que no circula es tesorería de la DAO, que solo se mueve por votación.",
-    "netSupplyDown": "Supply neto en baja: el que circula bajó {value} en el último año (quema más de lo que emite, medido en la red)."
+    "netSupplyDown": "Supply neto en baja: el que circula bajó {value} en el último año (quema más de lo que emite, medido en la red).",
+    "search": {
+      "title": "Buscá un token o una acción",
+      "note": "Mirá qué bases cumple cualquiera de los {count} que analiza el Radar y qué le falta.",
+      "label": "Buscar en el Radar",
+      "placeholder": "Ej.: UNI, Hyperliquid, AAPL, Nvidia",
+      "clear": "Borrar búsqueda",
+      "empty": "«{query}» no está en el Radar. Analizamos tokens con al menos US$1M de ingresos por año en DefiLlama y acciones con versión tokenizada de empresas que informan a la SEC.",
+      "excluded": "Excluido",
+      "excludedPrefix": "Fuera del análisis:",
+      "missingPrefix": "Falta:",
+      "allBases": "Cumple las cuatro bases.",
+      "basesLabel": "Bases",
+      "yes": "cumple",
+      "no": "no cumple",
+      "stock": "Acción"
+    }
   }
 }

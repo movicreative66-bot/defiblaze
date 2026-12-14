@@ -7,6 +7,7 @@ import { formatNumber, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, type Base, type CryptoItem } from "@/lib/opportunities";
 import { localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
+import { STATUS_STYLE } from "./statusStyle";
 import { tokenColor } from "./tokenColor";
 
 
@@ -15,12 +16,7 @@ export function formatPrice(value: number, locale: string): string {
   return `$${formatNumber(value, locale, digits, digits)}`;
 }
 
-export const STATUS_STYLE: Record<CryptoItem["status"], string> = {
-  hot: "bg-gradient-to-r from-orange-500/25 to-pink-500/25 text-orange-200 ring-1 ring-orange-400/40",
-  near: "bg-amber-300/10 text-amber-200 ring-1 ring-amber-300/25",
-  watch: "bg-surface-2 text-muted ring-1 ring-border",
-  none: "bg-surface-2 text-muted/80 ring-1 ring-border",
-};
+export { STATUS_STYLE } from "./statusStyle";
 
 export const VALUATION_STYLE: Record<NonNullable<CryptoItem["valuation"]>, string> = {
   veryUnder: "text-emerald-300 bg-emerald-400/10",
