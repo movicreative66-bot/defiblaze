@@ -239,7 +239,9 @@
     "sourceAsterChain": "Quemas: BNB Chain vía Alchemy · Supply circulante y volumen: CoinMarketCap",
     "skyTrademark": "Logo de SKY: Sky (tomado del repositorio público de Trust Wallet). DefiBlaze es un sitio independiente, sin relación con Sky. Sky y SKY son marcas de sus respectivos dueños.",
     "sourceDefillamaSky": "Tarifas, ingresos y precio: DefiLlama",
-    "sourceSkyChain": "Recompras, quemas y tesoro: Ethereum vía Alchemy · Supply circulante y volumen: CoinMarketCap"
+    "sourceSkyChain": "Recompras, quemas y tesoro: Ethereum vía Alchemy · Supply circulante y volumen: CoinMarketCap",
+    "about": "Acerca de",
+    "contact": "Contacto"
   },
   "methodology": {
     "title": "Metodología",
@@ -285,7 +287,7 @@
       "s3Title": "Terceros",
       "s3Body": "Los datos que se muestran provienen de fuentes públicas (DefiLlama, CoinMarketCap y lectura on-chain). Tu navegador no se conecta directamente a esas fuentes.",
       "s4Title": "Contacto",
-      "s4Body": "Para consultas sobre privacidad, escribinos a [completar email de contacto]."
+      "s4Body": "Para consultas sobre privacidad, escribinos a contacto@defiblaze.online."
     },
     "terms": {
       "title": "Términos de uso",
@@ -669,5 +671,70 @@
     "ofInitial": "{pct} de los {initial} iniciales",
     "empty": "Todavía no hay historial del Litterbox.",
     "note": "Saldo de JUP del Litterbox Trust (6tZT…NsFX) al cierre de cada día UTC, leído en la red de Solana transacción por transacción desde la primera. Los días sin movimientos repiten el saldo anterior. Las caídas son JUP que salió del Litterbox (quemas). El total quemado es lo que falta de los 10.000M iniciales: incluye los 3.000M de la reducción aprobada en 2024."
+  },
+  "about": {
+    "metaTitle": "Acerca de | DefiBlaze",
+    "metaDescription": "Qué es DefiBlaze, qué monedas sigue, de dónde salen sus datos y cómo los verifica.",
+    "title": "Acerca de DefiBlaze",
+    "lead": "DefiBlaze muestra cuántos tokens se queman, se recompran o se emiten cada día, con datos públicos que cualquiera puede verificar.",
+    "whatTitle": "Qué hacemos",
+    "whatBody": "Seguimos {count} monedas cuyos protocolos queman o recompran su propio token. Para cada una mostramos la quema diaria, el total quemado, el supply, las recompras y los desbloqueos, con el mismo formato, para que se puedan comparar entre sí.",
+    "howTitle": "Cómo trabajamos",
+    "principles": {
+      "noFake": {
+        "title": "Sin datos inventados",
+        "body": "Si una fuente todavía no publicó un dato, lo mostramos como «sin dato», nunca como cero ni como una estimación disfrazada. Cuando algo es una estimación, lo decimos."
+      },
+      "sources": {
+        "title": "Fuentes verificables",
+        "body": "Leemos la blockchain directamente (Ethereum, BNB Chain, Solana y Hyperliquid) y completamos con DefiLlama y CoinMarketCap. Cada página explica su fuente y su método en la sección Metodología."
+      },
+      "openSource": {
+        "title": "Código abierto",
+        "body": "El código que descarga y calcula los datos es público en <repo>GitHub</repo>. Cualquiera puede revisar cómo se obtiene cada número."
+      },
+      "independent": {
+        "title": "Independiente",
+        "body": "DefiBlaze no está afiliado a ninguno de los proyectos que sigue. Los nombres y logos pertenecen a sus dueños y se usan solo para identificar cada token."
+      }
+    },
+    "updatesTitle": "Cada cuánto se actualiza",
+    "updatesBody": "Los datos se actualizan solos cada 2 horas. Un día se cuenta cuando la fuente lo cierra, y todas las fechas y cortes diarios son en UTC.",
+    "notTitle": "Lo que DefiBlaze no es",
+    "notBody": "DefiBlaze es solo informativo: no es asesoramiento financiero ni una recomendación para comprar o vender. Más detalles en los <terms>términos de uso</terms>.",
+    "adsBody": "El sitio puede mostrar anuncios para cubrir sus costos. Los anuncios nunca cambian los datos ni el orden de las monedas.",
+    "ctaTitle": "¿Encontraste un dato que no cierra?",
+    "ctaBody": "Avisanos: revisamos cada reporte contra la fuente original.",
+    "ctaButton": "Contacto"
+  },
+  "contact": {
+    "metaTitle": "Contacto | DefiBlaze",
+    "metaDescription": "Escribile a DefiBlaze para reportar un error en los datos, sugerir una moneda o hacer una consulta.",
+    "title": "Contacto",
+    "lead": "¿Viste un dato que no cierra, querés sugerir una moneda o tenés una consulta? Escribinos.",
+    "emailLabel": "Email",
+    "topicsTitle": "Sobre qué escribirnos",
+    "topics": {
+      "data": {
+        "title": "Errores en los datos",
+        "body": "Contanos la moneda, la fecha y qué valor esperabas. Si tenés un enlace a la fuente o a la transacción, sumalo."
+      },
+      "coin": {
+        "title": "Sugerir una moneda",
+        "body": "Decinos qué token querés ver y cómo quema o recompra. Solo sumamos monedas cuya quema se puede verificar con datos públicos."
+      },
+      "privacy": {
+        "title": "Privacidad",
+        "body": "Consultas sobre los datos técnicos de las visitas o las cookies. Más detalles en la política de privacidad."
+      },
+      "business": {
+        "title": "Publicidad y propuestas",
+        "body": "Propuestas comerciales o de colaboración. No aceptamos pagos para cambiar datos ni posiciones."
+      }
+    },
+    "githubTitle": "También en GitHub",
+    "githubBody": "Si tenés cuenta de GitHub, podés abrir un <issues>reporte público en el repositorio</issues>. Así el arreglo queda a la vista de todos.",
+    "safetyTitle": "Cuidado con las estafas",
+    "safetyBody": "DefiBlaze nunca te va a pedir claves privadas, frases semilla ni que envíes fondos. Si alguien te escribe en nuestro nombre pidiéndote eso, es una estafa. Tampoco somos parte de los proyectos que seguimos: para problemas con tu cuenta o tus fondos, contactá a su soporte oficial."
   }
 }

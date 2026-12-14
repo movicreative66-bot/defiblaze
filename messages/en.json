@@ -239,7 +239,9 @@
     "sourceAsterChain": "Burns: BNB Chain via Alchemy · Circulating supply and volume: CoinMarketCap",
     "skyTrademark": "SKY logo: Sky (from the public Trust Wallet assets repository). DefiBlaze is an independent site, not affiliated with Sky. Sky and SKY are trademarks of their respective owners.",
     "sourceDefillamaSky": "Fees, revenue and price: DefiLlama",
-    "sourceSkyChain": "Buybacks, burns and treasury: Ethereum via Alchemy · Circulating supply and volume: CoinMarketCap"
+    "sourceSkyChain": "Buybacks, burns and treasury: Ethereum via Alchemy · Circulating supply and volume: CoinMarketCap",
+    "about": "About",
+    "contact": "Contact"
   },
   "methodology": {
     "title": "Methodology",
@@ -285,7 +287,7 @@
       "s3Title": "Third parties",
       "s3Body": "The data shown comes from public sources (DefiLlama, CoinMarketCap and on-chain reads). Your browser does not connect to those sources directly.",
       "s4Title": "Contact",
-      "s4Body": "For privacy questions, write to [add contact email]."
+      "s4Body": "For privacy questions, write to contacto@defiblaze.online."
     },
     "terms": {
       "title": "Terms of use",
@@ -669,5 +671,70 @@
     "ofInitial": "{pct} of the initial {initial}",
     "empty": "No Litterbox history yet.",
     "note": "JUP balance of the Litterbox Trust (6tZT…NsFX) at the end of each UTC day, read on Solana transaction by transaction since the first one. Days without activity repeat the previous balance. Drops are JUP that left the Litterbox (burns). Total burned is what is missing from the initial 10B: it includes the 3B supply reduction approved in 2024."
+  },
+  "about": {
+    "metaTitle": "About | DefiBlaze",
+    "metaDescription": "What DefiBlaze is, which coins it tracks, where its data comes from and how it is checked.",
+    "title": "About DefiBlaze",
+    "lead": "DefiBlaze shows how many tokens are burned, bought back or issued every day, using public data anyone can verify.",
+    "whatTitle": "What we do",
+    "whatBody": "We track {count} coins whose protocols burn or buy back their own token. For each one we show the daily burn, the total burned, the supply, buybacks and unlocks in the same format, so they can be compared side by side.",
+    "howTitle": "How we work",
+    "principles": {
+      "noFake": {
+        "title": "No made-up data",
+        "body": "When a source has not published a figure yet, we show it as “no data”, never as zero or as an estimate in disguise. When something is an estimate, we say so."
+      },
+      "sources": {
+        "title": "Verifiable sources",
+        "body": "We read the blockchain directly (Ethereum, BNB Chain, Solana and Hyperliquid) and fill in with DefiLlama and CoinMarketCap. Each page explains its source and method in its Methodology section."
+      },
+      "openSource": {
+        "title": "Open source",
+        "body": "The code that fetches and computes the data is public on <repo>GitHub</repo>. Anyone can check how each number is produced."
+      },
+      "independent": {
+        "title": "Independent",
+        "body": "DefiBlaze is not affiliated with any of the projects it tracks. Names and logos belong to their owners and are used only to identify each token."
+      }
+    },
+    "updatesTitle": "How often it updates",
+    "updatesBody": "Data refreshes automatically every 2 hours. A day counts once the source closes it, and all dates and daily cut-offs are in UTC.",
+    "notTitle": "What DefiBlaze is not",
+    "notBody": "DefiBlaze is for information only: it is not financial advice or a recommendation to buy or sell. More in the <terms>terms of use</terms>.",
+    "adsBody": "The site may show ads to cover its costs. Ads never change the data or the order of the coins.",
+    "ctaTitle": "Found a number that looks off?",
+    "ctaBody": "Let us know: we check every report against the original source.",
+    "ctaButton": "Contact"
+  },
+  "contact": {
+    "metaTitle": "Contact | DefiBlaze",
+    "metaDescription": "Write to DefiBlaze to report a data error, suggest a coin or ask a question.",
+    "title": "Contact",
+    "lead": "Spotted a number that looks off, want to suggest a coin or have a question? Write to us.",
+    "emailLabel": "Email",
+    "topicsTitle": "What to write about",
+    "topics": {
+      "data": {
+        "title": "Data errors",
+        "body": "Tell us the coin, the date and the value you expected. If you have a link to the source or the transaction, include it."
+      },
+      "coin": {
+        "title": "Suggest a coin",
+        "body": "Tell us which token you want to see and how it burns or buys back. We only add coins whose burns can be checked with public data."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "body": "Questions about technical visit data or cookies. More in the privacy policy."
+      },
+      "business": {
+        "title": "Advertising and proposals",
+        "body": "Business or partnership proposals. We do not accept payment to change data or rankings."
+      }
+    },
+    "githubTitle": "Also on GitHub",
+    "githubBody": "If you have a GitHub account, you can open a <issues>public report in the repository</issues>, so the fix is visible to everyone.",
+    "safetyTitle": "Watch out for scams",
+    "safetyBody": "DefiBlaze will never ask for private keys, seed phrases or for you to send funds. If someone writes to you in our name asking for that, it is a scam. We are also not part of the projects we track: for problems with your account or funds, contact their official support."
   }
 }

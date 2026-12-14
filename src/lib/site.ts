@@ -23,3 +23,9 @@ export function alternateLanguages(...segments: string[]): Record<string, string
   out["x-default"] = localePath("en", ...segments);
   return out;
 }
+
+/** Public contact address (forwarded by Cloudflare Email Routing). */
+export const CONTACT_EMAIL = "contacto@defiblaze.online";
+
+/** Public source repository. */
+export const REPO_URL = "https://github.com/movicreative66-bot/defiblaze";
