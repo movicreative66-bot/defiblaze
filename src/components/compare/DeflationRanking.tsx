@@ -40,7 +40,7 @@ export async function DeflationRanking({ ranking, locale }: { ranking: Ranking; 
         <span className="col-span-2 min-w-0 md:col-span-1">
           <span className="flex items-baseline justify-between gap-3 text-[12px] text-muted">
             <span className={`text-[17px] font-semibold tabular-nums ${shrinking ? "text-text" : "text-muted"}`}>
-              {r.estimated && r.id === "eth" ? "≈ " : ""}
+              {r.estimated ? "≈ " : ""}
               {signed(r.changePct)}
             </span>
             <span>{shrinking ? t("shrank") : r.changePct > 0 ? t("grew") : t("flat")}</span>
@@ -68,10 +68,15 @@ export async function DeflationRanking({ ranking, locale }: { ranking: Ranking; 
               </>
             ) : (
               <>
-                <span className="block text-text">{r.burned > 0 ? `${formatCompact(r.burned, locale)} ${r.symbol}` : t("none")}</span>
+                <span className="block text-text">
+                  {r.burned > 0 ? `${r.burnedFrom ? "≈ " : ""}${formatCompact(r.burned, locale)} ${r.symbol}` : t("none")}
+                </span>
                 <span className="block text-[11px] text-muted">
                   {r.burned > 0 ? t("burnedLine", { value: formatUsdCompact(r.burnedUsd, locale) }) : ""}
                 </span>
+                {r.burnedFrom ? (
+                  <span className="block text-[11px] text-muted">{t("exactSince", { date: formatDay(r.burnedFrom, locale, "medium") })}</span>
+                ) : null}
               </>
             )}
           </span>

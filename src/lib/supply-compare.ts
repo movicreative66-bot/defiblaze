@@ -194,6 +194,8 @@ export interface DeflationRow {
   changePct: number;
   /** The change is net of issuance (ETH, SOL, CAKE) rather than burn only. */
   net: boolean;
+  /** Burns are exact (read on-chain) only from this day; the days before are estimated from buybacks. */
+  burnedFrom?: string | null;
   /** Part of the figure is estimated (ETH: burn before Dec 2026 and issuance outside the measured days). */
   estimated: boolean;
   /** Period covered: from Jan 1 (or the start of measurement, for partial rows) to the last day. */
@@ -283,11 +285,26 @@ export function buildDeflationRanking(): DeflationRanking {
     // JUP: the Litterbox Trust burned nothing since Oct 2025 (checked on-chain, 2026-12-13) and its
     // buybacks have daily history, so its year is complete apart from the earlier lump sum.
     const trust = token.burn.indexer === "spl-buyback-trust";
-    const full = trust || (!measuredFrom && firstDay !== undefined && firstDay <= start);
+    // Coins read day by day only since later in the year: the days before come from a DefiLlama USD
+    // series of what is bought to be burned (approx.), when the token config names one.
+    const backfill = token.yearBackfill && measuredFrom && measuredFrom > start ? token.yearBackfill : null;
+    const full = trust || !!backfill || (!measuredFrom && firstDay !== undefined && firstDay <= start);
     const from = full ? start : (measuredFrom ?? firstDay ?? to);
     // Lump sums dated on the first measured day stand for everything before it: never this year's.
-    const rows = data.burns.filter((b) => b.date >= from && b.date <= to && ((full && !trust) || b.type === "programmatic"));
-    const burned = sumOf(rows.map((b) => b.amount ?? 0));
+    const rows = data.burns.filter(
+      (b) => b.date >= from && b.date <= to && ((full && !trust && !backfill) || b.type === "programmatic"),
+    );
+    let burned = sumOf(rows.map((b) => b.amount ?? 0));
+    let estimatedBurn = false;
+    if (backfill && measuredFrom) {
+      const price = new Map(data.prices.map((p) => [p.date, p.price]));
+      for (const r of data.protocol) {
+        const usdSpent = backfill === "buybacks" ? r.buybacks : r.protocolFees;
+        const px = price.get(r.date);
+        if (r.date >= start && r.date < measuredFrom && usdSpent && px) burned += usdSpent / px;
+      }
+      estimatedBurn = true;
+    }
 
     // Buyback-trust tokens (JUP): what was bought and kept also leaves circulation.
     let bought = 0;
@@ -331,7 +348,8 @@ export function buildDeflationRanking(): DeflationRanking {
       unlockSource,
       changePct: startSupply > 0 ? (netChange / startSupply) * 100 : 0,
       net: false,
-      estimated: false,
+      estimated: estimatedBurn,
+      burnedFrom: backfill && measuredFrom ? measuredFrom : null,
       from,
       to,
     };

@@ -33,6 +33,7 @@ export const hype: TokenConfig<HyperliquidBurnConfig> = {
     // HYPE genesis (2024-11-29).
     priceFrom: "2024-11-29",
   },
+  yearBackfill: "protocolFees",
   burn: {
     indexer: "hyperliquid-assistance-fund",
     network: "hypercore",

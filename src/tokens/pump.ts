@@ -36,6 +36,7 @@ export const pump: TokenConfig<SolanaBurnConfig> = {
     priceFrom: "2025-07-12",
     buybacks: "dailyHoldersRevenue",
   },
+  yearBackfill: "buybacks",
   burn: {
     indexer: "solana-spl-burn",
     network: "solana",

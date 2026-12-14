@@ -316,6 +316,13 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
   supplyBalanceText?: { subtitle: Localized; note: Localized; labels?: Partial<Record<SupplyBalanceLabel, Localized>> };
   /** Replaces the "burn" wording when the token is not burned (e.g. accumulated in a reserve). */
   wording?: Partial<Record<WordingKey, Localized>>;
+  /**
+   * For the yearly ranking: a DefiLlama USD series of what is bought to be burned, used (÷ each
+   * day's price, approx.) for the days of the year before burns were read day by day. PUMP's
+   * buybacks are burned (they match its on-chain burns within ~3% a day); HYPE's Assistance Fund
+   * buys with its holders revenue, which DefiLlama reports as `dailyRevenue` (protocolFees).
+   */
+  yearBackfill?: "buybacks" | "protocolFees";
   /** A buybacks box right under the main box (ASTER: bought back vs burned), with its note. */
   buybackBox?: { note: Localized };
   /** Subtitle of the daily buybacks chart when the default (bought to burn) does not fit. */

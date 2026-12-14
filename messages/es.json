@@ -574,7 +574,7 @@
     "measuredSince": "Medido solo desde el {date}",
     "partialTitle": "Medición parcial",
     "partialSubtitle": "Estas monedas se miden día a día desde más tarde en {year}: muestran lo medido desde entonces y no entran en el ranking.",
-    "note": "El cambio es lo que creció o se achicó el supply en circulación desde el 1 de enero, como % del de ese día. Salió: lo quemado y, en JUP, lo que el Litterbox Trust recompró y guarda (≈, USD de DefiLlama ÷ precio de cada día; el Litterbox no quemó nada en {year}, verificado en la red). Entró: en ETH, SOL y CAKE la emisión; en las monedas con desbloqueos, lo que creció el circulante de CoinMarketCap. Su historial es pago, así que los desbloqueos se cuentan solo desde el 13 dic 2026, cuando el sitio empezó a guardarlo cada día: desde 2027 cubren el año completo. En HYPE son las salidas exactas de la billetera de los colaboradores. CAKE se cuenta hasta su última quema semanal. ETH es aproximado: la quema antes de diciembre de 2026 es una estimación y la emisión del año usa el promedio de los días medidos. Las quemas de BNB incluyen las Auto-Burn trimestrales. LINK no aparece: acumula una reserva, no quema. El valor en USD usa el precio actual.",
+    "note": "El cambio es lo que creció o se achicó el supply en circulación desde el 1 de enero, como % del de ese día. Salió: lo quemado y, en JUP, lo que el Litterbox Trust recompró y guarda (≈, USD de DefiLlama ÷ precio de cada día; el Litterbox no quemó nada en {year}, verificado en la red). Entró: en ETH, SOL y CAKE la emisión; en las monedas con desbloqueos, lo que creció el circulante de CoinMarketCap. Su historial es pago, así que los desbloqueos se cuentan solo desde el 13 dic 2026, cuando el sitio empezó a guardarlo cada día: desde 2027 cubren el año completo. En HYPE son las salidas exactas de la billetera de los colaboradores. PUMP y HYPE se leen en la red día a día desde el 2 dic y el 29 nov 2026; antes, sus quemas salen de las recompras diarias de DefiLlama ÷ el precio de cada día (≈): en PUMP las recompras se queman (coinciden con las quemas medidas, con un 3% de diferencia como máximo) y en HYPE el Assistance Fund compra con los ingresos del protocolo. CAKE se cuenta hasta su última quema semanal. ETH es aproximado: la quema antes de diciembre de 2026 es una estimación y la emisión del año usa el promedio de los días medidos. Las quemas de BNB incluyen las Auto-Burn trimestrales. LINK no aparece: acumula una reserva, no quema. El valor en USD usa el precio actual.",
     "out": "Salió de circulación",
     "in": "Entró en circulación",
     "burnedLine": "quemado · ≈ {value}",
@@ -582,6 +582,7 @@
     "issuanceLine": "emisión",
     "unlockSince": "desbloqueos desde el {date}",
     "unlockWallet": "desbloqueos de la billetera bloqueada, desde el {date}",
-    "nothingIn": "Nada: no emite ni desbloquea"
+    "nothingIn": "Nada: no emite ni desbloquea",
+    "exactSince": "exacto desde el {date}; antes, por recompras"
   }
 }
