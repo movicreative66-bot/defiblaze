@@ -740,18 +740,17 @@
     "safetyBody": "DefiBlaze will never ask for private keys, seed phrases or for you to send funds. If someone writes to you in our name asking for that, it is a scam. We are also not part of the projects we track: for problems with your account or funds, contact their official support."
   },
   "opportunities": {
-    "metaTitle": "Crypto opportunities by fundamentals | DefiBlaze",
-    "metaDescription": "Which tokens meet four bases: high revenue, buybacks or burns, supply already unlocked and a cheap price for their revenue. Updated every day.",
+    "metaTitle": "Crypto and stock opportunities by fundamentals | DefiBlaze",
+    "metaDescription": "Which tokens and stocks meet four bases: profitability, buybacks or dividends, healthy debt or unlocked supply, and a cheap price versus their sector. Updated every day.",
     "eyebrow": "Opportunity indicator",
     "title": "What looks cheap on fundamentals?",
-    "lead": "Each token is measured on four bases: revenue, burn or buyback, unlocked supply and price versus revenue. Only those meeting at least three are shown; all four makes it HOT. It is recomputed every day, so tokens come and go on their own as they get cheaper or rise.",
+    "lead": "Each token and each stock is measured on four bases. Only those meeting at least three are shown; all four makes it HOT. It is recomputed every day, so they come and go on their own as they get cheaper or rise.",
     "updated": "Updated: {date}",
     "marketsLabel": "Markets",
     "markets": {
       "crypto": "Crypto",
       "stocks": "Stocks"
     },
-    "soon": "Coming soon",
     "basesTitle": "The 4 bases",
     "basesLabel": "Bases",
     "baseOn": "{base}: met",
@@ -850,23 +849,26 @@
       "hack": "recent hack"
     },
     "stocksTitle": "Stocks",
-    "stocksBody": "The stocks side uses the reports companies file with the SEC (revenue, debt, cash flow, buybacks and dividends). It will be added once we have a price source that allows showing prices here.",
     "stockBases": {
       "profit": {
-        "title": "Profitability",
-        "rule": "Growing revenue, positive net margin and free cash flow."
+        "title": "Profitable",
+        "short": "Profit",
+        "rule": "Positive net income and free cash flow over the last 12 months."
       },
       "shareholder": {
         "title": "Shareholder return",
-        "rule": "Buys back shares (share count falls) or pays dividends."
+        "short": "Return",
+        "rule": "Dividends plus buybacks of at least {min} of market cap per year, or the share count fell at least {cut} in a year."
       },
       "debt": {
-        "title": "Low or medium debt",
-        "rule": "Net debt / EBITDA below 3x."
+        "title": "Healthy debt",
+        "short": "Debt",
+        "rule": "Net debt below {max} times EBITDA, or more cash than debt."
       },
       "cheap": {
         "title": "Cheap",
-        "rule": "P/E, EV/EBITDA and P/FCF cheap versus its sector."
+        "short": "Cheap",
+        "rule": "P/E, EV/EBITDA and P/FCF in the cheapest third of its sector (or of all, if the sector has fewer than {peers}), and a P/E of {max} at most."
       }
     },
     "methodTitle": "How it is computed",
@@ -878,8 +880,70 @@
       "cheap": "Valuation: percentile of MC/Revenue and FDV/Revenue within the sector (0 = cheapest). Up to 15 is Very undervalued, up to 35 Undervalued, up to 65 Fair price and above 65 Expensive.",
       "sources": "Sources: DefiLlama (revenue, sectors, hacks and hourly price), CoinMarketCap (price, market cap, FDV, supply and volume)."
     },
-    "disclaimer": "Labels describe how each token looks on these metrics, not a recommendation. Not investment advice: data can have errors or delays, and a cheap token can keep falling. Names and logos belong to their owners and are used only to identify each token: DefiBlaze is not affiliated with them.",
+    "disclaimer": "Labels describe how each token or company looks on these metrics, not a recommendation. Not investment advice: data can have errors or delays, and something cheap can keep falling. Stock prices are those of their tokenized version, which can differ slightly from the exchange. Names and logos belong to their owners and are used only to identify them: DefiBlaze is not affiliated with them.",
     "nav": "Opportunities",
-    "nearEmpty": "No token meets exactly three bases today."
+    "nearEmpty": "No token meets exactly three bases today.",
+    "stocks": {
+      "lead": "US companies with a tokenized version on CoinMarketCap (Ondo, xStock, Robinhood, Coinbase and others). The price comes from that token and the business figures from their SEC filings. Banks, insurers and real estate are left out because they are measured differently.",
+      "universe": "Companies analyzed",
+      "hotNote": "Meet all four bases. Sorted from cheapest to least cheap versus their sector.",
+      "hotEmpty": "No company meets all four bases today.",
+      "tableNote": "Only those meeting three or four bases. Another {discarded} of {total} companies analyzed meet fewer and are not shown.",
+      "priceFrom": "Price of the {symbol} token ({issuer})",
+      "netCash": "Net cash",
+      "sector": {
+        "tech": "Technology",
+        "health": "Health",
+        "energy": "Energy",
+        "consumer": "Consumer",
+        "staples": "Consumer staples",
+        "industrial": "Industrials",
+        "materials": "Materials",
+        "communication": "Communication",
+        "utilities": "Utilities",
+        "other": "Other"
+      },
+      "metric": {
+        "pe": "P/E",
+        "shareholderYield": "Return/yr",
+        "netDebtEbitda": "Debt/EBITDA"
+      },
+      "table": {
+        "company": "Company",
+        "netMargin": "Net margin",
+        "growth": "Revenue vs. prior year",
+        "shareholderYield": "Return/yr",
+        "netDebtEbitda": "Net debt/EBITDA",
+        "pe": "P/E",
+        "evEbitda": "EV/EBITDA",
+        "pFcf": "P/FCF"
+      },
+      "missing": {
+        "loss": "net income of {value} over 12 months",
+        "fcfNegative": "free cash flow of {value} over 12 months",
+        "shareholderLow": "returns {value} of market cap per year (minimum {min}) and did not cut its share count",
+        "debtHigh": "net debt of {value} its EBITDA (maximum {max})",
+        "debtNoEbitda": "net debt of {value} with no positive EBITDA",
+        "cheapNoProfit": "no earnings to compute a P/E",
+        "cheapPe": "P/E of {value} (maximum {max})",
+        "cheapPeers": "P/E of {value}: pricier than {pct}% of its sector"
+      },
+      "excludedTitle": "{count} tokenized companies not analyzed",
+      "excludedNote": "Banks, insurers and real estate are measured with other metrics. Also left out: companies without the needed SEC data (most foreign ones file in another format), those with old filings, those under {mcap} market cap, and those with a split and no price two issuers confirm.",
+      "excludedReason": {
+        "financial": "financial",
+        "noData": "missing SEC data",
+        "stale": "old filing",
+        "marketCap": "low market cap",
+        "priceCheck": "price not confirmed"
+      },
+      "method": {
+        "universe": "Stocks: companies with a token on CoinMarketCap that file with the SEC ({candidates} today), excluding financials, up to {max} by market cap.",
+        "price": "Price: the one most of its tokens agree on, from the most traded. Some issuers add dividends to the price or do not adjust it after a split, so they are checked against each other. Market cap = price × shares outstanding.",
+        "figures": "Figures: last 12 months from 10-K and 10-Q filings. Free cash flow = operating cash flow − capital spending. EBITDA = operating income + depreciation and amortization. Net debt = debt − cash and short-term investments.",
+        "cheap": "Valuation: average of the P/E, EV/EBITDA and P/FCF percentiles within the sector (0 = cheapest). Without earnings or cash flow that multiple counts as the worst.",
+        "sources": "Sources: CoinMarketCap (token price, change and logo), SEC EDGAR (filings and sector) and DefiLlama (hourly token price)."
+      }
+    }
   }
 }

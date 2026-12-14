@@ -490,3 +490,52 @@ Fuentes verificadas con llamadas reales para el indicador de cripto y acciones.
 - Las cadenas (ETH, SOL, BNB) no entran: sus ingresos están en DefiLlama como cadena, no como protocolo.
 - Logos: solo los de las monedas que ya tienen página en el sitio. Las demás usan letras, para no cargar imágenes de terceros en el navegador del visitante (política de privacidad).
 - Logos (2026-12-14, pedido del dueño): campo `logo` de DefiLlama (`https://icons.llamao.fi/icons/protocols/<x>?w=64&h=64`, webp de ~1 KB). Se descargan una vez a `data/opportunities/logos/` y `scripts/copy-opportunity-logos.mjs` los copia a `public/opp-logos/` antes del build: el visitante no carga imágenes de terceros. Son marcas de sus dueños; la página lo aclara. Las monedas con página propia usan el mismo logo que su página.
+
+### Indicador de oportunidades: acciones (fase 2)
+
+El precio de cada acción sale de su versión tokenizada en CoinMarketCap: el plan Basic permite uso comercial, el mismo permiso que ya usamos para cripto. Los números del negocio salen de la SEC. Script: `scripts/fetch-stocks.ts` (`npm run fetch:stocks`), con cada actualización de datos.
+
+| Dato | Fuente | Verificado |
+| --- | --- | --- |
+| Acciones tokenizadas | CMC `GET /v1/cryptocurrency/map` (0 créditos), filtrado por nombre "tokenized stock" | 2026-12-14: unas 655, de Ondo (~400), xStock (~180), Robinhood (~100), Coinbase, Reality, Backpack y Hyperliquid |
+| Precio y variación 24 h | CMC `GET /v3/cryptocurrency/quotes/latest?id=…` (1 crédito cada 100 ids, ~7 por corrida) | NVDAX 125,58, AAPLX 332,13 |
+| Logo | CMC `GET /v2/cryptocurrency/info?id=…` campo `logo` (s2.coinmarketcap.com, 64 px PNG). Se descarga una vez a `data/opportunities/logos/stock-<ticker>.png`; preferimos el token de Ondo, que muestra el logo de la empresa | 2026-12-14 |
+| Precio por hora 24 h | DefiLlama `coins.llama.fi/chart/<chain>:<address>?span=24&period=1h` con la dirección del token que da CMC (`platform.token_address`) | Ondo en Ethereum: 24 puntos |
+| Ticker → empresa | SEC `https://www.sec.gov/files/company_tickers.json` | 10.348 tickers |
+| Sector | SEC `https://data.sec.gov/submissions/CIK##########.json` campo `sic` | Apple 3571 |
+| Informes | SEC `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` (US GAAP, 10-K y 10-Q) | Apple, Microsoft, Coca-Cola, NVIDIA, Alphabet, Pfizer, Walmart |
+
+**Cruce token → empresa.** El ticker se deduce del símbolo según el emisor: AAPLX (xStock), AAPLon (Ondo), AAPLc (Coinbase), rAAPL (Reality), AAPL (Robinhood, Hyperliquid, Backpack). Se acepta si el ticker existe en la SEC y la primera palabra del nombre coincide, o si dos emisores distintos apuntan al mismo ticker. Los tokens "Wrapped" se ignoran.
+
+**Precio.** Los emisores no siempre coinciden. Ondo suma los dividendos al precio, y tras un split algunos tokens no se ajustan (ServiceNow: Ondo $383, Coinbase y Reality $77). Se usa el precio que comparten la mayoría de los tokens (±6% de la mediana), tomado del más operado. Con solo dos tokens que no coinciden, se usa el más operado. Si la cantidad de acciones cambió más de +50% o −35% en un año (split o fusión), hace falta que dos emisores confirmen el precio; si no, la empresa queda afuera como "precio sin confirmar".
+
+**Números (últimos 12 meses).**
+- Último año fiscal + año en curso − mismo período del año anterior.
+- Ingresos: `Revenues`, `RevenueFromContractWithCustomer…` o `SalesRevenueNet`, la etiqueta con el dato más reciente.
+- Ganancia: `NetIncomeLoss`.
+- Flujo de caja libre: `NetCashProvidedByUsedInOperatingActivities` − `PaymentsToAcquirePropertyPlantAndEquipment`.
+- EBITDA: `OperatingIncomeLoss` (o resultado antes de impuestos + intereses) + amortizaciones.
+- Deuda: `LongTermDebt` o `LongTermDebtNoncurrent` + `LongTermDebtCurrent`, más deuda de corto plazo.
+- Caja: efectivo + inversiones de corto plazo.
+- Dividendos: `PaymentsOfDividends`, dividendos declarados o dividendo por acción × acciones.
+- Recompras: `PaymentsForRepurchaseOfCommonStock`.
+- Acciones: `dei:EntityCommonStockSharesOutstanding`; si es más viejo, las del balance o el promedio diluido.
+- Una etiqueta con datos de más de 13 meses antes del último período se ignora.
+
+**Caché y límites.**
+- Los datos de la SEC se guardan en `data/opportunities/stocks_sec.json` y se renuevan cada 7 días, hasta 40 empresas por corrida.
+- Se hacen como máximo 8 pedidos por segundo, con User-Agent `DefiBlaze defiblaze.online contacto@defiblaze.online`, según la guía de acceso de la SEC.
+- La primera carga se hizo a mano, con unas 390 empresas.
+
+**Quedan afuera.**
+- Financieras (SIC 6000–6799).
+- Las que no presentan informes en formato de EE.UU., como la mayoría de las extranjeras (20-F con IFRS).
+- Informes de más de 200 días.
+- Market cap menor a US$2.000M.
+- Precio sin confirmar.
+
+**Bases.**
+- Rentable: ganancia neta y flujo de caja libre mayores a 0.
+- Retorno: (dividendos + recompras) / market cap ≥ 2%, o las acciones bajaron al menos 1% en un año.
+- Deuda: deuda neta / EBITDA < 3, o caja neta.
+- Barata: promedio de percentiles de P/E, EV/EBITDA y P/FCF en el sector ≤ 35 (un múltiplo negativo cuenta como 100) y P/E ≤ 30. Si el sector tiene menos de 8 empresas, se compara contra todas.

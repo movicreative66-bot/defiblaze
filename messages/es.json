@@ -740,18 +740,17 @@
     "safetyBody": "DefiBlaze nunca te va a pedir claves privadas, frases semilla ni que envíes fondos. Si alguien te escribe en nuestro nombre pidiéndote eso, es una estafa. Tampoco somos parte de los proyectos que seguimos: para problemas con tu cuenta o tus fondos, contactá a su soporte oficial."
   },
   "opportunities": {
-    "metaTitle": "Oportunidades cripto por fundamentales | DefiBlaze",
-    "metaDescription": "Qué tokens cumplen cuatro bases: ingresos altos, recompras o quemas, supply ya desbloqueado y precio barato frente a sus ingresos. Se actualiza todos los días.",
+    "metaTitle": "Oportunidades en cripto y acciones por fundamentales | DefiBlaze",
+    "metaDescription": "Qué tokens y acciones cumplen cuatro bases: rentabilidad, recompras o dividendos, deuda sana o supply desbloqueado, y precio barato frente a su sector. Se actualiza todos los días.",
     "eyebrow": "Indicador de oportunidades",
     "title": "¿Qué está barato según sus fundamentales?",
-    "lead": "Cada token se mide con cuatro bases: ingresos, quema o recompra, supply desbloqueado y precio frente a sus ingresos. Solo se muestran los que cumplen al menos tres: con las cuatro es HOT. Se recalcula todos los días, así que los tokens entran y salen solos a medida que se abaratan o suben.",
+    "lead": "Cada token y cada acción se miden con cuatro bases. Solo se muestran los que cumplen al menos tres: con las cuatro es HOT. Se recalcula todos los días, así que entran y salen solos a medida que se abaratan o suben.",
     "updated": "Actualizado: {date}",
     "marketsLabel": "Mercados",
     "markets": {
       "crypto": "Cripto",
       "stocks": "Acciones"
     },
-    "soon": "Próximamente",
     "basesTitle": "Las 4 bases",
     "basesLabel": "Bases",
     "baseOn": "{base}: cumple",
@@ -850,23 +849,26 @@
       "hack": "hackeo reciente"
     },
     "stocksTitle": "Acciones",
-    "stocksBody": "La parte de acciones usa los informes que las empresas presentan ante la SEC (ingresos, deuda, flujo de caja, recompras y dividendos). Va a sumarse cuando tengamos una fuente de precios que permita mostrarlos acá.",
     "stockBases": {
       "profit": {
-        "title": "Rentabilidad",
-        "rule": "Ingresos en crecimiento, margen neto y flujo de caja libre positivos."
+        "title": "Rentable",
+        "short": "Rentable",
+        "rule": "Ganancia neta y flujo de caja libre positivos en los últimos 12 meses."
       },
       "shareholder": {
         "title": "Retorno al accionista",
-        "rule": "Recompra acciones (baja la cantidad) o paga dividendos."
+        "short": "Retorno",
+        "rule": "Dividendos más recompras de al menos el {min} del market cap por año, o bajó su cantidad de acciones al menos un {cut} en un año."
       },
       "debt": {
-        "title": "Deuda baja o media",
-        "rule": "Deuda neta / EBITDA menor a 3x."
+        "title": "Deuda sana",
+        "short": "Deuda",
+        "rule": "Deuda neta menor a {max} veces su EBITDA, o más caja que deuda."
       },
       "cheap": {
         "title": "Barata",
-        "rule": "P/E, EV/EBITDA y P/FCF baratos frente a su sector."
+        "short": "Barata",
+        "rule": "P/E, EV/EBITDA y P/FCF en el tercio más barato de su sector (o de todas, si el sector tiene menos de {peers}), y P/E de hasta {max}."
       }
     },
     "methodTitle": "Cómo se calcula",
@@ -878,8 +880,70 @@
       "cheap": "Valuación: percentil de MC/Ingresos y FDV/Ingresos dentro del sector (0 = el más barato). Hasta 15 es Muy infravalorada, hasta 35 Infravalorada, hasta 65 Precio justo y más de 65 Cara.",
       "sources": "Fuentes: DefiLlama (ingresos, sectores, hackeos y precio por hora), CoinMarketCap (precio, market cap, FDV, supply y volumen)."
     },
-    "disclaimer": "Las etiquetas describen cómo se ve cada token según estas métricas, no una recomendación. No es consejo de inversión: los datos pueden tener errores o demoras, y un token barato puede seguir bajando. Los nombres y logos pertenecen a sus dueños y se usan solo para identificar cada token: DefiBlaze no está afiliado a ellos.",
+    "disclaimer": "Las etiquetas describen cómo se ve cada token o empresa según estas métricas, no una recomendación. No es consejo de inversión: los datos pueden tener errores o demoras, y algo barato puede seguir bajando. El precio de las acciones es el de su versión tokenizada, que puede diferir un poco del de la bolsa. Los nombres y logos pertenecen a sus dueños y se usan solo para identificarlos: DefiBlaze no está afiliado a ellos.",
     "nav": "Oportunidades",
-    "nearEmpty": "Hoy ningún token cumple exactamente tres bases."
+    "nearEmpty": "Hoy ningún token cumple exactamente tres bases.",
+    "stocks": {
+      "lead": "Empresas de EE.UU. que tienen una versión tokenizada en CoinMarketCap (Ondo, xStock, Robinhood, Coinbase y otras). El precio sale de ese token y los números del negocio, de los informes que presentan ante la SEC. Bancos, aseguradoras e inmobiliarias quedan afuera porque se miden distinto.",
+      "universe": "Empresas analizadas",
+      "hotNote": "Cumplen las cuatro bases. Ordenadas de la más barata a la menos barata frente a su sector.",
+      "hotEmpty": "Hoy ninguna empresa cumple las cuatro bases.",
+      "tableNote": "Solo las que cumplen tres o cuatro bases. Otras {discarded} de {total} empresas analizadas cumplen menos y no se muestran.",
+      "priceFrom": "Precio del token {symbol} ({issuer})",
+      "netCash": "Caja neta",
+      "sector": {
+        "tech": "Tecnología",
+        "health": "Salud",
+        "energy": "Energía",
+        "consumer": "Consumo",
+        "staples": "Consumo básico",
+        "industrial": "Industria",
+        "materials": "Materiales",
+        "communication": "Comunicaciones",
+        "utilities": "Servicios públicos",
+        "other": "Otros"
+      },
+      "metric": {
+        "pe": "P/E",
+        "shareholderYield": "Retorno/año",
+        "netDebtEbitda": "Deuda/EBITDA"
+      },
+      "table": {
+        "company": "Empresa",
+        "netMargin": "Margen neto",
+        "growth": "Ingresos vs. año anterior",
+        "shareholderYield": "Retorno/año",
+        "netDebtEbitda": "Deuda neta/EBITDA",
+        "pe": "P/E",
+        "evEbitda": "EV/EBITDA",
+        "pFcf": "P/FCF"
+      },
+      "missing": {
+        "loss": "ganancia neta de {value} en 12 meses",
+        "fcfNegative": "flujo de caja libre de {value} en 12 meses",
+        "shareholderLow": "devuelve {value} del market cap por año (mínimo {min}) y no bajó sus acciones",
+        "debtHigh": "deuda neta de {value} su EBITDA (máximo {max})",
+        "debtNoEbitda": "deuda neta de {value} sin EBITDA positivo",
+        "cheapNoProfit": "sin ganancias para calcular el P/E",
+        "cheapPe": "P/E de {value} (máximo {max})",
+        "cheapPeers": "P/E de {value}: más cara que el {pct}% de su sector"
+      },
+      "excludedTitle": "{count} empresas con token que no se analizan",
+      "excludedNote": "Bancos, aseguradoras e inmobiliarias se miden con otras métricas. También quedan afuera las que no tienen los datos necesarios en la SEC (la mayoría de las extranjeras presentan en otro formato), las de informes viejos, las de menos de {mcap} de market cap y las que tuvieron un split sin un precio que confirmen dos emisores.",
+      "excludedReason": {
+        "financial": "financiera",
+        "noData": "faltan datos en la SEC",
+        "stale": "informe viejo",
+        "marketCap": "market cap bajo",
+        "priceCheck": "precio sin confirmar"
+      },
+      "method": {
+        "universe": "Acciones: empresas con token en CoinMarketCap que presentan informes ante la SEC ({candidates} hoy), sin financieras, hasta {max} por market cap.",
+        "price": "Precio: el que comparten la mayoría de sus tokens, del más operado. Algunos emisores suman los dividendos al precio o no lo ajustan tras un split, por eso se comparan entre sí. Market cap = precio × acciones en circulación.",
+        "figures": "Números: últimos 12 meses de los informes 10-K y 10-Q. Flujo de caja libre = flujo operativo − inversión en activos fijos. EBITDA = resultado operativo + amortizaciones. Deuda neta = deuda − caja e inversiones de corto plazo.",
+        "cheap": "Valuación: promedio de los percentiles de P/E, EV/EBITDA y P/FCF dentro del sector (0 = la más barata). Sin ganancias o sin flujo de caja ese múltiplo cuenta como el peor.",
+        "sources": "Fuentes: CoinMarketCap (precio, variación y logo del token), SEC EDGAR (informes y sector) y DefiLlama (precio por hora del token)."
+      }
+    }
   }
 }

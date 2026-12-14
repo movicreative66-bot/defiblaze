@@ -5,10 +5,11 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { OpportunityCard } from "@/components/opportunities/OpportunityCard";
 import { OpportunityTable } from "@/components/opportunities/OpportunityTable";
+import { StocksSection } from "@/components/opportunities/StocksSection";
 import type { AppLocale } from "@/i18n/routing";
-import { loadCryptoOpportunities } from "@/lib/data";
+import { loadCryptoOpportunities, loadStockOpportunities } from "@/lib/data";
 import { formatDateTimeUtc, formatPct, formatUsdCompact } from "@/lib/format";
-import { BASES, RULES, hotWithin, movesWithin, type CryptoItem } from "@/lib/opportunities";
+import { BASES, RULES, STOCK_RULES, hotWithin, movesWithin, type CryptoItem } from "@/lib/opportunities";
 import { alternateLanguages, localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
 
@@ -28,6 +29,8 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
   const locale = l as AppLocale;
   const t = await getTranslations("opportunities");
   const loaded = loadCryptoOpportunities();
+  const stocks = loadStockOpportunities();
+  const stocksListed = stocks?.data.items.filter((i) => i.status === "hot" || i.status === "near").length ?? 0;
   const items = loaded?.data.items ?? [];
   const history = loaded?.history ?? [];
   const byId = new Map(items.map((i) => [i.id, i]));
@@ -73,10 +76,10 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
             {t("markets.crypto")}
             <span className="ml-auto rounded-full bg-[var(--accent-violet)]/25 px-2 py-0.5 text-[11px] tabular-nums">{listed.length}</span>
           </a>
-          <a href="#stocks" className="flex items-center gap-2 rounded-xl bg-teal-400/[0.06] px-4 py-3 text-[14px] font-semibold text-teal-100/80 ring-1 ring-teal-400/25 hover:ring-teal-400/50">
+          <a href="#stocks" className="flex items-center gap-2 rounded-xl bg-teal-400/[0.08] px-4 py-3 text-[14px] font-semibold text-text ring-1 ring-teal-400/40 hover:ring-teal-400/60">
             <Building2 className="size-4 text-teal-300" aria-hidden="true" />
             {t("markets.stocks")}
-            <span className="ml-auto rounded-full bg-teal-400/15 px-2 py-0.5 text-[11px] text-teal-200">{t("soon")}</span>
+            <span className="ml-auto rounded-full bg-teal-400/20 px-2 py-0.5 text-[11px] tabular-nums text-teal-100">{stocksListed}</span>
           </a>
         </nav>
 
@@ -238,22 +241,7 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
         </div>
 
         {/* ---------- Stocks ---------- */}
-        <section id="stocks" className="mt-10 scroll-mt-28 rounded-[1.125rem] border border-teal-400/25 bg-teal-400/[0.04] p-5 sm:p-6" aria-labelledby="stocks-title">
-          <h2 id="stocks-title" className="flex items-center gap-2 text-xl font-semibold text-teal-50">
-            <Building2 className="size-5 text-teal-300" aria-hidden="true" />
-            {t("stocksTitle")}
-            <span className="rounded-full bg-teal-400/15 px-2 py-0.5 text-[11px] font-medium text-teal-200">{t("soon")}</span>
-          </h2>
-          <p className="mt-2 max-w-[760px] text-[14px] leading-relaxed text-teal-50/80">{t("stocksBody")}</p>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {(["profit", "shareholder", "debt", "cheap"] as const).map((b) => (
-              <li key={b} className="rounded-xl border border-teal-400/15 bg-teal-400/[0.05] p-3 text-[12.5px] text-teal-50/75">
-                <span className="block text-[13px] font-semibold text-teal-50">{t(`stockBases.${b}.title`)}</span>
-                {t(`stockBases.${b}.rule`)}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <StocksSection data={stocks} />
 
         {/* ---------- Method + disclaimer ---------- */}
         <section className="mt-10 panel p-5 text-[13px] leading-relaxed text-muted sm:p-6" aria-labelledby="method-title">
@@ -264,6 +252,9 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
             {(["universe", "revenue", "burn", "supply", "cheap", "sources"] as const).map((k) => (
               <li key={k}>{t(`method.${k}`, { candidates: loaded?.data.candidates ?? 0, max: RULES.maxUniverse })}</li>
+            ))}
+            {(["universe", "price", "figures", "cheap", "sources"] as const).map((k) => (
+              <li key={`s-${k}`}>{t(`stocks.method.${k}`, { candidates: stocks?.data.candidates ?? 0, max: STOCK_RULES.maxUniverse })}</li>
             ))}
           </ul>
           <p className="mt-4 rounded-lg border border-amber-300/20 bg-amber-300/[0.06] p-3 text-amber-100/90">{t("disclaimer")}</p>

@@ -1,5 +1,5 @@
 /**
- * Crypto opportunities indicator: data contract (shared by scripts/fetch-opportunities.ts and the
+ * Opportunities indicator (crypto and stocks): data contract (shared by scripts/fetch-opportunities.ts and the
  * site) plus the pure scoring rules. Sources and thresholds: docs/DATA_SOURCES.md.
  */
 import { z } from "zod";
@@ -100,8 +100,106 @@ export type OpportunityHistory = z.infer<typeof OpportunityHistorySchema>;
 /** Daily circulating supply snapshots (id → circulating), used to measure unlock pace. */
 export const SupplySnapshotsSchema = z.array(z.object({ date: IsoDate, supply: z.record(z.string(), Pos) }));
 
-export function statusFor(bases: Record<Base, boolean>): Status {
-  const missing = BASES.filter((b) => !bases[b]).length;
+/* ---------------------------------------------------------------- Stocks ---------------------------------------------------------------- */
+
+/** Stock bases: profitable, returns cash to shareholders, healthy debt, cheap vs its sector. */
+export const STOCK_BASES = ["profit", "shareholder", "debt", "cheap"] as const;
+export type StockBase = (typeof STOCK_BASES)[number];
+
+/** Broad sectors from the SEC's SIC code (finance, insurance and real estate are left out). */
+export const STOCK_SECTORS = ["tech", "health", "energy", "consumer", "staples", "industrial", "materials", "communication", "utilities", "other"] as const;
+export type StockSector = (typeof STOCK_SECTORS)[number];
+
+export const STOCK_RULES = {
+  /** Shareholder: dividends + buybacks over the last 12 months ÷ market cap… */
+  minShareholderYield: 0.02,
+  /** …or the share count fell at least this much in a year. */
+  minShareReduction: 0.01,
+  /** Debt: net debt ÷ EBITDA below this (net cash always passes). */
+  maxNetDebtEbitda: 3,
+  /** Cheap: valuation score (percentile of P/E, EV/EBITDA and P/FCF in the sector, 0 = cheapest)… */
+  maxCheapScore: 35,
+  /** …and never a P/E above this, whatever the sector. */
+  maxCheapPe: 30,
+  minSectorPeers: 8,
+  /** Safety filter. */
+  minMarketCap: 2_000_000_000,
+  /** Latest SEC figures older than this are stale. */
+  maxReportAgeDays: 200,
+  maxUniverse: 400,
+} as const;
+
+/** SIC code → broad sector, or null for finance, insurance and real estate (6000–6799). */
+export function sectorForSic(sic: number | null): StockSector | null {
+  if (sic === null || !Number.isFinite(sic)) return "other";
+  const r = (a: number, b: number) => sic >= a && sic <= b;
+  if (r(6000, 6799)) return null;
+  if (r(1300, 1399) || r(2900, 2999)) return "energy";
+  if (r(2830, 2836) || r(3841, 3851) || r(8000, 8099) || sic === 5122) return "health";
+  if (r(3570, 3579) || r(3600, 3629) || r(3640, 3699) || r(3800, 3840) || r(3852, 3899) || r(7370, 7379)) return "tech";
+  if (r(2000, 2199) || r(2840, 2844) || r(5400, 5499) || sic === 5912) return "staples";
+  if (r(2200, 2399) || r(3630, 3639) || r(3710, 3716) || r(3900, 3999) || r(5200, 5399) || r(5500, 5911) || r(5913, 5999) || r(7000, 7299)) return "consumer";
+  if (r(2700, 2799) || r(4800, 4899) || r(7800, 7999)) return "communication";
+  if (r(4900, 4999)) return "utilities";
+  if (r(1000, 1299) || r(1400, 1499) || r(2400, 2699) || r(2800, 2899) || r(3000, 3399)) return "materials";
+  if (r(1500, 1799) || r(3400, 3569) || r(3580, 3599) || r(3700, 3799) || r(4000, 4799) || r(5000, 5199) || r(7300, 7369) || r(7380, 7399) || r(8700, 8799)) return "industrial";
+  return "other";
+}
+
+export const StockItemSchema = z.object({
+  /** Exchange ticker (stable key). */
+  id: z.string(),
+  name: z.string(),
+  cik: z.number().int(),
+  sector: z.enum(STOCK_SECTORS),
+  /** Token whose price is used (CoinMarketCap). */
+  token: z.object({ cmcId: z.number().int(), symbol: z.string(), issuer: z.string() }),
+  logo: z.string().nullable(),
+  price: Pos,
+  change24hPct: Num.nullable(),
+  spark: z.array(Pos),
+  marketCap: Pos,
+  enterpriseValue: Num,
+  /** End of the latest SEC period used (trailing twelve months). */
+  periodEnd: IsoDate,
+  revenue: Pos,
+  revenueGrowth: Num.nullable(),
+  netIncome: Num,
+  netMargin: Num,
+  freeCashFlow: Num,
+  ebitda: Num.nullable(),
+  netDebt: Num,
+  netDebtEbitda: Num.nullable(),
+  dividends: Pos,
+  buybacks: Pos,
+  shareholderYield: Pos,
+  sharesChange1y: Num.nullable(),
+  pe: Num.nullable(),
+  evEbitda: Num.nullable(),
+  pFcf: Num.nullable(),
+  valuationScore: Pos.nullable(),
+  valuation: z.enum(VALUATIONS).nullable(),
+  sectorPeers: z.number().int().nonnegative(),
+  bases: z.object({ profit: z.boolean(), shareholder: z.boolean(), debt: z.boolean(), cheap: z.boolean() }),
+  status: z.enum(STATUSES),
+});
+export type StockItem = z.infer<typeof StockItemSchema>;
+
+export const StockOpportunitiesSchema = z.object({
+  updatedAt: IsoDateTime,
+  date: IsoDate,
+  /** Companies with a tokenized stock on CoinMarketCap matched to an SEC filer. */
+  candidates: z.number().int().nonnegative(),
+  items: z.array(StockItemSchema),
+  excluded: z.array(
+    z.object({ id: z.string(), name: z.string(), reasons: z.array(z.enum(["financial", "noData", "stale", "marketCap", "priceCheck"])) }),
+  ),
+});
+export type StockOpportunities = z.infer<typeof StockOpportunitiesSchema>;
+
+/** HOT, one missing, two missing, or worse, from any set of four bases. */
+export function statusFor(bases: Record<string, boolean>): Status {
+  const missing = Object.values(bases).filter((on) => !on).length;
   return missing === 0 ? "hot" : missing === 1 ? "near" : missing === 2 ? "watch" : "none";
 }
 

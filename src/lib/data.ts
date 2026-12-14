@@ -26,7 +26,7 @@ import {
   ProtocolDailySchema,
   UnlocksSchema,
 } from "./schemas";
-import { CryptoOpportunitiesSchema, OpportunityHistorySchema } from "./opportunities";
+import { CryptoOpportunitiesSchema, OpportunityHistorySchema, StockOpportunitiesSchema } from "./opportunities";
 
 function readJson<T extends z.ZodType>(tokenId: string, file: string, schema: T): z.infer<T> {
   const full = path.join(process.cwd(), "data", tokenId, file);
@@ -133,4 +133,18 @@ export function loadCryptoOpportunities() {
   };
   const history = existsSync(path.join(dir, "crypto_history.json")) ? parse("crypto_history.json", OpportunityHistorySchema) : [];
   return { data: parse("crypto.json", CryptoOpportunitiesSchema), history };
+}
+
+/** Stock opportunities indicator (data/opportunities/stocks.json), or null before the first run. */
+export function loadStockOpportunities() {
+  const dir = path.join(process.cwd(), "data", "opportunities");
+  const file = path.join(dir, "stocks.json");
+  if (!existsSync(file)) return null;
+  const parse = <T extends z.ZodType>(name: string, schema: T): z.infer<T> => {
+    const parsed = schema.safeParse(JSON.parse(readFileSync(path.join(dir, name), "utf8")));
+    if (!parsed.success) throw new Error(`Invalid data file data/opportunities/${name}: ${parsed.error.message}`);
+    return parsed.data;
+  };
+  const history = existsSync(path.join(dir, "stocks_history.json")) ? parse("stocks_history.json", OpportunityHistorySchema) : [];
+  return { data: parse("stocks.json", StockOpportunitiesSchema), history };
 }
