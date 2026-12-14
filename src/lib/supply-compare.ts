@@ -7,7 +7,7 @@ import { loadTokenData, type TokenData } from "./data";
 import { buildSupplyBalance, type SupplyWindow } from "./series";
 
 /** Supply the yearly % is measured against: SOL's inflation rate is defined on the total supply. */
-function supplyFor(token: TokenConfig, data: TokenData): number {
+export function supplyFor(token: TokenConfig, data: TokenData): number {
   const m = data.market;
   return token.burn.indexer === "sol-fee-burn" ? (m.totalSupply ?? m.circulatingSupply) : m.circulatingSupply;
 }
@@ -175,58 +175,116 @@ export interface DeflationRow {
   name: string;
   color: string;
   logo?: string;
-  /** Everything burned so far (tokens) and its value at today's price. */
+  /** Burned in the year so far (tokens) and its value at today's price. */
   burned: number;
   burnedUsd: number;
-  /** Tokens ever created: the fixed initial or max supply, else today's total supply + burned. */
-  created: number;
-  /** `burned` as % of `created`. */
-  burnedPct: number;
-  /** Supply change per year at the last 30 days' pace, as % of circulating (negative = shrinking). */
-  pacePct: number | null;
-  /** The pace is net of issuance (ETH, SOL, CAKE) rather than burn only. */
+  /** Issued in the year so far (ETH, SOL, CAKE), else 0. */
+  issued: number;
+  /** Supply change over the year so far as % of the supply on Jan 1 (negative = shrank). */
+  changePct: number;
+  /** The change is net of issuance (ETH, SOL, CAKE) rather than burn only. */
   net: boolean;
+  /** Part of the figure is estimated (ETH: burn before Dec 2026 and issuance outside the measured days). */
+  estimated: boolean;
+  /** Period covered: from Jan 1 (or the start of measurement, for partial rows) to the last day. */
+  from: string;
+  to: string;
 }
 
-/** Fixed amount the token started with, when its config says it. */
-function createdFixed(token: TokenConfig): number | null {
-  const b = token.burn as unknown as Record<string, unknown>;
-  for (const k of ["initialSupply", "maxSupply"]) if (typeof b[k] === "number") return b[k] as number;
-  return null;
+export interface DeflationRanking {
+  year: number;
+  /** Coins measured over the whole year so far, most deflationary first. */
+  ranked: DeflationRow[];
+  /** Coins measured only since later in the year: shown apart, not ranked. */
+  partial: DeflationRow[];
 }
+
+const sumOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /**
- * Every coin on the site that burns, ranked by how much of all the tokens it ever had is already
- * burned; with today's pace (net of issuance for the coins that issue). LINK is left out: it builds a
- * reserve, it does not burn.
+ * Which coin shrank most this calendar year: supply change from Jan 1 to the last day with data, as
+ * % of the supply on Jan 1. Net of issuance for ETH, SOL and CAKE; burn only for the rest (unlocks
+ * are not counted: they are in the pending unlocks box). The year follows the data, so on Jan 1 it
+ * starts over. Coins without daily data since Jan 1 are listed apart with what was measured. LINK
+ * is left out: it builds a reserve, it does not burn.
  */
-export function buildDeflationRanking(): DeflationRow[] {
-  const nets = new Map(buildSupplyCompare("30d").map((r) => [r.id, r.annualPct]));
-  const rows: DeflationRow[] = [];
-  for (const token of enabledTokens()) {
-    if (token.burn.indexer === "erc20-reserve") continue;
+export function buildDeflationRanking(): DeflationRanking {
+  const tokens = enabledTokens().filter((tk) => tk.burn.indexer !== "erc20-reserve");
+  const year = Math.max(...tokens.map((tk) => Number(loadTokenData(tk.id).kpis.asOfDay.slice(0, 4))));
+  const start = `${year}-01-01`;
+  const ranked: DeflationRow[] = [];
+  const partial: DeflationRow[] = [];
+  for (const token of tokens) {
     const data = loadTokenData(token.id);
     const m = data.market;
-    const burned = data.kpis.burn.total.amount;
-    const created = createdFixed(token) ?? (m.totalSupply ?? m.circulatingSupply) + burned;
-    if (!(created > 0)) continue;
-    const last = data.kpis.asOfDay;
-    const from = new Date(Date.parse(`${last}T00:00:00Z`) - 30 * 86_400_000).toISOString().slice(0, 10);
-    const burned30 = data.burns.filter((b) => b.type === "programmatic" && b.date > from && b.date <= last).reduce((s, b) => s + (b.amount ?? 0), 0);
-    const isNet = issuesAndBurns(token) && nets.get(token.id) != null;
-    rows.push({
-      id: token.id,
-      symbol: token.symbol,
-      name: token.name,
-      color: token.brandColor,
-      logo: token.logo,
+    const base = { id: token.id, symbol: token.symbol, name: token.name, color: token.brandColor, logo: token.logo };
+    const supplyNow = supplyFor(token, data);
+    const to = data.kpis.asOfDay;
+
+    if (issuesAndBurns(token)) {
+      const sb = supplyBalanceFor(token, data);
+      if (!sb) continue;
+      const d = sb.data;
+      // CAKE burns weekly: stop at the last weekly burn so a week of issuance does not count unburned.
+      const end = d.settled ? d.settled.lastIndexOf(true) : d.dates.length - 1;
+      const i0 = d.dates.findIndex((x) => x >= start);
+      let burned: number;
+      let issued: number;
+      let estimated = false;
+      let toDay = d.dates[end] ?? to;
+      if (i0 >= 0 && d.dates[i0] === start && i0 <= end) {
+        burned = sumOf(d.burn.slice(i0, end + 1));
+        issued = sumOf(d.issuance.slice(i0, end + 1));
+        estimated = d.estimated.slice(i0, end + 1).some(Boolean);
+      } else if (data.ethDaily) {
+        // ETH: burn is known for every day (estimated before Dec 2026); issuance only for the last
+        // measured days, so the rest of the year uses their daily average.
+        const rows = data.ethDaily.filter((r) => r.date >= start && r.burned != null);
+        if (rows.length === 0) continue;
+        burned = sumOf(rows.map((r) => r.burned as number));
+        const withIss = rows.filter((r) => r.issuance != null);
+        if (withIss.length === 0) continue;
+        const avg = sumOf(withIss.map((r) => r.issuance as number)) / withIss.length;
+        issued = sumOf(withIss.map((r) => r.issuance as number)) + avg * (rows.length - withIss.length);
+        estimated = true;
+        toDay = rows.at(-1)!.date;
+      } else continue;
+      const netChange = issued - burned;
+      ranked.push({
+        ...base,
+        burned,
+        burnedUsd: burned * m.price,
+        issued,
+        changePct: (netChange / (supplyNow - netChange)) * 100,
+        net: true,
+        estimated,
+        from: start,
+        to: toDay,
+      });
+      continue;
+    }
+
+    const measuredFrom = data.kpis.burn.measuredFrom;
+    const firstDay = data.burns.map((b) => b.date).sort()[0];
+    const full = !measuredFrom && firstDay !== undefined && firstDay <= start;
+    const from = full ? start : (measuredFrom ?? firstDay ?? to);
+    // Lump sums dated on the first measured day stand for everything before it: never this year's.
+    const rows = data.burns.filter((b) => b.date >= from && b.date <= to && (full || b.type === "programmatic"));
+    const burned = sumOf(rows.map((b) => b.amount ?? 0));
+    const row: DeflationRow = {
+      ...base,
       burned,
       burnedUsd: burned * m.price,
-      created,
-      burnedPct: (burned / created) * 100,
-      pacePct: isNet ? (nets.get(token.id) as number) : m.circulatingSupply > 0 ? -((burned30 / 30) * 365 * 100) / m.circulatingSupply : null,
-      net: isNet,
-    });
+      issued: 0,
+      changePct: m.circulatingSupply + burned > 0 ? (-burned / (m.circulatingSupply + burned)) * 100 : 0,
+      net: false,
+      estimated: false,
+      from,
+      to,
+    };
+    (full ? ranked : partial).push(row);
   }
-  return rows.sort((a, b) => b.burnedPct - a.burnedPct);
+  ranked.sort((a, b) => a.changePct - b.changePct);
+  partial.sort((a, b) => a.changePct - b.changePct);
+  return { year, ranked, partial };
 }

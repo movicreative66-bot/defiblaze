@@ -563,15 +563,20 @@
     "note": "«Por entrar en circulación» es lo que todavía no circula: tokens bloqueados, en calendario de desbloqueo o en reservas del proyecto (CoinMarketCap no separa cada caso). En HYPE es el saldo de la billetera de los colaboradores, leído en la red; su próximo desbloqueo es una estimación con los meses ya medidos, no un dato oficial. Los años para compensarlo usan la quema de los últimos 30 días: cuánto tardarían las quemas en sacar del mercado lo mismo que falta entrar. ETH, SOL y CAKE además emiten todos los días: eso está en los cuadros de arriba."
   },
   "deflationRanking": {
-    "title": "¿Cuál es la más deflacionaria en total?",
-    "subtitle": "Todas las monedas del sitio que queman, ordenadas por cuánto de todo lo que existió ya se quemó",
+    "title": "¿Cuál es la más deflacionaria de {year}?",
+    "subtitle": "Cuánto cambió el supply de cada moneda desde el 1 de enero de {year} hasta el {date}. Se reinicia cada 1 de enero.",
     "coin": "Moneda",
-    "burnedShare": "Quemado del total que existió",
-    "burnedValue": "Valor de lo quemado hoy",
-    "pace": "Ritmo actual por año",
-    "ofCreated": "{burned} de {created} {symbol}",
-    "paceNet": "neto, con emisión",
-    "paceBurn": "solo quema",
-    "note": "«Total que existió» es el supply inicial o máximo fijo de cada moneda (BNB 200M, HYPE 1.000M, JUP 10.000M, PUMP 1 billón, ASTER 8.000M); para las demás, el supply total de hoy más todo lo quemado. ETH, SOL y CAKE emiten todos los días, así que su % quemado cuenta también lo que se emitió y se volvió a quemar (CAKE con montos brutos), y su ritmo es neto: emisión menos quema de los últimos 30 días. En las demás el ritmo es solo la quema de 30 días como % del supply circulante, sin contar desbloqueos. Cada total usa la metodología de su página (ETH desde London, SOL desde 2021, UNI, HYPE y SKY desde que hay datos). LINK no aparece: acumula una reserva, no quema. El valor en USD usa el precio actual."
+    "change": "Cambio del supply en {year}",
+    "burned": "Quemado en {year}",
+    "issued": "Emitido en {year}",
+    "shrank": "se achicó",
+    "grew": "creció",
+    "flat": "sin cambios",
+    "none": "Sin quemas",
+    "noIssuance": "No emite",
+    "measuredSince": "Medido solo desde el {date}",
+    "partialTitle": "Medición parcial",
+    "partialSubtitle": "Estas monedas se miden día a día desde más tarde en {year}: muestran lo medido desde entonces y no entran en el ranking.",
+    "note": "El cambio es lo que creció o se achicó el supply desde el 1 de enero, como % del supply de ese día. En ETH, SOL y CAKE es neto: emisión menos quema. En las demás es solo la quema, sin contar desbloqueos (esos están en el cuadro de desbloqueos pendientes). CAKE se cuenta hasta su última quema semanal. ETH es aproximado: la quema antes de diciembre de 2026 es una estimación y la emisión del año se calcula con el promedio de los días medidos. Las quemas de BNB incluyen las Auto-Burn trimestrales de {year}. LINK no aparece: acumula una reserva, no quema. El valor en USD usa el precio actual."
   }
 }

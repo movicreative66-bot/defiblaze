@@ -1,71 +1,111 @@
 import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
-import { formatCompact, formatPct, formatUsdCompact } from "@/lib/format";
+import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
 import { localePath } from "@/lib/site";
-import type { DeflationRow } from "@/lib/supply-compare";
+import type { DeflationRanking as Ranking, DeflationRow } from "@/lib/supply-compare";
 import { TokenBadge } from "../ui/TokenBadge";
 import { Panel } from "../ui/Panel";
 
+const GRID = "md:grid-cols-[28px_170px_minmax(0,1fr)_150px_150px]";
+
 /**
- * Every coin that burns, ranked by the share of all its tokens already burned, with the value of
- * what was burned and the current pace per year.
+ * Which coin shrank most this calendar year: supply change since Jan 1 (net of issuance for the
+ * coins that issue), with what was burned. Coins measured only since later in the year go below,
+ * unranked.
  */
-export async function DeflationRanking({ rows, locale }: { rows: DeflationRow[]; locale: AppLocale }) {
+export async function DeflationRanking({ ranking, locale }: { ranking: Ranking; locale: AppLocale }) {
   const t = await getTranslations("deflationRanking");
-  const max = Math.max(...rows.map((r) => r.burnedPct), 1);
-  const pace = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${formatPct(Math.abs(v), locale, 2)}`;
+  const { year, ranked, partial } = ranking;
+  const max = Math.max(...[...ranked, ...partial].map((r) => Math.abs(r.changePct)), 0.01);
+  const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${formatPct(Math.abs(v), locale, 2)}`;
+  const lastDay = ranked.map((r) => r.to).sort().at(-1);
+
+  const row = (r: DeflationRow, rank: number | null) => {
+    const shrinking = r.changePct < 0;
+    return (
+      <a
+        href={localePath(locale, r.id)}
+        className={`grid grid-cols-[28px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 rounded-xl px-2 py-3 transition-colors hover:bg-surface-2 ${GRID}`}
+      >
+        <span className={`text-[15px] font-semibold tabular-nums ${rank !== null && rank <= 3 && shrinking ? "text-blaze-3" : "text-muted"}`}>
+          {rank ?? "·"}
+        </span>
+        <span className="flex items-center gap-2">
+          <TokenBadge symbol={r.symbol} color={r.color} logo={r.logo} size={28} />
+          <span>
+            <span className="block text-[14px] font-semibold text-text">{r.symbol}</span>
+            <span className="block text-[11px] text-muted">{r.name}</span>
+          </span>
+        </span>
+        <span className="col-span-2 min-w-0 md:col-span-1">
+          <span className="flex items-baseline justify-between gap-3 text-[12px] text-muted">
+            <span className={`text-[17px] font-semibold tabular-nums ${shrinking ? "text-text" : "text-muted"}`}>
+              {r.estimated && r.id === "eth" ? "≈ " : ""}
+              {signed(r.changePct)}
+            </span>
+            <span>{shrinking ? t("shrank") : r.changePct > 0 ? t("grew") : t("flat")}</span>
+          </span>
+          <span className="mt-1.5 block h-2.5 rounded-full bg-surface-2">
+            <span
+              className="block h-2.5 rounded-full"
+              style={{
+                width: `${r.changePct === 0 ? 0 : Math.max((Math.abs(r.changePct) / max) * 100, 1.5)}%`,
+                background: shrinking ? "var(--blaze-gradient)" : "var(--chart-contrast)",
+              }}
+            />
+          </span>
+          {rank === null ? (
+            <span className="mt-1 block text-[11px] text-muted">{t("measuredSince", { date: formatDay(r.from, locale, "medium") })}</span>
+          ) : null}
+        </span>
+        <span className="col-span-2 flex justify-between text-[13px] tabular-nums md:col-span-1 md:block md:text-right">
+          <span className="text-muted md:hidden">{t("burned", { year })}</span>
+          <span>
+            <span className="block text-text">{r.burned > 0 ? `${formatCompact(r.burned, locale)} ${r.symbol}` : t("none")}</span>
+            {r.burned > 0 ? <span className="block text-[11px] text-muted">≈ {formatUsdCompact(r.burnedUsd, locale)}</span> : null}
+          </span>
+        </span>
+        <span className="col-span-2 flex justify-between text-[13px] tabular-nums md:col-span-1 md:block md:text-right">
+          <span className="text-muted md:hidden">{t("issued", { year })}</span>
+          <span className={r.net ? "text-text" : "text-muted"}>
+            {r.net ? `${r.id === "eth" ? "≈ " : ""}${formatCompact(r.issued, locale)} ${r.symbol}` : t("noIssuance")}
+          </span>
+        </span>
+      </a>
+    );
+  };
 
   return (
-    <Panel id="deflation-ranking" title={t("title")} subtitle={t("subtitle")} blaze>
-      <div className="mt-1 hidden gap-x-4 px-2 text-[11px] uppercase tracking-[0.1em] text-muted/80 md:grid md:grid-cols-[28px_170px_minmax(0,1fr)_130px_150px]" aria-hidden="true">
+    <Panel
+      id="deflation-ranking"
+      title={t("title", { year })}
+      subtitle={t("subtitle", { year, date: lastDay ? formatDay(lastDay, locale, "medium") : "" })}
+      blaze
+    >
+      <div className={`mt-1 hidden gap-x-4 px-2 text-[11px] uppercase tracking-[0.1em] text-muted/80 md:grid ${GRID}`} aria-hidden="true">
         <span>#</span>
         <span>{t("coin")}</span>
-        <span>{t("burnedShare")}</span>
-        <span className="text-right">{t("burnedValue")}</span>
-        <span className="text-right">{t("pace")}</span>
+        <span>{t("change", { year })}</span>
+        <span className="text-right">{t("burned", { year })}</span>
+        <span className="text-right">{t("issued", { year })}</span>
       </div>
       <ol className="mt-2 space-y-1">
-        {rows.map((r, i) => (
-          <li key={r.id}>
-            <a
-              href={localePath(locale, r.id)}
-              className="grid grid-cols-[28px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 rounded-xl px-2 py-3 transition-colors hover:bg-surface-2 md:grid-cols-[28px_170px_minmax(0,1fr)_130px_150px]"
-            >
-              <span className={`text-[15px] font-semibold tabular-nums ${i < 3 ? "text-blaze-3" : "text-muted"}`}>{i + 1}</span>
-              <span className="flex items-center gap-2">
-                <TokenBadge symbol={r.symbol} color={r.color} logo={r.logo} size={28} />
-                <span>
-                  <span className="block text-[14px] font-semibold text-text">{r.symbol}</span>
-                  <span className="block text-[11px] text-muted">{r.name}</span>
-                </span>
-              </span>
-              <span className="col-span-2 min-w-0 md:col-span-1">
-                <span className="flex items-baseline justify-between gap-3 text-[12px] text-muted">
-                  <span className="text-[17px] font-semibold tabular-nums text-text">{formatPct(r.burnedPct, locale, r.burnedPct < 10 ? 2 : 1)}</span>
-                  <span className="tabular-nums">
-                    {t("ofCreated", { burned: formatCompact(r.burned, locale), created: formatCompact(r.created, locale), symbol: r.symbol })}
-                  </span>
-                </span>
-                <span className="mt-1.5 block h-2.5 rounded-full bg-surface-2">
-                  <span className="block h-2.5 rounded-full" style={{ width: `${(r.burnedPct / max) * 100}%`, background: "var(--blaze-gradient)" }} />
-                </span>
-              </span>
-              <span className="col-span-2 flex justify-between text-[13px] tabular-nums md:col-span-1 md:block md:text-right">
-                <span className="text-muted md:hidden">{t("burnedValue")}</span>
-                <span className="text-text">{formatUsdCompact(r.burnedUsd, locale)}</span>
-              </span>
-              <span className="col-span-2 flex justify-between text-[13px] tabular-nums md:col-span-1 md:block md:text-right">
-                <span className="text-muted md:hidden">{t("pace")}</span>
-                <span>
-                  <span className={r.pacePct !== null && r.pacePct > 0 ? "text-text" : "text-blaze-3"}>{r.pacePct === null ? "—" : pace(r.pacePct)}</span>
-                  <span className="block text-[11px] text-muted">{r.net ? t("paceNet") : t("paceBurn")}</span>
-                </span>
-              </span>
-            </a>
-          </li>
+        {ranked.map((r, i) => (
+          <li key={r.id}>{row(r, i + 1)}</li>
         ))}
       </ol>
-      <p className="mt-4 text-[12px] leading-relaxed text-muted">{t("note")}</p>
+      {partial.length > 0 ? (
+        <div className="mt-5 border-t border-border pt-4">
+          <h3 className="px-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">{t("partialTitle")}</h3>
+          <p className="mt-1 px-2 text-[12px] text-muted">{t("partialSubtitle", { year })}</p>
+          <ul className="mt-2 space-y-1">
+            {partial.map((r) => (
+              <li key={r.id}>{row(r, null)}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <p className="mt-4 text-[12px] leading-relaxed text-muted">{t("note", { year })}</p>
     </Panel>
   );
 }

@@ -48,7 +48,7 @@ export default async function ComparePage({ params }: PageProps<"/[locale]/compa
           <p className="mt-3 max-w-[720px] text-[15px] leading-relaxed text-muted">{t("intro")}</p>
         </section>
 
-        <DeflationRanking rows={buildDeflationRanking()} locale={locale} />
+        <DeflationRanking ranking={buildDeflationRanking()} locale={locale} />
 
         <CompareWindows rowsByWindow={rowsByWindow} />
 
