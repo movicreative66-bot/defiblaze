@@ -197,15 +197,15 @@ export function buildToday(): TodayData {
   const tokens = enabledTokens();
   const coins = tokens.map(coinFor);
   const counted = coins.filter((c) => c.kind !== "reserve");
-  // CAKE's weekly burn is gross (mostly emission never handed out): shown on its card, but left out
-  // of the totals and the podium, and listed after the coins whose burns do shrink the supply.
+  // CAKE's weekly burn is gross (mostly emission never handed out): it keeps its place in the list
+  // and the podium, but is left out of the USD totals.
   const net = counted.filter((c) => !c.batched);
   const asOf = tokens.map((t) => loadTokenData(t.id).meta.updatedAt.market).sort().at(-1) ?? new Date().toISOString();
   const today = asOf.slice(0, 10);
   const ranking = buildDeflationRanking();
   return {
     asOf,
-    coins: counted.sort((a, b) => Number(a.batched) - Number(b.batched) || b.usd - a.usd),
+    coins: counted.sort((a, b) => b.usd - a.usd),
     totalUsd: sum(net.map((c) => c.usd)),
     totalWeekUsd: sum(net.map((c) => c.week)),
     burningCoins: net.filter((c) => c.usd > 1).length,
