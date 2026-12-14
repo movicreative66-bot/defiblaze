@@ -1,4 +1,4 @@
-import { ArrowRight, Building2, Coins } from "lucide-react";
+import { ArrowRight, BadgeDollarSign, Building2, Coins, Flame, Percent, Repeat2, ShieldCheck } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { TokenBadge } from "@/components/ui/TokenBadge";
 import type { AppLocale } from "@/i18n/routing";
@@ -27,6 +27,17 @@ const VALUATION_TEXT: Record<Valuation, string> = {
   fair: "text-slate-200",
   expensive: "text-rose-300",
 };
+
+/** "HOT" in fire red with two flickering flames. */
+function HotFire({ className = "" }: { className?: string }) {
+  return (
+    <span className={`hot-fire ${className}`}>
+      <Flame className="hot-flame" aria-hidden="true" />
+      <span className="hot-fire-text">HOT</span>
+      <Flame className="hot-flame hot-flame-b" aria-hidden="true" />
+    </span>
+  );
+}
 
 /**
  * Home block under the burn hero, in the same style but smaller: how many tokens and stocks are HOT
@@ -78,10 +89,29 @@ export async function HomeRadar() {
             <span className="live-dot size-2 rounded-full bg-teal-300" aria-hidden="true" />
             {t("home.eyebrow")}
           </p>
-          <h2 id="home-radar-title" className="mt-3 text-[26px] font-semibold leading-tight tracking-tight sm:text-[34px]">
-            <span className="bg-[linear-gradient(90deg,var(--accent-violet),#2dd4bf)] bg-clip-text text-transparent">{t("home.title")}</span>
+          <h2 id="home-radar-title" className="mt-3 flex flex-wrap items-center gap-x-2.5 text-[26px] font-semibold leading-tight tracking-tight sm:text-[34px]">
+            <HotFire />
+            <span className="bg-[linear-gradient(90deg,var(--accent-violet),#2dd4bf)] bg-clip-text text-transparent">{t("home.titleRest")}</span>
           </h2>
-          <p className="mt-2 max-w-[520px] text-[14px] leading-relaxed text-muted">{t("home.subtitle")}</p>
+          {/* Micro box: the four bases at a glance. */}
+          <ul
+            className="mt-3 inline-flex flex-wrap gap-1.5 rounded-xl border border-orange-400/30 bg-[linear-gradient(135deg,rgba(255,60,30,0.12),rgba(255,150,60,0.05))] p-1.5 shadow-[0_0_18px_-8px_rgba(255,70,30,0.7)]"
+            aria-label={t("home.basesLabel")}
+          >
+            {(
+              [
+                ["revenue", BadgeDollarSign],
+                ["buyback", Repeat2],
+                ["healthy", ShieldCheck],
+                ["cheap", Percent],
+              ] as const
+            ).map(([k, Icon]) => (
+              <li key={k} className="inline-flex items-center gap-1 rounded-lg bg-bg/50 px-2 py-1 text-[12px] font-medium text-orange-50">
+                <Icon className="size-3.5 text-orange-300" aria-hidden="true" />
+                {t(`home.bases.${k}`)}
+              </li>
+            ))}
+          </ul>
           <div className="mt-5 flex flex-wrap items-end gap-x-8 gap-y-3">
             {[
               { kind: "crypto" as const, n: cryptoHot.length, icon: <Coins className="size-3.5 text-[var(--accent-violet)]" aria-hidden="true" /> },
@@ -94,7 +124,7 @@ export async function HomeRadar() {
                 </p>
                 <p className="mt-1 text-[34px] font-semibold leading-none tabular-nums text-text sm:text-[40px]">
                   {c.n}
-                  <span className="ml-1.5 text-[14px] font-semibold text-orange-200">HOT</span>
+                  <HotFire className="ml-1.5 text-[15px]" />
                 </p>
               </a>
             ))}

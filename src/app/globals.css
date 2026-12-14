@@ -1132,3 +1132,65 @@ body {
     transform: none;
   }
 }
+
+/* ---------- "HOT" on fire (home radar box): red-orange text with a flickering glow and rising flames ---------- */
+.hot-fire {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.hot-fire-text {
+  background: linear-gradient(0deg, #e00000 0%, #ff1a1a 55%, #ff6a3d 100%);
+  background-size: 100% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hot-burn 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgb(255 60 30 / 0.55));
+}
+.hot-flame {
+  width: 0.62em;
+  height: 0.62em;
+  color: #ff1f1f;
+  filter: drop-shadow(0 0 4px rgb(255 90 30 / 0.8));
+  transform-origin: 50% 100%;
+  animation: hot-flicker 0.9s ease-in-out infinite alternate;
+}
+.hot-flame-b {
+  animation-duration: 1.15s;
+  animation-delay: -0.4s;
+}
+@keyframes hot-burn {
+  0%,
+  100% {
+    background-position: 0 0;
+    filter: drop-shadow(0 0 5px rgb(255 60 30 / 0.45));
+  }
+  50% {
+    background-position: 0 100%;
+    filter: drop-shadow(0 0 11px rgb(255 90 30 / 0.85));
+  }
+}
+@keyframes hot-flicker {
+  0% {
+    transform: scale(0.88, 0.95) rotate(-5deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05, 1.12) rotate(3deg) translateY(-1px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95, 1.04) rotate(-2deg);
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hot-fire-text,
+  .hot-flame {
+    animation: none;
+  }
+}

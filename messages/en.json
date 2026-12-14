@@ -946,8 +946,6 @@
       }
     },
     "home": {
-      "title": "HOT today on the Radar",
-      "subtitle": "Tokens and stocks meeting all four bases today: they earn, return value to holders, and look cheap versus their sector.",
       "cta": "See the full radar",
       "note": "Describes metrics, not a recommendation or investment advice. Stock prices: their tokenized version.",
       "eyebrow": "Fundamentals radar · today",
@@ -955,6 +953,14 @@
       "kind": {
         "crypto": "Crypto",
         "stocks": "Stock"
+      },
+      "titleRest": "today on the Radar",
+      "basesLabel": "The 4 bases",
+      "bases": {
+        "revenue": "Earn revenue",
+        "buyback": "Buy back",
+        "healthy": "Healthy supply or debt",
+        "cheap": "Look cheap"
       }
     }
   }

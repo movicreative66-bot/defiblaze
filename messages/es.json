@@ -946,8 +946,6 @@
       }
     },
     "home": {
-      "title": "HOT hoy en el Radar",
-      "subtitle": "Tokens y acciones que hoy cumplen las cuatro bases: ganan o generan ingresos, devuelven al holder, y están baratos frente a su sector.",
       "cta": "Ver el radar completo",
       "note": "Describe métricas, no es una recomendación ni consejo de inversión. Precio de acciones: su versión tokenizada.",
       "eyebrow": "Radar de fundamentales · hoy",
@@ -955,6 +953,14 @@
       "kind": {
         "crypto": "Cripto",
         "stocks": "Acción"
+      },
+      "titleRest": "hoy en el Radar",
+      "basesLabel": "Las 4 bases",
+      "bases": {
+        "revenue": "Generan ingresos",
+        "buyback": "Hacen recompras",
+        "healthy": "Supply o deuda sanos",
+        "cheap": "Están baratas"
       }
     }
   }
