@@ -592,7 +592,7 @@
     "intro": "Quemas y recompras de {count} monedas, leídas en la red y en DefiLlama. Quién quemó más, quién se achica en el año y lo que viene.",
     "total24": "Quemado en el último día",
     "total7": "Últimos 7 días",
-    "totalNote": "Suma en USD del último día cerrado de cada moneda, al precio de ese día. Incluye las recompras de JUP y la quema semanal bruta de CAKE (casi toda es emisión que no se repartió).",
+    "totalNote": "Suma en USD del último día cerrado de cada moneda, al precio de ese día. Incluye las recompras de JUP. No incluye la quema semanal de CAKE, porque es bruta: casi toda es emisión que no se repartió.",
     "podium": "Las que más quemaron",
     "highlights": "Destacados del día",
     "hl": {

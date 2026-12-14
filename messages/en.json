@@ -592,7 +592,7 @@
     "intro": "Burns and buybacks of {count} coins, read on-chain and from DefiLlama. Who burned the most, who is shrinking this year and what is coming.",
     "total24": "Burned on the last day",
     "total7": "Last 7 days",
-    "totalNote": "USD sum of each coin's last closed day, at that day's price. Includes JUP's buybacks and CAKE's gross weekly burn (mostly emission that was never handed out).",
+    "totalNote": "USD sum of each coin's last closed day, at that day's price. Includes JUP's buybacks. Leaves out CAKE's weekly burn, which is gross: mostly emission that was never handed out.",
     "podium": "Top burners",
     "highlights": "Today's highlights",
     "hl": {
