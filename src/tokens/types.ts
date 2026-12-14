@@ -323,6 +323,11 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
    * buys with its holders revenue, which DefiLlama reports as `dailyRevenue` (protocolFees).
    */
   yearBackfill?: "buybacks" | "protocolFees";
+  /**
+   * Nothing vests or is issued: the supply CoinMarketCap counts as not circulating is a treasury
+   * (UNI: team and investor vesting ended in Sep 2024; SKY). The yearly ranking shows no unlocks.
+   */
+  noUnlocks?: true;
   /** A buybacks box right under the main box (ASTER: bought back vs burned), with its note. */
   buybackBox?: { note: Localized };
   /** Subtitle of the daily buybacks chart when the default (bought to burn) does not fit. */

@@ -103,9 +103,7 @@ export async function DeflationRanking({ ranking, locale }: { ranking: Ranking; 
                     : t("unlockSince", { date: formatDay(r.unlockedFrom, locale, "medium") })}
                 </span>
               </>
-            ) : (
-              <span className="text-muted">{t("nothingIn")}</span>
-            )}
+            ) : null}
           </span>
         </span>
       </a>

@@ -37,6 +37,7 @@ export const uni: TokenConfig<BurnConfig> = {
     // UNI launch (2020-09-17).
     priceFrom: "2020-09-17",
   },
+  noUnlocks: true,
   burn: {
     indexer: "erc20-transfer-to-burn",
     network: "ethereum",

@@ -34,6 +34,7 @@ export const sky: TokenConfig<TreasuryBuybackConfig> = {
     priceFrom: "2024-09-18",
     tokenVolume: true,
   },
+  noUnlocks: true,
   burn: {
     indexer: "erc20-treasury-buyback",
     network: "ethereum",

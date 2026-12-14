@@ -582,7 +582,6 @@
     "issuanceLine": "issuance",
     "unlockSince": "unlocks since {date}",
     "unlockWallet": "unlocks from the locked wallet, since {date}",
-    "nothingIn": "None: no issuance or unlocks",
     "exactSince": "exact since {date}; before, from buybacks"
   }
 }

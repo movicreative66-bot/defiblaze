@@ -325,7 +325,7 @@ export function buildDeflationRanking(): DeflationRanking {
       unlocked = sumOf(data.unlocks.history.filter((h) => h.date >= from && h.date <= to).map((h) => h.amount));
       unlockedFrom = from;
       unlockSource = "wallet";
-    } else if (pendingShare > 0.0005 && data.circulatingDaily) {
+    } else if (!token.noUnlocks && pendingShare > 0.0005 && data.circulatingDaily) {
       const days = data.circulatingDaily.filter((r) => r.date >= from);
       const first = days[0];
       if (first) {
