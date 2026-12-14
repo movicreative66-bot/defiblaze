@@ -459,3 +459,23 @@ Referencia de la spec: DefiBurn al 2026-12-10. Nuestros datos al 2026-12-11 04:1
 - PUMP y HYPE en el ranking anual: los días del año antes de la medición diaria en la red (PUMP 2026-12-02, HYPE 2026-11-29) se estiman con USD de DefiLlama ÷ precio de cada día (`yearBackfill` en la configuración del token).
   - PUMP: `protocol_daily.json` → `buybacks` (`summary/fees/pump?dataType=dailyHoldersRevenue`). Verificado el 2026-12-14: del 2 al 12 dic las recompras ÷ precio coinciden día a día con las quemas leídas en Solana (diferencia ≤ 3%), y lo recomprado desde 2025-07-15 (≈166.000M) es menor que lo quemado en total (183.000M): las recompras se queman.
   - HYPE: `protocol_daily.json` → `protocolFees` (`summary/fees/hyperliquid?dataType=dailyRevenue`, igual a `dailyHoldersRevenue`: US$697,1M en 2026). Del 29 nov al 12 dic da ≈795K HYPE contra 825K medidos en las compras del Assistance Fund (−4%); día a día difiere porque el fondo compra con atraso, por eso es una estimación (≈). Los desbloqueos de HYPE de todo el año salen de `unlocks.json` (exactos).
+
+## Indicador de oportunidades: fase 0 (revisado 2026-12-14)
+
+Fuentes verificadas con llamadas reales para el indicador de cripto y acciones.
+
+### Cripto: todo disponible gratis
+
+| Dato | Fuente | Verificado |
+|---|---|---|
+| Ingresos (revenue) y lo que va al holder (holders revenue): 24h, 7d, 30d, 30–60d, 1 año | `https://api.llama.fi/overview/fees?dataType=dailyRevenue` y `dataType=dailyHoldersRevenue` (campos `total30d`, `total60dto30d`, `total1y`, `category`, `parentProtocol`) | 3.077 y 1.430 entradas. Sumando cada protocolo hijo en su padre: 553 tokens con ingresos, 114 con más de US$1M/año. |
+| Token de cada protocolo (gecko_id, cmcId, símbolo, fecha de alta) | `https://api.llama.fi/protocols` (hijos, campo `listedAt`) y `https://api.llama.fi/lite/protocols2` → `parentProtocols` (padres, campo `cmcId`) | Ej.: `parent#aave` → cmcId 7278, gecko_id `aave`. |
+| Hackeos | `https://api.llama.fi/hacks` (`date`, `amount`, `defillamaId`, `returnedFunds`) | 1.406 registros. |
+| Precio cada hora de las últimas 24h (gráfico chico) | `https://coins.llama.fi/chart/coingecko:<id>?span=24&period=1h` | Devuelve 24 puntos. |
+| Market cap, FDV, supply circulante, total y máximo, volumen 24h | CoinMarketCap `v3/cryptocurrency/quotes/latest?id=a,b,c` (plan Basic, ya en uso) | Varios ids cuestan 1 crédito por llamada. |
+| Calendario de desbloqueos | `api.llama.fi/emissions` y `/emission/<id>` | **402: pago.** Se usa como aproximación el % en circulación (circulante ÷ máximo o total) y el ritmo de desbloqueo medido con nuestras fotos diarias. |
+
+### Acciones
+
+- **Fundamentales: SEC EDGAR**, `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json`. Gratis, sin clave. Pide un User-Agent que identifique al cliente y un máximo de 10 pedidos por segundo ([Developer Resources](https://www.sec.gov/developer)). La reutilización está permitida: "All Government-created content on sec.gov and EDGAR public filing content are free to access and reuse" ([Webmaster FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions)). Verificado con Apple (CIK 320193): ingresos, ganancia neta, flujo operativo, capex, recompras (`PaymentsForRepurchaseOfCommonStock`), dividendos, deuda, caja, intereses, D&A y acciones en circulación. Cubre solo empresas que presentan ante la SEC (EE.UU.).
+- **Precios: sin fuente gratis con uso comercial.** Los planes gratis de Massive (ex Polygon), Finnhub, Alpha Vantage, Tiingo, Twelve Data, EODHD, Marketstack y FMP son de uso personal, o piden un plan pago o un acuerdo de licencia para mostrar los datos en un sitio. Ver [Massive](https://massive.com/stocks) y el resumen de licencias de [moneyflock](https://www.moneyflock.com/contents/articles/free-stock-api-commercial-use-licensing). Las bolsas suman sus propias reglas de redistribución. **Bloqueado por la regla de costo $0: decide el dueño.**
