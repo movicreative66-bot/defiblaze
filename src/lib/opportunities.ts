@@ -33,7 +33,7 @@ export const RULES = {
   /** Revenue: at least this much per year (last 30 days × 365/30). A falling trend does not fail it. */
   minRevenueAnnual: 10_000_000,
   /** Burn/buyback: value returned to holders per year ÷ market cap. */
-  minHolderYield: 0.02,
+  minHolderYield: 0.01,
   /** Supply: circulating ÷ max (or total) supply, a finished vesting (VESTING_DONE) or a net shrinking supply (netSupplyYear < 0). */
   minCirculatingRatio: 0.9,
   /** Cheap: valuation score (percentile of MC/Revenue and FDV/Revenue in the sector, 0 = cheapest)… */
