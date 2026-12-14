@@ -66,6 +66,12 @@ export const aster: TokenConfig<Bep20BurnConfig> = {
       split: { es: "Desbloqueado {issued} · quemado {burned} por día", en: "Unlocked {issued} · burned {burned} per day" },
     },
   },
+  buybackBox: {
+    note: {
+      es: "Recompras en USD según DefiLlama (desde el 17 jun 2026, el 99% de las tarifas diarias); en ASTER, al precio de cada día, así que es aproximado. El ASTER recomprado se reparte entre quienes hacen staking (veASTER): no se quema. Lo quemado es exacto, leído en BNB Chain. DefiLlama a veces publica las recompras con uno o dos días de atraso.",
+      en: "Buybacks in USD per DefiLlama (since Jun 17, 2026, 99% of daily fees); in ASTER at each day's price, so approximate. Bought-back ASTER is shared among stakers (veASTER): it is not burned. Burned is exact, read on BNB Chain. DefiLlama sometimes publishes buybacks a day or two late.",
+    },
+  },
   buybacksNote: {
     es: "Lo que Aster gasta cada día en recomprar {symbol} con sus tarifas para repartirlo entre quienes hacen staking, según DefiLlama",
     en: "What Aster spends each day buying back {symbol} with its fees to share among stakers, per DefiLlama",

@@ -107,3 +107,64 @@ export function buildCompareSeries(days = 400): CompareSeries[] {
   }
   return out;
 }
+
+export interface PendingRow {
+  id: string;
+  symbol: string;
+  name: string;
+  color: string;
+  logo?: string;
+  /** Burned in the last 30 days (tokens). */
+  burned30: number;
+  /** Supply not circulating yet (locked, vesting or in reserves), in tokens. */
+  pending: number;
+  /** `pending` as % of the supply (circulating + pending). */
+  pendingPct: number;
+  pendingUsd: number;
+  /** Years of burns at the last 30 days' pace to remove as much as is still pending. */
+  yearsToOffset: number | null;
+  /** Where `pending` comes from. */
+  source: "cmc" | "wallet";
+  /** Next unlock estimated from the measured pattern (HYPE only). */
+  next: { date: string; median: number } | null;
+}
+
+/**
+ * Every token on the site that burns, against the supply that is not circulating yet: CoinMarketCap
+ * total − circulating, or for HYPE the locked wallet tracked on-chain. Sorted by pending %.
+ */
+export function buildPendingUnlocks(): PendingRow[] {
+  const rows: PendingRow[] = [];
+  for (const token of enabledTokens()) {
+    const data = loadTokenData(token.id);
+    const m = data.market;
+    let pending = 0;
+    let source: PendingRow["source"] = "cmc";
+    if (data.unlocks) {
+      pending = data.unlocks.lockedNow;
+      source = "wallet";
+    } else if (m.totalSupply != null) {
+      pending = Math.max(0, m.totalSupply - m.circulatingSupply);
+    } else continue;
+    const last = data.kpis.asOfDay;
+    const from = new Date(Date.parse(`${last}T00:00:00Z`) - 30 * 86_400_000).toISOString().slice(0, 10);
+    const burned30 = data.burns.filter((b) => b.type === "programmatic" && b.date > from && b.date <= last).reduce((s, b) => s + (b.amount ?? 0), 0);
+    const perYear = (burned30 / 30) * 365;
+    const up = data.unlocks?.upcoming.find((u) => u.median != null);
+    rows.push({
+      id: token.id,
+      symbol: token.symbol,
+      name: token.name,
+      color: token.brandColor,
+      logo: token.logo,
+      burned30,
+      pending,
+      pendingPct: (pending / (m.circulatingSupply + pending)) * 100,
+      pendingUsd: pending * m.price,
+      yearsToOffset: pending > 0 && perYear > 0 ? pending / perYear : null,
+      source,
+      next: up ? { date: up.estimatedDate, median: up.median as number } : null,
+    });
+  }
+  return rows.sort((a, b) => b.pendingPct - a.pendingPct);
+}

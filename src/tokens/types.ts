@@ -316,6 +316,8 @@ export interface TokenConfig<B extends AnyBurnConfig = AnyBurnConfig> {
   supplyBalanceText?: { subtitle: Localized; note: Localized; labels?: Partial<Record<SupplyBalanceLabel, Localized>> };
   /** Replaces the "burn" wording when the token is not burned (e.g. accumulated in a reserve). */
   wording?: Partial<Record<WordingKey, Localized>>;
+  /** A buybacks box right under the main box (ASTER: bought back vs burned), with its note. */
+  buybackBox?: { note: Localized };
   /** Subtitle of the daily buybacks chart when the default (bought to burn) does not fit. */
   buybacksNote?: Localized;
   /** One line under the revenue section: what DefiLlama counts as fees and revenue for this token. */

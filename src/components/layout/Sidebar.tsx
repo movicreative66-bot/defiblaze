@@ -12,6 +12,7 @@ export async function Sidebar({ token }: { token: TokenConfig }) {
   const items = [
     // Tokens whose main box is issuance vs burn list it first, like the page.
     ...(token.supplyFirst ? [supplyItem] : []),
+    ...(token.buybackBox ? [{ href: "#buyback-box", label: t("buybackBox.title", { symbol: token.symbol }), icon: HandCoins, show: true }] : []),
     { href: "#overview", label: t("nav.overview"), icon: LayoutGrid, show: true },
     { href: "#market", label: t("cards.marketGroup"), icon: Landmark, show: true },
     { href: "#gas-meter", label: t("gasMeter.title"), icon: Gauge, show: s.gasMeter },

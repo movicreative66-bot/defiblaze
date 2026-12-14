@@ -73,7 +73,11 @@
     "net30d": "Balance neto 30 días",
     "net30dUp": "Inflacionario: el supply en circulación creció",
     "net30dDown": "Deflacionario: el supply en circulación bajó",
-    "net30dSplit": "Emitido {issued} · quemado {burned}"
+    "net30dSplit": "Emitido {issued} · quemado {burned}",
+    "lastBuyback": "Último día recomprado",
+    "approxUsdSpent": "≈ {value} gastados",
+    "inTrust": "En el Litterbox Trust",
+    "readOn": "Leído en la red el {date}"
   },
   "change": {
     "1d": "vs día anterior",
@@ -526,5 +530,36 @@
     "how1": "El % por año es el cambio neto (emisión − quema) del período, llevado a un año y dividido por el supply actual. Positivo: hay más monedas cada día (inflacionario). Negativo: hay menos (deflacionario).",
     "how2": "Cada moneda se mide distinto y con su propia precisión; el detalle está en la metodología de cada página. Los períodos que una moneda todavía no tiene aparecen como «sin datos».",
     "how3": "JUP, ASTER y SKY no están acá: no emiten, así que en sus páginas se comparan desbloqueos contra recompras o quemas, que es otra medida."
+  },
+  "buybackBox": {
+    "title": "Recompras de {symbol}",
+    "subtitle": "{symbol} que Aster compra cada día con sus tarifas y reparte entre quienes hacen staking",
+    "lastDay": "Último día · {date}",
+    "last30": "Últimos 30 días",
+    "since": "Desde el {date}",
+    "perYearPct": "A este ritmo, {pct} del supply circulante por año",
+    "perDay": "{value} por día en promedio",
+    "vsTitle": "Recomprado vs quemado, últimos 30 días",
+    "bought": "Recomprado (va al staking)",
+    "burned": "Quemado (para siempre)",
+    "note": ""
+  },
+  "pendingUnlocks": {
+    "title": "Quemas vs desbloqueos pendientes",
+    "subtitle": "Cada moneda del sitio que quema, contra el supply que todavía no circula",
+    "token": "Moneda",
+    "pending": "Por entrar en circulación",
+    "value": "Valor hoy",
+    "burned30": "Quemado en 30 días",
+    "offset": "Años de quema para compensarlo",
+    "allCirculating": "Ya circula todo",
+    "sourceCmc": "Supply total − circulante (CoinMarketCap)",
+    "sourceWallet": "Billetera bloqueada, leída en la red",
+    "next": "próximo estimado {date}: ~{amount}",
+    "noBurn": "Sin quemas",
+    "years": "{n} años",
+    "underYear": "Menos de 1 año",
+    "overThousand": "Más de 1.000 años",
+    "note": "«Por entrar en circulación» es lo que todavía no circula: tokens bloqueados, en calendario de desbloqueo o en reservas del proyecto (CoinMarketCap no separa cada caso). En HYPE es el saldo de la billetera de los colaboradores, leído en la red; su próximo desbloqueo es una estimación con los meses ya medidos, no un dato oficial. Los años para compensarlo usan la quema de los últimos 30 días: cuánto tardarían las quemas en sacar del mercado lo mismo que falta entrar. ETH, SOL y CAKE además emiten todos los días: eso está en los cuadros de arriba."
   }
 }

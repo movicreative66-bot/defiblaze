@@ -1,4 +1,4 @@
-import { ArrowLeftRight, CalendarDays, ChartPie, Coins, Flame, Landmark, Scale, Sigma, TrendingUp } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, ChartPie, Coins, Flame, HandCoins, Landmark, Scale, Sigma, TrendingUp, Vault } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -23,6 +23,7 @@ import { BurnSources } from "@/components/token/BurnSources";
 import { SupplyCompare } from "@/components/token/SupplyCompare";
 import { SupplyTarget } from "@/components/token/SupplyTarget";
 import { BurnStatus, BuybackStatus, TrustStatus } from "@/components/token/TrustStatus";
+import { BuybackBox } from "@/components/token/BuybackBox";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
 import { loadTokenData } from "@/lib/data";
@@ -120,6 +121,14 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const net30 = supplyBalance?.windows.find((w) => w.key === "30d") ?? null;
   const gasMeter = data.ethDaily && data.ethState ? buildGasMeter(data.ethDaily, data.ethState.gasNow, data.market.price) : null;
 
+  // Buyback-trust tokens (JUP): the daily action is the buyback, burns are rare. The burn cards
+  // become: last day bought back (DefiLlama USD, in tokens at that day's price), total burned and
+  // the trust's balance.
+  const trustMode = token.burn.indexer === "spl-buyback-trust";
+  const dayPrice = new Map(data.prices.map((p) => [p.date, p.price]));
+  const lastBuy = trustMode ? data.protocol.filter((r) => r.buybacks != null && r.buybacks > 0).at(-1) : undefined;
+  const trustNow = data.jupState ? data.jupState.snapshots[Object.keys(data.jupState.snapshots).sort().at(-1)!] : undefined;
+
   const revenue = buildRevenue(data.protocol, data.protocol.at(-1)?.date ?? day);
   // Tokens that are not burned (a reserve) bring their own wording for the burn cards.
   const w = (key: WordingKey, fallback: string, vars: Record<string, string | number> = {}) => {
@@ -172,13 +181,37 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
 
         {/* Issuance vs burn is the main box of these tokens: first, before every other figure. */}
         {token.supplyFirst && supplyBox ? <div className="mb-7">{supplyBox}</div> : null}
+        {token.buybackBox ? (
+          <div className="mb-7">
+            <BuybackBox data={data} symbol={symbol} note={token.buybackBox.note[locale]} locale={locale} />
+          </div>
+        ) : null}
 
         {/* Row 1: burn cards (blaze accent) */}
         <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-32">
           <h2 id="burn-cards-title" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
             {w("burnGroup", t("cards.burnGroup", { symbol }), { symbol })}
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className={`grid grid-cols-2 gap-3 sm:gap-4 ${trustMode ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+            {trustMode ? (
+              lastBuy?.buybacks ? (
+                <StatCard
+                  variant="blaze"
+                  locale={locale}
+                  icon={HandCoins}
+                  accent="violet"
+                  label={t("cards.lastBuyback")}
+                  value={dayPrice.get(lastBuy.date) ? lastBuy.buybacks / (dayPrice.get(lastBuy.date) as number) : 0}
+                  format={{ kind: "compact" }}
+                  unit={symbol}
+                  unitLogo={token.logo}
+                  lines={[
+                    t("cards.approxUsdSpent", { value: usd(lastBuy.buybacks) }),
+                    t("cards.dayOf", { date: formatDay(lastBuy.date, locale, "medium") }),
+                  ]}
+                />
+              ) : null
+            ) : (
             <StatCard
               variant="blaze"
               locale={locale}
@@ -195,6 +228,8 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
               ].filter(Boolean)}
               change={changeProps(lastDay.change)}
             />
+            )}
+            {trustMode ? null : (
             <StatCard
               variant="blaze"
               locale={locale}
@@ -214,6 +249,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
                 measuredFromLabel ? t("cards.measuredFromLine", { date: measuredFromLabel }) : t("cards.sinceJan1"),
               ].filter(Boolean)}
             />
+            )}
             <StatCard
               variant="blaze"
               locale={locale}
@@ -229,6 +265,23 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
                 total.usd !== null ? t("cards.approxUsdNow", { value: usd(total.usd) }) : null,
               ].filter(Boolean)}
             />
+            {trustMode && trustNow ? (
+              <StatCard
+                variant="blaze"
+                locale={locale}
+                icon={Vault}
+                accent="magenta"
+                label={t("cards.inTrust")}
+                value={trustNow.trust}
+                format={{ kind: "compact" }}
+                unit={symbol}
+                unitLogo={token.logo}
+                lines={[
+                  t("cards.approxUsdNow", { value: usd(trustNow.trust * data.market.price) }),
+                  t("cards.readOn", { date: formatDay(trustNow.at.slice(0, 10), locale, "medium") }),
+                ]}
+              />
+            ) : null}
             {!s.projection && net30 ? (
               // Mint/burn tokens: the net change replaces a gross-burn projection.
               <StatCard

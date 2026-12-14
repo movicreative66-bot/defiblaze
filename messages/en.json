@@ -73,7 +73,11 @@
     "net30d": "Net change, 30 days",
     "net30dUp": "Inflationary: circulating supply grew",
     "net30dDown": "Deflationary: circulating supply shrank",
-    "net30dSplit": "Minted {issued} · burned {burned}"
+    "net30dSplit": "Minted {issued} · burned {burned}",
+    "lastBuyback": "Last day bought back",
+    "approxUsdSpent": "≈ {value} spent",
+    "inTrust": "In the Litterbox Trust",
+    "readOn": "Read on-chain on {date}"
   },
   "change": {
     "1d": "vs previous day",
@@ -526,5 +530,36 @@
     "how1": "The yearly % is the period's net change (issuance − burn), taken to a year and divided by the current supply. Positive: more coins every day (inflationary). Negative: fewer (deflationary).",
     "how2": "Each coin is measured differently and with its own precision; the details are in each page's methodology. Periods a coin does not have yet show as \"no data\".",
     "how3": "JUP, ASTER and SKY are not here: they do not issue, so their pages compare unlocks against buybacks or burns, which is a different measure."
+  },
+  "buybackBox": {
+    "title": "{symbol} buybacks",
+    "subtitle": "{symbol} Aster buys every day with its fees and shares among stakers",
+    "lastDay": "Last day · {date}",
+    "last30": "Last 30 days",
+    "since": "Since {date}",
+    "perYearPct": "At this pace, {pct} of circulating supply per year",
+    "perDay": "{value} per day on average",
+    "vsTitle": "Bought back vs burned, last 30 days",
+    "bought": "Bought back (goes to staking)",
+    "burned": "Burned (for good)",
+    "note": ""
+  },
+  "pendingUnlocks": {
+    "title": "Burns vs pending unlocks",
+    "subtitle": "Every coin on the site that burns, against the supply that does not circulate yet",
+    "token": "Coin",
+    "pending": "Still to enter circulation",
+    "value": "Value today",
+    "burned30": "Burned in 30 days",
+    "offset": "Years of burns to offset it",
+    "allCirculating": "All circulating",
+    "sourceCmc": "Total − circulating supply (CoinMarketCap)",
+    "sourceWallet": "Locked wallet, read on-chain",
+    "next": "next estimated {date}: ~{amount}",
+    "noBurn": "No burns",
+    "years": "{n} years",
+    "underYear": "Under 1 year",
+    "overThousand": "Over 1,000 years",
+    "note": "\"Still to enter circulation\" is what does not circulate yet: locked tokens, tokens on an unlock schedule or held in project reserves (CoinMarketCap does not split each case). For HYPE it is the contributors' wallet balance, read on-chain; its next unlock is an estimate from the months already measured, not an official figure. Years to offset use the last 30 days of burns: how long burns would take to remove from the market as much as is still to come in. ETH, SOL and CAKE also issue every day: that is in the boxes above."
   }
 }
