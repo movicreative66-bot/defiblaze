@@ -793,24 +793,28 @@
         "title": "Ingresos altos",
         "short": "Ingresos",
       "simple": "Gana plata de verdad: más de {min} por año.",
+      "tiny": "más de {min} al año",
         "rule": "Ingresos de al menos {min} por año (últimos 30 días anualizados). Una baja reciente no la desactiva."
       },
       "burn": {
         "title": "Quema o recompra",
         "short": "Quema",
       "simple": "Le devuelve plata al holder: recompra o quema al menos el {min} de su valor por año.",
+      "tiny": "{min}+ de su valor por año",
         "rule": "Lo que el protocolo devuelve al holder (recompras, quemas y reparto) es al menos el {min} del market cap por año."
       },
       "supply": {
         "title": "Supply desbloqueado",
         "short": "Supply",
       "simple": "No se viene una ola de tokens nuevos: ya circula el {min} o más, o el supply está bajando.",
+      "tiny": "{min}+ circulando o en baja",
         "rule": "Ya circula al menos el {min} del supply máximo (o total, si no tiene máximo), el token ya terminó su vesting y lo que no circula es tesorería de la DAO, o quema más de lo que emite y su supply en circulación bajó en el último año."
       },
       "cheap": {
         "title": "Barato",
         "short": "Barato",
       "simple": "Cuesta poco para lo que gana, comparado con los de su sector.",
+      "tiny": "frente a su sector",
         "rule": "Market cap y FDV frente a sus ingresos en el tercio más barato de su sector (o de todas, si el sector tiene menos de {peers}), y nunca más de {max}x."
       }
     },

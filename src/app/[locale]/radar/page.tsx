@@ -84,6 +84,14 @@ export default async function RadarPage({ params }: PageProps<"/[locale]/radar">
     cheap: t("bases.cheap.simple"),
   };
 
+  // Shortest version, for the pills under the search.
+  const tinyText: Record<(typeof BASES)[number], string> = {
+    revenue: t("bases.revenue.tiny", { min: `US$${formatCompact(RULES.minRevenueAnnual / 1e6, locale)}M` }),
+    burn: t("bases.burn.tiny", { min: formatPct(RULES.minHolderYield * 100, locale, 0) }),
+    supply: t("bases.supply.tiny", { min: pct(RULES.minCirculatingRatio) }),
+    cheap: t("bases.cheap.tiny"),
+  };
+
   // Hero bubbles: HOT first, then the ones a base away; crypto and stocks taken in turns.
   const stockItems = stocks?.data.items ?? [];
   const cSlug = cryptoSlugs();
@@ -149,70 +157,63 @@ export default async function RadarPage({ params }: PageProps<"/[locale]/radar">
 
             <RadarFloat bubbles={bubbles} label={t("hero.floatLabel")} />
           </div>
+
+          {/* The 4 bases: one quiet row of pills under the search (full rule in each tooltip and in the method). */}
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <h2 id="bases-title" className="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              {t("basesTitle")}
+            </h2>
+            <ol className="contents" aria-labelledby="bases-title">
+              {BASES.map((b) => {
+                const Icon = BASE_ICON[b];
+                return (
+                  <li key={b} className="radar-pill" title={`${simpleText[b]} ${ruleText[b]}`}>
+                    <Icon className="size-3.5 shrink-0 text-[var(--accent-violet)]" aria-hidden="true" />
+                    <span>
+                      <span className="font-medium text-text">{t(`bases.${b}.title`)}</span> <span className="text-muted">· {tinyText[b]}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </section>
 
         <div id="crypto" className="mt-10 scroll-mt-28 space-y-10">
-          {/* ---------- The 4 bases on the side, HOT next to them ---------- */}
-          <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-            <aside className="radar-bases panel panel-blaze p-5 sm:p-6 lg:sticky lg:top-32 lg:self-start" aria-labelledby="bases-title">
-              <h2 id="bases-title" className="text-[20px] font-semibold tracking-tight text-text">
-                {t("basesTitle")}
-              </h2>
-              <p className="mt-1 text-[13px] text-muted">{t("hero.basesNote")}</p>
-              <ol className="mt-5 space-y-3">
-                {BASES.map((b, n) => {
-                  const Icon = BASE_ICON[b];
-                  return (
-                    <li key={b} className="radar-base">
-                      <span className="radar-base-icon">
-                        <Icon className="size-5" aria-hidden="true" />
-                        <span className="radar-base-num">{n + 1}</span>
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[15px] font-semibold text-text">{t(`bases.${b}.title`)}</span>
-                        <span className="mt-0.5 block text-[13px] leading-snug text-[var(--body-strong)]">{simpleText[b]}</span>
-                        <details className="mt-1 text-[12px] text-muted">
-                          <summary className="cursor-pointer select-none hover:text-text">{t("hero.exactRule")}</summary>
-                          <span className="mt-1 block leading-relaxed">{ruleText[b]}</span>
-                        </details>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-              <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4">
+          {/* ---------- HOT today ---------- */}
+          <section aria-labelledby="hot-title">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 id="hot-title" className="flex items-center gap-2 text-xl font-semibold">
+                  <Flame className="size-5 text-orange-300" aria-hidden="true" />
+                  {t("hotTitle")}
+                </h2>
+                <p className="mt-1 text-[13px] text-muted">{t("hotNote")}</p>
+              </div>
+              <dl className="flex flex-wrap gap-2 text-[12px]">
                 {[
                   { k: "hot", v: hot.length, cls: "text-orange-200" },
                   { k: "near", v: near.length, cls: "text-amber-200" },
                   { k: "discarded", v: discarded, cls: "text-muted" },
                   { k: "universe", v: items.length, cls: "text-text" },
-                ].map((s) => (
-                  <div key={s.k}>
-                    <dt className="text-[12px] text-muted">{t(`counts.${s.k}`)}</dt>
-                    <dd className={`mt-0.5 text-2xl font-semibold tabular-nums ${s.cls}`}>{s.v}</dd>
+                ].map((c) => (
+                  <div key={c.k} className="flex items-center gap-1.5 rounded-full border border-border bg-surface-2/50 px-3 py-1">
+                    <dt className="text-muted">{t(`counts.${c.k}`)}</dt>
+                    <dd className={`font-semibold tabular-nums ${c.cls}`}>{c.v}</dd>
                   </div>
                 ))}
               </dl>
-            </aside>
-
-            {/* ---------- HOT today ---------- */}
-            <section aria-labelledby="hot-title" className="min-w-0">
-              <h2 id="hot-title" className="flex items-center gap-2 text-xl font-semibold">
-                <Flame className="size-5 text-orange-300" aria-hidden="true" />
-                {t("hotTitle")}
-              </h2>
-              <p className="mt-1 text-[13px] text-muted">{t("hotNote")}</p>
-              {hot.length ? (
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  {hot.map((i, n) => (
-                    <OpportunityCard key={i.id} item={i} index={n} />
-                  ))}
-                </div>
-              ) : (
-                <p className="panel mt-4 p-5 text-[14px] text-muted">{t("hotEmpty")}</p>
-              )}
-            </section>
-          </div>
+            </div>
+            {hot.length ? (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {hot.map((i, n) => (
+                  <OpportunityCard key={i.id} item={i} index={n} />
+                ))}
+              </div>
+            ) : (
+              <p className="panel mt-4 p-5 text-[14px] text-muted">{t("hotEmpty")}</p>
+            )}
+          </section>
 
           {/* ---------- Week / month / moves ---------- */}
           <section className="grid gap-3 lg:grid-cols-3" aria-label={t("historyLabel")}>

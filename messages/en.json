@@ -793,24 +793,28 @@
         "title": "High revenue",
         "short": "Revenue",
       "simple": "It really makes money: over {min} a year.",
+      "tiny": "over {min} a year",
         "rule": "At least {min} of revenue per year (last 30 days annualized). A recent drop does not turn it off."
       },
       "burn": {
         "title": "Burn or buyback",
         "short": "Burn",
       "simple": "It gives money back to holders: buys back or burns at least {min} of its value a year.",
+      "tiny": "{min}+ of its value a year",
         "rule": "What the protocol returns to holders (buybacks, burns and distributions) is at least {min} of market cap per year."
       },
       "supply": {
         "title": "Unlocked supply",
         "short": "Supply",
       "simple": "No wave of new tokens coming: {min} or more already circulates, or supply is going down.",
+      "tiny": "{min}+ circulating or shrinking",
         "rule": "At least {min} of the max supply (or total, with no max) already circulates, the token finished its vesting and what does not circulate is DAO treasury, or it burns more than it issues and its circulating supply fell over the last year."
       },
       "cheap": {
         "title": "Cheap",
         "short": "Cheap",
       "simple": "It costs little for what it earns, compared with its sector.",
+      "tiny": "vs. its sector",
         "rule": "Market cap and FDV versus revenue in the cheapest third of its sector (or of all tokens, if the sector has fewer than {peers}), and never above {max}x."
       }
     },
