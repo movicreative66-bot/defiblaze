@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { HomeRadar } from "@/components/opportunities/HomeRadar";
 import { Countdown } from "@/components/today/Countdown";
+import { EmberFloat, type Ember } from "@/components/today/EmberFloat";
 import { Reveal } from "@/components/today/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
 import { TokenBadge } from "@/components/ui/TokenBadge";
@@ -14,6 +15,8 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
 import { alternateLanguages, localePath } from "@/lib/site";
 import { buildToday, type TodayCoin } from "@/lib/today";
+import { loadStockOpportunities } from "@/lib/data";
+import { stockSlugs } from "@/lib/radar-pages";
 import { Spark } from "@/components/ui/Spark";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -45,6 +48,25 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
   const daysTo = (d: string) => Math.round((Date.parse(`${d}T00:00:00Z`) - Date.parse(`${buildDay}T00:00:00Z`)) / 86_400_000);
   const rankMax = Math.max(...data.ranking.rows.map((r) => Math.abs(r.changePct)), 0.01);
 
+  // Hero embers: the tracked tokens (burns and buybacks) and the companies on the Radar that buy
+  // back their shares (HOT first, then a base away), taken in turns.
+  const tokenEmbers: Ember[] = data.coins
+    .filter((c) => c.logo)
+    .map((c) => ({ key: `t-${c.id}`, href: localePath(locale, c.id), logo: c.logo as string, symbol: c.symbol, kind: "token" }));
+  const sSlug = stockSlugs();
+  const rank = { hot: 0, near: 1 } as Record<string, number>;
+  const companyEmbers: Ember[] = (loadStockOpportunities()?.data.items ?? [])
+    .filter((i) => i.logo && sSlug.has(i.id) && (i.status === "hot" || i.status === "near"))
+    .sort((a, b) => rank[a.status] - rank[b.status] || (a.valuationScore ?? 100) - (b.valuationScore ?? 100))
+    .slice(0, 6)
+    .map((i) => ({ key: `c-${i.id}`, href: localePath(locale, "radar", "stock", sSlug.get(i.id) as string), logo: i.logo as string, symbol: i.id, kind: "company" }));
+  const embers: Ember[] = [];
+  for (let k = 0; k < Math.max(tokenEmbers.length, companyEmbers.length); k++) {
+    if (tokenEmbers[k]) embers.push(tokenEmbers[k]);
+    if (k % 2 === 1 && companyEmbers[(k - 1) / 2]) embers.push(companyEmbers[(k - 1) / 2]);
+  }
+  for (const c of companyEmbers) if (!embers.includes(c)) embers.push(c);
+
   const coinLine = (c: TodayCoin) => {
     if (c.gross) return c.amount > 0 ? t("coin.netAvg") : t("coin.netUp");
     if (c.kind === "buyback") return t("coin.bought");
@@ -57,10 +79,11 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-6 px-4 py-8 sm:px-6 sm:py-10">
         {/* ---------- Hero ---------- */}
-        <section className="today-hero panel relative px-5 py-9 sm:px-10 sm:py-12" aria-labelledby="today-title">
+        <section className="today-hero panel relative px-5 py-8 sm:px-10 sm:py-12" aria-labelledby="today-title">
           <span className="today-glow today-glow-a" aria-hidden="true" />
           <span className="today-glow today-glow-b" aria-hidden="true" />
-          <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="grid gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,1fr)_400px]">
+            {/* Headline */}
             <div>
               <div className="fade-up">
                 <p className="inline-flex items-center gap-2 rounded-full border border-border bg-bg/40 px-3 py-1 text-[12px] font-medium text-muted backdrop-blur">
@@ -76,42 +99,51 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
               <div className="fade-up" style={{ ["--d" as string]: "160ms" }}>
                 <p className="mt-4 max-w-[600px] text-[15px] leading-relaxed text-muted">{t("intro", { count: data.coins.length })}</p>
               </div>
-              <div className="fade-up" style={{ ["--d" as string]: "240ms" }}>
-                <div className="mt-8 flex flex-wrap items-end gap-x-10 gap-y-5">
-                  <div>
-                    <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">{t("total24")}</p>
-                    <p className="mt-1 text-[44px] font-semibold leading-none tracking-tight tabular-nums text-text sm:text-[64px]">
-                      <CountUp value={data.totalUsd} format={{ kind: "usdCompact" }} durationMs={1400} />
-                    </p>
-                  </div>
-                  <div className="pb-1">
-                    <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">{t("total7")}</p>
-                    <p className="mt-1 text-[26px] font-semibold leading-none tabular-nums text-text">
-                      <CountUp value={data.totalWeekUsd} format={{ kind: "usdCompact" }} durationMs={1400} />
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-3 text-[12px] text-muted/80">{t("totalNote")}</p>
-              </div>
             </div>
 
-            {/* Podium: the three biggest burners of the day. */}
-            <div className="fade-up" style={{ ["--d" as string]: "320ms" }}>
-              <ol className="space-y-2.5" aria-label={t("podium")}>
+            {/* Embers: tokens and companies rising out of the fire (under the headline on phones). */}
+            <div className="fade-up lg:col-start-2 lg:row-span-2 lg:row-start-1" style={{ ["--d" as string]: "200ms" }}>
+              <EmberFloat embers={embers} label={t("ember.label")} legend={{ tokens: t("ember.tokens"), companies: t("ember.companies") }} />
+            </div>
+
+            {/* Totals and podium */}
+            <div className="fade-up lg:self-end" style={{ ["--d" as string]: "240ms" }}>
+              <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
+                <div>
+                  <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">{t("total24")}</p>
+                  <p className="mt-1 text-[44px] font-semibold leading-none tracking-tight tabular-nums text-text sm:text-[60px]">
+                    <CountUp value={data.totalUsd} format={{ kind: "usdCompact" }} durationMs={1400} />
+                  </p>
+                </div>
+                <div className="pb-1">
+                  <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">{t("total7")}</p>
+                  <p className="mt-1 text-[26px] font-semibold leading-none tabular-nums text-text">
+                    <CountUp value={data.totalWeekUsd} format={{ kind: "usdCompact" }} durationMs={1400} />
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3 text-[12px] text-muted/80">{t("totalNote")}</p>
+
+              {/* Podium: the three biggest burners of the day. */}
+              <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">{t("podium")}</p>
+              <ol className="mt-2.5 grid gap-2.5 sm:grid-cols-3" aria-label={t("podium")}>
                 {data.coins.slice(0, 3).map((c, i) => (
                   <li key={c.id}>
-                    <a href={localePath(locale, c.id)} className="lift flex items-center gap-3 rounded-2xl border border-border bg-bg/45 p-3 backdrop-blur">
-                      <span className={`grid size-7 place-items-center rounded-full text-[12px] font-bold ${i === 0 ? "text-bg" : "bg-surface-2 text-muted"}`} style={i === 0 ? { background: "var(--blaze-gradient)" } : undefined}>
-                        {i + 1}
+                    <a href={localePath(locale, c.id)} className="lift flex h-full items-center gap-3 rounded-2xl border border-border bg-bg/45 p-3 backdrop-blur sm:flex-col sm:items-start sm:gap-2">
+                      <span className="flex items-center gap-2">
+                        <span className={`grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold ${i === 0 ? "text-bg" : "bg-surface-2 text-muted"}`} style={i === 0 ? { background: "var(--blaze-gradient)" } : undefined}>
+                          {i + 1}
+                        </span>
+                        <TokenBadge symbol={c.symbol} color={c.color} logo={c.logo} size={28} />
+                        <span className="text-[14px] font-semibold text-text sm:hidden">{c.symbol}</span>
                       </span>
-                      <TokenBadge symbol={c.symbol} color={c.color} logo={c.logo} size={30} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[14px] font-semibold text-text">{c.symbol}</span>
+                      <span className="min-w-0 flex-1 text-right sm:w-full sm:text-left">
+                        <span className="block text-[16px] font-semibold tabular-nums text-text">{usd(Math.max(c.usd, 0))}</span>
                         <span className="block truncate text-[11px] text-muted">
-                          {formatCompact(Math.max(c.amount, 0), locale)} {c.symbol} · {c.kind === "buyback" ? t("coin.boughtShort") : c.gross ? t("coin.netShort") : t("coin.burnedShort")}
+                          <span className="hidden font-semibold text-text sm:inline">{c.symbol} · </span>
+                          {c.kind === "buyback" ? t("coin.boughtShort") : c.gross ? t("coin.netShort") : t("coin.burnedShort")}
                         </span>
                       </span>
-                      <span className="text-right text-[15px] font-semibold tabular-nums text-text">{usd(Math.max(c.usd, 0))}</span>
                     </a>
                   </li>
                 ))}

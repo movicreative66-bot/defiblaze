@@ -617,6 +617,7 @@
     "total24": "Burned on the last day",
     "total7": "Last 7 days",
     "totalNote": "USD sum of each coin's last closed day, at that day's price. Includes JUP's buybacks. Leaves out CAKE: its weekly burn is gross (mostly emission that was never handed out), so its card shows how much its supply really shrinks per week.",
+    "ember": {"label":"Tokens and companies that burn or buy back","tokens":"Tokens that burn or buy back","companies":"Companies buying back shares"},
     "podium": "Top burners",
     "highlights": "Today's highlights",
     "hl": {

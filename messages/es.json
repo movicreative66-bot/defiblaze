@@ -617,6 +617,7 @@
     "total24": "Quemado en el último día",
     "total7": "Últimos 7 días",
     "totalNote": "Suma en USD del último día cerrado de cada moneda, al precio de ese día. Incluye las recompras de JUP. No incluye CAKE: su quema semanal es bruta (casi toda es emisión que no se repartió), así que en su tarjeta mostramos cuánto baja el supply de verdad por semana.",
+    "ember": {"label":"Tokens y empresas que queman o recompran","tokens":"Tokens que queman o recompran","companies":"Empresas que recompran acciones"},
     "podium": "Las que más quemaron",
     "highlights": "Destacados del día",
     "hl": {

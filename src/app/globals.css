@@ -1567,3 +1567,248 @@ body {
     height: calc(var(--size) * 0.7);
   }
 }
+/* ---------- Home hero: logos rising like embers out of a fire ---------- */
+.ember-box {
+  --rise: -230px;
+  height: 280px;
+  overflow: clip;
+  border-radius: 1.5rem;
+  border: 1px solid rgb(255 140 60 / 0.16);
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgb(255 92 30 / 0.28), transparent 60%),
+    linear-gradient(to bottom, rgb(10 6 14 / 0.35), rgb(30 10 8 / 0.55));
+  isolation: isolate;
+}
+@media (min-width: 640px) {
+  .ember-box {
+    --rise: -320px;
+    height: 360px;
+  }
+}
+@media (min-width: 1024px) {
+  .ember-box {
+    --rise: -500px;
+    height: 100%;
+    min-height: 460px;
+  }
+}
+/* Soft heat glow and a flickering flame bed at the bottom. */
+.ember-heat {
+  position: absolute;
+  left: 50%;
+  bottom: -120px;
+  width: 140%;
+  height: 260px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 120 40 / 0.55), rgb(214 31 105 / 0.18) 60%, transparent);
+  filter: blur(18px);
+  animation: ember-flicker 3.2s ease-in-out infinite alternate;
+  z-index: -1;
+}
+.ember-fire {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70px;
+  background:
+    radial-gradient(30px 46px at 18% 100%, rgb(255 179 71 / 0.75), transparent 70%),
+    radial-gradient(38px 60px at 36% 100%, rgb(255 90 31 / 0.8), transparent 70%),
+    radial-gradient(44px 70px at 52% 100%, rgb(255 179 71 / 0.85), transparent 70%),
+    radial-gradient(36px 56px at 68% 100%, rgb(255 90 31 / 0.8), transparent 70%),
+    radial-gradient(30px 44px at 84% 100%, rgb(214 31 105 / 0.7), transparent 70%);
+  filter: blur(6px);
+  transform-origin: bottom;
+  animation: ember-flame 1.6s ease-in-out infinite alternate;
+  z-index: -1;
+}
+@keyframes ember-flicker {
+  to {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1.06, 0.92);
+  }
+}
+@keyframes ember-flame {
+  50% {
+    transform: scaleY(1.18) skewX(2deg);
+  }
+  to {
+    transform: scaleY(0.9) skewX(-2deg);
+  }
+}
+/* Tiny sparks rising fast. */
+.ember-spark {
+  position: absolute;
+  bottom: 18px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #ffd08a;
+  box-shadow: 0 0 8px 2px rgb(255 140 50 / 0.8);
+  opacity: 0;
+  animation: ember-spark var(--dur) linear var(--delay) infinite;
+  pointer-events: none;
+}
+@keyframes ember-spark {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--sway), calc(var(--rise) * 0.7)) scale(0.3);
+    opacity: 0;
+  }
+}
+/* Each logo climbs its lane with a sway and fades near the top; hover stops it. */
+.ember-slot {
+  position: absolute;
+  bottom: 22px;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+  animation: ember-rise var(--dur) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+.ember-slot:hover,
+.ember-slot:focus-within {
+  animation-play-state: paused;
+  z-index: 2;
+}
+@keyframes ember-rise {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(var(--sway), calc(var(--rise) * 0.35)) scale(0.95);
+  }
+  65% {
+    transform: translate(calc(var(--sway) * -0.7), calc(var(--rise) * 0.65)) scale(1);
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--sway) * 0.4), var(--rise)) scale(0.85);
+    opacity: 0;
+  }
+}
+.ember {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  padding: 2.5px;
+  background: linear-gradient(160deg, #ffd08a, #ff5a1f 55%, #d61f69);
+  box-shadow:
+    0 0 22px -2px rgb(255 100 40 / 0.65),
+    0 10px 24px -10px rgb(0 0 0 / 0.8);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.ember-company {
+  background: linear-gradient(160deg, #fff1b8, #f5b942 55%, #c77d12);
+  box-shadow:
+    0 0 20px -3px rgb(245 185 66 / 0.6),
+    0 10px 24px -10px rgb(0 0 0 / 0.8);
+}
+.ember img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  background: #14101c;
+}
+.ember:hover,
+.ember:focus-visible {
+  transform: scale(1.15);
+  box-shadow: 0 0 34px 2px rgb(255 120 40 / 0.85);
+  outline: none;
+}
+.ember-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: rgb(10 8 16 / 0.85);
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.ember:hover .ember-label,
+.ember:focus-visible .ember-label {
+  opacity: 1;
+}
+.ember-legend {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 11px;
+  color: var(--color-muted);
+  z-index: 3;
+}
+.ember-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  background: rgb(10 8 16 / 0.55);
+  padding: 2px 8px;
+  backdrop-filter: blur(6px);
+}
+.ember-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+.ember-dot-token {
+  background: linear-gradient(160deg, #ffd08a, #ff5a1f 55%, #d61f69);
+}
+.ember-dot-company {
+  background: linear-gradient(160deg, #fff1b8, #f5b942 55%, #c77d12);
+}
+/* The fire keeps burning even with reduced motion (same as the ticker and the Radar). */
+@media (prefers-reduced-motion: reduce) {
+  .ember-slot,
+  .ember-spark,
+  .ember-heat,
+  .ember-fire {
+    animation-duration: var(--dur, 3s) !important;
+    animation-iteration-count: infinite !important;
+  }
+  .ember-heat {
+    animation-duration: 3.2s !important;
+  }
+  .ember-fire {
+    animation-duration: 1.6s !important;
+  }
+}
+/* Phones: smaller embers and legend so the fire does not look crowded. */
+@media (max-width: 639px) {
+  .ember-slot {
+    width: calc(var(--size) * 0.72);
+    height: calc(var(--size) * 0.72);
+    margin-left: calc(var(--size) * -0.36);
+  }
+  .ember-legend {
+    font-size: 10px;
+    left: 8px;
+    top: 8px;
+  }
+}
