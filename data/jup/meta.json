@@ -4,7 +4,13 @@
   "updatedAt": {
     "market": "2026-12-15T05:31:25.396Z",
     "protocol": "2026-12-15T05:31:25.396Z",
-    "burns": "2026-12-15T05:31:27.519Z"
+    "burns": "2026-12-15T07:36:47.392Z"
   },
-  "errors": []
+  "errors": [
+    {
+      "source": "market",
+      "at": "2026-12-15T07:36:16.307Z",
+      "message": "DefiLlama historical price: HTTP 502"
+    }
+  ]
 }
