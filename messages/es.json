@@ -597,7 +597,7 @@
     "intro": "Quemas y recompras de {count} monedas, leídas en la red y en DefiLlama. Quién quemó más, quién se achica en el año y lo que viene.",
     "total24": "Quemado en el último día",
     "total7": "Últimos 7 días",
-    "totalNote": "Suma en USD del último día cerrado de cada moneda, al precio de ese día. Incluye las recompras de JUP. No incluye la quema semanal de CAKE, porque es bruta: casi toda es emisión que no se repartió.",
+    "totalNote": "Suma en USD del último día cerrado de cada moneda, al precio de ese día. Incluye las recompras de JUP. No incluye CAKE: su quema semanal es bruta (casi toda es emisión que no se repartió), así que en su tarjeta mostramos cuánto baja el supply de verdad por semana.",
     "podium": "Las que más quemaron",
     "highlights": "Destacados del día",
     "hl": {
@@ -616,7 +616,11 @@
       "bought": "Recompra del Litterbox",
       "week": "7 días: {value}",
       "burnTag": "Quema",
-      "weeklyTag": "Semanal · bruto",
+      "weeklyTag": "Neto semanal",
+      "netAvg": "Promedio semanal del año",
+      "netUp": "En el año se emitió más de lo que se quemó",
+      "netShort": "neto por semana",
+      "gross": "Bruto: {value}",
       "buybackTag": "Recompra",
       "burnedShort": "quemado",
       "boughtShort": "recomprado"
@@ -628,7 +632,7 @@
       "note": "Las fechas estimadas salen del ritmo medido de cada moneda (cada cuánto quemó o desbloqueó), no de anuncios oficiales: pueden moverse unos días.",
       "cakeWeekly": {
         "title": "Quema semanal de CAKE",
-        "body": "PancakeSwap quema CAKE cada lunes. La anterior: {amount} CAKE."
+        "body": "PancakeSwap quema CAKE cada lunes. La anterior: {amount} CAKE brutos (casi todo, emisión que no se repartió)."
       },
       "asterBiweekly": {
         "title": "Quema quincenal de ASTER",

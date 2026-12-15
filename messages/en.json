@@ -597,7 +597,7 @@
     "intro": "Burns and buybacks of {count} coins, read on-chain and from DefiLlama. Who burned the most, who is shrinking this year and what is coming.",
     "total24": "Burned on the last day",
     "total7": "Last 7 days",
-    "totalNote": "USD sum of each coin's last closed day, at that day's price. Includes JUP's buybacks. Leaves out CAKE's weekly burn, which is gross: mostly emission that was never handed out.",
+    "totalNote": "USD sum of each coin's last closed day, at that day's price. Includes JUP's buybacks. Leaves out CAKE: its weekly burn is gross (mostly emission that was never handed out), so its card shows how much its supply really shrinks per week.",
     "podium": "Top burners",
     "highlights": "Today's highlights",
     "hl": {
@@ -616,7 +616,11 @@
       "bought": "Litterbox buyback",
       "week": "7 days: {value}",
       "burnTag": "Burn",
-      "weeklyTag": "Weekly · gross",
+      "weeklyTag": "Weekly net",
+      "netAvg": "Weekly average, last year",
+      "netUp": "This year more was issued than burned",
+      "netShort": "net per week",
+      "gross": "Gross: {value}",
       "buybackTag": "Buyback",
       "burnedShort": "burned",
       "boughtShort": "bought back"
@@ -628,7 +632,7 @@
       "note": "Estimated dates come from each coin's measured pace (how often it burned or unlocked), not official announcements: they may move a few days.",
       "cakeWeekly": {
         "title": "CAKE weekly burn",
-        "body": "PancakeSwap burns CAKE every Monday. The last one: {amount} CAKE."
+        "body": "PancakeSwap burns CAKE every Monday. The last one: {amount} CAKE gross (almost all emission that was never handed out)."
       },
       "asterBiweekly": {
         "title": "ASTER biweekly burn",

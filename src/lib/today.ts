@@ -4,7 +4,7 @@
  */
 import { enabledTokens, type TokenConfig } from "@/tokens";
 import { loadTokenData } from "./data";
-import { buildDeflationRanking, type DeflationRow } from "./supply-compare";
+import { buildDeflationRanking, supplyBalanceFor, type DeflationRow } from "./supply-compare";
 
 export interface TodayCoin {
   id: string;
@@ -28,6 +28,12 @@ export interface TodayCoin {
   priceChange24hPct: number | null;
   /** Burns arrive in batches (CAKE weekly): a single day says little. */
   batched: boolean;
+  /**
+   * CAKE: the weekly burn is gross (mostly emission never handed out), so amount/usd hold the net
+   * drop in supply per week (burn minus issuance, averaged over the last year) and this keeps the
+   * gross burn of the last weekly batch.
+   */
+  gross: { amount: number; usd: number } | null;
   /** Last day with a burn (or buyback), for coins that do not burn every day. */
   lastBurn: { date: string; amount: number; usd: number } | null;
 }
@@ -94,6 +100,7 @@ function coinFor(token: TokenConfig): TodayCoin {
       week: sum(rows.filter((r) => r.date > addDays(end, -7)).map((r) => r.buybacks as number)),
       spark: Array.from({ length: 30 }, (_, i) => byDate.get(addDays(end, i - 29)) ?? 0),
       lastBurn: null,
+      gross: null,
     };
   }
 
@@ -107,6 +114,28 @@ function coinFor(token: TokenConfig): TodayCoin {
   const usdOf = (d: string) => (byDate.get(d) ?? 0) * (price.get(d) ?? data.market.price);
   const ld = data.kpis.burn.lastDay;
   const lastDate = [...byDate.entries()].filter(([d, v]) => v >= 1 && d <= last).map(([d]) => d).sort().at(-1);
+  const lastBurn = lastDate ? { date: lastDate, amount: byDate.get(lastDate) ?? 0, usd: usdOf(lastDate) } : null;
+
+  // CAKE: the net weekly drop in supply, averaged over the last year (single weeks swing with
+  // the timing of emission mints). The gross weekly burn is kept apart.
+  if (base.batched) {
+    const windows = supplyBalanceFor(token, data)?.windows ?? [];
+    const w = windows.find((x) => x.key === "1y") ?? windows.at(-1);
+    const netWeek = w ? -w.net * 7 : 0;
+    return {
+      ...base,
+      kind: "burn",
+      date: lastBurn?.date ?? ld.date,
+      amount: netWeek,
+      usd: netWeek * data.market.price,
+      changePct: null,
+      week: netWeek * data.market.price,
+      spark: Array.from({ length: 30 }, (_, i) => byDate.get(addDays(last, i - 29)) ?? 0),
+      lastBurn: null,
+      gross: lastBurn ? { amount: lastBurn.amount, usd: lastBurn.usd } : null,
+    };
+  }
+
   return {
     ...base,
     kind: token.burn.indexer === "erc20-reserve" ? "reserve" : "burn",
@@ -116,7 +145,8 @@ function coinFor(token: TokenConfig): TodayCoin {
     changePct: ld.change?.pct ?? null,
     week: sum(Array.from({ length: 7 }, (_, i) => usdOf(addDays(last, -i)))),
     spark: Array.from({ length: 30 }, (_, i) => byDate.get(addDays(last, i - 29)) ?? 0),
-    lastBurn: lastDate ? { date: lastDate, amount: byDate.get(lastDate) ?? 0, usd: usdOf(lastDate) } : null,
+    lastBurn,
+    gross: null,
   };
 }
 
@@ -197,8 +227,8 @@ export function buildToday(): TodayData {
   const tokens = enabledTokens();
   const coins = tokens.map(coinFor);
   const counted = coins.filter((c) => c.kind !== "reserve");
-  // CAKE's weekly burn is gross (mostly emission never handed out): it keeps its place in the list
-  // and the podium, but is left out of the USD totals.
+  // CAKE shows a weekly net average, not the burn of a day: it keeps its place in the list and the
+  // podium, but is left out of the day's USD totals.
   const net = counted.filter((c) => !c.batched);
   const asOf = tokens.map((t) => loadTokenData(t.id).meta.updatedAt.market).sort().at(-1) ?? new Date().toISOString();
   const today = asOf.slice(0, 10);

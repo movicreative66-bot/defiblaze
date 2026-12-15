@@ -37,7 +37,8 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
   const day = (d: string) => formatDay(d, locale, "medium");
   const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${formatPct(Math.abs(v), locale, 2)}`;
 
-  const top = data.coins[0];
+  // "Burned the most today" is a burn of the day: CAKE's weekly net average does not compete.
+  const top = data.coins.find((c) => !c.gross);
   const leader = data.ranking.rows[0];
   const inflating = [...data.ranking.rows].reverse().find((r) => r.changePct > 0);
   const buildDay = data.asOf.slice(0, 10);
@@ -45,6 +46,7 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
   const rankMax = Math.max(...data.ranking.rows.map((r) => Math.abs(r.changePct)), 0.01);
 
   const coinLine = (c: TodayCoin) => {
+    if (c.gross) return c.amount > 0 ? t("coin.netAvg") : t("coin.netUp");
     if (c.kind === "buyback") return t("coin.bought");
     if (c.amount < 1 && c.lastBurn) return t("coin.lastBurn", { date: day(c.lastBurn.date) });
     return t("coin.burnedOn", { date: day(c.date) });
@@ -106,10 +108,10 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
                       <span className="min-w-0 flex-1">
                         <span className="block text-[14px] font-semibold text-text">{c.symbol}</span>
                         <span className="block truncate text-[11px] text-muted">
-                          {formatCompact(c.amount, locale)} {c.symbol} · {c.kind === "buyback" ? t("coin.boughtShort") : t("coin.burnedShort")}
+                          {formatCompact(Math.max(c.amount, 0), locale)} {c.symbol} · {c.kind === "buyback" ? t("coin.boughtShort") : c.gross ? t("coin.netShort") : t("coin.burnedShort")}
                         </span>
                       </span>
-                      <span className="text-right text-[15px] font-semibold tabular-nums text-text">{usd(c.usd)}</span>
+                      <span className="text-right text-[15px] font-semibold tabular-nums text-text">{usd(Math.max(c.usd, 0))}</span>
                     </a>
                   </li>
                 ))}
@@ -192,7 +194,7 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
             </Reveal>
             <div className="grid gap-3 sm:grid-cols-2">
               {data.coins.map((c, i) => {
-                const shown = c.amount < 1 && c.lastBurn ? c.lastBurn : { amount: c.amount, usd: c.usd };
+                const shown = c.amount < 1 && c.lastBurn ? c.lastBurn : { amount: Math.max(c.amount, 0), usd: Math.max(c.usd, 0) };
                 return (
                   <Reveal key={c.id} delay={(i % 2) * 80 + Math.floor(i / 2) * 60}>
                     <a href={localePath(locale, c.id)} className="lift panel flex h-full flex-col p-4">
@@ -225,7 +227,7 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
                       </div>
                       <div className="mt-2 flex justify-between gap-3 text-[11px] text-muted">
                         <span>{coinLine(c)}</span>
-                        <span className="tabular-nums">{t("coin.week", { value: usd(c.week) })}</span>
+                        <span className="tabular-nums">{c.gross ? t("coin.gross", { value: usd(c.gross.usd) }) : t("coin.week", { value: usd(c.week) })}</span>
                       </div>
                     </a>
                   </Reveal>
