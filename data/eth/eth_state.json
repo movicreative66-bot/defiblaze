@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T20:59:14.722Z",
+  "updatedAt": "2026-12-15T23:03:05.416Z",
   "measuredFrom": "2026-12-01",
   "coveredThrough": "2026-12-14",
   "dayStarts": {
@@ -10,9 +10,9 @@
     "2026-12-15": 26631967
   },
   "gasNow": {
-    "block": 26638252,
-    "time": "2026-12-15T20:59:11.000Z",
-    "baseFeeGwei": 0.166162839,
-    "tipGwei": 1.4e-8
+    "block": 26638869,
+    "time": "2026-12-15T23:02:59.000Z",
+    "baseFeeGwei": 0.091230078,
+    "tipGwei": 1e-8
   }
 }
