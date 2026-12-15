@@ -33,7 +33,8 @@ function fold(s: string): string {
 }
 
 /** Search box for the radar: any analyzed token or stock, with its four bases and what it lacks. */
-export function RadarSearch({ entries }: { entries: SearchEntry[] }) {
+/** `hero`: the large version at the top of the Radar page (no panel of its own). */
+export function RadarSearch({ entries, hero = false }: { entries: SearchEntry[]; hero?: boolean }) {
   const t = useTranslations("opportunities.search");
   const ts = useTranslations("opportunities.status");
   const [query, setQuery] = useState("");
@@ -55,13 +56,13 @@ export function RadarSearch({ entries }: { entries: SearchEntry[] }) {
   }, [entries, q]);
 
   return (
-    <section className="panel mt-6 p-4 sm:p-5" aria-labelledby={`${inputId}-title`}>
-      <h2 id={`${inputId}-title`} className="text-[15px] font-semibold text-text">
+    <section className={hero ? "relative mt-6" : "panel mt-6 p-4 sm:p-5"} aria-labelledby={`${inputId}-title`}>
+      <h2 id={`${inputId}-title`} className={hero ? "text-[13px] font-semibold uppercase tracking-[0.14em] text-muted" : "text-[15px] font-semibold text-text"}>
         {t("title")}
       </h2>
-      <p className="mt-1 text-[12.5px] text-muted">{t("note", { count: entries.length })}</p>
-      <div className="relative mt-3">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+      {hero ? null : <p className="mt-1 text-[12.5px] text-muted">{t("note", { count: entries.length })}</p>}
+      <div className={hero ? "radar-search-wrap relative mt-2.5" : "relative mt-3"}>
+        <Search className={`pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 text-muted ${hero ? "left-4 size-5" : "left-3 size-4"}`} aria-hidden="true" />
         <label htmlFor={inputId} className="sr-only">
           {t("label")}
         </label>
@@ -73,13 +74,17 @@ export function RadarSearch({ entries }: { entries: SearchEntry[] }) {
           placeholder={t("placeholder")}
           autoComplete="off"
           spellCheck={false}
-          className="radar-search w-full rounded-xl border border-border bg-surface-2/60 py-2.5 pl-9 pr-9 text-[14px] text-text placeholder:text-muted/70 focus:border-[var(--accent-violet)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-violet)]/30"
+          className={
+            hero
+              ? "radar-search relative w-full rounded-2xl border border-border-strong bg-bg/70 py-4 pl-12 pr-11 text-[16px] text-text backdrop-blur placeholder:text-muted/70 focus:border-[var(--accent-violet)]/70 focus:outline-none focus:ring-4 focus:ring-[var(--accent-violet)]/20"
+              : "radar-search w-full rounded-xl border border-border bg-surface-2/60 py-2.5 pl-9 pr-9 text-[14px] text-text placeholder:text-muted/70 focus:border-[var(--accent-violet)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent-violet)]/30"
+          }
         />
         {query ? (
           <button
             type="button"
             onClick={() => setQuery("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:text-text"
+            className={`absolute top-1/2 z-10 -translate-y-1/2 rounded-md p-1 text-muted hover:text-text ${hero ? "right-3" : "right-2"}`}
             aria-label={t("clear")}
           >
             <X className="size-4" aria-hidden="true" />
@@ -90,7 +95,7 @@ export function RadarSearch({ entries }: { entries: SearchEntry[] }) {
       <div aria-live="polite">
         {q && results.length === 0 ? <p className="mt-3 text-[13px] text-muted">{t("empty", { query: query.trim() })}</p> : null}
         {results.length ? (
-          <ul className="mt-3 grid gap-2 lg:grid-cols-2">
+          <ul className={`mt-3 grid gap-2 ${hero ? "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" : "lg:grid-cols-2"}`}>
             {results.map((e) => {
               const stock = e.market === "stocks";
               return (

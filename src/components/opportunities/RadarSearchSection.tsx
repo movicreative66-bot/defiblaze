@@ -14,7 +14,15 @@ import { tokenColor } from "./tokenColor";
  * Server half of the radar search: every analyzed token and stock (and the ones left out, with the
  * reason), with texts translated and numbers formatted here so the client only filters.
  */
-export async function RadarSearchSection({ crypto, stocks }: { crypto: CryptoOpportunities | null; stocks: StockOpportunities | null }) {
+export async function RadarSearchSection({
+  crypto,
+  stocks,
+  hero = false,
+}: {
+  crypto: CryptoOpportunities | null;
+  stocks: StockOpportunities | null;
+  hero?: boolean;
+}) {
   const t = await getTranslations("opportunities");
   const locale = await getLocale();
   const entries: SearchEntry[] = [];
@@ -95,5 +103,5 @@ export async function RadarSearchSection({ crypto, stocks }: { crypto: CryptoOpp
     });
   }
 
-  return <RadarSearch entries={entries} />;
+  return <RadarSearch entries={entries} hero={hero} />;
 }

@@ -776,6 +776,13 @@
       "stocks": "Stocks"
     },
     "basesTitle": "The 4 bases",
+    "hero": {
+      "cryptoSub": "Tokens with revenue that buy back or burn",
+      "stocksSub": "Companies that earn and give back to shareholders",
+      "floatLabel": "Tokens and companies on the Radar today",
+      "basesNote": "A token is HOT when it meets all four. With three, it is close.",
+      "exactRule": "See the exact rule"
+    },
     "basesLabel": "Bases",
     "baseOn": "{base}: met",
     "baseOff": "{base}: not met",
@@ -785,21 +792,25 @@
       "revenue": {
         "title": "High revenue",
         "short": "Revenue",
+      "simple": "It really makes money: over {min} a year.",
         "rule": "At least {min} of revenue per year (last 30 days annualized). A recent drop does not turn it off."
       },
       "burn": {
         "title": "Burn or buyback",
         "short": "Burn",
+      "simple": "It gives money back to holders: buys back or burns at least {min} of its value a year.",
         "rule": "What the protocol returns to holders (buybacks, burns and distributions) is at least {min} of market cap per year."
       },
       "supply": {
         "title": "Unlocked supply",
         "short": "Supply",
+      "simple": "No wave of new tokens coming: {min} or more already circulates, or supply is going down.",
         "rule": "At least {min} of the max supply (or total, with no max) already circulates, the token finished its vesting and what does not circulate is DAO treasury, or it burns more than it issues and its circulating supply fell over the last year."
       },
       "cheap": {
         "title": "Cheap",
         "short": "Cheap",
+      "simple": "It costs little for what it earns, compared with its sector.",
         "rule": "Market cap and FDV versus revenue in the cheapest third of its sector (or of all tokens, if the sector has fewer than {peers}), and never above {max}x."
       }
     },

@@ -1,19 +1,38 @@
-import { ArrowDownRight, ArrowUpRight, Building2, CalendarDays, Coins, Flame, Info, ShieldAlert, Sparkles } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowUpRight,
+  BadgeDollarSign,
+  Building2,
+  CalendarDays,
+  Coins,
+  Flame,
+  Info,
+  Percent,
+  Radar,
+  Repeat2,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { OpportunityCard } from "@/components/opportunities/OpportunityCard";
 import { OpportunityTable } from "@/components/opportunities/OpportunityTable";
+import { RadarFloat, type FloatBubble } from "@/components/opportunities/RadarFloat";
 import { RadarSearchSection } from "@/components/opportunities/RadarSearchSection";
 import { StocksSection } from "@/components/opportunities/StocksSection";
 import type { AppLocale } from "@/i18n/routing";
 import { loadCryptoOpportunities, loadStockOpportunities } from "@/lib/data";
-import { formatDateTimeUtc, formatPct, formatUsdCompact } from "@/lib/format";
+import { formatCompact, formatDateTimeUtc, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, STOCK_RULES, hotWithin, movesWithin, type CryptoItem } from "@/lib/opportunities";
-import { cryptoSlugs } from "@/lib/radar-pages";
+import { cryptoSlugs, stockSlugs } from "@/lib/radar-pages";
 import { alternateLanguages, localePath } from "@/lib/site";
 import { TOKENS } from "@/tokens";
+
+const BASE_ICON = { revenue: BadgeDollarSign, burn: Repeat2, supply: ShieldCheck, cheap: Percent } as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/radar">): Promise<Metadata> {
   const { locale } = await params;
@@ -57,85 +76,143 @@ export default async function RadarPage({ params }: PageProps<"/[locale]/radar">
     cheap: t("bases.cheap.rule", { max: RULES.maxCheapMcRev, peers: RULES.minSectorPeers }),
   };
 
+  // Plain-words version of each base, for the side panel (the exact rule stays one click away).
+  const simpleText: Record<(typeof BASES)[number], string> = {
+    revenue: t("bases.revenue.simple", { min: `US$${formatCompact(RULES.minRevenueAnnual / 1e6, locale)}M` }),
+    burn: t("bases.burn.simple", { min: formatPct(RULES.minHolderYield * 100, locale, 0) }),
+    supply: t("bases.supply.simple", { min: pct(RULES.minCirculatingRatio) }),
+    cheap: t("bases.cheap.simple"),
+  };
+
+  // Hero bubbles: HOT first, then the ones a base away; crypto and stocks taken in turns.
+  const stockItems = stocks?.data.items ?? [];
+  const cSlug = cryptoSlugs();
+  const sSlug = stockSlugs();
+  const cryptoBubbles: FloatBubble[] = [...hot, ...near]
+    .filter((i) => i.logo && cSlug.has(i.id))
+    .map((i) => ({ key: `c-${i.id}`, href: localePath(locale, "radar", "token", cSlug.get(i.id) as string), logo: i.logo as string, symbol: i.symbol, market: "crypto", hot: i.status === "hot" }));
+  const stockBubbles: FloatBubble[] = [...stockItems.filter((i) => i.status === "hot"), ...stockItems.filter((i) => i.status === "near")]
+    .filter((i) => i.logo && sSlug.has(i.id))
+    .map((i) => ({ key: `s-${i.id}`, href: localePath(locale, "radar", "stock", sSlug.get(i.id) as string), logo: i.logo as string, symbol: i.id, market: "stocks", hot: i.status === "hot" }));
+  const bubbles: FloatBubble[] = [];
+  for (let k = 0; bubbles.length < 14 && (k < cryptoBubbles.length || k < stockBubbles.length); k++) {
+    if (cryptoBubbles[k]) bubbles.push(cryptoBubbles[k]);
+    if (stockBubbles[k] && bubbles.length < 14) bubbles.push(stockBubbles[k]);
+  }
+
   return (
     <>
       <Header />
       <main className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 sm:py-10">
-        {/* ---------- Hero ---------- */}
-        <section className="fade-up">
-          <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-blaze-2">{t("eyebrow")}</p>
-          <h1 className="mt-2 max-w-[760px] text-3xl font-semibold tracking-tight sm:text-[40px] sm:leading-[1.1]">{t("title")}</h1>
-          <p className="mt-3 max-w-[720px] text-[16px] leading-relaxed text-[var(--body-strong)]">{t("lead")}</p>
-          {loaded ? (
-            <p className="mt-3 text-[12px] text-muted">{t("updated", { date: formatDateTimeUtc(loaded.data.updatedAt, locale) })}</p>
-          ) : null}
+        {/* ---------- Hero: title, markets and search; logos drifting around the radar ---------- */}
+        <section className="radar-hero panel relative px-5 py-8 sm:px-8 sm:py-10" aria-labelledby="radar-title">
+          <span className="radar-glow radar-glow-a" aria-hidden="true" />
+          <span className="radar-glow radar-glow-b" aria-hidden="true" />
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div className="min-w-0">
+              <p className="fade-up inline-flex items-center gap-2 rounded-full border border-border bg-bg/40 px-3 py-1 text-[12px] font-medium text-muted backdrop-blur">
+                <Radar className="size-3.5 text-[var(--accent-violet)]" aria-hidden="true" />
+                {t("eyebrow")}
+              </p>
+              <h1 id="radar-title" className="fade-up mt-4 text-[32px] font-semibold leading-[1.08] tracking-tight sm:text-[48px]" style={{ ["--d" as string]: "80ms" }}>
+                <span className="radar-title-shine">{t("title")}</span>
+              </h1>
+              <p className="fade-up mt-4 max-w-[620px] text-[15px] leading-relaxed text-[var(--body-strong)]" style={{ ["--d" as string]: "160ms" }}>
+                {t("lead")}
+              </p>
+              {loaded ? (
+                <p className="mt-2 text-[12px] text-muted">{t("updated", { date: formatDateTimeUtc(loaded.data.updatedAt, locale) })}</p>
+              ) : null}
+
+              {/* Market switch: big buttons */}
+              <nav aria-label={t("marketsLabel")} className="fade-up mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" style={{ ["--d" as string]: "240ms" }}>
+                {[
+                  { href: "#crypto", icon: Coins, label: t("markets.crypto"), sub: t("hero.cryptoSub"), count: listed.length, cls: "radar-market-crypto" },
+                  { href: "#stocks", icon: Building2, label: t("markets.stocks"), sub: t("hero.stocksSub"), count: stocksListed, cls: "radar-market-stocks" },
+                ].map((m) => (
+                  <a key={m.href} href={m.href} className={`radar-market ${m.cls}`}>
+                    <span className="radar-market-icon">
+                      <m.icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[17px] font-semibold text-text">{m.label}</span>
+                      <span className="block truncate text-[12px] text-muted">{m.sub}</span>
+                    </span>
+                    <span className="radar-market-count tabular-nums">{m.count}</span>
+                    <ArrowDown className="radar-market-arrow size-4" aria-hidden="true" />
+                  </a>
+                ))}
+              </nav>
+
+              <RadarSearchSection crypto={loaded?.data ?? null} stocks={stocks?.data ?? null} hero />
+            </div>
+
+            <RadarFloat bubbles={bubbles} label={t("hero.floatLabel")} />
+          </div>
         </section>
 
-        {/* ---------- Market switch ---------- */}
-        <nav aria-label={t("marketsLabel")} className="mt-6 grid max-w-[520px] grid-cols-2 gap-2">
-          <a href="#crypto" className="flex items-center gap-2 rounded-xl bg-[var(--accent-violet)]/15 px-4 py-3 text-[14px] font-semibold text-text ring-1 ring-[var(--accent-violet)]/50">
-            <Coins className="size-4 text-[var(--accent-violet)]" aria-hidden="true" />
-            {t("markets.crypto")}
-            <span className="ml-auto rounded-full bg-[var(--accent-violet)]/25 px-2 py-0.5 text-[11px] tabular-nums">{listed.length}</span>
-          </a>
-          <a href="#stocks" className="flex items-center gap-2 rounded-xl bg-teal-400/[0.08] px-4 py-3 text-[14px] font-semibold text-text ring-1 ring-teal-400/40 hover:ring-teal-400/60">
-            <Building2 className="size-4 text-teal-300" aria-hidden="true" />
-            {t("markets.stocks")}
-            <span className="ml-auto rounded-full bg-teal-400/20 px-2 py-0.5 text-[11px] tabular-nums text-teal-100">{stocksListed}</span>
-          </a>
-        </nav>
-
-        <RadarSearchSection crypto={loaded?.data ?? null} stocks={stocks?.data ?? null} />
-
-        <div id="crypto" className="mt-8 scroll-mt-28 space-y-10">
-          {/* ---------- Bases legend + counts ---------- */}
-          <section className="panel panel-blaze p-5 sm:p-6" aria-labelledby="bases-title">
-            <h2 id="bases-title" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">
-              {t("basesTitle")}
-            </h2>
-            <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {BASES.map((b, n) => (
-                <li key={b} className="rounded-xl bg-surface-2/60 p-3.5">
-                  <p className="flex items-center gap-2 text-[14px] font-semibold text-text">
-                    <span className="inline-flex size-5 items-center justify-center rounded-md bg-[var(--accent-violet)]/25 text-[11px]">{n + 1}</span>
-                    {t(`bases.${b}.title`)}
-                  </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{ruleText[b]}</p>
-                </li>
-              ))}
-            </ol>
-            <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4 sm:grid-cols-4">
-              {[
-                { k: "hot", v: hot.length, cls: "text-orange-200" },
-                { k: "near", v: near.length, cls: "text-amber-200" },
-                { k: "discarded", v: discarded, cls: "text-muted" },
-                { k: "universe", v: items.length, cls: "text-text" },
-              ].map((s) => (
-                <div key={s.k}>
-                  <dt className="text-[12px] text-muted">{t(`counts.${s.k}`)}</dt>
-                  <dd className={`mt-0.5 text-2xl font-semibold tabular-nums ${s.cls}`}>{s.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          {/* ---------- HOT today ---------- */}
-          <section aria-labelledby="hot-title">
-            <h2 id="hot-title" className="flex items-center gap-2 text-xl font-semibold">
-              <Flame className="size-5 text-orange-300" aria-hidden="true" />
-              {t("hotTitle")}
-            </h2>
-            <p className="mt-1 text-[13px] text-muted">{t("hotNote")}</p>
-            {hot.length ? (
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {hot.map((i, n) => (
-                  <OpportunityCard key={i.id} item={i} index={n} />
+        <div id="crypto" className="mt-10 scroll-mt-28 space-y-10">
+          {/* ---------- The 4 bases on the side, HOT next to them ---------- */}
+          <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+            <aside className="radar-bases panel panel-blaze p-5 sm:p-6 lg:sticky lg:top-32 lg:self-start" aria-labelledby="bases-title">
+              <h2 id="bases-title" className="text-[20px] font-semibold tracking-tight text-text">
+                {t("basesTitle")}
+              </h2>
+              <p className="mt-1 text-[13px] text-muted">{t("hero.basesNote")}</p>
+              <ol className="mt-5 space-y-3">
+                {BASES.map((b, n) => {
+                  const Icon = BASE_ICON[b];
+                  return (
+                    <li key={b} className="radar-base">
+                      <span className="radar-base-icon">
+                        <Icon className="size-5" aria-hidden="true" />
+                        <span className="radar-base-num">{n + 1}</span>
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-semibold text-text">{t(`bases.${b}.title`)}</span>
+                        <span className="mt-0.5 block text-[13px] leading-snug text-[var(--body-strong)]">{simpleText[b]}</span>
+                        <details className="mt-1 text-[12px] text-muted">
+                          <summary className="cursor-pointer select-none hover:text-text">{t("hero.exactRule")}</summary>
+                          <span className="mt-1 block leading-relaxed">{ruleText[b]}</span>
+                        </details>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+              <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4">
+                {[
+                  { k: "hot", v: hot.length, cls: "text-orange-200" },
+                  { k: "near", v: near.length, cls: "text-amber-200" },
+                  { k: "discarded", v: discarded, cls: "text-muted" },
+                  { k: "universe", v: items.length, cls: "text-text" },
+                ].map((s) => (
+                  <div key={s.k}>
+                    <dt className="text-[12px] text-muted">{t(`counts.${s.k}`)}</dt>
+                    <dd className={`mt-0.5 text-2xl font-semibold tabular-nums ${s.cls}`}>{s.v}</dd>
+                  </div>
                 ))}
-              </div>
-            ) : (
-              <p className="panel mt-4 p-5 text-[14px] text-muted">{t("hotEmpty")}</p>
-            )}
-          </section>
+              </dl>
+            </aside>
+
+            {/* ---------- HOT today ---------- */}
+            <section aria-labelledby="hot-title" className="min-w-0">
+              <h2 id="hot-title" className="flex items-center gap-2 text-xl font-semibold">
+                <Flame className="size-5 text-orange-300" aria-hidden="true" />
+                {t("hotTitle")}
+              </h2>
+              <p className="mt-1 text-[13px] text-muted">{t("hotNote")}</p>
+              {hot.length ? (
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  {hot.map((i, n) => (
+                    <OpportunityCard key={i.id} item={i} index={n} />
+                  ))}
+                </div>
+              ) : (
+                <p className="panel mt-4 p-5 text-[14px] text-muted">{t("hotEmpty")}</p>
+              )}
+            </section>
+          </div>
 
           {/* ---------- Week / month / moves ---------- */}
           <section className="grid gap-3 lg:grid-cols-3" aria-label={t("historyLabel")}>

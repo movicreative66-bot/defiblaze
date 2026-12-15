@@ -1201,3 +1201,393 @@ body {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* ---------- Radar page: hero with radar rings, sweep and floating logos ----------
+   Violet and teal (crypto and stocks) instead of the home's fire colors, so the two pages look
+   related but distinct. The floating logos and the sweep keep moving with reduced motion, like
+   the price ticker (slow, no flashing); entrance fades still turn off. */
+.radar-hero {
+  isolation: isolate;
+  overflow: hidden;
+}
+.radar-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 75%);
+}
+.radar-glow {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.radar-glow-a {
+  width: 440px;
+  height: 440px;
+  left: -140px;
+  top: -200px;
+  background: var(--accent-violet);
+  opacity: 0.4;
+  animation: today-drift-a 18s ease-in-out infinite alternate;
+}
+.radar-glow-b {
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  bottom: -220px;
+  background: #2dd4bf;
+  opacity: 0.28;
+  animation: today-drift-b 20s ease-in-out infinite alternate;
+}
+.radar-title-shine {
+  background: linear-gradient(100deg, #ffffff 0%, #d9c8ff 35%, #9f6bff 55%, #5eead4 80%, #ffffff 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: radar-shine 9s ease-in-out infinite alternate;
+}
+@keyframes radar-shine {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* Market buttons: big, lift and glow on hover, a light sweep across. */
+.radar-market {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--m-ring);
+  background: linear-gradient(135deg, var(--m-bg) 0%, rgb(255 255 255 / 0.02) 100%);
+  box-shadow: 0 0 0 0 transparent;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.radar-market::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.12) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.radar-market:hover,
+.radar-market:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--m-strong);
+  box-shadow: 0 14px 40px -14px var(--m-strong);
+}
+.radar-market:hover::after,
+.radar-market:focus-visible::after {
+  transform: translateX(120%);
+}
+.radar-market-crypto {
+  --m-ring: rgb(159 107 255 / 0.45);
+  --m-strong: rgb(159 107 255 / 0.9);
+  --m-bg: rgb(159 107 255 / 0.16);
+}
+.radar-market-stocks {
+  --m-ring: rgb(45 212 191 / 0.4);
+  --m-strong: rgb(45 212 191 / 0.85);
+  --m-bg: rgb(45 212 191 / 0.12);
+}
+.radar-market-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  color: #fff;
+  background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.35), transparent 60%), var(--m-strong);
+  box-shadow: 0 0 22px -4px var(--m-strong);
+}
+.radar-market-count {
+  border-radius: 9999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--m-bg);
+  border: 1px solid var(--m-ring);
+}
+.radar-market-arrow {
+  color: var(--color-muted);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.radar-market:hover .radar-market-arrow {
+  transform: translateY(3px);
+  color: var(--color-text);
+}
+
+/* Hero search: glowing edge while typing. */
+.radar-search-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 1.05rem;
+  background: linear-gradient(90deg, #9f6bff, #d45cf5, #2dd4bf);
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.radar-search-wrap:focus-within::before {
+  opacity: 0.55;
+}
+
+/* Floating logos. */
+.radar-float-box {
+  height: 260px;
+}
+@media (min-width: 640px) {
+  .radar-float-box {
+    height: 380px;
+  }
+}
+.radar-rings {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, rgb(159 107 255 / 0.25) 0 2px, transparent 3px),
+    repeating-radial-gradient(circle, transparent 0 46px, rgb(159 107 255 / 0.16) 47px 48px);
+  mask-image: radial-gradient(circle, black 55%, transparent 72%);
+  pointer-events: none;
+}
+.radar-sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgb(159 107 255 / 0.32), rgb(45 212 191 / 0.08) 50deg, transparent 80deg);
+  mask-image: radial-gradient(circle, black 50%, transparent 71%);
+  animation: radar-sweep 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes radar-sweep {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.radar-bubble-slot {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  animation-duration: var(--dur);
+  animation-delay: var(--delay);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.radar-path-1 {
+  animation-name: radar-float-1;
+}
+.radar-path-2 {
+  animation-name: radar-float-2;
+}
+.radar-path-3 {
+  animation-name: radar-float-3;
+}
+.radar-path-4 {
+  animation-name: radar-float-4;
+}
+@keyframes radar-float-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(18px, -22px) rotate(4deg);
+  }
+  50% {
+    transform: translate(-8px, -34px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(-22px, -10px) rotate(2deg);
+  }
+}
+@keyframes radar-float-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate(-24px, 14px) rotate(-5deg);
+  }
+  60% {
+    transform: translate(10px, 28px) rotate(3deg);
+  }
+  80% {
+    transform: translate(22px, 6px) rotate(-2deg);
+  }
+}
+@keyframes radar-float-3 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(26px, 18px);
+  }
+  66% {
+    transform: translate(-16px, 26px);
+  }
+}
+@keyframes radar-float-4 {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-14px, -18px) rotate(3deg);
+  }
+  50% {
+    transform: translate(20px, -26px) rotate(-4deg);
+  }
+  80% {
+    transform: translate(12px, 12px) rotate(2deg);
+  }
+}
+.radar-bubble {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  padding: 3px;
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1.5px var(--b-ring),
+    0 10px 30px -10px var(--b-ring);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease;
+}
+.radar-bubble img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  background: #fff;
+}
+.radar-bubble-crypto {
+  --b-ring: rgb(159 107 255 / 0.75);
+}
+.radar-bubble-stock {
+  --b-ring: rgb(45 212 191 / 0.7);
+}
+.radar-bubble-hot {
+  box-shadow:
+    0 0 0 2px rgb(255 72 40 / 0.9),
+    0 0 26px -2px rgb(255 60 30 / 0.65);
+}
+.radar-bubble:hover,
+.radar-bubble:focus-visible {
+  transform: scale(1.14);
+  z-index: 5;
+}
+.radar-bubble-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: rgb(10 8 20 / 0.85);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.radar-bubble:hover .radar-bubble-label,
+.radar-bubble:focus-visible .radar-bubble-label {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-bubble-slot {
+    animation-duration: var(--dur) !important;
+    animation-iteration-count: infinite !important;
+  }
+  .radar-sweep {
+    animation-duration: 7s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* The 4 bases, side panel. */
+.radar-base {
+  display: flex;
+  gap: 0.85rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--color-border);
+  background: rgb(255 255 255 / 0.025);
+  padding: 0.85rem;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+.radar-base:hover {
+  border-color: rgb(159 107 255 / 0.5);
+  transform: translateX(3px);
+}
+.radar-base-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 0.85rem;
+  color: #fff;
+  background: linear-gradient(135deg, #9f6bff, #d45cf5);
+  box-shadow: 0 8px 22px -8px rgb(212 92 245 / 0.8);
+}
+.radar-base-num {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-bg);
+  background: #5eead4;
+}
+/* Phones: smaller bubbles so they do not crowd the radar. */
+@media (max-width: 639px) {
+  .radar-bubble-slot {
+    width: calc(var(--size) * 0.7);
+    height: calc(var(--size) * 0.7);
+  }
+}
