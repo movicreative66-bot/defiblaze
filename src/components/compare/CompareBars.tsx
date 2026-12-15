@@ -12,10 +12,21 @@ import { TokenBadge } from "../ui/TokenBadge";
  * the daily issuance and burn and how much of the issuance the burn covers. A row without data for
  * the window says so.
  */
-export function CompareBars({ rows, current, large = false }: { rows: CompareRow[]; current?: string; large?: boolean }) {
+export function CompareBars({
+  rows,
+  current,
+  large = false,
+  scaleMax,
+}: {
+  rows: CompareRow[];
+  current?: string;
+  large?: boolean;
+  /** Scale shared with rows shown elsewhere (pages of the comparison). */
+  scaleMax?: number;
+}) {
   const t = useTranslations("supplyCompare");
   const locale = useLocale() as AppLocale;
-  const max = Math.max(...rows.map((r) => Math.abs(r.annualPct ?? 0)), 0.5);
+  const max = scaleMax ?? Math.max(...rows.map((r) => Math.abs(r.annualPct ?? 0)), 0.5);
   const pct = (v: number) => `${v >= 0 ? "+" : "−"}${formatPct(Math.abs(v), locale, 2)}`;
   const bar = large ? "h-4" : "h-3";
   const label = large ? "sm:grid-cols-[170px_minmax(0,1fr)]" : "sm:grid-cols-[140px_minmax(0,1fr)]";
@@ -63,11 +74,13 @@ export function CompareBars({ rows, current, large = false }: { rows: CompareRow
                         <span className={`font-semibold ${large ? "text-[17px]" : "text-[15px]"} ${up ? "text-text" : "text-blaze-3"}`}>{pct(v)}</span> {t("perYear")}
                       </span>
                       <span>
-                        {t("perDay", {
-                          issued: formatCompact(r.issuance, locale),
-                          burned: formatCompact(r.burn, locale),
-                          symbol: r.symbol,
-                        })}
+                        {r.inMeasured
+                          ? t("perDay", {
+                              issued: formatCompact(r.issuance, locale),
+                              burned: formatCompact(r.burn, locale),
+                              symbol: r.symbol,
+                            })
+                          : t("perDayOut", { burned: formatCompact(r.burn, locale), symbol: r.symbol })}
                       </span>
                       <span>
                         {r.coverage !== null ? t("coverage", { pct: formatPct(r.coverage, locale, r.coverage < 10 ? 2 : 1) }) : null}

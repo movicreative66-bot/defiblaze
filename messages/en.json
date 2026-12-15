@@ -134,6 +134,8 @@
       "ytd": "{year} cumulative",
       "projected": "Projected to year end",
       "method": "Method: daily average of the last 30 full days × 365.",
+      "methodBuyback": "Method: Litterbox buybacks of the last 30 days (DefiLlama USD ÷ each day's price), daily average × 365. They are not burned: they are kept out of circulation.",
+      "methodNet": "Method: net burn (burned minus issued), measured from weekly burn to weekly burn; daily average of the last {days} days × 365. The line only moves on the days a week closed.",
       "methodDays": "{days, plural, one {Method: the only full day measured so far × 365.} other {Method: daily average of the # full days measured so far × 365.}}"
     },
     "tvlVolume": {
@@ -462,6 +464,7 @@
     "deflationary": "Deflationary",
     "perYear": "per year",
     "perDay": "+{issued} / −{burned} {symbol} per day",
+    "perDayOut": "−{burned} {symbol} per day · unlocks not measured",
     "coverage": "Burn covers {pct}",
     "netUsd": "{value}/day",
     "note": "Each coin is measured differently: ETH with issuance estimated from the Beacon chain and burn exact per block; CAKE with exact issuance and burn measured between weekly burns (gross amounts); SOL with the network's inflation rate and burn estimated with DefiLlama. USD values use the current price.",
@@ -506,13 +509,13 @@
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
   },
   "comparePage": {
-    "metaTitle": "Issuance vs burn comparison: ETH, SOL and CAKE | DefiBlaze",
-    "metaDescription": "Which coin inflates and which deflates: issuance against burn for ETH, SOL and CAKE, per day and as % of supply per year.",
+    "metaTitle": "Supply comparison: burns, issuance and unlocks of 10 coins | DefiBlaze",
+    "metaDescription": "Which coin inflates and which deflates: issuance and unlocks against burns and buybacks for ETH, SOL, CAKE, BNB, HYPE, PUMP, ASTER, JUP, UNI and SKY, as % of supply per year.",
     "eyebrow": "Comparison",
     "title": "Which one inflates and which one deflates?",
-    "intro": "The site's coins that issue and burn at the same time, side by side: how much is created per day, how much is burned and where the supply is heading. On-chain and DefiLlama data, updated every 2 hours.",
+    "intro": "Every coin on the site, side by side: how much enters circulation per day (issuance or unlocks), how much leaves (burns and buybacks) and where the supply is heading. On-chain, DefiLlama and CoinMarketCap data, updated every 2 hours.",
     "barsTitle": "Supply change per year",
-    "barsSubtitle": "At the chosen period's pace, as % of supply",
+    "barsSubtitle": "At the chosen period's pace, as % of supply. Rotating 3 coins at a time.",
     "cardsTitle": "Per coin",
     "inflationary": "Inflationary",
     "deflationary": "Deflationary",
@@ -522,6 +525,22 @@
     "netUsd": "Net per day (USD)",
     "coverage": "Burn covers of issuance",
     "balance": "Balance (100%)",
+    "unlocked": "Unlocked per day",
+    "bought": "Bought back per day",
+    "unmeasured": "not measured",
+    "coverageUnlocks": "Burn covers of the unlocks",
+    "noWindow": "No data for this period yet.",
+    "pagerPrev": "Previous coins",
+    "pagerNext": "Next coins",
+    "pagerGo": "Show {coins}",
+    "pagerNote": "{total} coins: first the ones that issue and burn, then the ones that burn or buy back against their unlocks.",
+    "weekOnly": "Over 7 days only ETH and SOL: the rest burn in batches (CAKE and ASTER every week or two, BNB every quarter) and one week does not show their pace. Pick 30 days or more to see them all.",
+    "note": {
+      "noIssue": "No issuance and no supply left to unlock: supply only goes down with burns. Regular burns count, one-off ones do not (BNB's quarterly Auto-Burns do count).",
+      "wallet": "What enters is the unlocks of the contributors' wallet, read on-chain. What leaves is the Assistance Fund's burn (before Nov 29, 2026, estimated from protocol revenue).",
+      "cmc": "What enters is how much the CoinMarketCap circulating supply grew over the period.",
+      "unmeasured": "Its unlocks are saved from Dec 13, 2026 and do not cover this period yet: the % only counts what leaves, so it may be less deflationary than it looks."
+    },
     "open": "Open the {symbol} page",
     "method": {
       "eth": "Issuance estimated from the Beacon chain; burn exact per block since Dec 1, 2026 (estimated before).",

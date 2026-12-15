@@ -20,7 +20,6 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { GasMeter } from "@/components/token/GasMeter";
 import { Hero } from "@/components/token/Hero";
 import { BurnSources } from "@/components/token/BurnSources";
-import { SupplyCompare } from "@/components/token/SupplyCompare";
 import { SupplyTarget } from "@/components/token/SupplyTarget";
 import { BurnStatus, BuybackStatus, TrustStatus } from "@/components/token/TrustStatus";
 import { TrustChart } from "@/components/charts/TrustChart";
@@ -34,6 +33,7 @@ import type { Change } from "@/lib/schemas";
 import {
   buildBurnByChain,
   buildBurnHistory,
+  buildDailyProjection,
   buildFees,
   buildGasMeter,
   buildProjection,
@@ -43,7 +43,7 @@ import {
   buildVolumeByChain,
 } from "@/lib/series";
 import { alternateLanguages, localePath } from "@/lib/site";
-import { buildSupplyCompare, issuesAndBurns, supplyBalanceFor } from "@/lib/supply-compare";
+import { supplyBalanceFor } from "@/lib/supply-compare";
 import { enabledTokens, getToken } from "@/tokens";
 import type { WordingKey } from "@/tokens/types";
 
@@ -123,6 +123,45 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
   const net30 = supplyBalance?.windows.find((w) => w.key === "30d") ?? null;
   const gasMeter = data.ethDaily && data.ethState ? buildGasMeter(data.ethDaily, data.ethState.gasNow, data.market.price) : null;
 
+  // Annual projection box, on every token. Most project their measured burns; JUP projects its
+  // Litterbox buybacks (it barely burns) and CAKE its net burn (burn − issuance, settled between
+  // weekly burns), since its gross weekly burn is mostly emission never handed out.
+  const projectionView = (() => {
+    const circ = data.market.circulatingSupply;
+    const summary = (rate: number, windowDays: number) => {
+      const amount = rate * 365;
+      return {
+        amount,
+        usd: amount * data.market.price,
+        pctOfCirculating: circ > 0 ? (amount / circ) * 100 : null,
+        change: { pct: null, period: "30d" } as Change,
+        windowDays,
+      };
+    };
+    if (token.burn.indexer === "spl-buyback-trust") {
+      const px = new Map(data.prices.map((p) => [p.date, p.price]));
+      const daily = new Map<string, number>();
+      for (const r of data.protocol) if (r.buybacks && px.get(r.date)) daily.set(r.date, r.buybacks / (px.get(r.date) as number));
+      const from = new Date(Date.parse(`${day}T00:00:00Z`) - 29 * 86_400_000).toISOString().slice(0, 10);
+      const rate = [...daily].filter(([d]) => d >= from && d <= day).reduce((a, [, v]) => a + v, 0) / 30;
+      return { data: buildDailyProjection(daily, day, rate), projection: summary(rate, 30), note: "buyback" as const };
+    }
+    if (token.burn.indexer === "bep20-mint-burn" && supplyBalance && net30) {
+      const sb = supplyBalance.data;
+      const daily = new Map(sb.dates.map((d, i) => [d, -sb.net[i]]));
+      const settled = new Set(sb.dates.filter((_, i) => sb.settled?.[i]));
+      // Same end as the supply windows: of the weekly burns in the last 14 days, the one that left
+      // the lowest supply (a week can close with fresh emission still unburned).
+      const level = new Map<string, number>();
+      let run = 0;
+      sb.dates.forEach((d, i) => level.set(d, (run += sb.net[i])));
+      const recent = [...settled].sort().filter((d, _, all) => Date.parse(all.at(-1) as string) - Date.parse(d) < 14 * 86_400_000);
+      const end = recent.reduce((b, d) => ((level.get(d) ?? 0) < (level.get(b) ?? 0) ? d : b), recent.at(-1) ?? day);
+      return { data: buildDailyProjection(daily, end, -net30.net, settled), projection: summary(-net30.net, net30.days), note: "net" as const };
+    }
+    return { data: buildProjection(data.burns, day, projection.windowDays, measuredFrom), projection, note: null };
+  })();
+
   // Buyback-trust tokens (JUP): the daily action is the buyback, burns are rare. The burn cards
   // become: last day bought back (DefiLlama USD, in tokens at that day's price), total burned and
   // the trust's balance.
@@ -176,9 +215,7 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
             <BurnStatus state={data.asterState} maxSupply={token.burn.maxSupply} price={data.market.price} symbol={symbol} locale={locale} />
           ) : undefined
         }
-      >
-        {issuesAndBurns(token) ? <SupplyCompare rows={buildSupplyCompare()} current={token.id} locale={locale} /> : null}
-      </SupplyBalanceChart>
+      />
     ) : null);
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
@@ -434,14 +471,16 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
 
           {!token.supplyFirst ? supplyBox : null}
 
-          {s.burnByChain || s.projection ? (
-            <div className={`grid gap-4 sm:gap-5 ${s.burnByChain && s.projection ? "lg:grid-cols-2" : ""}`}>
-              {s.burnByChain ? <BurnByChainChart data={buildBurnByChain(data.burns, day)} symbol={symbol} /> : null}
-              {s.projection ? (
-                <ProjectionChart data={buildProjection(data.burns, day, projection.windowDays, measuredFrom)} projection={projection} symbol={symbol} logo={token.logo} />
-              ) : null}
-            </div>
-          ) : null}
+          <div className={`grid gap-4 sm:gap-5 ${s.burnByChain ? "lg:grid-cols-2" : ""}`}>
+            {s.burnByChain ? <BurnByChainChart data={buildBurnByChain(data.burns, day)} symbol={symbol} /> : null}
+            <ProjectionChart
+              data={projectionView.data}
+              projection={projectionView.projection}
+              symbol={symbol}
+              logo={token.logo}
+              note={projectionView.note}
+            />
+          </div>
 
           {s.unlocks && data.unlocks && token.unlocks ? (
             <UnlocksChart data={data.unlocks} symbol={symbol} label={token.unlocks.label[locale]} logo={token.logo} />

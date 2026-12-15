@@ -101,7 +101,7 @@ export const link: TokenConfig<ReserveConfig> = {
     volumeByChain: false,
     unlocks: false,
     buybacks: false,
-    supplyBalance: true,
+    supplyBalance: false,
     gasMeter: false,
     supplyTarget: false,
   },

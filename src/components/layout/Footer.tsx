@@ -48,7 +48,7 @@ export async function Footer({
           : cake
             ? (["lastDay", "total", "ytd", "projection", "mint", "change", "coverage"] as const)
           : link
-            ? (["lastDay", "total", "ytd", "projection", "released", "revenue", "change"] as const)
+            ? (["lastDay", "total", "ytd", "projection", "revenue", "change"] as const)
           : (["lastDay", "total", "ytd", "projection", "change", "coverage", "missing"] as const);
   const year = new Date().getUTCFullYear();
 

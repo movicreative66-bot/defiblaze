@@ -137,6 +137,37 @@ export function buildProjection(
   return { year, lastDay, dates, cumulative, projected, dailyRate, annual: dailyRate * 365 };
 }
 
+/**
+ * Year-to-date line and projection from any daily series (tokens per day) and a given daily rate:
+ * JUP's buybacks, CAKE's net burn. With `stepDays`, the running total only moves on those days
+ * (CAKE: the days a weekly burn closed the week), so a week's emission does not show unburned.
+ */
+export function buildDailyProjection(
+  daily: Map<string, number>,
+  lastDay: string,
+  dailyRate: number,
+  stepDays?: Set<string>,
+): ProjectionData {
+  const year = yearOf(lastDay);
+  const dates = dayRange(`${year}-01-01`, `${year}-12-31`);
+  let running = 0;
+  let pending = 0;
+  let atLastDay = 0;
+  const cumulative = dates.map((d) => {
+    if (d > lastDay) return null;
+    pending += daily.get(d) ?? 0;
+    if (!stepDays || stepDays.has(d)) {
+      running += pending;
+      pending = 0;
+    }
+    atLastDay = running;
+    return running;
+  });
+  let k = 0;
+  const projected = dates.map((d) => (d < lastDay ? null : atLastDay + dailyRate * k++));
+  return { year, lastDay, dates, cumulative, projected, dailyRate, annual: dailyRate * 365 };
+}
+
 // ---------- grouping helpers ----------
 export interface Grouped<T> {
   day: T;
@@ -446,15 +477,25 @@ export function buildSupplyBalance(
   const anchors = usable.map((r, i) => (supply > 0 && r.burned! >= supply * 0.02 ? i : -1)).filter((i) => i >= 0);
   const anchorSet = new Set(anchors);
   data.settled = usable.map((_, i) => anchorSet.has(i));
-  const last = anchors.at(-1);
-  if (last === undefined) return { data, windows };
+  if (anchors.length === 0) return { data, windows };
+  // Supply right after each row (issued − burned so far). Mints do not always land on the same
+  // weekday, so a week can close with fresh emission still unburned: among the burns of a 14-day
+  // stretch, the one that left the lowest supply is the settled point (same rule as the Radar).
+  const level: number[] = [];
+  usable.forEach((r, i) => level.push((i > 0 ? level[i - 1] : 0) + r.issuance! - r.burned!));
+  const lowest = (xs: number[]) => xs.reduce((a, b) => (level[b] < level[a] ? b : a));
+  const lastIdx = anchors.at(-1)!;
+  const last = lowest(anchors.filter((a) => lastIdx - a < 14));
   for (const [key, n] of spans) {
-    // Anchor whose distance to the last one is closest to n days (and at least 80% of it).
-    let best: number | null = null;
-    for (const a of anchors) {
-      const d = last - a;
-      if (d < n * 0.8) continue;
-      if (best === null || Math.abs(d - n) < Math.abs(last - best - n)) best = a;
+    // Burns about n days before the settled end (and at least 80% of it); the lowest of them.
+    const near = anchors.filter((a) => last - a >= n * 0.8 && Math.abs(last - a - n) <= 7);
+    let best: number | null = near.length ? lowest(near) : null;
+    if (best === null) {
+      for (const a of anchors) {
+        const d = last - a;
+        if (d < n * 0.8) continue;
+        if (best === null || Math.abs(d - n) < Math.abs(last - best - n)) best = a;
+      }
     }
     if (best !== null) push(key, usable.slice(best + 1, last + 1));
   }

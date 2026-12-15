@@ -47,6 +47,114 @@ export interface CompareRow {
   annualPct: number | null;
   /** Burn as % of issuance. */
   coverage: number | null;
+  /** "issue": daily issuance (ETH, SOL, CAKE); "unlock": what enters is unlocked supply, if any. */
+  kind: "issue" | "unlock";
+  /** What enters circulation was measured over the window (false: unlocks not saved yet). */
+  inMeasured: boolean;
+  /** How the row is measured, for its note. */
+  note: "issue" | "noIssue" | "wallet" | "cmc" | "unmeasured";
+  /** What leaves: burned, or bought back and kept (JUP). */
+  outKind: "burn" | "buyback";
+}
+
+const ISSUE = { kind: "issue", inMeasured: true, note: "issue", outKind: "burn" } as const;
+const WINDOW_DAYS: Record<SupplyWindow["key"], number> = { "7d": 7, "30d": 30, "90d": 90, "1y": 365 };
+const DAY_MS = 86_400_000;
+const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
+
+/**
+ * A token without daily issuance over the last n days: what left circulation (burns, and JUP's
+ * buybacks kept by the Litterbox) against what entered (unlocks). Same sources as the yearly
+ * ranking: HYPE's unlocks from its locked wallet, the rest from the CoinMarketCap circulating supply
+ * the site saves daily (from 2026-12-13, so longer windows say the unlocks were not measured).
+ * One-off lump sums are left out (they are not a pace), except BNB's quarterly Auto-Burns.
+ */
+function unlockRow(token: TokenConfig, n: number): CompareRow | null {
+  const data = loadTokenData(token.id);
+  const m = data.market;
+  const to = data.kpis.asOfDay;
+  const price = new Map(data.prices.map((p) => [p.date, p.price]));
+  const measuredFrom = data.kpis.burn.measuredFrom;
+  const trust = token.burn.indexer === "spl-buyback-trust";
+  let from = addDays(to, -(n - 1));
+  // Days before on-chain reading: DefiLlama USD of what is bought to be burned ÷ that day's price.
+  const backfill = token.yearBackfill && measuredFrom && measuredFrom > from ? token.yearBackfill : null;
+  if (!trust && !backfill) {
+    const start = measuredFrom ?? data.burns.map((b) => b.date).sort()[0];
+    if (!start) return null;
+    if (start > from) from = start;
+  }
+  const days = Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS) + 1;
+  if (days < 3) return null;
+
+  let out = 0;
+  for (const b of data.burns) {
+    if (b.date < from || b.date > to) continue;
+    if (b.type === "programmatic" || (token.id === "bnb" && b.date > "2026-01-01")) out += b.amount ?? 0;
+  }
+  for (const r of data.protocol) {
+    const px = price.get(r.date);
+    if (!px || r.date < from || r.date > to) continue;
+    if (backfill && measuredFrom && r.date < measuredFrom) {
+      const usd = backfill === "buybacks" ? r.buybacks : r.protocolFees;
+      if (usd) out += usd / px;
+    }
+    if (trust && r.buybacks) out += r.buybacks / px;
+  }
+
+  let inflow: number | null = null;
+  let note: CompareRow["note"];
+  const pendingShare = m.totalSupply != null && m.totalSupply > 0 ? (m.totalSupply - m.circulatingSupply) / m.totalSupply : 0;
+  if (data.unlocks) {
+    inflow = sumOf(data.unlocks.history.filter((h) => h.date >= from && h.date <= to).map((h) => h.amount));
+    note = "wallet";
+  } else if (token.noUnlocks || pendingShare <= 0.0005) {
+    inflow = 0;
+    note = "noIssue";
+  } else {
+    const first = data.circulatingDaily?.filter((r) => r.date <= from).at(-1);
+    if (first) {
+      inflow = Math.max(0, m.circulatingSupply - first.circulating);
+      note = "cmc";
+    } else note = "unmeasured";
+  }
+
+  const issuance = (inflow ?? 0) / days;
+  const burn = out / days;
+  const supply = m.circulatingSupply;
+  return {
+    id: token.id,
+    symbol: token.symbol,
+    name: token.name,
+    color: token.brandColor,
+    logo: token.logo,
+    days,
+    issuance,
+    burn,
+    netUsd: (issuance - burn) * m.price,
+    annualPct: supply > 0 ? (((issuance - burn) * 365) / supply) * 100 : null,
+    coverage: inflow ? (out / inflow) * 100 : null,
+    kind: "unlock",
+    inMeasured: inflow !== null,
+    note,
+    outKind: trust ? "buyback" : "burn",
+  };
+}
+
+/**
+ * Every coin on the site for the comparison page: first the ones that issue and burn, then the
+ * rest (burns and buybacks against unlocks, from 30 days), each group most inflationary first. LINK is left out:
+ * it builds a reserve, it does not burn.
+ */
+export function buildSupplyCompareAll(key: SupplyWindow["key"]): CompareRow[] {
+  // Their burns come in batches (ASTER every 14 days, BNB every quarter): a week says little.
+  if (key === "7d") return buildSupplyCompare(key);
+  const others = enabledTokens()
+    .filter((tk) => !issuesAndBurns(tk) && tk.burn.indexer !== "erc20-reserve")
+    .map((tk) => unlockRow(tk, WINDOW_DAYS[key]))
+    .filter((r): r is CompareRow => r !== null)
+    .sort((a, b) => (b.annualPct ?? -Infinity) - (a.annualPct ?? -Infinity));
+  return [...buildSupplyCompare(key), ...others];
 }
 
 /** `key`: the window to compare; without it, each token's headline window (30 days). */
@@ -59,11 +167,12 @@ export function buildSupplyCompare(key?: SupplyWindow["key"]): CompareRow[] {
     const base = { id: token.id, symbol: token.symbol, name: token.name, color: token.brandColor, logo: token.logo };
     if (!w) {
       // On the comparison page a token without this window still gets its row ("no data").
-      if (key && sb) rows.push({ ...base, days: 0, issuance: 0, burn: 0, netUsd: 0, annualPct: null, coverage: null });
+      if (key && sb) rows.push({ ...base, ...ISSUE, days: 0, issuance: 0, burn: 0, netUsd: 0, annualPct: null, coverage: null });
       continue;
     }
     rows.push({
       ...base,
+      ...ISSUE,
       days: w.days,
       issuance: w.issuance,
       burn: w.burn,

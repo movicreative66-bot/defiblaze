@@ -28,7 +28,10 @@ export function ProjectionChart({
   projection,
   symbol,
   logo,
+  note = null,
 }: {
+  /** What is projected when it is not the burn: JUP's buybacks, CAKE's net burn. */
+  note?: "buyback" | "net" | null;
   data: ProjectionData;
   projection: { amount: number; usd: number | null; pctOfCirculating: number | null; change: Change; windowDays: number };
   symbol: string;
@@ -120,7 +123,13 @@ export function ProjectionChart({
         </div>
       </div>
       <EChart option={option} className="mt-3 h-[170px]" ariaLabel={title} />
-      <p className="mt-3 text-[13px] text-muted">{projection.windowDays < 30 ? t("projection.methodDays", { days: projection.windowDays }) : t("projection.method")}</p>
+      <p className="mt-3 text-[13px] text-muted">{note === "buyback"
+          ? t("projection.methodBuyback")
+          : note === "net"
+            ? t("projection.methodNet", { days: projection.windowDays })
+            : projection.windowDays < 30
+              ? t("projection.methodDays", { days: projection.windowDays })
+              : t("projection.method")}</p>
     </Panel>
   );
 }

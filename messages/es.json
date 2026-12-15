@@ -134,6 +134,8 @@
       "ytd": "Acumulado {year}",
       "projected": "Proyectado a fin de año",
       "method": "Método: promedio diario de los últimos 30 días completos × 365.",
+      "methodBuyback": "Método: recompras del Litterbox de los últimos 30 días (USD de DefiLlama ÷ precio de cada día), promedio diario × 365. No se queman: quedan guardadas fuera de circulación.",
+      "methodNet": "Método: quema neta (lo quemado menos lo emitido), medida de quema semanal a quema semanal; promedio diario de los últimos {days} días × 365. La línea solo se mueve los días en que se cerró la semana.",
       "methodDays": "{days, plural, one {Método: lo quemado en el único día completo medido hasta ahora × 365.} other {Método: promedio diario de los # días completos medidos hasta ahora × 365.}}"
     },
     "tvlVolume": {
@@ -462,6 +464,7 @@
     "deflationary": "Deflacionario",
     "perYear": "por año",
     "perDay": "+{issued} / −{burned} {symbol} por día",
+    "perDayOut": "−{burned} {symbol} por día · desbloqueos sin medir",
     "coverage": "La quema cubre el {pct}",
     "netUsd": "{value}/día",
     "note": "Cada moneda mide distinto: ETH con emisión estimada por la Beacon chain y quema exacta por bloque; CAKE con emisión y quema exactas medidas entre quemas semanales (montos brutos); SOL con la tasa de inflación de la red y quema estimada con DefiLlama. El valor en USD usa el precio actual.",
@@ -506,13 +509,13 @@
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   },
   "comparePage": {
-    "metaTitle": "Comparativa de emisión y quema: ETH, SOL y CAKE | DefiBlaze",
-    "metaDescription": "Qué moneda se infla y cuál se desinfla: emisión contra quema de ETH, SOL y CAKE, por día y como % del supply por año.",
+    "metaTitle": "Comparativa de supply: quema, emisión y desbloqueos de 10 criptos | DefiBlaze",
+    "metaDescription": "Qué moneda se infla y cuál se desinfla: emisión y desbloqueos contra quemas y recompras de ETH, SOL, CAKE, BNB, HYPE, PUMP, ASTER, JUP, UNI y SKY, como % del supply por año.",
     "eyebrow": "Comparativa",
     "title": "¿Cuál se infla y cuál se desinfla?",
-    "intro": "Las monedas del sitio que emiten y queman a la vez, lado a lado: cuánto se crea por día, cuánto se quema y hacia dónde va el supply. Datos de la red y de DefiLlama, actualizados cada 2 horas.",
+    "intro": "Todas las monedas del sitio, lado a lado: cuánto entra en circulación por día (emisión o desbloqueos), cuánto sale (quemas y recompras) y hacia dónde va el supply. Datos de la red, de DefiLlama y de CoinMarketCap, actualizados cada 2 horas.",
     "barsTitle": "Cambio del supply por año",
-    "barsSubtitle": "Al ritmo del período elegido, como % del supply",
+    "barsSubtitle": "Al ritmo del período elegido, como % del supply. Van rotando de a 3 monedas.",
     "cardsTitle": "Detalle por moneda",
     "inflationary": "Inflacionario",
     "deflationary": "Deflacionario",
@@ -522,6 +525,22 @@
     "netUsd": "Neto por día (USD)",
     "coverage": "La quema cubre de la emisión",
     "balance": "Equilibrio (100%)",
+    "unlocked": "Desbloqueado por día",
+    "bought": "Recomprado por día",
+    "unmeasured": "sin medir",
+    "coverageUnlocks": "La quema cubre de lo desbloqueado",
+    "noWindow": "Todavía no hay datos para este período.",
+    "pagerPrev": "Monedas anteriores",
+    "pagerNext": "Monedas siguientes",
+    "pagerGo": "Ver {coins}",
+    "pagerNote": "{total} monedas: primero las que emiten y queman, después las que queman o recompran contra sus desbloqueos.",
+    "weekOnly": "En 7 días solo ETH y SOL: las demás queman por tandas (CAKE y ASTER cada semana o dos, BNB cada trimestre) y una semana no marca su ritmo. Elegí 30 días o más para verlas a todas.",
+    "note": {
+      "noIssue": "No emite ni tiene supply por desbloquear: el supply solo baja con la quema. Cuentan las quemas regulares, no las extraordinarias únicas (en BNB sí cuentan las Auto-Burn trimestrales).",
+      "wallet": "Lo que entra son los desbloqueos de la billetera de los colaboradores, leídos en la red. Lo que sale, la quema del Assistance Fund (antes del 29 nov 2026, estimada con los ingresos del protocolo).",
+      "cmc": "Lo que entra es lo que creció el supply circulante según CoinMarketCap en el período.",
+      "unmeasured": "Sus desbloqueos se guardan desde el 13 dic 2026 y todavía no cubren este período: el % cuenta solo lo que sale, así que puede ser menos deflacionaria de lo que parece."
+    },
     "open": "Ver la página de {symbol}",
     "method": {
       "eth": "Emisión estimada con la Beacon chain; quema exacta por bloque desde el 1 dic 2026 (estimada antes).",
