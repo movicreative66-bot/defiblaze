@@ -1280,6 +1280,26 @@
     "soonTitle": "Los pagos se activan muy pronto",
     "soonText": "Todavía no estamos cobrando. Cuando se activen, vas a poder pagar y entrar al canal desde acá.",
     "close": "Cerrar",
-    "disclaimer": "Datos públicos, no es consejo financiero."
+    "disclaimer": "Datos públicos, no es consejo financiero.",
+    "paying": "Abriendo el pago…",
+    "payError": "No pudimos abrir el pago. Probá de nuevo en un minuto."
+  },
+  "premiumPage": {
+    "metaTitle": "Premium · pago",
+    "title": "Tu acceso a DefiBlaze Premium",
+    "lead": "Cuando el pago se confirme en la red, te damos el link para entrar al canal privado de Telegram.",
+    "pendingTitle": "Esperando la confirmación del pago…",
+    "pendingText": "Según la moneda, la red tarda de unos segundos a unos minutos. Dejá esta página abierta: se actualiza sola.",
+    "lateTitle": "El pago todavía no se confirmó",
+    "lateText": "Algunas redes tardan más. Volvé a abrir esta página más tarde con el mismo link; si pasaron varias horas, escribinos desde Contacto.",
+    "paidTitle": "¡Pago confirmado!",
+    "paidUntil": "Tu acceso vale hasta el {date}.",
+    "paidText": "Tocá el botón para abrir el bot desde tu cuenta @{user}: te da el link para entrar al canal.",
+    "join": "Entrar al canal",
+    "joinNote": "Abrilo desde la cuenta de Telegram @{user}. El bot solo deja entrar a ese usuario.",
+    "missingTitle": "No encontramos tu pago",
+    "missingText": "Este link no tiene un número de pedido. Usá el link al que te mandó la página de pago, o escribinos desde Contacto.",
+    "errorTitle": "No pudimos revisar tu pago",
+    "errorText": "Probá recargar la página en un minuto. Tu pago no se pierde."
   }
 }

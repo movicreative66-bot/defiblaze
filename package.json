@@ -35,6 +35,7 @@
     "fetch:whales-xlm": "tsx scripts/fetch-whales-xlm.ts",
     "whales:daily": "tsx scripts/whales-daily.ts",
     "telegram:post": "tsx scripts/telegram-post.ts",
+    "premium:setup": "tsx scripts/premium-setup.ts",
     "telegram:chat-id": "tsx scripts/telegram-chat-id.ts",
     "prebuild": "node scripts/copy-opportunity-logos.mjs"
   },

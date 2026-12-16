@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { Meta } from "@/lib/schemas";
 import { DEFAULT_TOKEN_ID, enabledTokens } from "@/tokens";
 import { Logo } from "../brand/Logo";
-import { PREMIUM_ENABLED } from "@/lib/premium";
+import { PREMIUM_ENABLED } from "@/lib/premium-flag";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { PremiumButton } from "./PremiumButton";
 import { PriceStrip } from "./PriceStrip";

@@ -1280,6 +1280,26 @@
     "soonTitle": "Payments open very soon",
     "soonText": "We are not charging yet. Once payments open, you will be able to pay and join the channel from here.",
     "close": "Close",
-    "disclaimer": "Public data, not financial advice."
+    "disclaimer": "Public data, not financial advice.",
+    "paying": "Opening the payment…",
+    "payError": "We couldn't open the payment. Try again in a minute."
+  },
+  "premiumPage": {
+    "metaTitle": "Premium · payment",
+    "title": "Your access to DefiBlaze Premium",
+    "lead": "Once the payment confirms on chain, you get the link to join the private Telegram channel.",
+    "pendingTitle": "Waiting for the payment to confirm…",
+    "pendingText": "Depending on the coin, the network takes from a few seconds to a few minutes. Keep this page open: it updates by itself.",
+    "lateTitle": "The payment hasn’t confirmed yet",
+    "lateText": "Some networks take longer. Open this page again later with the same link; if several hours have passed, write to us from Contact.",
+    "paidTitle": "Payment confirmed!",
+    "paidUntil": "Your access is valid until {date}.",
+    "paidText": "Tap the button to open the bot from your @{user} account: it gives you the link to join the channel.",
+    "join": "Join the channel",
+    "joinNote": "Open it from the Telegram account @{user}. The bot only lets that user in.",
+    "missingTitle": "We can’t find your payment",
+    "missingText": "This link has no order number. Use the link the payment page sent you to, or write to us from Contact.",
+    "errorTitle": "We couldn’t check your payment",
+    "errorText": "Try reloading the page in a minute. Your payment is not lost."
   }
 }

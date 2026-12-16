@@ -49,3 +49,6 @@ next-env.d.ts
 
 # robot cache (exchange deposit lists, too large for the repository)
 /.cache/
+# Cloudflare Pages Functions local secrets (wrangler pages dev)
+.dev.vars*
+.wrangler/

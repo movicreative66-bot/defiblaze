@@ -823,3 +823,34 @@ Cuadro debajo de la portada, calculado en `src/lib/whales-weekly.ts` con los mov
 La cuenta regresiva apunta a esa fecha y no se reinicia. Los cupos ocupados se van a leer de los pagos reales en la fase P3; hasta entonces son 0.
 
 **Botón oculto hasta tener pagos.** El botón solo aparece con `NEXT_PUBLIC_PREMIUM_ENABLED=true`. En el robot se compila con `"false"` hasta que los pagos funcionen. El formulario pide únicamente el usuario de Telegram (5–32 caracteres, letras, números y `_`, empezando con letra) y, por ahora, no envía nada.
+
+## Fase P3 — pagos Premium con NOWPayments y entrada al canal (2026-12-16)
+
+**NOWPayments.** Fuente: documentación oficial de la API, https://documenter.getpostman.com/view/7907941/2s93JusNJt, leída en el navegador porque la página arma el contenido con JavaScript.
+- **Crear factura:** `POST https://api.nowpayments.io/v1/invoice` con el header `x-api-key`.
+  - Se envía: `price_amount`, `price_currency: "usd"`, `order_id`, `order_description`, `ipn_callback_url`, `success_url` y `cancel_url`.
+  - Sin `pay_currency`, el comprador elige la moneda en la página de la factura (`invoice_url`), que muestra el QR.
+- **Avisos de pago (IPN):** llegan por POST a `ipn_callback_url` con el header `x-nowpayments-sig`. Esa firma es HMAC-SHA512, con la IPN Secret Key, sobre `JSON.stringify` del cuerpo con las claves ordenadas, también las de los objetos internos, como en su ejemplo de Node.js.
+- **Estados:** waiting, confirming, confirmed, sending, partially_paid, finished, failed, refunded, expired. Damos acceso con confirmed, sending o finished, cuando los fondos del comprador ya están confirmados en la red. partially_paid no da acceso.
+- **Monedas:** las monedas que se pueden usar para pagar se eligen en el panel de NOWPayments ("coins settings"). Conviene dejar solo redes baratas, porque el mínimo de pago depende de cada par de monedas.
+
+**Telegram Bot API.** Fuente: https://core.telegram.org/bots/api y https://core.telegram.org/bots/features#deep-linking.
+- **Webhook:** `setWebhook` con `secret_token`. Telegram lo devuelve en el header `X-Telegram-Bot-Api-Secret-Token`.
+- **Link al bot:** `https://t.me/<bot>?start=<clave>`. La clave puede tener `A-Z a-z 0-9 _ -` y hasta 64 caracteres. El bot la recibe como `/start <clave>`.
+- **Link de invitación:** `createChatInviteLink` con `member_limit: 1` y `expire_date` a 24 horas. El bot tiene que ser administrador con permiso para invitar.
+- **Sacar a alguien del canal:** `unbanChatMember` lo saca y le permite volver a entrar más adelante. Con `only_if_banned: true` no hace nada a quien no está bloqueado.
+
+**Cloudflare Pages Functions y Workers KV.** Fuente: https://developers.cloudflare.com/pages/functions/ (routing, bindings, pricing) y https://developers.cloudflare.com/kv/platform/limits/.
+- **Rutas:** `functions/api/*.ts` se convierte en `/api/*`. El `_routes.json` se genera solo, así que las páginas estáticas no usan Functions.
+- **Plan gratis de Functions:** 100.000 pedidos por día. Los archivos estáticos son gratis y no tienen límite.
+- **Plan gratis de KV:** 100.000 lecturas y 1.000 escrituras por día. Cada pago escribe 2 o 3 claves.
+- **Configuración:** el KV se conecta en Settings → Bindings con el nombre `PREMIUM`, y las variables en Settings → Variables and Secrets.
+
+**Cómo funciona.** El código está en `src/lib/premium-server.ts`.
+- **Factura sin guardar nada:** el `order_id` lleva el idioma, una clave al azar y el usuario de Telegram. Así no hace falta guardar nada hasta que alguien paga.
+- **Al pagar:** el IPN firmado guarda el pedido una sola vez y suma 30 días a la membresía.
+- **Precio:** quien pagó US$3 lo mantiene si renueva hasta 3 días después del vencimiento.
+- **Cupos de lanzamiento:** se cuentan al pagar a US$3 por primera vez. `/api/offer` los muestra.
+- **Robot:** cada 2 horas llama a `/api/sweep`, que avisa 3 días antes del vencimiento y saca del canal a quien venció.
+- **Botón Premium:** aparece con la variable del repositorio `PREMIUM_ENABLED=true`.
+- **Prueba local:** se probó todo con `wrangler pages dev`, KV local y un servidor que imita a NOWPayments y a Telegram. Se probaron la firma válida e inválida, el aviso repetido, el usuario equivocado, el link de un solo uso, `/estado`, el barrido y la renovación al mismo precio.

@@ -3,11 +3,10 @@
  * - the launch price (US$3) holds until LAUNCH_ENDS or until the launch slots are taken, whichever comes first;
  *   after that new members pay the regular price (US$10);
  * - whoever joins at the launch price keeps it while they renew every month.
- * Slots taken come from paid subscriptions once payments exist (phase P3); until then none are taken.
- * The button stays hidden unless NEXT_PUBLIC_PREMIUM_ENABLED is exactly "true", so the offer is not shown before people
- * can actually pay.
+ * Slots taken come from paid memberships (Workers KV, read by /api/offer; see premium-server.ts).
+ *
+ * Pure code only: it also runs on Cloudflare Pages Functions (functions/api/*).
  */
-export const PREMIUM_ENABLED = process.env.NEXT_PUBLIC_PREMIUM_ENABLED === "true";
 
 export const PREMIUM = {
   regularUsd: 10,
@@ -15,8 +14,14 @@ export const PREMIUM = {
   /** 31 Jan 2027, 23:59:59 in Argentina (UTC−3). */
   launchEnds: "2027-02-01T02:59:59Z",
   launchSlots: 100,
-  /** Paid launch memberships so far (phase P3 reads the real count). */
+  /** Default for the slots counter before /api/offer answers. */
   launchTaken: 0,
+  /** One payment buys this many days. */
+  membershipDays: 30,
+  /** A launch member who renews up to this many days after expiry keeps the launch price. */
+  renewGraceDays: 3,
+  /** The bot reminds this many days before expiry. */
+  remindDays: 3,
 } as const;
 
 export interface Offer {

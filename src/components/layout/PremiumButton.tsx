@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Gem, Lock, QrCode, Send, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { normalizeTelegramUser, offerAt, PREMIUM } from "@/lib/premium";
@@ -64,17 +64,65 @@ function Countdown({ endsAt, now }: { endsAt: number; now: number }) {
 export function PremiumButton() {
   const t = useTranslations("premium");
   const [open, setOpen] = useState(false);
+  const locale = useLocale();
   const [step, setStep] = useState<"offer" | "form" | "soon">("offer");
+  const [taken, setTaken] = useState<number>(PREMIUM.launchTaken);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState(false);
   const [user, setUser] = useState("");
   const [agree, setAgree] = useState(false);
   const [touched, setTouched] = useState(false);
   const now = useNow(open);
-  const offer = offerAt(now);
+  const offer = offerAt(now, taken);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const inputId = useId();
   const helpId = useId();
   const valid = normalizeTelegramUser(user);
+
+  // Renewal links from the bot open the box directly (/?premium=1).
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("premium")) return;
+    const id = setTimeout(() => setOpen(true), 0);
+    return () => clearTimeout(id);
+  }, []);
+
+  // Real launch slots taken, from paid memberships.
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    fetch("/api/offer")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { taken?: unknown } | null) => {
+        if (alive && typeof d?.taken === "number") setTaken(d.taken);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [open]);
+
+  const pay = async (username: string) => {
+    setPaying(true);
+    setPayError(false);
+    try {
+      const r = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user: username, locale }),
+      });
+      const d = (await r.json().catch(() => null)) as { url?: unknown; error?: unknown } | null;
+      if (r.ok && typeof d?.url === "string") {
+        window.location.href = d.url;
+        return;
+      }
+      if (d?.error === "not_configured") setStep("soon");
+      else setPayError(true);
+    } catch {
+      setPayError(true);
+    }
+    setPaying(false);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -263,7 +311,7 @@ export function PremiumButton() {
                       onSubmit={(e) => {
                         e.preventDefault();
                         setTouched(true);
-                        if (valid && agree) setStep("soon");
+                        if (valid && agree && !paying) void pay(valid);
                       }}
                     >
                       <label
@@ -316,12 +364,17 @@ export function PremiumButton() {
 
                       <button
                         type="submit"
-                        disabled={!valid || !agree}
+                        disabled={!valid || !agree || paying}
                         className="premium-cta mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-4 text-lg font-black text-black transition-transform enabled:hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <Lock className="size-5" aria-hidden="true" />{" "}
-                        {t("pay", { price: offer.priceUsd })}
+                        {paying ? t("paying") : t("pay", { price: offer.priceUsd })}
                       </button>
+                      {payError ? (
+                        <p role="alert" className="mt-2.5 text-center text-xs text-down">
+                          {t("payError")}
+                        </p>
+                      ) : null}
                       <p className="mt-2.5 text-center text-[11px] text-muted">
                         {t("payNote")}
                       </p>
