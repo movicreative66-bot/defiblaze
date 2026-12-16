@@ -94,7 +94,7 @@ interface RawMove {
   to: string;
 }
 
-async function prices(apiKey: string, ids: number[]): Promise<Map<number, number>> {
+export async function prices(apiKey: string, ids: number[]): Promise<Map<number, number>> {
   const res = await fetchJson(
     `https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/latest?id=${ids.join(",")}`,
     z.object({ data: z.array(z.object({ id: z.number(), quote: z.array(z.object({ symbol: z.string(), price: z.number() })) })) }),

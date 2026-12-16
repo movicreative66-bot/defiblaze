@@ -647,3 +647,18 @@ Script: `scripts/fetch-whales-bsc.ts`, con el mismo rastreador que Ethereum (`sc
 - Ids de CoinMarketCap (llamada real 2026-12-16): BNB 1839 (también para WBNB), USDT 825, USDC 3408, FDUSD 26081, BTCB 4023 ("Bitcoin BEP2"), ETH 1027, CAKE 7186, ASTER 36341.
 - **Depósitos de clientes de Binance en BNB Chain**: se sacan de `PR<id>_Deposit.csv` (más de 12 millones de filas, leído en streaming porque no entra en un solo texto). Las 259.792 direcciones de red `BSC` (corte 2026-12-01) van a `.cache/whales/deposits_bsc.txt` (11 MB), que **no está en el repositorio**: el robot lo guarda en la caché de GitHub Actions y lo rehace solo si falta o si Binance publicó un corte nuevo. Las de Ethereum (9,25 millones) no se guardan.
 - Primera corrida (2026-12-16, ≈16.000 bloques): 22 movimientos de US$1M o más en 2 horas (12 de depósitos de clientes hacia wallets de Binance, 9 entre wallets, 1 retiro de Binance), 0 CU de Alchemy. La siguiente (677 bloques) leyó 58.746 transferencias con 20 pedidos a PublicNode.
+
+### Fase Bitcoin (2026-12-16)
+
+Script: `scripts/fetch-whales-btc.ts`.
+
+- **Fuente: Alchemy, red Bitcoin Mainnet** (`bitcoin-mainnet.g.alchemy.com`, JSON-RPC estilo Bitcoin Core). Hubo que activar la red en la app de Alchemy (gratis, la activó el dueño desde el panel). Costo según la tabla oficial de compute units (https://www.alchemy.com/docs/reference/compute-unit-costs): `getblock`, `getblockhash` y `getblockcount` 10 CU cada uno. `getblock` con verbosity 3 trae, para cada entrada, la salida que gasta (dirección y monto). Un bloque pesa ≈14 MB.
+- Uso medido: 12 bloques (≈2 horas), 61.300 transacciones, 250 CU, 42 s. Por mes ≈90.000 CU.
+- **Descartadas**:
+  - PublicNode Bitcoin: los bloques detallados piden un token personal ("Verbose requests require a personal token"), que requiere crear una cuenta en Allnodes.
+  - mempool.space y Blockstream Esplora: sus términos no dicen si el uso en un sitio con anuncios está permitido (mempool.space ofrece "enterprise sponsorship" para más límite). Sin confirmación, no se usan.
+  - Alchemy "Bitcoin UTXO Addon" (saldos por dirección): es pago. Por eso **no se calcula el valor de las wallets de Bitcoin**.
+- **Cómo se arma un movimiento**: Bitcoin no tiene un único remitente. Por cada dirección de salida que no es también una entrada de la misma transacción, lo que recibe es un movimiento, desde la dirección de entrada que más puso. El vuelto que vuelve a una dirección de entrada se descarta. El vuelto a una dirección nueva no se distingue de un pago y aparece como "transfer".
+- Precio: CoinMarketCap id 1 (BTC, verificado con una llamada real).
+- **Wallets de exchanges en Bitcoin** (red `BTC` en las listas): Binance 61 (`_HotCold.csv`, corte 2026-12-01; su lista de depósitos de clientes no trae direcciones de Bitcoin) y OKX 6.724 (corte 2026-11-01).
+- Primera corrida (bloques 980344–980355): 157 pagos de US$1M o más. 139 entre wallets, 7 hacia exchanges, 6 desde exchanges y 5 entre exchanges.

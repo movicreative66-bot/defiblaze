@@ -15,6 +15,10 @@ export const ALCHEMY_CU: Record<string, number> = {
   eth_getCode: 20,
   eth_call: 26,
   eth_blockNumber: 10,
+  // Bitcoin JSON-RPC (bitcoin-mainnet): 10 CU each.
+  getblock: 10,
+  getblockhash: 10,
+  getblockcount: 10,
 };
 
 export interface EvmRpc {

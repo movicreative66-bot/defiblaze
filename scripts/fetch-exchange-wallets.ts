@@ -33,9 +33,18 @@ const UA = { "User-Agent": "DefiBlaze (defiblaze.online)" };
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 /** Network names used in the exchanges' files → our chain ids. */
-const NETWORKS: Record<string, WhaleChain> = { ETH: "eth", BSC: "bsc", SOL: "sol" };
+const NETWORKS: Record<string, WhaleChain> = { ETH: "eth", BSC: "bsc", SOL: "sol", BTC: "btc" };
 
-const norm = (chain: WhaleChain, a: string) => (chain === "sol" ? a.trim() : a.trim().toLowerCase());
+/** Solana and Bitcoin base58 addresses are case-sensitive; EVM and Bitcoin bech32 (bc1…) addresses are not. */
+/** A stored list made before Bitcoin was added (no btc count) is read again even if the snapshot did not change. */
+const complete = (prev: Source | undefined) => "btc" in (prev?.counts ?? {});
+
+const norm = (chain: WhaleChain, a: string) => {
+  const t = a.trim();
+  if (chain === "sol") return t;
+  if (chain === "btc") return /^bc1/i.test(t) ? t.toLowerCase() : t;
+  return t.toLowerCase();
+};
 
 type Source = z.infer<typeof ExchangeSourcesSchema>["sources"][number];
 
@@ -69,7 +78,7 @@ async function binance(prev: Source | undefined): Promise<{ source: Source; wall
   const auditId = `PR${dd}${MONTHS[Number(mm) - 1]}${yy}`;
   const depositsFile = path.join(DEPOSITS_CACHE_DIR, "deposits_bsc.txt");
   const depositsCurrent = existsSync(depositsFile) && readFileSync(depositsFile, "utf8").slice(0, 200).startsWith(`# Binance ${auditId}\n`);
-  if (prev?.fileId === auditId && depositsCurrent) return null;
+  if (prev?.fileId === auditId && depositsCurrent && complete(prev)) return null;
   const link = await fetchJson(
     `https://www.binance.com/bapi/apex/v1/public/apex/market/por/getDownloadUrl?auditId=${auditId}`,
     z.object({ data: z.string().url() }),
@@ -121,7 +130,7 @@ async function okx(prev: Source | undefined): Promise<{ source: Source; wallets:
   files.sort((a, b) => a[1].localeCompare(b[1]));
   const last = files[files.length - 1];
   const fileId = last[1];
-  if (prev?.fileId === fileId) return null;
+  if (prev?.fileId === fileId && complete(prev)) return null;
   const url = `https://static.okx.com/cdn/okx/por/chain/${fileId}.zip`;
   const zip = await download(url, "OKX PoR archive");
   const entry = listZip(zip).find((e) => e.name.endsWith(".csv"));
