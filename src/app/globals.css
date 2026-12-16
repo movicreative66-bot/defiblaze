@@ -1869,3 +1869,337 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Whale portal: deep-sea hero scene (src/components/whales/OceanScene.tsx) ----------
+   Whales are the day's biggest moves, swimming their own lanes; fish schools, bubbles, light rays and a sonar
+   ping fill the water. Positions use container units so the swim spans the box at any width. Reduced motion
+   stops every movement and leaves the whales resting in place. */
+.ocean {
+  position: relative;
+  container-type: inline-size;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgb(125 211 252 / 0.16);
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgb(56 189 248 / 0.28), transparent 60%),
+    radial-gradient(90% 70% at 80% 110%, rgb(124 58 237 / 0.35), transparent 65%),
+    linear-gradient(180deg, #0b2a4a 0%, #0a1a3a 45%, #0b1030 100%);
+  box-shadow: inset 0 0 60px rgb(2 6 23 / 0.6), 0 20px 60px -30px rgb(56 189 248 / 0.45);
+}
+@media (max-width: 639px) {
+  .ocean {
+    height: 250px;
+  }
+}
+.ocean-rays {
+  position: absolute;
+  inset: -20% -10% 30% -10%;
+  background: repeating-linear-gradient(100deg, transparent 0 46px, rgb(186 230 253 / 0.07) 46px 80px, transparent 80px 130px);
+  mask-image: linear-gradient(180deg, black, transparent 85%);
+  animation: ocean-rays 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes ocean-rays {
+  from {
+    transform: translateX(-24px) skewX(-4deg);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(24px) skewX(4deg);
+    opacity: 1;
+  }
+}
+.ocean-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70px;
+  background:
+    radial-gradient(60% 100% at 20% 100%, rgb(45 212 191 / 0.18), transparent 70%),
+    radial-gradient(50% 100% at 75% 100%, rgb(167 139 250 / 0.2), transparent 70%);
+  pointer-events: none;
+}
+.ocean-sonar {
+  position: absolute;
+  left: 72%;
+  top: 46%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(125 211 252 / 0.5);
+  animation: ocean-sonar 5.5s ease-out infinite;
+  pointer-events: none;
+}
+.ocean-sonar-b {
+  animation-delay: -2.75s;
+}
+@keyframes ocean-sonar {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(9);
+    opacity: 0;
+  }
+}
+.ocean-bubble {
+  position: absolute;
+  bottom: -14px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.75), rgb(186 230 253 / 0.15) 60%, transparent 70%);
+  border: 1px solid rgb(186 230 253 / 0.35);
+  animation: ocean-rise var(--dur) linear var(--delay) infinite;
+  pointer-events: none;
+}
+@keyframes ocean-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(8px, -180px);
+  }
+  100% {
+    transform: translate(-6px, -380px);
+    opacity: 0;
+  }
+}
+.ocean-school {
+  position: absolute;
+  left: 0;
+  color: rgb(125 211 252 / 0.55);
+  animation: ocean-school var(--dur) linear var(--delay) infinite;
+  pointer-events: none;
+}
+@keyframes ocean-school {
+  from {
+    transform: translateX(115cqw) scale(var(--k));
+  }
+  to {
+    transform: translateX(-25cqw) scale(var(--k));
+  }
+}
+.ocean-fish {
+  position: absolute;
+  left: var(--fx);
+  top: var(--fy);
+  width: 18px;
+  animation: ocean-wiggle 1.4s ease-in-out var(--fd) infinite alternate;
+}
+.ocean-fish-shape {
+  display: block;
+  width: 100%;
+}
+@keyframes ocean-wiggle {
+  from {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  to {
+    transform: translateY(2px) rotate(4deg);
+  }
+}
+.ocean-whale {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  width: var(--w);
+  animation: ocean-swim var(--dur) linear var(--delay) infinite;
+}
+.ocean-whale-left {
+  animation-name: ocean-swim-left;
+}
+.ocean-whale-left .ocean-whale-shape {
+  transform: scaleX(-1);
+}
+@keyframes ocean-swim {
+  from {
+    transform: translateX(calc(-1 * var(--w) - 20px));
+  }
+  to {
+    transform: translateX(calc(100cqw + 20px));
+  }
+}
+@keyframes ocean-swim-left {
+  from {
+    transform: translateX(calc(100cqw + 20px));
+  }
+  to {
+    transform: translateX(calc(-1 * var(--w) - 20px));
+  }
+}
+.ocean-whale-link {
+  display: block;
+  border-radius: 18px;
+  outline-offset: 4px;
+}
+.ocean-whale-bob {
+  display: block;
+  animation: ocean-bob 4.2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 18px rgb(2 6 23 / 0.55));
+  transition: filter 0.3s;
+}
+.ocean-whale-link:hover .ocean-whale-bob,
+.ocean-whale-link:focus-visible .ocean-whale-bob {
+  filter: drop-shadow(0 0 18px rgb(125 211 252 / 0.8));
+}
+@keyframes ocean-bob {
+  from {
+    transform: translateY(-5px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(5px) rotate(1.5deg);
+  }
+}
+.ocean-whale-shape {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.whale-tail {
+  transform-box: view-box;
+  transform-origin: 18% 52%;
+  animation: whale-tail 1.5s ease-in-out infinite alternate;
+}
+@keyframes whale-tail {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+.ocean-whale-tag {
+  display: flex;
+  width: max-content;
+  max-width: 220px;
+  margin: -6px auto 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  border-radius: 9999px;
+  border: 1px solid rgb(125 211 252 / 0.25);
+  background: rgb(8 15 40 / 0.72);
+  padding: 2px 10px;
+  font-size: 11px;
+  line-height: 1.35;
+  backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ocean-rays,
+  .ocean-sonar,
+  .ocean-bubble,
+  .ocean-school,
+  .ocean-fish,
+  .ocean-whale-bob,
+  .whale-tail {
+    animation: none;
+  }
+  .ocean-school,
+  .ocean-sonar {
+    display: none;
+  }
+  .ocean-whale,
+  .ocean-whale-left {
+    animation: none;
+    transform: translateX(calc(var(--rest) * 1cqw));
+  }
+}
+
+/* Section entrances on the whale page: flow bars grow in when their block appears. */
+.reveal[data-shown] .whale-bar-in {
+  animation: whale-bar-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.reveal[data-shown] .whale-bar-out {
+  animation: whale-bar-down 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.whale-bar-in {
+  transform-origin: bottom;
+}
+.whale-bar-out {
+  transform-origin: top;
+}
+@keyframes whale-bar-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes whale-bar-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* Feed rows and cards: lift and glow on hover. */
+.whale-card {
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.whale-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(125 211 252 / 0.35);
+  box-shadow: 0 14px 40px -20px rgb(56 189 248 / 0.55);
+}
+.whale-row {
+  transition: background-color 0.2s;
+}
+.whale-row:hover {
+  background-color: rgb(56 189 248 / 0.06);
+}
+.whale-row-big {
+  box-shadow: inset 3px 0 0 rgb(125 211 252 / 0.75);
+}
+.whale-new-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+}
+.whale-new-dot::before,
+.whale-new-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #38bdf8;
+}
+.whale-new-dot::before {
+  animation: ocean-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ocean-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+/* Home block: one whale crossing behind the numbers. */
+.home-whale-swim {
+  position: absolute;
+  z-index: -1;
+  top: 10px;
+  left: 0;
+  width: 96px;
+  opacity: 0.55;
+  animation: ocean-swim 30s linear -9s infinite;
+  --w: 96px;
+}
+.home-whale-box {
+  container-type: inline-size;
+}
+@media (prefers-reduced-motion: reduce) {
+  .whale-new-dot::before,
+  .home-whale-swim {
+    animation: none;
+  }
+  .home-whale-swim {
+    transform: translateX(60cqw);
+  }
+  .whale-card:hover {
+    transform: none;
+  }
+}

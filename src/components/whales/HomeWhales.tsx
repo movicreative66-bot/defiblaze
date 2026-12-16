@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { formatNumber, formatUsdCompact } from "@/lib/format";
 import { loadWhales } from "@/lib/whales-data";
+import { WhaleShape } from "./OceanScene";
 import { CHAIN_META, KIND_STYLE, shortAddress } from "./whaleUi";
 
 const DAY = 86400_000;
@@ -23,8 +24,13 @@ export async function HomeWhales() {
   const side = (exchange: string | null, address: string) => exchange ?? shortAddress(address);
 
   return (
-    <section className="whale-hero panel relative mb-6 overflow-hidden p-5 sm:p-6" aria-labelledby="home-whales-title">
+    <section className="whale-hero home-whale-box panel relative isolate mb-6 overflow-hidden p-5 sm:p-6" aria-labelledby="home-whales-title">
       <span className="whale-glow whale-glow-a" aria-hidden="true" />
+      <span className="home-whale-swim" aria-hidden="true">
+        <span className="ocean-whale-bob">
+          <WhaleShape color="#38bdf8" className="ocean-whale-shape" />
+        </span>
+      </span>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="home-whales-title" className="flex items-center gap-2 text-[17px] font-semibold">
           <Fish className="size-5 text-sky-300" aria-hidden="true" />
@@ -44,7 +50,7 @@ export async function HomeWhales() {
               { k: "toExchanges", v: usd(toEx), cls: "text-rose-200", icon: ArrowUpRight },
               { k: "fromExchanges", v: usd(fromEx), cls: "text-emerald-200", icon: ArrowDownLeft },
             ].map((k) => (
-              <div key={k.k} className="rounded-xl border border-border bg-bg/40 px-3 py-2.5">
+              <div key={k.k} className="whale-card rounded-xl border border-border bg-bg/50 px-3 py-2.5 backdrop-blur">
                 <dt className="flex items-center gap-1 text-[11.5px] text-muted">
                   {k.icon ? <k.icon className="size-3" aria-hidden="true" /> : null}
                   {t(`kpi.${k.k}`)}
@@ -54,7 +60,7 @@ export async function HomeWhales() {
             ))}
           </dl>
           {biggest ? (
-            <div className="rounded-xl border border-border bg-bg/40 p-4">
+            <div className="whale-card rounded-xl border border-border bg-bg/50 p-4 backdrop-blur">
               <p className="text-[11.5px] text-muted">{t("home.biggest")}</p>
               <p className="mt-1 text-[22px] font-semibold tabular-nums text-text">
                 {formatNumber(biggest.amount, locale, biggest.amount >= 1000 ? 0 : 2)} <span className="text-[var(--body-strong)]">{biggest.asset}</span>

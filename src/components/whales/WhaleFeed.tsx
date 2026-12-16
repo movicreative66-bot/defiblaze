@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import type { MoveKind, WhaleChain } from "@/lib/whales";
+import { AssetIcon } from "./AssetIcon";
 import { CHAIN_META, CHAIN_ORDER, KIND_STYLE, shortAddress } from "./whaleUi";
 
 /** One end of a move, already resolved on the server. */
@@ -22,6 +23,8 @@ export interface FeedRow {
   asset: string;
   amountLabel: string;
   usdLabel: string;
+  /** US$50M or more: highlighted in the list. */
+  big: boolean;
   kind: MoveKind;
   /** Both ends belong to the same exchange (an internal reshuffle). */
   internal: boolean;
@@ -77,21 +80,24 @@ export function WhaleFeed({ rows }: { rows: FeedRow[] }) {
       </div>
 
       {list.length ? (
-        <ol className="mt-4 divide-y divide-border overflow-hidden rounded-xl border border-border">
-          {list.slice(0, shown).map((r) => (
-            <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 bg-surface/60 px-3 py-2.5 sm:grid-cols-[150px_minmax(0,1fr)_minmax(0,1.3fr)_auto] sm:px-4">
+        <ol className="mt-4 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface/40 shadow-[0_20px_60px_-40px_rgba(56,189,248,0.5)]">
+          {list.slice(0, shown).map((r, i) => (
+            <li key={r.id} className={`whale-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 px-3 py-3 sm:grid-cols-[150px_minmax(0,1fr)_minmax(0,1.3fr)_auto] sm:px-4 ${r.big ? "whale-row-big bg-sky-400/[0.04]" : ""}`}>
               <div className="flex items-center gap-2 text-[12px] text-muted sm:flex-col sm:items-start sm:gap-0.5">
                 <span className="inline-flex items-center gap-1.5 font-medium text-[var(--body-strong)]">
-                  <span className="inline-block size-2 rounded-full" style={{ background: CHAIN_META[r.chain].color }} aria-hidden="true" />
+                  {i === 0 && chain === "all" && !onlyExchanges ? <span className="whale-new-dot" aria-hidden="true" /> : <span className="inline-block size-2 rounded-full" style={{ background: CHAIN_META[r.chain].color }} aria-hidden="true" />}
                   {CHAIN_META[r.chain].name}
                 </span>
                 <time dateTime={r.time}>{r.timeLabel}</time>
               </div>
-              <div className="col-span-2 row-start-2 sm:col-span-1 sm:row-start-auto">
+              <div className="col-span-2 row-start-2 flex items-center gap-2.5 sm:col-span-1 sm:row-start-auto">
+                <AssetIcon asset={r.asset} size={30} />
+                <div className="min-w-0">
                 <p className="text-[15px] font-semibold tabular-nums text-text">
                   {r.amountLabel} <span className="text-[var(--body-strong)]">{r.asset}</span>
                 </p>
                 <p className="text-[12.5px] tabular-nums text-muted">{r.usdLabel}</p>
+                </div>
               </div>
               <div className="col-span-2 row-start-3 flex min-w-0 items-center gap-1 text-[13px] sm:col-span-1 sm:row-start-auto">
                 <End end={r.from} />

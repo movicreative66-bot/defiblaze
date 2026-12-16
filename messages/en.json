@@ -1204,6 +1204,22 @@
       "cta": "See all moves",
       "biggest": "Biggest move",
       "none": "No moves of US$1M or more in the last 24 hours."
+    },
+    "oceanLabel": "The biggest moves of the last 24 hours",
+    "oceanNote": "Each whale is one of the day's 5 biggest moves: its size follows the amount. Tap it to see the transaction.",
+    "navSub": {
+      "live": "{count, plural, one {# move} other {# moves}} in 24 h",
+      "wallets": "{count, plural, one {# wallet} other {# wallets}} of US$100K or more",
+      "accumulation": "{count, plural, one {# signal} other {# signals}} over 7 days",
+      "accumulationSoon": "First signals on {date}",
+      "flowsIn": "Net {value} in over 7 days",
+      "flowsOut": "Net {value} out over 7 days"
+    },
+    "eyebrows": {
+      "live": "Live",
+      "wallets": "Who holds the most",
+      "accumulation": "What they are doing",
+      "flows": "Binance and OKX"
     }
   }
 }

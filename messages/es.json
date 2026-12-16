@@ -1204,6 +1204,22 @@
       "cta": "Ver todos los movimientos",
       "biggest": "Movimiento más grande",
       "none": "Sin movimientos de US$1M o más en las últimas 24 horas."
+    },
+    "oceanLabel": "Los movimientos más grandes de las últimas 24 horas",
+    "oceanNote": "Cada ballena es uno de los 5 movimientos más grandes del día: su tamaño sigue el monto. Tocala para ver la transacción.",
+    "navSub": {
+      "live": "{count, plural, one {# movimiento} other {# movimientos}} en 24 h",
+      "wallets": "{count, plural, one {# wallet} other {# wallets}} de US$100K o más",
+      "accumulation": "{count, plural, one {# señal} other {# señales}} a 7 días",
+      "accumulationSoon": "Primeras señales el {date}",
+      "flowsIn": "Entró {value} neto en 7 días",
+      "flowsOut": "Salió {value} neto en 7 días"
+    },
+    "eyebrows": {
+      "live": "En vivo",
+      "wallets": "Quién tiene más",
+      "accumulation": "Qué están haciendo",
+      "flows": "Binance y OKX"
     }
   }
 }
