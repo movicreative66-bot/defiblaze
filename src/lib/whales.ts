@@ -5,7 +5,7 @@
 import { z } from "zod";
 import { IsoDate, IsoDateTime } from "./schemas";
 
-export const WHALE_CHAINS = ["eth", "bsc", "sol", "btc", "hype"] as const;
+export const WHALE_CHAINS = ["eth", "bsc", "sol", "btc", "hype", "xlm"] as const;
 export type WhaleChain = (typeof WHALE_CHAINS)[number];
 
 /** A move is stored when it is worth at least this much (USD, price at the time of the run). */

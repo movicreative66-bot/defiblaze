@@ -81,6 +81,9 @@ export const HYPE_WHALES: EvmWhaleConfig = {
   alchemyTokenFallback: false,
 };
 
+/** Stellar (phase W7): CoinMarketCap id of XLM, checked with a real call. Tracker: scripts/fetch-whales-xlm.ts. */
+export const XLM_CMC_ID = 512;
+
 /** Solana (phase W3): mints checked with getTokenSupply (6 decimals each) on 2026-12-16. */
 export const SOL_CMC_ID = 5426;
 export const SOL_TOKENS = [

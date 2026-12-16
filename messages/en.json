@@ -1104,11 +1104,11 @@
     }
   },
   "whales": {
-    "metaTitle": "Whale tracker: large moves on Ethereum, Bitcoin, BNB Chain, Solana and Hyperliquid | DefiBlaze",
-    "metaDescription": "Moves of US$1M or more on Ethereum, Bitcoin, BNB Chain, Solana and Hyperliquid, whale wallets by tier, possible accumulation or selling, and Binance and OKX flows. Public on-chain data, updated every 2 hours.",
+    "metaTitle": "Whale tracker: large moves on Ethereum, Bitcoin, BNB Chain, Solana, Hyperliquid and Stellar | DefiBlaze",
+    "metaDescription": "Moves of US$1M or more on Ethereum, Bitcoin, BNB Chain, Solana, Hyperliquid and Stellar, whale wallets by tier, possible accumulation or selling, and Binance and OKX flows. Public on-chain data, updated every 2 hours.",
     "eyebrow": "Whale tracker",
     "title": "What are the whales moving?",
-    "lead": "Every move of {min} or more on Ethereum, Bitcoin, BNB Chain, Solana and Hyperliquid: where it comes from, where it goes, and whether it enters or leaves an exchange. Plus which large wallets are adding to or cutting their positions.",
+    "lead": "Every move of {min} or more on Ethereum, Bitcoin, BNB Chain, Solana, Hyperliquid and Stellar: where it comes from, where it goes, and whether it enters or leaves an exchange. Plus which large wallets are adding to or cutting their positions.",
     "updated": "Updated: {date}",
     "kpi": {
       "moves": "Moves in 24 h",
@@ -1194,6 +1194,7 @@
       "btc": "Bitcoin: every full block (Alchemy). A Bitcoin transaction has several inputs and outputs: each receiving address is one move, from the input that put in the most. Change sent to a new address shows up as a move between wallets.",
       "sol": "Solana: the exchanges' large wallets and the 20 largest holders of USDC, USDT, JUP and PUMP are watched. Only moves involving one of them are seen.",
       "hype": "Hyperliquid: HYPE on HyperEVM, read from every full block (PublicNode). HYPE held on HyperCore (Hyperliquid's trading layer) has no public transfer list and is not seen.",
+      "xlm": "Stellar: every XLM payment, read from the chain's transfer events (Alchemy). Payments to an account with an id (M…) are shown on its main account (G…).",
       "exchanges": "Exchange wallets are the ones Binance and OKX publish in their proof of reserves. Other wallets are shown by address: no people are identified.",
       "tiers": "Tiers by the value of the assets the site tracks: Large holder from US$100K, Whale from US$1M, Mega whale from US$10M and Institutional from US$100M.",
       "accumulation": "Sending to an exchange often comes before a sale and withdrawing often means accumulation, but neither is a confirmed trade: hence «possible».",

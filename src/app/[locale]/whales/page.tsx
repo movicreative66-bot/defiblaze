@@ -480,7 +480,7 @@ export default async function WhalesPage({ params }: PageProps<"/[locale]/whales
               {t("methodTitle")}
             </h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5">
-              {(["threshold", "eth", "bsc", "btc", "sol", "hype", "exchanges", "tiers", "accumulation", "delay"] as const).map((k) => (
+              {(["threshold", "eth", "bsc", "btc", "sol", "hype", "xlm", "exchanges", "tiers", "accumulation", "delay"] as const).map((k) => (
                 <li key={k}>{t(`method.${k}`, { min: minLabel })}</li>
               ))}
             </ul>

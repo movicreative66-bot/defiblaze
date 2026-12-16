@@ -11,7 +11,7 @@
 import { loadEnv, optionalEnv } from "./lib/env";
 import { readData, writeData } from "./lib/io";
 import { evmRpc, mapLimit } from "./lib/evm-rpc";
-import { BSC_WHALES, BTC_CMC_ID, ETH_WHALES, HYPE_WHALES, SOL_CMC_ID, SOL_TOKENS } from "./lib/whales-chains";
+import { BSC_WHALES, BTC_CMC_ID, ETH_WHALES, HYPE_WHALES, SOL_CMC_ID, SOL_TOKENS, XLM_CMC_ID } from "./lib/whales-chains";
 import { DIR, evmBalances, prices, type EvmWhaleConfig } from "./lib/whales-evm";
 import { MOVES_KEEP_DAYS, MovesSchema, SolWatchSchema, WalletsSchema, tierOf, type Move } from "../src/lib/whales";
 import {
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
   const today = day(now);
 
   // Prices for every tracked asset, by symbol (wrapped coins are compared as their coin).
-  const symbolId = new Map<string, number>([["ETH", 1027], ["BNB", 1839], ["SOL", SOL_CMC_ID], ["BTC", BTC_CMC_ID], ["HYPE", HYPE_WHALES.native.cmcId]]);
+  const symbolId = new Map<string, number>([["ETH", 1027], ["BNB", 1839], ["SOL", SOL_CMC_ID], ["BTC", BTC_CMC_ID], ["HYPE", HYPE_WHALES.native.cmcId], ["XLM", XLM_CMC_ID]]);
   for (const cfg of [ETH_WHALES, BSC_WHALES]) for (const t of cfg.tokens) symbolId.set(t.asset, t.cmcId);
   for (const t of SOL_TOKENS) symbolId.set(t.asset, t.cmcId);
   const byId = await prices(cmcKey, [...new Set(symbolId.values())]);

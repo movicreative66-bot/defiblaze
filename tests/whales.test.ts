@@ -8,6 +8,7 @@ import { ZERO_ADDRESS, classifyMove, isWhaleMove, tierOf, type Move } from "../s
 import { compareSnapshots, exchangeFlows, movesSummary, snapshotBefore } from "../src/lib/whales-accumulation";
 import { weeklyAccumulation } from "../src/lib/whales-weekly";
 import { scanNativeBlocks } from "../scripts/lib/evm-block-scan";
+import { decodeStrKey, encodeStrKey, parseTransfer, scText } from "../scripts/lib/stellar";
 
 const A = "0x00000000000000000000000000000000000000aa";
 const B = "0x00000000000000000000000000000000000000bb";
@@ -220,5 +221,27 @@ describe("scanNativeBlocks", () => {
     } finally {
       globalThis.fetch = real;
     }
+  });
+});
+
+describe("Stellar transfer events", () => {
+  it("reads a real XLM transfer event (amount inside a map with to_muxed_id)", () => {
+    const t = parseTransfer(
+      ["AAAADwAAAAh0cmFuc2Zlcg==", "AAAAEgAAAAAAAAAAJyoWkkVvUTknlQcLiMDH0q+6TaqKUlFAg/uo+iCdnuk=", "AAAAEgAAAAAAAAAA95bqfoQYpYDKUyxz44VEwNqkM4kIkkTzsaxdGkF7pHM=", "AAAADgAAAAZuYXRpdmUAAA=="],
+      "AAAAEQAAAAEAAAACAAAADwAAAAZhbW91bnQAAAAAAAoAAAAAAAAAAAAAAAAC+vCAAAAADwAAAAt0b19tdXhlZF9pZAAAAAAFAAAAAAAAPFo=",
+    );
+    assert.ok(t);
+    assert.equal(t.amount, 50_000_000n);
+    assert.match(t.from.address, /^G[A-Z2-7]{55}$/);
+    assert.equal(t.from.contract, false);
+    const d = decodeStrKey(t.to.address);
+    assert.equal(encodeStrKey(d.version, d.payload), t.to.address);
+    assert.equal(scText("symbol", "transfer"), "AAAADwAAAAh0cmFuc2Zlcg==");
+    assert.equal(scText("string", "native"), "AAAADgAAAAZuYXRpdmUAAA==");
+  });
+  it("rejects a StrKey with a bad checksum and non-transfer events", () => {
+    const good = encodeStrKey(6 << 3, Buffer.alloc(32, 7));
+    assert.throws(() => decodeStrKey(good.slice(0, -1) + (good.endsWith("A") ? "B" : "A")));
+    assert.equal(parseTransfer(["AAAADwAAAANmZWUA"], "AAAAAQ=="), null);
   });
 });

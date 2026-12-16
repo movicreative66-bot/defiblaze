@@ -27,6 +27,7 @@ const MARK: Record<string, { bg: string; text: string }> = {
   FDUSD: { bg: "#00b386", text: "F" },
   AAVE: { bg: "#9c5fc0", text: "A" },
   QNT: { bg: "#1f2937", text: "Q" },
+  XLM: { bg: "#e5e7eb", text: "✦" },
 };
 
 export function AssetIcon({ asset, size = 22 }: { asset: string; size?: number }) {

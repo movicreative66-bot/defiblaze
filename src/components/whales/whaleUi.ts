@@ -9,11 +9,12 @@ export const CHAIN_META: Record<WhaleChain, { name: string; short: string; color
   bsc: { name: "BNB Chain", short: "BNB", color: "#f3ba2f", tx: "https://bscscan.com/tx/", address: "https://bscscan.com/address/" },
   btc: { name: "Bitcoin", short: "BTC", color: "#f7931a", tx: "https://mempool.space/tx/", address: "https://mempool.space/address/" },
   hype: { name: "Hyperliquid", short: "HYPE", color: "#97fce4", tx: "https://hyperevmscan.io/tx/", address: "https://hyperevmscan.io/address/" },
+  xlm: { name: "Stellar", short: "XLM", color: "#c7d2fe", tx: "https://stellar.expert/explorer/public/tx/", address: "https://stellar.expert/explorer/public/account/" },
   sol: { name: "Solana", short: "SOL", color: "#14f195", tx: "https://solscan.io/tx/", address: "https://solscan.io/account/" },
 };
 
 /** Order the portal lists chains in. */
-export const CHAIN_ORDER: WhaleChain[] = ["eth", "btc", "bsc", "sol", "hype"];
+export const CHAIN_ORDER: WhaleChain[] = ["eth", "btc", "bsc", "sol", "hype", "xlm"];
 
 export const KIND_STYLE: Record<MoveKind, string> = {
   exchangeIn: "border-rose-400/30 bg-rose-400/10 text-rose-200",

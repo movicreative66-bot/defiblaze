@@ -761,6 +761,19 @@ Cuadro debajo de la portada, calculado en `src/lib/whales-weekly.ts` con los mov
 - Los términos de Ankr prohíben la explotación comercial sin su permiso por escrito ([ankr.com/terms](https://www.ankr.com/terms/)).
 - Alchemy y PublicNode no tienen XRP.
 
-**XLM y SUI:** pendientes. Alchemy tiene Stellar y Sui, pero hay que activar las dos redes en la app (respuesta actual: "STELLAR_MAINNET / SUI_MAINNET is not enabled for this app"). PublicNode no tiene Stellar, y de Sui solo ofrece gRPC: su JSON-RPC devuelve "has been deprecated".
+**XLM y SUI:** ver abajo (XLM agregado; SUI no).
 
 **Robot:** nuevo paso `whales_hype`. El límite del trabajo pasó de 45 a 80 minutos, porque el BNB nativo puede sumar hasta 12 minutos por corrida.
+
+**XLM (Stellar), agregado el 2026-12-16.** Cadena `xlm`. Desde el protocolo 23, cada pago de XLM también emite un evento `transfer` del contrato del activo nativo (`CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA`), con los temas `["transfer", desde, hacia, "native"]`.
+- **Fuente:** el método `getEvents` de la RPC de Stellar en Alchemy (`https://stellar-mainnet.g.alchemy.com/v2/<key>`; la red Stellar Mainnet se activó en la app). Se filtra por esos temas y se pagina con `cursor` (hasta 10.000 eventos por consulta). Alchemy no ofrece Horizon (`/ledgers` devuelve "Unsupported method").
+- **Formato:** las direcciones y montos vienen en XDR base64 y se decodifican en `scripts/lib/stellar.ts`:
+  - StrKey (SEP-23, CRC16-XModem); los pagos a una cuenta muxed (M…) se guardan en su cuenta G…;
+  - el monto es i128 o un mapa con `amount`, en stroops (10^7 por XLM).
+- **Costo:** 20 CU por consulta según la tabla de Alchemy ([compute-unit-costs](https://www.alchemy.com/docs/reference/compute-unit-costs)).
+- **Prueba del 2026-12-16:** 1.440 ledgers (2 horas) con 226.982 pagos de XLM en 24 consultas, 480 CU y 19 s. Unas 12 corridas por día suman ≈175.000 CU por mes.
+- **Comprobación:** las direcciones decodificadas coinciden con las wallets XLM que Binance publica en su prueba de reservas (37 direcciones únicas de la red `XLM`).
+- **Topes y valuación:** como máximo 80 consultas y 4.320 ledgers por corrida. El id de CoinMarketCap es 512. No se valúan los saldos de las wallets.
+- **Enlaces:** stellar.expert (solo enlaces, sin API).
+
+**SUI: no se agrega por ahora.** Sui quitó su JSON-RPC (Alchemy responde "JSON-RPC has been removed on Sui as of Sui v1.82. Please migrate to gRPC."; PublicNode también) y solo queda gRPC ([Alchemy Sui gRPC](https://www.alchemy.com/docs/reference/sui-grpc-quickstart)). gRPC no tiene un listado de transacciones por dirección. Leer cada checkpoint (~4 por segundo) a 20 CU cada uno costaría ≈200 millones de CU por mes. Las suscripciones por streaming se cobran por volumen de datos, en un servicio pago. Opción gratis posible: consultar cada 2 horas el saldo de las wallets de Binance (42) y OKX (151) con `StateService/GetBalance`, a 20 CU cada una (≈1,4 M CU por mes). Eso mostraría cambios de saldo, no movimientos.

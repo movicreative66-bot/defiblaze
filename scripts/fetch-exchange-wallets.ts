@@ -33,18 +33,19 @@ const UA = { "User-Agent": "DefiBlaze (defiblaze.online)" };
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 /** Network names used in the exchanges' files → our chain ids. */
-const NETWORKS: Record<string, WhaleChain> = { ETH: "eth", BSC: "bsc", SOL: "sol", BTC: "btc", HYPE: "hype" };
+const NETWORKS: Record<string, WhaleChain> = { ETH: "eth", BSC: "bsc", SOL: "sol", BTC: "btc", HYPE: "hype", XLM: "xlm" };
 
 /** Solana and Bitcoin base58 addresses are case-sensitive; EVM and Bitcoin bech32 (bc1…) addresses are not. */
 /**
- * A stored list made before a network was added (Bitcoin, then HyperEVM in phase W7) is read again even if the snapshot
- * did not change. OKX lists no HYPE wallets, so its list only needs Bitcoin.
+ * A stored list made before a network was added (Bitcoin, then HyperEVM and Stellar in phase W7) is read again even if the snapshot
+ * did not change. OKX lists no HYPE or XLM wallets, so its list only needs Bitcoin.
  */
-const complete = (prev: Source | undefined) => "btc" in (prev?.counts ?? {}) && (prev?.exchange !== "Binance" || "hype" in (prev?.counts ?? {}));
+const complete = (prev: Source | undefined) => "btc" in (prev?.counts ?? {}) && (prev?.exchange !== "Binance" || ("hype" in (prev?.counts ?? {}) && "xlm" in (prev?.counts ?? {})));
 
 const norm = (chain: WhaleChain, a: string) => {
   const t = a.trim();
-  if (chain === "sol") return t;
+  // Solana base58 and Stellar StrKey (upper-case base32) addresses are kept as written.
+  if (chain === "sol" || chain === "xlm") return t;
   if (chain === "btc") return /^bc1/i.test(t) ? t.toLowerCase() : t;
   return t.toLowerCase();
 };

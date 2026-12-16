@@ -32,6 +32,7 @@
     "fetch:whales-btc": "tsx scripts/fetch-whales-btc.ts",
     "fetch:whales-sol": "tsx scripts/fetch-whales-sol.ts",
     "fetch:whales-hype": "tsx scripts/fetch-whales-hype.ts",
+    "fetch:whales-xlm": "tsx scripts/fetch-whales-xlm.ts",
     "whales:daily": "tsx scripts/whales-daily.ts",
     "prebuild": "node scripts/copy-opportunity-logos.mjs"
   },
