@@ -811,3 +811,15 @@ Cuadro debajo de la portada, calculado en `src/lib/whales-weekly.ts` con los mov
 **Estado:** `data/telegram/state.json` guarda los ids de los movimientos ya publicados, el último día y la última semana publicados, y el período de cada empresa. No guarda nada personal. La primera vuelta con los secretos solo registra lo que ya existe, para no mandar mensajes atrasados. `npm run telegram:post -- --dry` muestra todos los mensajes sin enviar nada.
 
 **Cambio en la acumulación semanal (sitio y canal):** en Bitcoin solo cuenta como acumulado lo que sale directo de un exchange. El vuelto de un pago va a una dirección nueva del mismo dueño y parecía una compra: con los datos del 2026-12-16, BTC figuraba con US$9.950 M en 802 wallets. Con el cambio queda en US$54 M en 15 wallets.
+
+## Fase P2 — botón Premium y oferta (2026-12-16)
+
+**Sin fuentes nuevas.** La oferta sale de `src/lib/premium.ts` y todo lo que muestra es real:
+- precio normal US$10;
+- precio de lanzamiento US$3, hasta el 31/01/2027 23:59 (hora de Argentina) o hasta ocupar 100 cupos, lo que pase primero;
+- después, los nuevos miembros pagan US$10;
+- quien entra a US$3 mantiene ese precio mientras renueve cada mes.
+
+La cuenta regresiva apunta a esa fecha y no se reinicia. Los cupos ocupados se van a leer de los pagos reales en la fase P3; hasta entonces son 0.
+
+**Botón oculto hasta tener pagos.** El botón solo aparece con `NEXT_PUBLIC_PREMIUM_ENABLED=true`. En el robot se compila con `"false"` hasta que los pagos funcionen. El formulario pide únicamente el usuario de Telegram (5–32 caracteres, letras, números y `_`, empezando con letra) y, por ahora, no envía nada.

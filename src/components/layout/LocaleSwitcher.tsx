@@ -21,7 +21,7 @@ export function LocaleSwitcher() {
             locale={l}
             hrefLang={l}
             aria-current={active ? "true" : undefined}
-            className={`num flex h-full items-center rounded-md px-2.5 font-medium uppercase transition-colors ${
+            className={`num flex h-full items-center rounded-md px-1.5 font-medium sm:px-2.5 uppercase transition-colors ${
               active ? "bg-surface-2 text-text shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]" : "text-muted hover:text-text"
             }`}
           >

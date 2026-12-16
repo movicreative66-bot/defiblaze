@@ -1242,5 +1242,44 @@
       "footnote": "Dollar amounts at the price of each move. \"Accumulated\" is what it received minus what it sent: receiving is not always buying (it may be a transfer between wallets of the same owner). WETH counts as ETH and WBNB as BNB. On Bitcoin only what comes straight out of an exchange counts: a payment's change goes to a new address of the same owner and would look like a purchase. Not financial advice.",
       "coinsNote": "Sum of what each listed whale accumulated."
     }
+  },
+  "premium": {
+    "button": "Premium",
+    "title": "DefiBlaze Premium",
+    "subtitle": "A private Telegram channel with the site's data, as it happens.",
+    "launch": "Launch price",
+    "perMonth": "/month",
+    "monthly": "Monthly plan · no automatic renewal: you renew by paying each month.",
+    "endsIn": "The launch price ends in",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "min",
+    "seconds": "sec",
+    "countdownLabel": "Time left at the launch price",
+    "slotsLeft": "{left} of {total} spots left",
+    "slotsAt": "at US${price}",
+    "keepPrice": "Ends on January 31 or when the spots are taken, whichever comes first; after that it costs US${regular}. Join at US${price} and keep that price while you renew every month.",
+    "benefits": {
+      "whales": "Whale alerts: exchange inflows and outflows and large wallet-to-wallet moves",
+      "burns": "Daily burns and buybacks, token by token",
+      "market": "Market summary: top gainers and losers, and Binance and OKX flows",
+      "stocks": "Revenue reports of the companies that meet the Radar's 4 bases",
+      "weekly": "Every Monday: highlighted coins and what whales are accumulating",
+      "price": "Fully automatic, with verifiable public data"
+    },
+    "start": "Get started",
+    "payNote": "Pay with your favorite crypto by scanning a QR code (NOWPayments).",
+    "userLabel": "Your Telegram username",
+    "userPlaceholder": "your_username",
+    "userHelp": "We use it to check your payment and give you access to the channel. If you have none, create it in Telegram → Settings → Username.",
+    "userInvalid": "Enter a valid username: 5 to 32 letters, digits or underscores, starting with a letter.",
+    "agree": "I understand the channel shares data and information, not investment advice.",
+    "summary": "Total",
+    "pay": "Pay US${price} with crypto",
+    "back": "Back",
+    "soonTitle": "Payments open very soon",
+    "soonText": "We are not charging yet. Once payments open, you will be able to pay and join the channel from here.",
+    "close": "Close",
+    "disclaimer": "Public data, not financial advice."
   }
 }

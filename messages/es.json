@@ -1242,5 +1242,44 @@
       "footnote": "Montos en dólares al precio del momento de cada movimiento. «Acumuló» es lo que recibió menos lo que envió: recibir no siempre es comprar (puede ser un traspaso entre wallets del mismo dueño). WETH cuenta como ETH y WBNB como BNB. En Bitcoin solo cuenta lo que sale directo de un exchange: el vuelto de un pago va a una dirección nueva del mismo dueño y parecería una compra. No es asesoramiento financiero.",
       "coinsNote": "Suma de lo que acumuló cada ballena de la lista."
     }
+  },
+  "premium": {
+    "button": "Premium",
+    "title": "DefiBlaze Premium",
+    "subtitle": "Canal privado de Telegram con los datos del sitio, al momento.",
+    "launch": "Precio de lanzamiento",
+    "perMonth": "/mes",
+    "monthly": "Plan mensual · sin renovación automática: renovás pagando cada mes.",
+    "endsIn": "El precio de lanzamiento termina en",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "min",
+    "seconds": "seg",
+    "countdownLabel": "Tiempo que queda del precio de lanzamiento",
+    "slotsLeft": "Quedan {left} de {total} cupos",
+    "slotsAt": "a US${price}",
+    "keepPrice": "Termina el 31 de enero o cuando se ocupen los cupos, lo que pase primero; después cuesta US${regular}. Si entrás a US${price}, mantenés ese precio mientras renueves cada mes.",
+    "benefits": {
+      "whales": "Alertas de ballenas: entradas y salidas de exchanges y grandes movimientos entre wallets",
+      "burns": "Quemas y recompras de cada día, token por token",
+      "market": "Resumen del mercado: lo que más sube y baja, y los flujos de Binance y OKX",
+      "stocks": "Reportes de ingresos de las empresas que cumplen las 4 bases del Radar",
+      "weekly": "Cada lunes: monedas destacadas y qué están acumulando las ballenas",
+      "price": "Todo automático y con datos públicos verificables"
+    },
+    "start": "Comenzar",
+    "payNote": "Pagás con tu cripto favorita escaneando un QR (NOWPayments).",
+    "userLabel": "Tu usuario de Telegram",
+    "userPlaceholder": "tu_usuario",
+    "userHelp": "Lo usamos para verificar tu pago y darte acceso al canal. Si no tenés, crealo en Telegram → Ajustes → Nombre de usuario.",
+    "userInvalid": "Escribí un usuario válido: de 5 a 32 letras, números o guiones bajos, empezando con una letra.",
+    "agree": "Entiendo que el canal comparte datos e información, no consejos de inversión.",
+    "summary": "Total",
+    "pay": "Pagar US${price} con cripto",
+    "back": "Volver",
+    "soonTitle": "Los pagos se activan muy pronto",
+    "soonText": "Todavía no estamos cobrando. Cuando se activen, vas a poder pagar y entrar al canal desde acá.",
+    "close": "Cerrar",
+    "disclaimer": "Datos públicos, no es consejo financiero."
   }
 }

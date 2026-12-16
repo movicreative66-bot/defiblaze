@@ -2225,3 +2225,82 @@ body {
     animation-duration: 1.5s !important;
   }
 }
+
+/* ---------- Premium (phase P2): RGB ring, diamond and price box ---------- */
+@property --premium-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes premium-spin {
+  to {
+    --premium-angle: 360deg;
+  }
+}
+@keyframes premium-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+@keyframes premium-slide {
+  to {
+    background-position: 200% 50%;
+  }
+}
+.premium-pill,
+.premium-frame {
+  background: conic-gradient(from var(--premium-angle), #ff3d81, #ffb648, #f7ff5a, #34e39a, #2ee6f0, #7c6bff, #e05cff, #ff3d81);
+  animation: premium-spin 6s linear infinite;
+}
+.premium-pill {
+  box-shadow: 0 0 18px -6px rgba(224, 92, 255, 0.75);
+}
+.premium-pill:hover,
+.premium-pill:focus-visible {
+  box-shadow: 0 0 26px -4px rgba(224, 92, 255, 0.95);
+}
+/* The price box's contour: the same colors, turning slowly. */
+.premium-frame {
+  animation-duration: 14s;
+  box-shadow: 0 0 60px -18px rgba(124, 107, 255, 0.7);
+}
+.premium-gem {
+  color: #ff5ec4;
+  animation: premium-hue 6s linear infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 94, 196, 0.6));
+}
+.premium-text {
+  background: linear-gradient(90deg, #ff3d81, #ffb648, #34e39a, #2ee6f0, #9b8cff, #ff3d81);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: premium-slide 6s linear infinite;
+}
+.premium-price {
+  background: linear-gradient(120deg, #ffb648 0%, #ff3d81 45%, #c04cf0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(255, 61, 129, 0.35));
+}
+.premium-cta {
+  background: linear-gradient(90deg, #ffb648, #ff3d81, #e05cff, #ffb648);
+  background-size: 200% 100%;
+  animation: premium-slide 5s linear infinite;
+  box-shadow: 0 10px 30px -10px rgba(255, 61, 129, 0.7);
+}
+/* Slow color changes, kept with reduced motion (no movement across the screen), like the whale ocean. */
+@media (prefers-reduced-motion: reduce) {
+  .premium-pill,
+  .premium-gem,
+  .premium-text,
+  .premium-cta {
+    animation-duration: 6s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .premium-frame {
+    animation-duration: 14s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
