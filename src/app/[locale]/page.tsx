@@ -14,7 +14,9 @@ import { CountUp } from "@/components/ui/CountUp";
 import { TokenBadge } from "@/components/ui/TokenBadge";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { formatCompact, formatDay, formatPct, formatUsdCompact } from "@/lib/format";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { localePath } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import { HomeJsonLd } from "@/components/seo/JsonLd";
 import { buildToday, type TodayCoin } from "@/lib/today";
 import { loadStockOpportunities } from "@/lib/data";
 import { stockSlugs } from "@/lib/radar-pages";
@@ -23,11 +25,7 @@ import { Spark } from "@/components/ui/Spark";
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "today" });
-  return {
-    title: { absolute: t("metaTitle") },
-    description: t("metaDescription"),
-    alternates: { canonical: localePath(locale as AppLocale), languages: alternateLanguages() },
-  };
+  return pageMetadata({ locale: locale as AppLocale, title: t("metaTitle"), description: t("metaDescription") });
 }
 
 
@@ -77,6 +75,7 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <HomeJsonLd locale={locale} />
       <Header />
       <main className="mx-auto max-w-[1240px] space-y-6 px-4 py-8 sm:px-6 sm:py-10">
         {/* ---------- Hero ---------- */}

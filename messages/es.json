@@ -3,7 +3,9 @@
     "siteName": "DefiBlaze",
     "tokenTitle": "Quema de {symbol} ({name}): historial, total quemado y proyección | DefiBlaze",
     "tokenDescription": "Seguí cuánto {symbol} se quema cada día: último día, acumulado del año, total quemado, proyección anual, quema por cadena y las tarifas de protocolo que la financian.",
-    "legalTitle": "{page} | DefiBlaze"
+    "legalTitle": "{page} | DefiBlaze",
+    "privacyDescription": "Cómo trata DefiBlaze tus datos: qué se guarda, para qué y por cuánto tiempo, incluido el canal Premium.",
+    "termsDescription": "Condiciones de uso de DefiBlaze y del canal Premium: alcance de los datos, sin asesoramiento financiero, pagos y acceso."
   },
   "header": {
     "home": "DefiBlaze, inicio",
@@ -248,7 +250,10 @@
     "about": "Acerca de",
     "contact": "Contacto",
     "opportunities": "Radar",
-    "whales": "Seguimiento de ballenas"
+    "whales": "Seguimiento de ballenas",
+    "tokensTitle": "Monedas",
+    "compare": "Comparativa",
+    "tokenLink": "{name} ({symbol})"
   },
   "methodology": {
     "title": "Metodología",
@@ -519,7 +524,7 @@
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   },
   "comparePage": {
-    "metaTitle": "Comparativa de supply: quema, emisión y desbloqueos de 10 criptos | DefiBlaze",
+    "metaTitle": "Inflación vs. quema: supply neto de 10 criptos | DefiBlaze",
     "metaDescription": "Qué moneda se infla y cuál se desinfla: emisión y desbloqueos contra quemas y recompras de ETH, SOL, CAKE, BNB, HYPE, PUMP, ASTER, JUP, UNI y SKY, como % del supply por año.",
     "eyebrow": "Comparativa",
     "title": "¿Cuál se infla y cuál se desinfla?",
@@ -714,7 +719,7 @@
     "note": "Saldo de JUP del Litterbox Trust (6tZT…NsFX) al cierre de cada día UTC, leído en la red de Solana transacción por transacción desde la primera. Los días sin movimientos repiten el saldo anterior. Las caídas son JUP que salió del Litterbox (quemas). El total quemado es lo que falta de los 10.000M iniciales: incluye los 3.000M de la reducción aprobada en 2024."
   },
   "about": {
-    "metaTitle": "Acerca de | DefiBlaze",
+    "metaTitle": "Qué es DefiBlaze y de dónde salen sus datos",
     "metaDescription": "Qué es DefiBlaze, qué monedas sigue, de dónde salen sus datos y cómo los verifica.",
     "title": "Acerca de DefiBlaze",
     "lead": "DefiBlaze muestra cuántos tokens se queman, se recompran o se emiten cada día, con datos públicos que cualquiera puede verificar.",
@@ -1041,7 +1046,7 @@
       "breadcrumb": "Radar",
       "crypto": "Cripto",
       "stock": "Acción",
-      "metaTitle": "{symbol} ({name}): ¿barato según sus fundamentales? | DefiBlaze",
+      "metaTitle": "{symbol} ({name}): fundamentales en el Radar | DefiBlaze",
       "metaDescription": "{symbol} cumple {count} de 4 bases del Radar de DefiBlaze ({status}). {detail} Datos del {date}.",
       "h1": "{symbol}: ¿está barato según sus fundamentales?",
       "lead": "{name} cumple {count} de las 4 bases del Radar. Estado: {status}.",
@@ -1112,7 +1117,7 @@
     }
   },
   "whales": {
-    "metaTitle": "Seguimiento de ballenas: grandes movimientos en Ethereum, Bitcoin, BNB Chain, Solana, Hyperliquid y Stellar | DefiBlaze",
+    "metaTitle": "Ballenas cripto: movimientos de US$1M+ en 6 redes | DefiBlaze",
     "metaDescription": "Movimientos de US$1M o más en Ethereum, Bitcoin, BNB Chain, Solana, Hyperliquid y Stellar, wallets ballena por categoría, posible acumulación o venta y flujos de Binance y OKX. Datos on-chain públicos, actualizados cada 2 horas.",
     "eyebrow": "Seguimiento de ballenas",
     "title": "¿Qué están moviendo las ballenas?",
@@ -1309,5 +1314,22 @@
     "missingText": "Este link no tiene un número de pedido. Usá el link al que te mandó la página de pago, o escribinos desde Contacto.",
     "errorTitle": "No pudimos revisar tu pago",
     "errorText": "Probá recargar la página en un minuto. Tu pago no se pierde."
+  },
+  "seo": {
+    "breadcrumbHome": "Inicio",
+    "siteDescription": "Quemas, emisión y desbloqueos de criptomonedas con datos on-chain, seguimiento de ballenas y un radar de fundamentales de cripto y acciones. Se actualiza cada 2 horas.",
+    "orgDescription": "Sitio independiente que mide quemas, emisión, desbloqueos y recompras de criptomonedas con datos públicos on-chain y de mercado.",
+    "ogTagline": "Quemas, emisión y ballenas cripto, con datos on-chain",
+    "datasetNote": "Datos públicos on-chain y de mercado, con la fuente de cada cifra en la página. Se actualizan cada 2 horas.",
+    "radarDatasetNote": "Datos públicos de mercado y de cada protocolo o empresa, con la fuente de cada cifra en la página. Se actualizan todos los días.",
+    "crumb": {
+      "compare": "Comparativa",
+      "radar": "Radar",
+      "whales": "Ballenas",
+      "about": "Acerca de",
+      "contact": "Contacto",
+      "privacy": "Privacidad",
+      "terms": "Términos"
+    }
   }
 }

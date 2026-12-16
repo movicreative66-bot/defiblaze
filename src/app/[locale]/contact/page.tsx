@@ -1,18 +1,16 @@
 import { Bug, Coins, GitBranch, Mail, Megaphone, ShieldAlert, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { InfoPage, InfoSection } from "@/components/info/InfoPage";
 import type { AppLocale } from "@/i18n/routing";
-import { alternateLanguages, CONTACT_EMAIL, localePath, REPO_URL } from "@/lib/site";
+import { CONTACT_EMAIL, REPO_URL } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: { canonical: localePath(locale as AppLocale, "contact"), languages: alternateLanguages("contact") },
-  };
+  return pageMetadata({ locale: locale as AppLocale, segments: ["contact"], title: t("metaTitle"), description: t("metaDescription") });
 }
 
 const TOPICS = [
@@ -25,10 +23,13 @@ const TOPICS = [
 /** How to reach the site: one email address, what to write about, and a public GitHub alternative. */
 export default async function ContactPage() {
   const t = await getTranslations("contact");
+  const locale = (await getLocale()) as AppLocale;
+  const tSeo = await getTranslations("seo");
   const linkCls = "text-text underline decoration-white/30 underline-offset-2 hover:decoration-white";
 
   return (
     <InfoPage title={t("title")} lead={t("lead")}>
+      <PageJsonLd locale={locale} trail={[{ name: tSeo("crumb.contact"), segments: ["contact"] }]} />
       <a
         href={`mailto:${CONTACT_EMAIL}`}
         className="panel group flex items-center gap-4 p-5 transition-colors hover:border-white/20 sm:p-6"

@@ -1,21 +1,19 @@
 import { ArrowRight, Ban, Code2, Clock, Database, Flame, Handshake } from "lucide-react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { InfoPage, InfoSection } from "@/components/info/InfoPage";
 import { TokenBadge } from "@/components/ui/TokenBadge";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
-import { alternateLanguages, localePath, REPO_URL } from "@/lib/site";
+import { REPO_URL } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { enabledTokens } from "@/tokens";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: { canonical: localePath(locale as AppLocale, "about"), languages: alternateLanguages("about") },
-  };
+  return pageMetadata({ locale: locale as AppLocale, segments: ["about"], title: t("metaTitle"), description: t("metaDescription") });
 }
 
 const PRINCIPLES = [
@@ -28,11 +26,14 @@ const PRINCIPLES = [
 /** Who runs the site, what it tracks, where the numbers come from and how they are checked. */
 export default async function AboutPage() {
   const t = await getTranslations("about");
+  const locale = (await getLocale()) as AppLocale;
+  const tSeo = await getTranslations("seo");
   const tokens = enabledTokens();
   const linkCls = "text-text underline decoration-white/30 underline-offset-2 hover:decoration-white";
 
   return (
     <InfoPage title={t("title")} lead={t("lead")}>
+      <PageJsonLd locale={locale} trail={[{ name: tSeo("crumb.about"), segments: ["about"] }]} />
       <InfoSection title={t("whatTitle")}>
         <p>{t("whatBody", { count: tokens.length })}</p>
         <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">

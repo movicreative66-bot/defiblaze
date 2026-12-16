@@ -42,7 +42,9 @@ import {
   buildTvlVolume,
   buildVolumeByChain,
 } from "@/lib/series";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { localePath } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { datasetLd, pageMetadata } from "@/lib/seo";
 import { supplyBalanceFor } from "@/lib/supply-compare";
 import { enabledTokens, getToken } from "@/tokens";
 import type { WordingKey } from "@/tokens/types";
@@ -57,24 +59,15 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[token]"
   const { locale, token: tokenId } = await params;
   const token = getToken(tokenId);
   if (!token) return {};
+  const { title, description } = await tokenSeo(token, locale as AppLocale);
+  return pageMetadata({ locale: locale as AppLocale, segments: [token.id], imageSegments: [token.id], title, description });
+}
+
+/** Title and description of a token page, shared by its metadata and its JSON-LD. */
+async function tokenSeo(token: NonNullable<ReturnType<typeof getToken>>, locale: AppLocale) {
   const t = await getTranslations({ locale, namespace: "meta" });
-  const title = token.wording?.metaTitle?.[locale as AppLocale] ?? t("tokenTitle", { symbol: token.symbol, name: token.name });
-  const description = t("tokenDescription", { symbol: token.symbol });
-  const url = localePath(locale as AppLocale, token.id);
-  return {
-    title,
-    description,
-    alternates: { canonical: url, languages: alternateLanguages(token.id) },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: "DefiBlaze",
-      locale: locale === "es" ? "es_ES" : "en_US",
-      type: "website",
-    },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  const title = token.wording?.metaTitle?.[locale] ?? t("tokenTitle", { symbol: token.symbol, name: token.name });
+  return { title, description: t("tokenDescription", { symbol: token.symbol }) };
 }
 
 export default async function TokenPage({ params }: PageProps<"/[locale]/[token]">) {
@@ -220,8 +213,27 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
 
   const milestones = token.milestones.map((ms) => ({ date: ms.date, label: ms.label[locale] }));
 
+  const seo = await tokenSeo(token, locale);
+  const tSeo = await getTranslations({ locale, namespace: "seo" });
+  // Latest refresh of the token's data files (market, protocol or burns).
+  const dataUpdated = Object.values(meta.updatedAt).filter((v): v is string => !!v).sort().at(-1) ?? null;
+
   return (
     <>
+      <PageJsonLd
+        locale={locale}
+        trail={[{ name: `${token.name} (${symbol})`, segments: [token.id] }]}
+        extra={[
+          datasetLd({
+            locale,
+            path: localePath(locale, token.id),
+            name: seo.title.replace(/\s*\|\s*DefiBlaze\s*$/, ""),
+            description: `${seo.description} ${tSeo("datasetNote")}`,
+            keywords: [symbol, token.name],
+            dateModified: dataUpdated,
+          }),
+        ]}
+      />
       {/* Selects the page's color theme (see `[data-theme]` in globals.css). */}
       <div data-theme={token.theme} hidden />
       <Header tokenId={token.id} meta={meta} />

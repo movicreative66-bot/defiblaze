@@ -3,7 +3,9 @@
     "siteName": "DefiBlaze",
     "tokenTitle": "{symbol} ({name}) burn tracker: history, total burned and projection | DefiBlaze",
     "tokenDescription": "Track how much {symbol} is burned every day: last day, year to date, total burned, annual projection, burn by chain and the protocol fees that fund it.",
-    "legalTitle": "{page} | DefiBlaze"
+    "legalTitle": "{page} | DefiBlaze",
+    "privacyDescription": "How DefiBlaze handles your data: what is stored, why and for how long, including the Premium channel.",
+    "termsDescription": "Terms of use of DefiBlaze and its Premium channel: scope of the data, no financial advice, payments and access."
   },
   "header": {
     "home": "DefiBlaze, home",
@@ -248,7 +250,10 @@
     "about": "About",
     "contact": "Contact",
     "opportunities": "Radar",
-    "whales": "Whale tracker"
+    "whales": "Whale tracker",
+    "tokensTitle": "Coins",
+    "compare": "Comparison",
+    "tokenLink": "{name} ({symbol})"
   },
   "methodology": {
     "title": "Methodology",
@@ -519,7 +524,7 @@
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
   },
   "comparePage": {
-    "metaTitle": "Supply comparison: burns, issuance and unlocks of 10 coins | DefiBlaze",
+    "metaTitle": "Inflation vs. burn: net supply of 10 coins | DefiBlaze",
     "metaDescription": "Which coin inflates and which deflates: issuance and unlocks against burns and buybacks for ETH, SOL, CAKE, BNB, HYPE, PUMP, ASTER, JUP, UNI and SKY, as % of supply per year.",
     "eyebrow": "Comparison",
     "title": "Which one inflates and which one deflates?",
@@ -714,7 +719,7 @@
     "note": "JUP balance of the Litterbox Trust (6tZT…NsFX) at the end of each UTC day, read on Solana transaction by transaction since the first one. Days without activity repeat the previous balance. Drops are JUP that left the Litterbox (burns). Total burned is what is missing from the initial 10B: it includes the 3B supply reduction approved in 2024."
   },
   "about": {
-    "metaTitle": "About | DefiBlaze",
+    "metaTitle": "What DefiBlaze is and where its data comes from",
     "metaDescription": "What DefiBlaze is, which coins it tracks, where its data comes from and how it is checked.",
     "title": "About DefiBlaze",
     "lead": "DefiBlaze shows how many tokens are burned, bought back or issued every day, using public data anyone can verify.",
@@ -1041,7 +1046,7 @@
       "breadcrumb": "Radar",
       "crypto": "Crypto",
       "stock": "Stock",
-      "metaTitle": "{symbol} ({name}): cheap on fundamentals? | DefiBlaze",
+      "metaTitle": "{symbol} ({name}): fundamentals on the Radar | DefiBlaze",
       "metaDescription": "{symbol} meets {count} of 4 bases on the DefiBlaze Radar ({status}). {detail} Data as of {date}.",
       "h1": "{symbol}: is it cheap on fundamentals?",
       "lead": "{name} meets {count} of the Radar's 4 bases. Status: {status}.",
@@ -1112,7 +1117,7 @@
     }
   },
   "whales": {
-    "metaTitle": "Whale tracker: large moves on Ethereum, Bitcoin, BNB Chain, Solana, Hyperliquid and Stellar | DefiBlaze",
+    "metaTitle": "Crypto whale tracker: US$1M+ moves on 6 chains | DefiBlaze",
     "metaDescription": "Moves of US$1M or more on Ethereum, Bitcoin, BNB Chain, Solana, Hyperliquid and Stellar, whale wallets by tier, possible accumulation or selling, and Binance and OKX flows. Public on-chain data, updated every 2 hours.",
     "eyebrow": "Whale tracker",
     "title": "What are the whales moving?",
@@ -1309,5 +1314,22 @@
     "missingText": "This link has no order number. Use the link the payment page sent you to, or write to us from Contact.",
     "errorTitle": "We couldn’t check your payment",
     "errorText": "Try reloading the page in a minute. Your payment is not lost."
+  },
+  "seo": {
+    "breadcrumbHome": "Home",
+    "siteDescription": "Crypto burns, issuance and unlocks from on-chain data, a whale tracker and a fundamentals radar for crypto and stocks. Updated every 2 hours.",
+    "orgDescription": "Independent site that measures crypto burns, issuance, unlocks and buybacks from public on-chain and market data.",
+    "ogTagline": "Crypto burns, issuance and whales, from on-chain data",
+    "datasetNote": "Public on-chain and market data, with the source of every figure on the page. Updated every 2 hours.",
+    "radarDatasetNote": "Public market data and figures from each protocol or company, with the source of every figure on the page. Updated every day.",
+    "crumb": {
+      "compare": "Comparison",
+      "radar": "Radar",
+      "whales": "Whales",
+      "about": "About",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    }
   }
 }

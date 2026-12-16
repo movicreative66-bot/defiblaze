@@ -10,6 +10,8 @@ export function TokenBadge({ symbol, color, logo, size = 28 }: { symbol: string;
         aria-hidden="true"
         width={size}
         height={size}
+        loading="lazy"
+        decoding="async"
         className="shrink-0 rounded-full"
         style={{ width: size, height: size }}
       />

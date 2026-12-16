@@ -10,7 +10,8 @@ import type { AppLocale } from "@/i18n/routing";
 import { formatDay, formatNumber, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, type CryptoItem } from "@/lib/opportunities";
 import { historyStats, loadRadarCrypto, peersOf } from "@/lib/radar-pages";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { TOKENS } from "@/tokens";
 
 export const dynamicParams = false;
@@ -40,8 +41,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/radar/to
   ]
     .filter(Boolean)
     .join(" · ");
-  return {
-    title: { absolute: t("asset.metaTitle", { symbol: item.symbol, name: item.name }) },
+  return pageMetadata({
+    locale,
+    segments: ["radar", "token", slug],
+    title: t("asset.metaTitle", { symbol: item.symbol, name: item.name }),
     description: t("asset.metaDescription", {
       symbol: item.symbol,
       count,
@@ -49,8 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/radar/to
       detail: `${detail}.`,
       date: formatDay(lastSeen, locale, "long"),
     }),
-    alternates: { canonical: localePath(locale, "radar", "token", slug), languages: alternateLanguages("radar", "token", slug) },
-  };
+  });
 }
 
 /** Radar page of one token: its four bases, key numbers, sector peers and history. */
@@ -150,6 +152,13 @@ export default async function RadarTokenPage({ params }: PageProps<"/[locale]/ra
 
   return (
     <>
+      <PageJsonLd
+        locale={locale}
+        trail={[
+          { name: (await getTranslations({ locale, namespace: "seo" }))("crumb.radar"), segments: ["radar"] },
+          { name: `${item.name} (${item.symbol})`, segments: ["radar", "token", slug] },
+        ]}
+      />
       <Header />
       <RadarAssetView view={view} h1={t("asset.h1", { symbol: item.symbol })} />
       <Footer />

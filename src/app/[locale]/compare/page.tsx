@@ -6,17 +6,15 @@ import { PendingUnlocks } from "@/components/compare/PendingUnlocks";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import type { AppLocale } from "@/i18n/routing";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { datasetLd, pageMetadata } from "@/lib/seo";
+import { localePath } from "@/lib/site";
 import { buildCompareSeries, buildDeflationRanking, buildPendingUnlocks, buildSupplyCompareAll } from "@/lib/supply-compare";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/compare">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "comparePage" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: { canonical: localePath(locale as AppLocale, "compare"), languages: alternateLanguages("compare") },
-  };
+  return pageMetadata({ locale: locale as AppLocale, segments: ["compare"], title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /** Every coin on the site side by side: issuance against burn, or unlocks against burns and buybacks. */
@@ -33,8 +31,22 @@ export default async function ComparePage({ params }: PageProps<"/[locale]/compa
   };
   const series = buildCompareSeries();
 
+  const tSeo = await getTranslations("seo");
+
   return (
     <>
+      <PageJsonLd
+        locale={locale}
+        trail={[{ name: tSeo("crumb.compare"), segments: ["compare"] }]}
+        extra={[
+          datasetLd({
+            locale,
+            path: localePath(locale, "compare"),
+            name: t("metaTitle").replace(/\s*\|\s*DefiBlaze\s*$/, ""),
+            description: `${t("metaDescription")} ${tSeo("datasetNote")}`,
+          }),
+        ]}
+      />
       <Header />
       <main className="mx-auto max-w-[1200px] space-y-6 px-4 py-10 sm:px-6">
         <section>

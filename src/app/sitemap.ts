@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/routing";
 import { loadRadarCrypto, loadRadarStocks } from "@/lib/radar-pages";
-import { SITE_URL, localePath } from "@/lib/site";
+import { SITE_URL, alternateLanguages, localePath } from "@/lib/site";
 import { enabledTokens } from "@/tokens";
 
 export const dynamic = "force-static";
+
+/** Build time: the robot rebuilds the site whenever it commits new data. */
+const BUILT_AT = new Date();
+
+/** hreflang alternates of one page, x-default included (same as the pages' own alternates). */
+function languages(segments: string[]): Record<string, string> {
+  return Object.fromEntries(Object.entries(alternateLanguages(...segments)).map(([l, p]) => [l, `${SITE_URL}${p}`]));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", ...enabledTokens().map((t) => t.id), "compare", "radar", "whales", "about", "contact", "privacy", "terms"];
@@ -18,9 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const assetEntries = assets.flatMap((segments) =>
     locales.map((locale) => ({
       url: `${SITE_URL}${localePath(locale, ...segments)}`,
+      lastModified: BUILT_AT,
       changeFrequency: "daily" as const,
       priority: 0.6,
-      alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${SITE_URL}${localePath(l, ...segments)}`])) },
+      alternates: { languages: languages(segments) },
     })),
   );
   return [...pageEntries(pages, isStatic, path), ...assetEntries];
@@ -34,11 +43,11 @@ function pageEntries(
   return pages.flatMap((page) =>
     locales.map((locale) => ({
       url: `${SITE_URL}${path(locale, page)}`,
+      // Data pages are rebuilt with fresh data on every deploy; the static ones carry no date.
+      ...(isStatic(page) ? {} : { lastModified: BUILT_AT }),
       changeFrequency: isStatic(page) ? ("yearly" as const) : ("hourly" as const),
       priority: page === "privacy" || page === "terms" ? 0.2 : isStatic(page) ? 0.5 : 1,
-      alternates: {
-        languages: Object.fromEntries(locales.map((l) => [l, `${SITE_URL}${path(l, page)}`])),
-      },
+      alternates: { languages: languages(page ? [page] : []) },
     })),
   );
 }

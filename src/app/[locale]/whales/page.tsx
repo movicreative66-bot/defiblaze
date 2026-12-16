@@ -13,7 +13,9 @@ import { WhaleFeed, type FeedRow } from "@/components/whales/WhaleFeed";
 import { CHAIN_META, CHAIN_ORDER, TIER_STYLE, shortAddress } from "@/components/whales/whaleUi";
 import type { AppLocale } from "@/i18n/routing";
 import { formatDateTimeUtc, formatNumber, formatUsdCompact } from "@/lib/format";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { localePath } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { datasetLd, pageMetadata } from "@/lib/seo";
 import { MIN_MOVE_USD, TIERS, type Move, type WhaleChain } from "@/lib/whales";
 import { SIGNAL_MIN_SHARE, SIGNAL_MIN_USD } from "@/lib/whales-accumulation";
 import { loadWhales } from "@/lib/whales-data";
@@ -25,11 +27,7 @@ const DAY = 86400_000;
 export async function generateMetadata({ params }: PageProps<"/[locale]/whales">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "whales" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: { canonical: localePath(locale as AppLocale, "whales"), languages: alternateLanguages("whales") },
-  };
+  return pageMetadata({ locale: locale as AppLocale, segments: ["whales"], title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /** Amount with sensible precision: whole units for big amounts, a few decimals for BTC-sized ones. */
@@ -159,8 +157,23 @@ export default async function WhalesPage({ params }: PageProps<"/[locale]/whales
     { id: "flows", icon: Building2, color: "text-amber-300", sub: byExchange.length ? t(netAll > 0 ? "navSub.flowsIn" : "navSub.flowsOut", { value: usd(Math.abs(netAll)) }) : "—" },
   ] as const;
 
+  const tSeo = await getTranslations("seo");
+
   return (
     <>
+      <PageJsonLd
+        locale={locale}
+        trail={[{ name: tSeo("crumb.whales"), segments: ["whales"] }]}
+        extra={[
+          datasetLd({
+            locale,
+            path: localePath(locale, "whales"),
+            name: t("metaTitle").replace(/\s*\|\s*DefiBlaze\s*$/, ""),
+            description: `${t("metaDescription")} ${tSeo("datasetNote")}`,
+            dateModified: data.updatedAt,
+          }),
+        ]}
+      />
       <Header />
       <main className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 sm:py-10">
         {/* ---------- Hero: title, numbers and sections on the left; the ocean with the day's biggest moves ---------- */}

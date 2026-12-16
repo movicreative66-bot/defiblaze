@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LegalPage } from "@/components/legal/LegalPage";
 import type { AppLocale } from "@/i18n/routing";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/terms">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
   const tm = await getTranslations({ locale, namespace: "meta" });
-  return {
+  return pageMetadata({
+    locale: locale as AppLocale,
+    segments: ["terms"],
     title: tm("legalTitle", { page: t("terms.title") }),
-    alternates: { canonical: localePath(locale as AppLocale, "terms"), languages: alternateLanguages("terms") },
-  };
+    description: tm("termsDescription"),
+  });
 }
 
-export default function TermsPage() {
-  return <LegalPage kind="terms" />;
+export default async function TermsPage() {
+  const locale = (await getLocale()) as AppLocale;
+  const tSeo = await getTranslations("seo");
+  return (
+    <>
+      <PageJsonLd locale={locale} trail={[{ name: tSeo("crumb.terms"), segments: ["terms"] }]} />
+      <LegalPage kind="terms" />
+    </>
+  );
 }

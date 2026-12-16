@@ -10,7 +10,8 @@ import type { AppLocale } from "@/i18n/routing";
 import { formatDay, formatNumber, formatPct, formatUsdCompact } from "@/lib/format";
 import { STOCK_BASES, STOCK_RULES, type StockItem } from "@/lib/opportunities";
 import { historyStats, loadRadarStocks, peersOf } from "@/lib/radar-pages";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -39,8 +40,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/radar/st
   ]
     .filter(Boolean)
     .join(" · ");
-  return {
-    title: { absolute: t("asset.metaTitle", { symbol: item.id, name: item.name }) },
+  return pageMetadata({
+    locale,
+    segments: ["radar", "stock", slug],
+    title: t("asset.metaTitle", { symbol: item.id, name: item.name }),
     description: t("asset.metaDescription", {
       symbol: item.id,
       count,
@@ -48,8 +51,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/radar/st
       detail: `${detail}.`,
       date: formatDay(lastSeen, locale, "long"),
     }),
-    alternates: { canonical: localePath(locale, "radar", "stock", slug), languages: alternateLanguages("radar", "stock", slug) },
-  };
+  });
 }
 
 /** Radar page of one stock (tokenized price, SEC fundamentals): four bases, numbers, peers, history. */
@@ -153,6 +155,13 @@ export default async function RadarStockPage({ params }: PageProps<"/[locale]/ra
 
   return (
     <>
+      <PageJsonLd
+        locale={locale}
+        trail={[
+          { name: (await getTranslations({ locale, namespace: "seo" }))("crumb.radar"), segments: ["radar"] },
+          { name: `${item.name} (${item.id})`, segments: ["radar", "stock", slug] },
+        ]}
+      />
       <Header />
       <RadarAssetView view={view} h1={t("asset.h1", { symbol: item.id })} />
       <Footer />

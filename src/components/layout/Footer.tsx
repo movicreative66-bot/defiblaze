@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { enabledTokens } from "@/tokens";
 import { AdSlot } from "../ads/AdSlot";
 import { Logo } from "../brand/Logo";
 
@@ -69,7 +70,7 @@ export async function Footer({
           </section>
         ) : null}
 
-        <div className={`grid gap-8 md:grid-cols-[1.2fr_1fr_auto] ${showMethodology ? "mt-10 border-t border-border pt-8" : ""}`}>
+        <div className={`grid gap-8 md:grid-cols-[1.2fr_1fr_1fr_auto] ${showMethodology ? "mt-10 border-t border-border pt-8" : ""}`}>
           <div>
             <Logo idSuffix="footer" />
             <p className="mt-3 max-w-sm text-[13px] text-muted">{t("disclaimer")}</p>
@@ -105,12 +106,30 @@ export async function Footer({
               )}
             </ul>
           </div>
+          {/* Every coin page, linked from every page (internal links for readers and crawlers). */}
+          <nav aria-labelledby="footer-tokens-title">
+            <h3 id="footer-tokens-title" className="text-[13px] font-medium text-text">
+              {t("tokensTitle")}
+            </h3>
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[13px] text-muted">
+              {enabledTokens().map((tk) => (
+                <li key={tk.id}>
+                  <Link className="hover:text-text" href={`/${tk.id}`}>
+                    {t("tokenLink", { name: tk.name, symbol: tk.symbol })}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <nav aria-label="Footer" className="flex flex-col gap-1.5 text-[13px] text-muted md:items-end">
             {showMethodology ? (
               <a className="hover:text-text" href="#methodology">
                 {t("methodology")}
               </a>
             ) : null}
+            <Link className="hover:text-text" href="/compare">
+              {t("compare")}
+            </Link>
             <Link className="hover:text-text" href="/radar">
               {t("opportunities")}
             </Link>

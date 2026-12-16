@@ -29,7 +29,9 @@ import { loadCryptoOpportunities, loadStockOpportunities } from "@/lib/data";
 import { formatCompact, formatDateTimeUtc, formatPct, formatUsdCompact } from "@/lib/format";
 import { BASES, RULES, STOCK_RULES, hotWithin, movesWithin, type CryptoItem } from "@/lib/opportunities";
 import { cryptoSlugs, stockSlugs } from "@/lib/radar-pages";
-import { alternateLanguages, localePath } from "@/lib/site";
+import { localePath } from "@/lib/site";
+import { PageJsonLd } from "@/components/seo/JsonLd";
+import { datasetLd, pageMetadata } from "@/lib/seo";
 import { TOKENS } from "@/tokens";
 
 const BASE_ICON = { revenue: BadgeDollarSign, burn: Repeat2, supply: ShieldCheck, cheap: Percent } as const;
@@ -37,11 +39,7 @@ const BASE_ICON = { revenue: BadgeDollarSign, burn: Repeat2, supply: ShieldCheck
 export async function generateMetadata({ params }: PageProps<"/[locale]/radar">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "opportunities" });
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: { canonical: localePath(locale as AppLocale, "radar"), languages: alternateLanguages("radar") },
-  };
+  return pageMetadata({ locale: locale as AppLocale, segments: ["radar"], title: t("metaTitle"), description: t("metaDescription") });
 }
 
 /** Crypto (violet) and stocks (teal) opportunity indicator, from fundamentals. */
@@ -108,8 +106,24 @@ export default async function RadarPage({ params }: PageProps<"/[locale]/radar">
     if (stockBubbles[k] && bubbles.length < 14) bubbles.push(stockBubbles[k]);
   }
 
+  const tSeo = await getTranslations("seo");
+  const radarUpdated = [loaded?.data.updatedAt, stocks?.data.updatedAt].filter((v): v is string => !!v).sort().at(-1) ?? null;
+
   return (
     <>
+      <PageJsonLd
+        locale={locale}
+        trail={[{ name: tSeo("crumb.radar"), segments: ["radar"] }]}
+        extra={[
+          datasetLd({
+            locale,
+            path: localePath(locale, "radar"),
+            name: t("metaTitle").replace(/\s*\|\s*DefiBlaze\s*$/, ""),
+            description: `${t("metaDescription")} ${tSeo("radarDatasetNote")}`,
+            dateModified: radarUpdated,
+          }),
+        ]}
+      />
       <Header />
       <main className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 sm:py-10">
         {/* ---------- Hero: title, markets and search; logos drifting around the radar ---------- */}
