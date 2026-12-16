@@ -2,9 +2,15 @@
   "token": "sol",
   "mock": false,
   "updatedAt": {
-    "market": "2026-12-16T16:26:59.674Z",
-    "protocol": "2026-12-16T16:26:59.674Z",
-    "burns": "2026-12-16T16:27:02.395Z"
+    "market": "2026-12-16T18:30:39.443Z",
+    "protocol": "2026-12-16T18:30:39.443Z",
+    "burns": "2026-12-16T18:30:44.606Z"
   },
-  "errors": []
+  "errors": [
+    {
+      "source": "burns",
+      "at": "2026-12-16T18:30:44.606Z",
+      "message": "Alchemy Solana getSupply: HTTP 503"
+    }
+  ]
 }
