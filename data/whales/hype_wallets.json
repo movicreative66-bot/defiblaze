@@ -1,1 +1,10 @@
-[]
+[
+{"chain":"hype","address":"0x7b1f8c55f0072f01250d2eb2b96fda4a64657535","valueUsd":105465112.74316388,"tier":"institutional","balances":[{"asset":"HYPE","amount":1653842.9432278255,"usd":105465112.74316388}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T08:00:54.000Z"},
+{"chain":"hype","address":"0xadfffc33cdc9970349cbcea3d73ec343d6ed116d","valueUsd":56835585.605040394,"tier":"megaWhale","balances":[{"asset":"HYPE","amount":891262.8046586886,"usd":56835585.605040394}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T09:02:28.000Z"},
+{"chain":"hype","address":"0x2b5f5b236fe7dbbac913852d709710a7746f6829","valueUsd":32617103.86414213,"tier":"megaWhale","balances":[{"asset":"HYPE","amount":511482.57135615736,"usd":32617103.86414213}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T08:00:54.000Z"},
+{"chain":"hype","address":"0x330560240cc74da5614b66c23ebfedaacd6dc621","valueUsd":8378785.282665611,"tier":"whale","balances":[{"asset":"HYPE","amount":131391.2681846148,"usd":8378785.282665611}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T07:29:59.000Z"},
+{"chain":"hype","address":"0xd5c39a8a764881a57834ad02ee6e5d049268d4b5","valueUsd":7568440.5296613,"tier":"whale","balances":[{"asset":"HYPE","amount":118683.91011634456,"usd":7568440.5296613}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T08:00:54.000Z"},
+{"chain":"hype","address":"0x62e10f1022652aa3b1330335de94b64bbd7cf1a7","valueUsd":4690268.994169375,"tier":"whale","balances":[{"asset":"HYPE","amount":73550.08757007268,"usd":4690268.994169375}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T08:00:54.000Z"},
+{"chain":"hype","address":"0x1b0bb20d345a2699dd65eb316114c8786ac90761","valueUsd":3781655.524790543,"tier":"whale","balances":[{"asset":"HYPE","amount":59301.736287185195,"usd":3781655.524790543}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T07:29:59.000Z"},
+{"chain":"hype","address":"0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771","valueUsd":2960408.244779403,"tier":"whale","balances":[{"asset":"HYPE","amount":46423.4110916384,"usd":2960408.244779403}],"valuedAt":"2026-12-16T09:07:34.014Z","lastMoveAt":"2026-12-16T09:02:28.000Z"}
+]
