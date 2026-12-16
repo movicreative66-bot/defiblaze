@@ -261,13 +261,17 @@ export async function createInvoice(
   });
   const data = (await res.json().catch(() => null)) as {
     invoice_url?: unknown;
+    code?: unknown;
+    message?: unknown;
   } | null;
   if (
     !res.ok ||
     typeof data?.invoice_url !== "string" ||
     !data.invoice_url.startsWith("https://")
   ) {
-    throw new Error(`NOWPayments invoice: HTTP ${res.status}`);
+    // NOWPayments error code and message (never the key), e.g. "403 INVALID_API_KEY Invalid api key".
+    const why = [res.status, data?.code, data?.message].filter((x) => typeof x === "string" || typeof x === "number");
+    throw new Error(why.join(" ").slice(0, 200));
   }
   return data.invoice_url;
 }

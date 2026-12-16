@@ -44,7 +44,9 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
     });
     return json({ url, priceUsd });
   } catch (err) {
-    console.error(err instanceof Error ? err.message : err);
-    return json({ error: "payment_provider" }, 502);
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error(`NOWPayments invoice: ${detail}`);
+    // 424, not 502: Cloudflare replaces 502 answers with its own page and the reason is lost.
+    return json({ error: "payment_provider", detail }, 424);
   }
 }
