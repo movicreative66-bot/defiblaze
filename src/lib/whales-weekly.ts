@@ -77,7 +77,9 @@ export function weeklyAccumulation(moves: Move[], since: number): Weekly {
   for (const m of week) {
     if (m.from === m.to) continue;
     const asset = base(m.asset);
-    if (isWallet(m, "to")) {
+    // On Bitcoin a payment usually sends the change to a new address of the same owner, which looks like a wallet
+    // receiving coins: only what comes straight out of an exchange counts there as accumulating.
+    if (isWallet(m, "to") && (m.chain !== "btc" || m.fromExchange)) {
       const a = touch(m, m.to);
       add(a, asset, m.amount, m.usd);
       if (m.fromExchange && !STABLECOINS.has(asset)) a.fromExchangeUsd += m.usd;

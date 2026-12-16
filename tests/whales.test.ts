@@ -9,6 +9,7 @@ import { compareSnapshots, exchangeFlows, movesSummary, snapshotBefore } from ".
 import { weeklyAccumulation } from "../src/lib/whales-weekly";
 import { scanNativeBlocks } from "../scripts/lib/evm-block-scan";
 import { decodeStrKey, encodeStrKey, parseTransfer, scText } from "../scripts/lib/stellar";
+import { esc, isAlert, usd, whaleAlertsMessage } from "../scripts/lib/telegram";
 
 const A = "0x00000000000000000000000000000000000000aa";
 const B = "0x00000000000000000000000000000000000000bb";
@@ -243,5 +244,35 @@ describe("Stellar transfer events", () => {
     const good = encodeStrKey(6 << 3, Buffer.alloc(32, 7));
     assert.throws(() => decodeStrKey(good.slice(0, -1) + (good.endsWith("A") ? "B" : "A")));
     assert.equal(parseTransfer(["AAAADwAAAANmZWUA"], "AAAAAQ=="), null);
+  });
+});
+
+describe("Telegram posts", () => {
+  const move = (over: Partial<Move>): Move => ({
+    id: "x", chain: "eth", block: 1, time: "2026-12-16T00:00:00.000Z", tx: "0xt", asset: "ETH", amount: 10_000, usd: 30e6,
+    from: "0xa", to: "0xb", fromExchange: null, toExchange: null, fromContract: false, toContract: false, kind: "transfer", ...over,
+  });
+  it("alerts only big non-stablecoin moves, and no Bitcoin wallet-to-wallet change", () => {
+    assert.equal(isAlert(move({})), true);
+    assert.equal(isAlert(move({ usd: 20e6 })), false);
+    assert.equal(isAlert(move({ asset: "USDT" })), false);
+    assert.equal(isAlert(move({ chain: "btc", asset: "BTC" })), false);
+    assert.equal(isAlert(move({ chain: "btc", asset: "BTC", usd: 6e6, kind: "exchangeIn", toExchange: "Binance" })), true);
+    assert.equal(isAlert(move({ usd: 90e6, kind: "exchangeToExchange", fromExchange: "Binance", toExchange: "Binance" })), false);
+  });
+  it("formats dollars and escapes HTML", () => {
+    assert.equal(usd(1_234_567), "US$1,2 M");
+    assert.equal(usd(361_810_000_000), "US$361,81 mil M");
+    assert.equal(usd(950_000), "US$950 K");
+    assert.equal(esc("<a & b>"), "&lt;a &amp; b&gt;");
+    const text = whaleAlertsMessage(Array.from({ length: 30 }, (_, i) => move({ id: String(i), usd: 30e6 + i })), 5) ?? "";
+    assert.match(text, /…y 25 más/);
+    assert.ok(text.length < 4_096);
+  });
+  it("counts Bitcoin as accumulated only when it comes out of an exchange", () => {
+    const since = Date.parse("2026-12-10T00:00:00Z");
+    const btc = (over: Partial<Move>) => move({ chain: "btc", asset: "BTC", amount: 100, usd: 9e6, ...over });
+    const w = weeklyAccumulation([btc({ id: "1", to: "bc1change" }), btc({ id: "2", to: "bc1buyer", from: "bc1ex", fromExchange: "Binance", kind: "exchangeOut" })], since);
+    assert.deepEqual(w.wallets.map((x) => x.address), ["bc1buyer"]);
   });
 });

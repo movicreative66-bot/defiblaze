@@ -777,3 +777,37 @@ Cuadro debajo de la portada, calculado en `src/lib/whales-weekly.ts` con los mov
 - **Enlaces:** stellar.expert (solo enlaces, sin API).
 
 **SUI: no se agrega por ahora.** Sui quitó su JSON-RPC (Alchemy responde "JSON-RPC has been removed on Sui as of Sui v1.82. Please migrate to gRPC."; PublicNode también) y solo queda gRPC ([Alchemy Sui gRPC](https://www.alchemy.com/docs/reference/sui-grpc-quickstart)). gRPC no tiene un listado de transacciones por dirección. Leer cada checkpoint (~4 por segundo) a 20 CU cada uno costaría ≈200 millones de CU por mes. Las suscripciones por streaming se cobran por volumen de datos, en un servicio pago. Opción gratis posible: consultar cada 2 horas el saldo de las wallets de Binance (42) y OKX (151) con `StateService/GetBalance`, a 20 CU cada una (≈1,4 M CU por mes). Eso mostraría cambios de saldo, no movimientos.
+
+## Fase P1 — canal Premium de Telegram (2026-12-16)
+
+**Envío:** se usa la Bot API de Telegram, método `sendMessage` con `parse_mode: "HTML"` y `link_preview_options.is_disabled` ([core.telegram.org/bots/api#sendmessage](https://core.telegram.org/bots/api#sendmessage)).
+- Límite de 4.096 caracteres por mensaje; los mensajes se recortan por líneas antes de los 4.000.
+- Si Telegram responde 429, se espera `retry_after` y se reintenta.
+- Uso gratis, sin restricción comercial para bots.
+
+**Secretos:** `TELEGRAM_BOT_TOKEN` (creado con @BotFather) y `TELEGRAM_CHAT_ID` (id del canal privado, `-100…`, que muestra `npm run telegram:chat-id` usando `getUpdates`). Van en `.env.local` y en GitHub Secrets. Sin ellos, el paso del robot no envía nada.
+
+**Script:** `scripts/telegram-post.ts` corre en cada vuelta del robot, después de los datos. Usa solo datos del sitio: no hay fuentes nuevas, ni noticias externas, ni IA.
+
+**Qué se publica:**
+- **Alertas de ballenas (cada vuelta):**
+  - entradas y salidas de exchanges desde US$5M;
+  - movimientos entre wallets desde US$25M.
+  - No cuentan las stablecoins, los movimientos internos de un exchange ni Bitcoin entre wallets, porque el vuelto de un pago parece un movimiento.
+  - Calibrado con los datos del 2026-12-16: unas 28 alertas por día, agrupadas en un mensaje por vuelta.
+  - No se publican movimientos de más de 12 h.
+- **Diario (una vez por cada día UTC nuevo en los KPIs):**
+  - quemas y recompras del día: `kpis.json` → `burn.lastDay`; si ese día no hubo quema, se usa `protocol_daily.json` → `buybacks`. LINK no entra porque es una reserva. Se omite lo menor a US$1.000.
+  - resumen del mercado:
+    - suben y bajan: los 52 tokens del Radar (`change24hPct`);
+    - flujos netos a Binance y OKX del último día de `exchange_flows.json`;
+    - qué entra o sale de HOT en el Radar (`*_history.json`).
+- **Reportes de empresas:** se publican cuando una empresa HOT (las 4 bases) trae un `periodEnd` nuevo de la SEC.
+- **Semanal (lunes):**
+  - tokens HOT;
+  - empresas HOT y las nuevas de la semana;
+  - acumulación de ballenas de 7 días (`weeklyAccumulation`).
+
+**Estado:** `data/telegram/state.json` guarda los ids de los movimientos ya publicados, el último día y la última semana publicados, y el período de cada empresa. No guarda nada personal. La primera vuelta con los secretos solo registra lo que ya existe, para no mandar mensajes atrasados. `npm run telegram:post -- --dry` muestra todos los mensajes sin enviar nada.
+
+**Cambio en la acumulación semanal (sitio y canal):** en Bitcoin solo cuenta como acumulado lo que sale directo de un exchange. El vuelto de un pago va a una dirección nueva del mismo dueño y parecía una compra: con los datos del 2026-12-16, BTC figuraba con US$9.950 M en 802 wallets. Con el cambio queda en US$54 M en 15 wallets.

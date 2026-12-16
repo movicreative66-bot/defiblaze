@@ -1239,7 +1239,7 @@
       "csv": "Download CSV",
       "coinsNone": "This week whales did not add coins on net (stablecoins aside).",
       "empty": "No whale has accumulated US$1M or more this week yet.",
-      "footnote": "Dollar amounts at the price of each move. \"Accumulated\" is what it received minus what it sent: receiving is not always buying (it may be a transfer between wallets of the same owner). WETH counts as ETH and WBNB as BNB. Not financial advice.",
+      "footnote": "Dollar amounts at the price of each move. \"Accumulated\" is what it received minus what it sent: receiving is not always buying (it may be a transfer between wallets of the same owner). WETH counts as ETH and WBNB as BNB. On Bitcoin only what comes straight out of an exchange counts: a payment's change goes to a new address of the same owner and would look like a purchase. Not financial advice.",
       "coinsNote": "Sum of what each listed whale accumulated."
     }
   }
