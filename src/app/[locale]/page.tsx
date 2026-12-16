@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { HomeRadar } from "@/components/opportunities/HomeRadar";
+import { HomeWhales } from "@/components/whales/HomeWhales";
 import { Countdown } from "@/components/today/Countdown";
 import { EmberFloat, type Ember } from "@/components/today/EmberFloat";
 import { Reveal } from "@/components/today/Reveal";
@@ -154,6 +155,9 @@ export default async function TodayPage({ params }: PageProps<"/[locale]">) {
 
         {/* ---------- Radar: today's HOT tokens and stocks (smaller box in the hero's style) ---------- */}
         <HomeRadar />
+
+        {/* ---------- Whales: the last 24 hours of large moves ---------- */}
+        <HomeWhales />
 
         {/* ---------- Highlights ---------- */}
         <section aria-label={t("highlights")} className="grid gap-4 md:grid-cols-3">

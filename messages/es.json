@@ -21,7 +21,8 @@
     "prices": "Precios",
     "compare": "Comparativa",
     "opportunities": "Radar",
-    "stockTitle": "Acción: precio de su versión tokenizada. Ver en el Radar"
+    "stockTitle": "Acción: precio de su versión tokenizada. Ver en el Radar",
+    "whales": "Ballenas"
   },
   "nav": {
     "label": "Secciones",
@@ -246,7 +247,8 @@
     "sourceSkyChain": "Recompras, quemas y tesoro: Ethereum vía Alchemy · Supply circulante y volumen: CoinMarketCap",
     "about": "Acerca de",
     "contact": "Contacto",
-    "opportunities": "Radar"
+    "opportunities": "Radar",
+    "whales": "Seguimiento de ballenas"
   },
   "methodology": {
     "title": "Metodología",
@@ -617,7 +619,11 @@
     "total24": "Quemado en el último día",
     "total7": "Últimos 7 días",
     "totalNote": "Suma en USD del último día cerrado de cada moneda, al precio de ese día. Incluye las recompras de JUP. No incluye CAKE: su quema semanal es bruta (casi toda es emisión que no se repartió), así que en su tarjeta mostramos cuánto baja el supply de verdad por semana.",
-    "ember": {"label":"Tokens y empresas que queman o recompran","tokens":"Tokens que queman o recompran","companies":"Empresas que recompran acciones"},
+    "ember": {
+      "label": "Tokens y empresas que queman o recompran",
+      "tokens": "Tokens que queman o recompran",
+      "companies": "Empresas que recompran acciones"
+    },
     "podium": "Las que más quemaron",
     "highlights": "Destacados del día",
     "hl": {
@@ -793,29 +799,29 @@
       "revenue": {
         "title": "Ingresos altos",
         "short": "Ingresos",
-      "simple": "Gana plata de verdad: más de {min} por año.",
-      "tiny": "más de {min} al año",
+        "simple": "Gana plata de verdad: más de {min} por año.",
+        "tiny": "más de {min} al año",
         "rule": "Ingresos de al menos {min} por año (últimos 30 días anualizados). Una baja reciente no la desactiva."
       },
       "burn": {
         "title": "Quema o recompra",
         "short": "Quema",
-      "simple": "Le devuelve plata al holder: recompra o quema al menos el {min} de su valor por año.",
-      "tiny": "{min}+ de su valor por año",
+        "simple": "Le devuelve plata al holder: recompra o quema al menos el {min} de su valor por año.",
+        "tiny": "{min}+ de su valor por año",
         "rule": "Lo que el protocolo devuelve al holder (recompras, quemas y reparto) es al menos el {min} del market cap por año."
       },
       "supply": {
         "title": "Supply desbloqueado",
         "short": "Supply",
-      "simple": "No se viene una ola de tokens nuevos: ya circula el {min} o más, o el supply está bajando.",
-      "tiny": "{min}+ circulando o en baja",
+        "simple": "No se viene una ola de tokens nuevos: ya circula el {min} o más, o el supply está bajando.",
+        "tiny": "{min}+ circulando o en baja",
         "rule": "Ya circula al menos el {min} del supply máximo (o total, si no tiene máximo), el token ya terminó su vesting y lo que no circula es tesorería de la DAO, o quema más de lo que emite y su supply en circulación bajó en el último año."
       },
       "cheap": {
         "title": "Barato",
         "short": "Barato",
-      "simple": "Cuesta poco para lo que gana, comparado con los de su sector.",
-      "tiny": "frente a su sector",
+        "simple": "Cuesta poco para lo que gana, comparado con los de su sector.",
+        "tiny": "frente a su sector",
         "rule": "Market cap y FDV frente a sus ingresos en el tercio más barato de su sector (o de todas, si el sector tiene menos de {peers}), y nunca más de {max}x."
       }
     },
@@ -1095,6 +1101,109 @@
         "netDebt": "Deuda neta",
         "period": "Último informe a la SEC"
       }
+    }
+  },
+  "whales": {
+    "metaTitle": "Seguimiento de ballenas: grandes movimientos en Ethereum, Bitcoin, BNB Chain y Solana | DefiBlaze",
+    "metaDescription": "Movimientos de US$1M o más en Ethereum, Bitcoin, BNB Chain y Solana, wallets ballena por categoría, posible acumulación o venta y flujos de Binance y OKX. Datos on-chain públicos, actualizados cada 2 horas.",
+    "eyebrow": "Seguimiento de ballenas",
+    "title": "¿Qué están moviendo las ballenas?",
+    "lead": "Cada movimiento de {min} o más en Ethereum, Bitcoin, BNB Chain y Solana: de dónde sale, a dónde va y si entra o sale de un exchange. También qué wallets grandes acumulan o reducen sus posiciones.",
+    "updated": "Actualizado: {date}",
+    "kpi": {
+      "moves": "Movimientos en 24 h",
+      "volume": "Volumen movido",
+      "toExchanges": "Enviado a exchanges",
+      "fromExchanges": "Retirado de exchanges"
+    },
+    "kpiNote": "Últimas 24 horas hasta la última actualización. Solo movimientos de US$1M o más.",
+    "sectionsLabel": "Secciones",
+    "sections": {
+      "live": "Movimientos en vivo",
+      "wallets": "Wallets ballena",
+      "accumulation": "Acumulación",
+      "flows": "Flujos de exchanges"
+    },
+    "liveNote": "Los últimos movimientos de {min} o más. Las wallets de exchanges salen de las listas de prueba de reservas que publican Binance y OKX.",
+    "feed": {
+      "chainsLabel": "Cadena",
+      "all": "Todas",
+      "onlyExchanges": "Solo con exchanges",
+      "openTx": "Ver la transacción en el explorador",
+      "empty": "No hay movimientos para este filtro.",
+      "more": "Ver más ({count})"
+    },
+    "kind": {
+      "exchangeIn": "Hacia exchange · posible venta",
+      "exchangeOut": "Desde exchange · posible acumulación",
+      "exchangeToExchange": "Entre exchanges",
+      "transfer": "Entre wallets",
+      "mint": "Emisión",
+      "burn": "Quema",
+      "internal": "Interno de {exchange}"
+    },
+    "walletsNote": "Wallets que hicieron un movimiento grande en los últimos 30 días, por el valor de los activos que sigue el sitio (no toda su cartera). Las wallets de exchanges no se incluyen. Puede haber wallets de exchanges, fondos o empresas que no publican sus direcciones.",
+    "walletsEmpty": "Todavía no hay wallets valuadas.",
+    "tier": {
+      "institutional": "Institucional",
+      "megaWhale": "Mega ballena",
+      "whale": "Ballena",
+      "largeHolder": "Gran tenedor"
+    },
+    "tierRange": {
+      "institutional": "Más de US$100M",
+      "megaWhale": "US$10M – 100M",
+      "whale": "US$1M – 10M",
+      "largeHolder": "US$100K – 1M"
+    },
+    "table": {
+      "wallet": "Wallet",
+      "tier": "Categoría",
+      "value": "Valor",
+      "holds": "Tiene",
+      "lastMove": "Último movimiento (UTC)"
+    },
+    "accNote": "Cambio de los últimos 7 días en las cantidades que tiene cada wallet grande, valuado al precio de hoy: una suba de precio no cuenta como compra. Las stablecoins no cuentan. Se marca a partir de {min} y del {share}% de lo que tenía.",
+    "accFilling": "Las wallets se fotografían una vez por día. La primera comparación de 7 días aparece el {date}.",
+    "accEmpty": "Todavía no hay fotos de saldos.",
+    "signal": {
+      "accumulating": "Posible acumulación (7 días)",
+      "distributing": "Posible venta o reducción (7 días)"
+    },
+    "signalNone": "Ninguna wallet en esta semana.",
+    "repeatedTitle": "Movimientos repetidos",
+    "repeatedNote": "Wallets con dos o más movimientos de US$1M o más hacia o desde exchanges en 7 días.",
+    "repeatedTo": "{count, plural, one {# envío} other {# envíos}} a exchanges",
+    "repeatedFrom": "{count, plural, one {# retiro} other {# retiros}}",
+    "repeatedNone": "Ninguna wallet repitió movimientos con exchanges en 7 días.",
+    "flowsNote": "Entradas y salidas de Binance y OKX en movimientos de US$1M o más, en {days, plural, one {el último día} other {los últimos # días}} con datos. Los movimientos internos de un mismo exchange no cuentan.",
+    "flowsEmpty": "Todavía no hay flujos de exchanges.",
+    "flows": {
+      "in": "Entró",
+      "out": "Salió",
+      "netIn": "Entró {value} más de lo que salió",
+      "netOut": "Salió {value} más de lo que entró",
+      "chartLabel": "Entradas y salidas por día de {exchange}",
+      "netByAsset": "Neto por moneda:"
+    },
+    "methodTitle": "Cómo se arma",
+    "method": {
+      "threshold": "Se guarda cada movimiento de {min} o más, valuado al precio de CoinMarketCap del momento de la lectura.",
+      "eth": "Ethereum: ETH, USDT, USDC, DAI, WETH, WBTC, UNI y LINK. Todas las transferencias se leen de la cadena (PublicNode y Alchemy).",
+      "bsc": "BNB Chain: USDT, USDC, FDUSD, WBNB, BTCB, ETH, CAKE y ASTER, leídos de la cadena (PublicNode). El BNB nativo no se lee; los movimientos grandes de BNB aparecen como WBNB.",
+      "btc": "Bitcoin: cada bloque completo (Alchemy). Una transacción de Bitcoin tiene varias entradas y salidas: cada dirección que recibe es un movimiento, desde la que más aportó. El vuelto a una dirección nueva aparece como movimiento entre wallets.",
+      "sol": "Solana: se vigilan las wallets grandes de los exchanges y los 20 mayores tenedores de USDC, USDT, JUP y PUMP. Solo se ven los movimientos donde participa una de ellas.",
+      "exchanges": "Las wallets de exchanges son las que Binance y OKX publican en sus pruebas de reservas. Las demás wallets se muestran por su dirección: no se identifica a personas.",
+      "tiers": "Categorías por el valor de los activos que sigue el sitio: Gran tenedor desde US$100K, Ballena desde US$1M, Mega ballena desde US$10M e Institucional desde US$100M.",
+      "accumulation": "Enviar a un exchange suele anticipar una venta y retirar suele indicar acumulación, pero no es una operación confirmada: por eso se dice «posible».",
+      "delay": "Se actualiza cada 2 horas: no es tiempo real."
+    },
+    "disclaimer": "Esto no es asesoramiento financiero. Son datos públicos de las cadenas, ordenados para mirarlos más fácil. Un movimiento hacia o desde un exchange no confirma una compra ni una venta. Investigá por tu cuenta antes de decidir.",
+    "home": {
+      "title": "Ballenas en 24 h",
+      "cta": "Ver todos los movimientos",
+      "biggest": "Movimiento más grande",
+      "none": "Sin movimientos de US$1M o más en las últimas 24 horas."
     }
   }
 }

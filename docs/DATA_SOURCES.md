@@ -707,3 +707,16 @@ Script: `scripts/whales-daily.ts` (corre en cada pasada del robot). Las reglas e
 - **Movimientos repetidos**: por wallet, cuántos movimientos de US$1M o más mandó a exchanges, retiró de exchanges u otros en 7 días, y a qué exchanges.
 - **Flujos de exchanges** (`data/whales/exchange_flows.json`, se guardan 90 días): por día, cadena, exchange y moneda, cuánto entró (posible venta) y cuánto salió (posible acumulación), en movimientos de US$1M o más. Un movimiento entre dos exchanges cuenta en los dos. Uno entre wallets del mismo exchange no cuenta. Los días cubiertos por los archivos de movimientos (7 días) se recalculan en cada corrida; los más viejos quedan guardados.
 - Prueba local (2026-12-16): foto de 130 wallets (68 de Ethereum, 9 de BNB Chain, 53 de Solana), 625 pedidos a PublicNode, 35 s. 119 wallets con categoría. La primera señal de 7 días aparece cuando haya una foto de una semana antes.
+
+### Fase W5 — Portal `/whales` (2026-12-16)
+
+Página `src/app/[locale]/whales/page.tsx` (es/en). Lee los datos al compilar con `src/lib/whales-data.ts`, que valida cada archivo con zod. Una cadena sin archivos todavía (antes de su primera corrida) simplemente no aparece. No suma fuentes nuevas.
+
+- **Encabezado**: movimientos, volumen, monto enviado a exchanges y monto retirado de exchanges en las 24 horas previas a la última actualización. Los movimientos internos de un exchange no cuentan como enviados ni como retirados.
+- **Movimientos en vivo**: los 200 más recientes de US$1M o más, con filtro por cadena y "solo con exchanges". Cada fila muestra cadena, hora UTC, cantidad, valor, origen → destino (nombre del exchange o dirección acortada) y tipo: "Hacia exchange · posible venta", "Desde exchange · posible acumulación", "Entre exchanges", "Interno de {exchange}", "Entre wallets", "Emisión" o "Quema". Lleva enlace a la transacción.
+- **Wallets ballena**: cantidad por categoría y las 25 de mayor valor (Ethereum, BNB Chain y Solana), con sus 3 activos principales. Se aclara que puede haber wallets de exchanges o empresas que no publican sus direcciones.
+- **Acumulación**: posible acumulación y posible venta a 7 días (fase W4) y movimientos repetidos con exchanges. Mientras no haya una foto de 7 días antes, se muestra la fecha en que aparece la primera comparación.
+- **Flujos de exchanges**: por exchange, cuánto entró, cuánto salió y el neto en los últimos 7 días con datos, con barras diarias (desde 2 días de datos) y el neto por moneda.
+- **Método y aviso**: se dice "posible", no se identifica a personas, se aclara que no es tiempo real (cada 2 horas) y que no es asesoramiento financiero.
+- Los enlaces a exploradores (etherscan.io, bscscan.com, mempool.space, solscan.io) son solo enlaces: no se usa ninguna API de ellos.
+- **Home**: bloque "Ballenas en 24 h" debajo del Radar (`src/components/whales/HomeWhales.tsx`). También se sumaron el botón "Ballenas" en el encabezado, el enlace en el pie y la entrada en el sitemap.
