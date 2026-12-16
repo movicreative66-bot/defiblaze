@@ -4,7 +4,8 @@ import { describe, it } from "node:test";
 import { deflateRawSync } from "node:zlib";
 import { solanaTxMoves, type SolParsedTx } from "../scripts/lib/whales-sol";
 import { listZip, readZipEntry } from "../scripts/lib/zip";
-import { ZERO_ADDRESS, classifyMove, isWhaleMove, tierOf } from "../src/lib/whales";
+import { ZERO_ADDRESS, classifyMove, isWhaleMove, tierOf, type Move } from "../src/lib/whales";
+import { compareSnapshots, exchangeFlows, movesSummary, snapshotBefore } from "../src/lib/whales-accumulation";
 
 const A = "0x00000000000000000000000000000000000000aa";
 const B = "0x00000000000000000000000000000000000000bb";
@@ -98,5 +99,46 @@ describe("solanaTxMoves", () => {
     assert.deepEqual(solanaTxMoves(sol, {}, min), [{ asset: "SOL", from: "W1", to: "W2", amount: 25_000 }]);
     assert.deepEqual(solanaTxMoves(tx({ preBalances: [100e9, 0, 0, 0], postBalances: [0, 100e9, 0, 0] }), {}, min), []);
     assert.deepEqual(solanaTxMoves({ ...sol, meta: { ...sol.meta!, err: { InstructionError: [0, "x"] } } }, {}, min), []);
+  });
+});
+
+describe("accumulation (phase W4)", () => {
+  const price = (a: string) => ({ ETH: 2_000, USDC: 1, UNI: 10 })[a];
+  const snap = (balances: { asset: string; amount: number }[]) => ({ balances });
+
+  it("compares amounts at today's price and merges wrapped coins with their coin", () => {
+    const r = compareSnapshots(snap([{ asset: "ETH", amount: 1_000 }]), snap([{ asset: "ETH", amount: 800 }, { asset: "WETH", amount: 400 }]), price);
+    assert.equal(r.usd, 400_000);
+    assert.equal(r.signal, "accumulating");
+    assert.deepEqual(r.changes, [{ asset: "ETH", amount: 200, usd: 400_000 }]);
+  });
+
+  it("never reads more stablecoins as accumulation, and needs both $250K and 5% to signal", () => {
+    assert.equal(compareSnapshots(snap([]), snap([{ asset: "USDC", amount: 50_000_000 }]), price).signal, "steady");
+    // $300K out of $20M held (1.5%): too small a share.
+    assert.equal(compareSnapshots(snap([{ asset: "ETH", amount: 10_000 }]), snap([{ asset: "ETH", amount: 9_850 }]), price).signal, "steady");
+    assert.equal(compareSnapshots(snap([{ asset: "UNI", amount: 100_000 }]), snap([{ asset: "UNI", amount: 50_000 }]), price).signal, "distributing");
+    assert.equal(compareSnapshots(null, snap([{ asset: "ETH", amount: 1 }]), price).signal, "steady");
+  });
+
+  it("picks the newest snapshot at least N days old", () => {
+    const rows = [{ date: "2026-12-01" }, { date: "2026-12-08" }, { date: "2026-12-10" }];
+    assert.equal(snapshotBefore(rows, "2026-12-16", 7)?.date, "2026-12-08");
+    assert.equal(snapshotBefore(rows, "2026-12-16", 30), null);
+  });
+
+  const move = (o: Partial<Move>): Move => ({
+    id: "x", chain: "eth", block: 1, time: "2026-12-16T01:00:00.000Z", tx: "t", asset: "USDT", amount: 2e6, usd: 2e6,
+    from: "a", to: "b", fromExchange: null, toExchange: null, fromContract: false, toContract: false, kind: "transfer", ...o,
+  });
+
+  it("adds exchange flows per day and skips moves inside one exchange", () => {
+    const f = exchangeFlows([move({ toExchange: "Binance" }), move({ fromExchange: "Binance", usd: 5e6 }), move({ fromExchange: "OKX", toExchange: "OKX" })]);
+    assert.deepEqual(f, [{ date: "2026-12-16", chain: "eth", exchange: "Binance", asset: "USDT", inUsd: 2e6, outUsd: 5e6, inCount: 1, outCount: 1 }]);
+  });
+
+  it("counts a wallet's repeated moves to and from exchanges", () => {
+    const r = movesSummary("w", [move({ from: "w", toExchange: "Binance" }), move({ from: "w", toExchange: "OKX" }), move({ to: "w", fromExchange: "OKX" }), move({ from: "w" })]);
+    assert.deepEqual(r, { toExchange: 2, fromExchange: 1, other: 1, exchanges: ["Binance", "OKX"] });
   });
 });

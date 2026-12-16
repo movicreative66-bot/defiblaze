@@ -15,6 +15,7 @@ import { loadEnv, optionalEnv } from "./lib/env";
 import { readData, writeData } from "./lib/io";
 import { evmRpc, mapLimit } from "./lib/evm-rpc";
 import { DIR, loadExchangeLabels, prices } from "./lib/whales-evm";
+import { SOL_CMC_ID, SOL_TOKENS } from "./lib/whales-chains";
 import { SYSTEM_PROGRAM, solanaTxMoves, type SolParsedTx } from "./lib/whales-sol";
 import {
   ExchangeWalletsSchema,
@@ -35,14 +36,7 @@ import {
 } from "../src/lib/whales";
 
 const CHAIN = "sol" as const;
-// Mints checked with getTokenSupply (decimals 6 each) on 2026-12-16; CMC ids with a real quotes/latest call.
-const TOKENS = [
-  { asset: "USDC", mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", cmcId: 3408 },
-  { asset: "USDT", mint: "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", cmcId: 825 },
-  { asset: "JUP", mint: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", cmcId: 29210 },
-  { asset: "PUMP", mint: "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn", cmcId: 36507 },
-] as const;
-const SOL_CMC_ID = 5426;
+const TOKENS = SOL_TOKENS;
 const EXCHANGE_MIN_SOL = 1_000;
 const WATCH_REBUILD_MS = 24 * 3600_000;
 /** Transactions read per run at most (40 CU each); wallets left over keep their cursor for the next run. */

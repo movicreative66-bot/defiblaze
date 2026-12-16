@@ -690,3 +690,20 @@ Script: `scripts/fetch-whales-sol.ts`. Las reglas de cada transacción están en
 - **Ids de CoinMarketCap** (llamada real 2026-12-16): SOL 5426, USDC 3408, USDT 825, JUP 29210, PUMP 36507.
 - **Costo medido**: armar la lista más la primera lectura ≈13.600 CU. Una corrida normal ≈7.100 CU (94 firmas más los saldos de las wallets activas). Por mes, ≈3–6M CU.
 - **Valor de las wallets**: se publica solo el de los mayores tenedores con actividad en los últimos 30 días. Las wallets de exchanges no se publican.
+
+### Fase W4 — Acumulación, flujos de exchanges y movimientos repetidos (2026-12-16)
+
+Script: `scripts/whales-daily.ts` (corre en cada pasada del robot). Las reglas están en `src/lib/whales-accumulation.ts`. No suma fuentes nuevas: usa PublicNode y CoinMarketCap (1 crédito por corrida), con los tokens ya verificados en W1–W3 y reunidos en `scripts/lib/whales-chains.ts`.
+
+- **Foto diaria de saldos** (`data/whales/snapshots.json`, se guardan 35 días). Se toma una vez por día:
+  - Ethereum y BNB Chain: hasta 300 wallets por cadena, las de mayor valor con categoría (US$100K o más), más las de la semana anterior, con un máximo de 400. Se releen por PublicNode (saldo nativo + `balanceOf` de cada token).
+  - Solana: los saldos que el rastreador ya guarda de los mayores tenedores vigilados. Si no hubo transacciones nuevas, el saldo no cambió.
+  - Bitcoin no tiene saldos por dirección (ver la fase Bitcoin).
+- **Acumulación a 7 y 30 días** (`data/whales/accumulation.json`):
+  - Se compara cada wallet con su foto más nueva de al menos 7 (o 30) días antes.
+  - Se comparan **cantidades**, valuadas al precio de hoy, así que una suba de precio no se lee como compra. WETH cuenta como ETH y WBNB como BNB.
+  - Las stablecoins (USDT, USDC, DAI, FDUSD) se muestran, pero no cuentan para la señal: tener más dólares no es comprar cripto.
+  - Señal: "posible acumulación" o "posible venta" si el cambio es de al menos US$250K y de al menos el 5% de lo que tenía; si no, "estable". Sin una foto vieja, no hay señal.
+- **Movimientos repetidos**: por wallet, cuántos movimientos de US$1M o más mandó a exchanges, retiró de exchanges u otros en 7 días, y a qué exchanges.
+- **Flujos de exchanges** (`data/whales/exchange_flows.json`, se guardan 90 días): por día, cadena, exchange y moneda, cuánto entró (posible venta) y cuánto salió (posible acumulación), en movimientos de US$1M o más. Un movimiento entre dos exchanges cuenta en los dos. Uno entre wallets del mismo exchange no cuenta. Los días cubiertos por los archivos de movimientos (7 días) se recalculan en cada corrida; los más viejos quedan guardados.
+- Prueba local (2026-12-16): foto de 130 wallets (68 de Ethereum, 9 de BNB Chain, 53 de Solana), 625 pedidos a PublicNode, 35 s. 119 wallets con categoría. La primera señal de 7 días aparece cuando haya una foto de una semana antes.

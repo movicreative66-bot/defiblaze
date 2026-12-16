@@ -153,6 +153,17 @@ async function alchemyTokenLogs(alchemy: EvmRpc, contract: string, a: number, b:
   return out;
 }
 
+/** Native balance and balanceOf of every tracked token (amounts above zero), on PublicNode. */
+export async function evmBalances(pn: EvmRpc, cfg: EvmWhaleConfig, address: string): Promise<{ asset: string; amount: number }[]> {
+  const out = [{ asset: cfg.native.asset, amount: units(BigInt(await pn.call<string>("eth_getBalance", [address, "latest"])), 18) }];
+  for (const t of cfg.tokens) {
+    const r = await pn.call<string>("eth_call", [{ to: t.address, data: `0x70a08231${address.slice(2).padStart(64, "0")}` }, "latest"]);
+    const amount = units(BigInt(r === "0x" ? 0 : r), t.decimals);
+    if (amount > 0) out.push({ asset: t.asset, amount });
+  }
+  return out;
+}
+
 /** Exchange wallets of a chain: the published hot/cold and reserve lists plus the cached deposit lists. */
 export function loadExchangeLabels(chain: string): Map<string, string> {
   const labels = new Map<string, string>();
@@ -286,13 +297,7 @@ export async function runEvmWhales(cfg: EvmWhaleConfig): Promise<void> {
       return !w || now.getTime() - Date.parse(w.valuedAt) > REVALUE_MS;
     });
     await mapLimit(toValue, 4, async (a) => {
-      const nat = units(BigInt(await pn.call<string>("eth_getBalance", [a, "latest"])), 18);
-      const balances = [{ asset: cfg.native.asset, amount: nat, usd: nat * nativePrice }];
-      for (const t of cfg.tokens) {
-        const r = await pn.call<string>("eth_call", [{ to: t.address, data: `0x70a08231${a.slice(2).padStart(64, "0")}` }, "latest"]);
-        const amount = units(BigInt(r === "0x" ? 0 : r), t.decimals);
-        if (amount > 0) balances.push({ asset: t.asset, amount, usd: amount * price.get(t.cmcId)! });
-      }
+      const balances = (await evmBalances(pn, cfg, a)).map((b) => ({ ...b, usd: b.amount * (b.asset === cfg.native.asset ? nativePrice : price.get(cfg.tokens.find((t) => t.asset === b.asset)!.cmcId)!) }));
       const kept = balances.filter((b) => b.usd >= 1).sort((x, y) => y.usd - x.usd);
       const valueUsd = kept.reduce((s, b) => s + b.usd, 0);
       wallets.set(a, { chain, address: a, valueUsd, tier: tierOf(valueUsd), balances: kept, valuedAt: now.toISOString(), lastMoveAt: lastMove.get(a)! });
