@@ -53,8 +53,11 @@ export function evmRpc(name: string, url: string, opts: { metered?: boolean; tim
             body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
             signal: AbortSignal.timeout(opts.timeoutMs ?? 60_000),
           });
-          if (res.status === 429 || res.status >= 500) {
+          // PublicNode sometimes answers 403 for a few minutes when it is busy (seen on BNB Chain on 2026-12-16): retried,
+          // with longer waits. On Alchemy a 403 means the network is not enabled, so it is not retried.
+          if (res.status === 429 || res.status >= 500 || (res.status === 403 && !opts.metered)) {
             last = new Error(`${name} ${method}: HTTP ${res.status}`);
+            if (res.status === 403) await sleep(15_000 * (attempt + 1));
             continue;
           }
           if (!res.ok) throw new Error(`${name} ${method}: HTTP ${res.status}`);
@@ -68,7 +71,7 @@ export function evmRpc(name: string, url: string, opts: { metered?: boolean; tim
           }
           return body.result as T;
         } catch (e) {
-          if (e instanceof Error && !/HTTP 429|HTTP 5\d\d|fetch failed|timeout|aborted|rate limited/i.test(e.message)) throw e;
+          if (e instanceof Error && (!/HTTP 429|HTTP 403|HTTP 5\d\d|fetch failed|timeout|aborted|rate limited/i.test(e.message) || (opts.metered && /HTTP 403/.test(e.message)))) throw e;
           last = e;
         }
       }

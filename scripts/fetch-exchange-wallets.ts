@@ -52,9 +52,28 @@ const norm = (chain: WhaleChain, a: string) => {
 
 type Source = z.infer<typeof ExchangeSourcesSchema>["sources"][number];
 
+/**
+ * fetch with 3 tries (waits of 20 s and 60 s): the exchanges' pages and CDNs sometimes fail for a moment (403, 429, 5xx,
+ * dropped connections; one run on 2026-12-16 failed this way and the next one worked).
+ */
+async function fetchRetry(url: string, init: RequestInit, label: string): Promise<Response> {
+  let last: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, attempt === 1 ? 20_000 : 60_000));
+    try {
+      const res = await fetch(url, init);
+      if (res.ok) return res;
+      last = new Error(`${label}: HTTP ${res.status}`);
+      if (![403, 408, 429].includes(res.status) && res.status < 500) break;
+    } catch (e) {
+      last = e instanceof Error ? new Error(`${label}: ${e.message}`) : e;
+    }
+  }
+  throw last instanceof Error ? last : new Error(`${label}: failed`);
+}
+
 async function download(url: string, label: string): Promise<Buffer> {
-  const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15 * 60_000) });
-  if (!res.ok) throw new Error(`${label}: HTTP ${res.status}`);
+  const res = await fetchRetry(url, { headers: UA, signal: AbortSignal.timeout(15 * 60_000) }, label);
   return Buffer.from(await res.arrayBuffer());
 }
 
@@ -127,8 +146,7 @@ async function binance(prev: Source | undefined): Promise<{ source: Source; wall
 }
 
 async function okx(prev: Source | undefined): Promise<{ source: Source; wallets: ExchangeWallet[] } | null> {
-  const res = await fetch("https://www.okx.com/proof-of-reserves/download", { headers: { ...UA, Accept: "text/html" }, signal: AbortSignal.timeout(60_000) });
-  if (!res.ok) throw new Error(`OKX PoR page: HTTP ${res.status}`);
+  const res = await fetchRetry("https://www.okx.com/proof-of-reserves/download", { headers: { ...UA, Accept: "text/html" }, signal: AbortSignal.timeout(60_000) }, "OKX PoR page");
   const files = [...(await res.text()).matchAll(/static\.okx\.com\/cdn\/okx\/por\/chain\/(por_csv_(\d{4})(\d{2})(\d{2})\d{2}_V\d+)\.zip/g)];
   if (!files.length) throw new Error("OKX PoR page: no address archive found");
   files.sort((a, b) => a[1].localeCompare(b[1]));
