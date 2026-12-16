@@ -560,3 +560,58 @@ El precio de cada acción sale de su versión tokenizada en CoinMarketCap: el pl
 - Retorno: (dividendos + recompras) / market cap ≥ 2%, o las acciones bajaron al menos 1% en un año.
 - Deuda: deuda neta / EBITDA < 3, o caja neta.
 - Barata: promedio de percentiles de P/E, EV/EBITDA y P/FCF en el sector ≤ 35 (un múltiplo negativo cuenta como 100) y P/E ≤ 30. Si el sector tiene menos de 8 empresas, se compara contra todas.
+
+## Seguimiento de ballenas — fase W0 (revisado 2026-12-15)
+
+Objetivo: detectar movimientos grandes en Ethereum, BNB Chain y Solana, su valor en USD, origen y destino, y si van hacia o desde un exchange. Todo con fuentes gratis que permiten uso comercial.
+
+### Fuentes aceptadas
+
+| Fuente | Uso | Verificación |
+|---|---|---|
+| **Alchemy** (`ALCHEMY_API_KEY`, ya en uso) | Base de las tres cadenas | Probado el 2026-12-15 con llamadas reales (ver abajo). Términos: uso para fines propios, también en el plan Free (ver «Condiciones de uso comercial»). |
+| **PublicNode** (sin clave) | Respaldo si Alchemy falla o se queda sin cuota | `ethereum-rpc.publicnode.com` (`eth_blockNumber`), `bsc-rpc.publicnode.com` (`eth_blockNumber`) y `solana-rpc.publicnode.com` (`getSlot`) respondieron 200 el 2026-12-15. Los [Términos](https://www.publicnode.com/terms) permiten el uso automatizado "for development and production purposes" sin autorización previa, y mostrar los datos de la cadena a los usuarios; prohíben revender el acceso o los datos como producto aparte (RPC o API de datos) y saltear los límites rotando IP o claves. No publican límites numéricos (responden 429 al pasarse). No piden atribución. |
+| **Listas oficiales de reservas de exchanges** | Saber qué wallet es de qué exchange | Ver «Wallets de exchanges». |
+
+### Alchemy: métodos probados (2026-12-15)
+
+| Método | Cadena | Resultado | Costo ([tabla de CU](https://www.alchemy.com/docs/reference/compute-unit-costs)) |
+|---|---|---|---|
+| `alchemy_getAssetTransfers` (`category` `external` + `erc20`, `excludeZeroValue`, `withMetadata`) | Ethereum (`eth-mainnet`) | 200. Campos: `blockNum`, `hash`, `from`, `to`, `value` (ya en unidades), `asset`, `category`, `rawContract.address`/`decimal`, `metadata.blockTimestamp` | 120 CU |
+| `alchemy_getAssetTransfers` | BNB (`bnb-mainnet`) | 200, mismos campos (también trajo `metadata.blockTimestamp`, aunque la [documentación](https://www.alchemy.com/docs/reference/alchemy-getassettransfers) dice que `withMetadata` es solo de ETH, Base, Polygon, Arbitrum y Optimism: no depender de eso, usar el bloque) | 120 CU |
+| `alchemy_getTokenBalances` (`erc20`) | Ethereum y BNB | 200: `address`, `tokenBalances[].contractAddress`, `tokenBalance` (hex) | 20 CU |
+| `getTokenLargestAccounts` | Solana (`solana-mainnet`) | 200: las 20 cuentas de token más grandes (`address`, `amount`, `decimals`, `uiAmountString`). Son cuentas de token; el dueño se lee con `getAccountInfo` (`jsonParsed`, `owner`) | 20 CU |
+
+- `alchemy_getAssetTransfers` filtra por `contractAddresses`, `fromAddress` y `toAddress`, pagina de a 1000 (`maxCount` 0x3e8, `pageKey`). **No filtra por valor**: hay que traer todo el rango y quedarse con lo grande.
+- Otros costos: `eth_getLogs` 60, `eth_getBlockByNumber` 20, `eth_call` 26, `eth_getBalance` 20; Solana `getSignaturesForAddress` 40, `getTransaction` 40, `getTokenAccountsByOwner` 10, `getBalance` 10.
+- Plan Free ([precios](https://www.alchemy.com/pricing)): 30M CU por mes, 300 CU/s (≈15 pedidos por segundo). El sitio ya usa parte de ese cupo: en W1 hay que medir el consumo actual y fijar un tope por corrida.
+- Estimación para W1: las transferencias nativas de ETH de 2 horas son del orden de 100 páginas (≈12.000 CU por corrida, ≈4,3M CU por mes con 12 corridas por día). Hay que confirmarlo midiendo. En BNB, recorrer todas las transferencias nativas no entra en el cupo: BNB se mide por tokens elegidos y por las wallets seguidas.
+
+### Fuentes descartadas
+
+| Fuente | Por qué |
+|---|---|
+| **Etherscan API** | Los [términos](https://etherscan.io/apiterms) (1-oct-2026) dicen que los planes Free, Lite y Standard son "for Personal & Research use only" y que el uso comercial (también con publicidad) requiere el plan Advanced o superior, que es pago. Además exige "Powered by Etherscan.io APIs" y prohíbe archivar o replicar sus datos. BNB Smart Chain ya no está en el plan gratis ([cadenas](https://docs.etherscan.io/supported-chains)). |
+| **Whale Alert** | No tiene API gratis ([precios](https://whale-alert.io/pricing.html): desde US$29,95/mes) y sus [términos](https://whale-alert.io/terms-and-conditions.html) dan un derecho "non-exclusive, non-transferable … without the right to grant sublicenses". Solo sirve para que el dueño compare a mano; no se copian sus datos. |
+| **RPC público de Solana** (`api.mainnet-beta.solana.com`) | Ya figura como «sin confirmar». No se usa para ballenas: se usa Alchemy y, de respaldo, PublicNode. La página de clusters de Solana devolvió 429 el 2026-12-15 y no se pudo releer. |
+| **Dune Spellbook** (etiquetas de exchanges) | Licencia [BSL 1.1](https://github.com/duneanalytics/spellbook/blob/main/LICENSE): prohíbe usarlo en una «Data or Analytics Platform» hasta el 3-mar-2027. |
+| **brianleect/etherscan-labels** (MIT) | Son etiquetas copiadas de Etherscan (cuyos términos prohíben replicar sus datos), no tiene Solana y no se actualiza desde 2023. |
+
+### Wallets de exchanges (listas oficiales de Proof of Reserves)
+
+| Exchange | Archivo | Qué trae (contado el 2026-12-15) |
+|---|---|---|
+| **Binance** | Página [Proof of Reserves](https://www.binance.com/en/proof-of-reserves), botón «Download All Address». El botón pide `/bapi/apex/v1/public/apex/market/por/getDownloadUrl?auditId=<id>` (sin login) y abre `https://public.bnbstatic.com/static/proof-of-reserve/wallet_address_<AAAAMMDD>.zip`. Los cortes disponibles salen de `/bapi/apex/v1/public/apex/market/query/auditProofSnapshotCondition`. Último: 2026-12-01 (`PR01DEC26`), 335 MB. | `PR01DEC26_HotCold.csv` (`coin,network,address,balance,Height,Third party custodian name`): **112** wallets únicas en ETH, **75** en BSC y **32** en SOL. `PR01DEC26_Deposit.csv`: direcciones de depósito de clientes, **9.250.283** en ETH y **259.792** en BSC (ninguna en SOL). |
+| **OKX** | [Descargas](https://www.okx.com/proof-of-reserves/download), sin login. Último: `https://static.okx.com/cdn/okx/por/chain/por_csv_2026110100_V1.zip` (1-nov-2026, 22 MB). | CSV `coin,Type,Network,Snapshot Height,address,amount,message` (cada fila firma "I am an OKX address"): **23.944** direcciones únicas en ETH y **16.053** en SOL. **No trae BSC.** |
+| Bybit, Bitget, KuCoin, Gate, Crypto.com, MEXC, Coinbase, HTX, Kraken | Sin lista descargable confirmada (Bitget, KuCoin y Gate muestran reservas sin direcciones; Crypto.com remite a un panel de Nansen; MEXC 404; Coinbase 403; HTX no resolvió; Bybit no respondió). Pendiente para W1. |
+
+- Son datos que cada exchange publica de sí mismo para demostrar que esas wallets son suyas. Se guardan con exchange, red, fecha del corte y archivo de origen.
+- Las wallets calientes y frías (Binance HotCold y las de OKX) entran enteras al sitio. Las 9,25 millones de direcciones de depósito de Binance en ETH **no entran en el repositorio** (cientos de MB). Opciones para W1: usar solo las de BSC (≈260.000), o detectar los depósitos porque la dirección después reenvía los fondos a una wallet caliente conocida.
+- Las listas son mensuales: hay que bajar cada corte nuevo. Una wallet que no figura en ninguna lista se muestra como «wallet sin identificar», nunca con un nombre adivinado.
+
+### Reglas del portal
+
+- Solo se nombra una wallet si su dueño la publicó él mismo (exchange en su Proof of Reserves, fondo o proyecto en su documentación). No se intenta identificar personas.
+- «Enviado a un exchange» se muestra como «posible venta» y «retirado de un exchange» como «posible acumulación». No son compras ni ventas confirmadas.
+- El valor de una cartera es el de los activos que sigue el sitio, no el total de la wallet.
+- Se actualiza con el mismo robot que el resto del sitio (cada 2 horas): no es en tiempo real.
