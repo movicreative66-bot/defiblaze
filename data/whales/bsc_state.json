@@ -13,5 +13,10 @@
     "alchemyCu": 0,
     "publicNodeCalls": 526
   },
-  "errors": []
+  "errors": [
+    {
+      "at": "2026-12-16T12:41:59.932Z",
+      "message": "PublicNode eth_getLogs: HTTP 403"
+    }
+  ]
 }
