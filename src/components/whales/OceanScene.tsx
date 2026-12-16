@@ -1,8 +1,8 @@
 /**
  * Whale portal hero art: a deep-sea scene in pure CSS and SVG. Each whale is one of the day's biggest moves (its
- * size follows the dollar amount, its label says what moved and links to the transaction); small fish schools,
+ * size follows the dollar amount and it links to the transaction); small fish schools,
  * rising bubbles, light rays and a sonar ping fill the water. Each whale swims its own lane at its own speed.
- * With reduced motion the whales stay still at their places. Server component; artwork drawn here (no images).
+ * The scene is decorative and slow, so it keeps moving with reduced motion too (the site owner's choice). Server component; artwork drawn here (no images).
  */
 import type { CSSProperties } from "react";
 
@@ -95,15 +95,11 @@ export function OceanScene({ whales, label }: { whales: OceanWhale[]; label: str
             key={w.key}
             role="listitem"
             className={`ocean-whale ${LEFTWARD[i % LEFTWARD.length] ? "ocean-whale-left" : ""} ${i >= 3 ? "hidden sm:block" : ""}`}
-            style={{ top: `${LANES[i % LANES.length]}%`, zIndex: 10 - i, ["--w" as string]: `${width}px`, ["--dur" as string]: `${34 + ((i * 9) % 16)}s`, ["--delay" as string]: `${-((i * 23) % 37)}s`, ["--rest" as string]: 12 + ((i * 29) % 62) } as CSSProperties}
+            style={{ top: `${LANES[i % LANES.length]}%`, zIndex: 10 - i, ["--w" as string]: `${width}px`, ["--dur" as string]: `${34 + ((i * 9) % 16)}s`, ["--delay" as string]: `${-((i * 23) % 37)}s` } as CSSProperties}
           >
-            <a href={w.href} target="_blank" rel="noopener noreferrer nofollow" className="ocean-whale-link" title={`${w.label} · ${w.sub}`}>
+            <a href={w.href} target="_blank" rel="noopener noreferrer nofollow" className="ocean-whale-link" title={`${w.label} · ${w.sub}`} aria-label={`${w.label} · ${w.sub}`}>
               <span className="ocean-whale-bob">
                 <WhaleShape color={w.color} className="ocean-whale-shape" />
-              </span>
-              <span className="ocean-whale-tag">
-                <span className="font-semibold text-text">{w.label}</span>
-                <span className="text-muted">{w.sub}</span>
               </span>
             </a>
           </div>

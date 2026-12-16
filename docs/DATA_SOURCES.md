@@ -720,3 +720,16 @@ Página `src/app/[locale]/whales/page.tsx` (es/en). Lee los datos al compilar co
 - **Método y aviso**: se dice "posible", no se identifica a personas, se aclara que no es tiempo real (cada 2 horas) y que no es asesoramiento financiero.
 - Los enlaces a exploradores (etherscan.io, bscscan.com, mempool.space, solscan.io) son solo enlaces: no se usa ninguna API de ellos.
 - **Home**: bloque "Ballenas en 24 h" debajo del Radar (`src/components/whales/HomeWhales.tsx`). También se sumaron el botón "Ballenas" en el encabezado, el enlace en el pie y la entrada en el sitemap.
+
+### Portal `/whales`: acumulación de la semana (2026-12-16)
+
+Cuadro debajo de la portada, calculado en `src/lib/whales-weekly.ts` con los movimientos guardados (los últimos 7 días, de US$1M o más). No suma fuentes nuevas.
+
+- **Por wallet y moneda:** lo que la wallet recibió menos lo que envió, en tokens y en dólares al precio del momento de cada movimiento. WETH cuenta como ETH y WBNB como BNB.
+- **Qué queda afuera:** wallets de exchanges, contratos (pools, puentes) y las direcciones cero y de quema.
+- **"Las ballenas que más acumularon":** wallets con US$1M o más de ganancia neta en monedas que no son dólares estables. Muestra cuánto vino directo de un exchange.
+- **"Las monedas más acumuladas":** suma, por moneda, de lo que acumuló cada wallet de esa lista. Muestra cuántas ballenas la acumularon.
+- **Dólares estables:** se muestran aparte, como total juntado o gastado.
+- **Aviso:** recibir no siempre es comprar (puede ser un traspaso entre wallets del mismo dueño), y la página lo dice.
+- **Descarga:** "Descargar CSV" arma el archivo en el navegador; no se envía nada.
+- **Animación:** la escena del océano y la ballena de la home siguen moviéndose aunque el sistema pida reducir movimiento, por decisión del dueño del sitio. Es una animación lenta y decorativa.

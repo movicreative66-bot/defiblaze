@@ -1220,6 +1220,25 @@
       "wallets": "Who holds the most",
       "accumulation": "What they are doing",
       "flows": "Binance and OKX"
+    },
+    "weekly": {
+      "eyebrow": "Last 7 days",
+      "title": "What whales accumulated this week",
+      "note": "Whale wallets that received more than they sent, in moves of US$1M or more. Exchanges and contracts are left out.",
+      "range": "Data from {from} to {to}.",
+      "sumTotal": "Accumulated by whales",
+      "sumWallets": "Wallets accumulating",
+      "sumStablesIn": "Plus gathered in stablecoins",
+      "sumStablesOut": "Plus spent in stablecoins",
+      "walletsTitle": "Whales that accumulated the most",
+      "coinsTitle": "Most accumulated coins",
+      "coinWallets": "{count, plural, one {# whale accumulating} other {# whales accumulating}}",
+      "fromExchanges": "{value} withdrawn from exchanges",
+      "csv": "Download CSV",
+      "coinsNone": "This week whales did not add coins on net (stablecoins aside).",
+      "empty": "No whale has accumulated US$1M or more this week yet.",
+      "footnote": "Dollar amounts at the price of each move. \"Accumulated\" is what it received minus what it sent: receiving is not always buying (it may be a transfer between wallets of the same owner). WETH counts as ETH and WBNB as BNB. Not financial advice.",
+      "coinsNote": "Sum of what each listed whale accumulated."
     }
   }
 }

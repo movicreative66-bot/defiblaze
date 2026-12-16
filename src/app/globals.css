@@ -1872,8 +1872,8 @@ body {
 
 /* ---------- Whale portal: deep-sea hero scene (src/components/whales/OceanScene.tsx) ----------
    Whales are the day's biggest moves, swimming their own lanes; fish schools, bubbles, light rays and a sonar
-   ping fill the water. Positions use container units so the swim spans the box at any width. Reduced motion
-   stops every movement and leaves the whales resting in place. */
+   ping fill the water. Positions use container units so the swim spans the box at any width. The scene is slow
+   and decorative, so it keeps moving with reduced motion too. */
 .ocean {
   position: relative;
   container-type: inline-size;
@@ -2091,26 +2091,6 @@ body {
   line-height: 1.35;
   backdrop-filter: blur(6px);
 }
-@media (prefers-reduced-motion: reduce) {
-  .ocean-rays,
-  .ocean-sonar,
-  .ocean-bubble,
-  .ocean-school,
-  .ocean-fish,
-  .ocean-whale-bob,
-  .whale-tail {
-    animation: none;
-  }
-  .ocean-school,
-  .ocean-sonar {
-    display: none;
-  }
-  .ocean-whale,
-  .ocean-whale-left {
-    animation: none;
-    transform: translateX(calc(var(--rest) * 1cqw));
-  }
-}
 
 /* Section entrances on the whale page: flow bars grow in when their block appears. */
 .reveal[data-shown] .whale-bar-in {
@@ -2192,14 +2172,56 @@ body {
   container-type: inline-size;
 }
 @media (prefers-reduced-motion: reduce) {
-  .whale-new-dot::before,
-  .home-whale-swim {
+  .whale-new-dot::before {
     animation: none;
-  }
-  .home-whale-swim {
-    transform: translateX(60cqw);
   }
   .whale-card:hover {
     transform: none;
+  }
+}
+
+/* Weekly accumulation: coin bars grow sideways when the box appears. */
+.whale-bar-x {
+  transform-origin: left;
+}
+.reveal[data-shown] .whale-bar-x {
+  animation: whale-bar-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes whale-bar-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The ocean and the home whale keep swimming with reduced motion (site owner's choice): override the global stop,
+   like the price ticker does. */
+@media (prefers-reduced-motion: reduce) {
+  .ocean *,
+  .home-whale-swim,
+  .home-whale-swim * {
+    animation-iteration-count: infinite !important;
+  }
+  .ocean-whale,
+  .ocean-school,
+  .ocean-bubble {
+    animation-duration: var(--dur) !important;
+  }
+  .home-whale-swim {
+    animation-duration: 30s !important;
+  }
+  .ocean-rays {
+    animation-duration: 11s !important;
+  }
+  .ocean-sonar {
+    animation-duration: 5.5s !important;
+  }
+  .ocean-fish {
+    animation-duration: 1.4s !important;
+  }
+  .ocean-whale-bob {
+    animation-duration: 4.2s !important;
+  }
+  .whale-tail {
+    animation-duration: 1.5s !important;
   }
 }

@@ -6,6 +6,7 @@ import { solanaTxMoves, type SolParsedTx } from "../scripts/lib/whales-sol";
 import { listZip, readZipEntry } from "../scripts/lib/zip";
 import { ZERO_ADDRESS, classifyMove, isWhaleMove, tierOf, type Move } from "../src/lib/whales";
 import { compareSnapshots, exchangeFlows, movesSummary, snapshotBefore } from "../src/lib/whales-accumulation";
+import { weeklyAccumulation } from "../src/lib/whales-weekly";
 
 const A = "0x00000000000000000000000000000000000000aa";
 const B = "0x00000000000000000000000000000000000000bb";
@@ -140,5 +141,46 @@ describe("accumulation (phase W4)", () => {
   it("counts a wallet's repeated moves to and from exchanges", () => {
     const r = movesSummary("w", [move({ from: "w", toExchange: "Binance" }), move({ from: "w", toExchange: "OKX" }), move({ to: "w", fromExchange: "OKX" }), move({ from: "w" })]);
     assert.deepEqual(r, { toExchange: 2, fromExchange: 1, other: 1, exchanges: ["Binance", "OKX"] });
+  });
+});
+
+describe("weeklyAccumulation", () => {
+  const move = (o: Partial<Move>): Move => ({
+    id: "x", chain: "eth", block: 1, time: "2026-12-16T01:00:00.000Z", tx: "t", asset: "ETH", amount: 1000, usd: 3e6,
+    from: "a", to: "b", fromExchange: null, toExchange: null, fromContract: false, toContract: false, kind: "transfer", ...o,
+  });
+  const since = Date.parse("2026-12-09T00:00:00.000Z");
+
+  it("nets what each wallet received and sent, merging wrapped coins", () => {
+    const w = weeklyAccumulation(
+      [
+        move({ from: "binance", to: "w1", fromExchange: "Binance", kind: "exchangeOut" }),
+        move({ asset: "WETH", from: "w2", to: "w1", amount: 500, usd: 1.5e6 }),
+        move({ from: "w1", to: "pool", toContract: true, amount: 200, usd: 0.6e6 }),
+        move({ asset: "USDT", from: "okx", to: "w3", fromExchange: "OKX", amount: 5e6, usd: 5e6 }),
+        move({ time: "2026-12-01T00:00:00.000Z", to: "w1", amount: 9e3, usd: 9e9 }),
+      ],
+      since,
+    );
+    assert.equal(w.wallets.length, 1);
+    assert.equal(w.wallets[0].address, "w1");
+    assert.deepEqual(w.wallets[0].assets, [{ asset: "ETH", amount: 1300, usd: 3.9e6 }]);
+    assert.equal(w.wallets[0].fromExchangeUsd, 3e6);
+    // Coins sum the listed wallets gains: only w1 (+1300 ETH).
+    assert.deepEqual(w.coins, [{ asset: "ETH", amount: 1300, usd: 3.9e6, wallets: 1 }]);
+    assert.equal(w.stablesUsd, 5e6);
+    assert.equal(w.from, "2026-12-16T01:00:00.000Z");
+  });
+
+  it("leaves exchanges, contracts and the zero address out", () => {
+    const w = weeklyAccumulation(
+      [
+        move({ from: "w1", to: "binance", toExchange: "Binance", kind: "exchangeIn" }),
+        move({ from: "0x0000000000000000000000000000000000000000", to: "pool", toContract: true, kind: "mint" }),
+      ],
+      since,
+    );
+    assert.deepEqual(w.wallets, []);
+    assert.deepEqual(w.coins, []);
   });
 });

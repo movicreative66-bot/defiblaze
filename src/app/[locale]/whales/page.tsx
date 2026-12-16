@@ -8,6 +8,7 @@ import { Reveal } from "@/components/today/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
 import { AssetIcon } from "@/components/whales/AssetIcon";
 import { OceanScene, type OceanWhale } from "@/components/whales/OceanScene";
+import { WeeklyAccumulation } from "@/components/whales/WeeklyAccumulation";
 import { WhaleFeed, type FeedRow } from "@/components/whales/WhaleFeed";
 import { CHAIN_META, CHAIN_ORDER, TIER_STYLE, shortAddress } from "@/components/whales/whaleUi";
 import type { AppLocale } from "@/i18n/routing";
@@ -16,6 +17,7 @@ import { alternateLanguages, localePath } from "@/lib/site";
 import { MIN_MOVE_USD, TIERS, type Move, type WhaleChain } from "@/lib/whales";
 import { SIGNAL_MIN_SHARE, SIGNAL_MIN_USD } from "@/lib/whales-accumulation";
 import { loadWhales } from "@/lib/whales-data";
+import { weeklyAccumulation } from "@/lib/whales-weekly";
 
 const FEED_ROWS = 200;
 const DAY = 86400_000;
@@ -78,6 +80,8 @@ export default async function WhalesPage({ params }: PageProps<"/[locale]/whales
     { k: "toExchanges", v: sum(toEx), spec: { kind: "usdCompact" } as const, icon: ArrowUpRight, cls: "text-rose-200" },
     { k: "fromExchanges", v: sum(fromEx), spec: { kind: "usdCompact" } as const, icon: ArrowDownLeft, cls: "text-emerald-200" },
   ];
+
+  const weekly = weeklyAccumulation(data.moves, ref - 7 * DAY);
 
   // ---------------------------------------------------------------- ocean: the day's biggest moves as whales
   const biggest = [...(day.length ? day : data.moves)].sort((a, b) => b.usd - a.usd).slice(0, 5);
@@ -225,6 +229,11 @@ export default async function WhalesPage({ params }: PageProps<"/[locale]/whales
             ))}
           </nav>
         </section>
+
+        {/* ---------- This week's accumulation ---------- */}
+        <Reveal>
+          <WeeklyAccumulation weekly={weekly} locale={locale} />
+        </Reveal>
 
         {/* ---------- Live transactions ---------- */}
         <Reveal as="section" className="mt-14 scroll-mt-28">
