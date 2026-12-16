@@ -1,0 +1,15 @@
+{
+  "chain": "bsc",
+  "lastBlock": 139618592,
+  "updatedAt": "2026-12-16T04:37:33.871Z",
+  "lastRun": {
+    "fromBlock": 139602593,
+    "toBlock": 139618592,
+    "transfersRead": 1473746,
+    "movesKept": 41,
+    "walletsValued": 25,
+    "alchemyCu": 0,
+    "publicNodeCalls": 569
+  },
+  "errors": []
+}
