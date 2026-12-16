@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "exchange": "Binance",
+      "snapshot": "2026-12-01",
+      "fileId": "PR01DEC26",
+      "url": "https://public.bnbstatic.com/static/proof-of-reserve/wallet_address_20261201.zip",
+      "fetchedAt": "2026-12-16T01:28:21.661Z",
+      "counts": {
+        "eth": 112,
+        "bsc": 75,
+        "sol": 32
+      }
+    },
+    {
+      "exchange": "OKX",
+      "snapshot": "2026-11-01",
+      "fileId": "por_csv_2026110100_V1",
+      "url": "https://static.okx.com/cdn/okx/por/chain/por_csv_2026110100_V1.zip",
+      "fetchedAt": "2026-12-16T01:28:28.444Z",
+      "counts": {
+        "eth": 23944,
+        "sol": 16053
+      }
+    }
+  ]
+}

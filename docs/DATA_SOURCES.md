@@ -615,3 +615,23 @@ Objetivo: detectar movimientos grandes en Ethereum, BNB Chain y Solana, su valor
 - «Enviado a un exchange» se muestra como «posible venta» y «retirado de un exchange» como «posible acumulación». No son compras ni ventas confirmadas.
 - El valor de una cartera es el de los activos que sigue el sitio, no el total de la wallet.
 - Se actualiza con el mismo robot que el resto del sitio (cada 2 horas): no es en tiempo real.
+
+### Fase W1 — Ethereum (2026-12-16)
+
+Scripts: `scripts/fetch-exchange-wallets.ts` (diario a las 00:30 UTC; descarga solo si Binance u OKX publicaron un corte nuevo) y `scripts/fetch-whales-eth.ts` (cada 2 horas). Reglas y formato de los datos: `src/lib/whales.ts`.
+
+| Dato | Fuente | Detalle |
+|---|---|---|
+| Transferencias de tokens | PublicNode `eth_getLogs` (evento Transfer, `0xddf252ad…`) | Un pedido trae 600 bloques (≈2 h; probado: 42.836 logs de USDT en 1,8 s). Si falla, Alchemy `alchemy_getAssetTransfers` filtrado por contrato. **Alchemy Free limita `eth_getLogs` a 10 bloques por pedido** (error `-32600`, probado el 2026-12-15), por eso no se usa ahí. |
+| ETH nativo | Alchemy `alchemy_getAssetTransfers` (`external`) | 49 páginas por 600 bloques = 5.880 CU por corrida. |
+| ¿Es contrato? | PublicNode `eth_getCode` | Se descartan las transferencias entre dos contratos (pools, routers, bots) salvo que un lado sea un exchange. |
+| Hora del bloque | PublicNode `eth_getBlockByNumber` | Solo para los movimientos guardados. |
+| Valor de la wallet | PublicNode `eth_getBalance` + `eth_call` `balanceOf` (`0x70a08231`) de cada token seguido | Se revalúa como mucho cada 6 h. |
+| Precios | CoinMarketCap `quotes/latest` con los 7 ids en un pedido (1 crédito) | Ids verificados con una llamada real el 2026-12-15: ETH 1027, USDT 825, USDC 3408, DAI 4943, WBTC 3717, UNI 7083, LINK 1975 (WETH usa el precio de ETH). |
+
+Tokens seguidos (contrato, `symbol()` y `decimals()` leídos de la cadena el 2026-12-15): USDT `0xdac17f958d2ee523a2206206994597c13d831ec7` (6), USDC `0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48` (6), DAI `0x6b175474e89094c44da98b954eedeac495271d0f` (18), WETH `0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2` (18), WBTC `0x2260fac5e5542a773aa44fbcfedf7c193bc2c599` (8), UNI `0x1f9840a85d5af5bf1d1762f925bdaddc4201f984` (18), LINK `0x514910771af9ca656af840dff83e8264ecf986ca` (18).
+
+- Se guarda todo movimiento de al menos **US$1M** (precio del momento de la corrida), de los últimos 7 días. Las wallets se guardan 30 días desde su último movimiento.
+- Categorías por valor en activos seguidos: Large Holder US$100K–1M, Whale US$1M–10M, Mega Whale US$10M–100M, Institutional más de US$100M.
+- Primera corrida (2026-12-16, 600 bloques): 170.262 transferencias leídas, 184 movimientos guardados (15 hacia exchanges, 16 desde exchanges, 13 entre exchanges, 7 emisiones y 7 quemas de stablecoins, 126 entre wallets), 61 descartados por ser entre contratos y 113 wallets valuadas. Gasto: **5.880 CU de Alchemy** y 1.246 pedidos a PublicNode en 85 s. Con 13 corridas por día son ≈2,3M CU por mes de los 30M del plan Free.
+- Cada corrida anota en `data/whales/eth_state.json` el rango de bloques, lo leído y lo gastado (`alchemyCu`, `publicNodeCalls`). Si falla, no escribe movimientos y la siguiente relee los mismos bloques (como mucho 1.800 por corrida para ponerse al día).
