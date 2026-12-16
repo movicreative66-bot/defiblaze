@@ -8,8 +8,8 @@
 #   (BNB Chain burn address and Auto-Burns via Alchemy, scripts/fetch-bnb.ts), and CAKE
 #   (mint and burn from the CAKE contract via Alchemy, scripts/fetch-cake.ts, after BNB), and LINK
 #   (Chainlink Reserve balance from the LINK contract via Alchemy, scripts/fetch-reserve.ts), and whale
-#   moves on Ethereum (scripts/fetch-whales-eth.ts).
-#   Daily also the exchanges' wallet lists (scripts/fetch-exchange-wallets.ts).
+#   moves on Ethereum and BNB Chain (scripts/fetch-whales-eth.ts, scripts/fetch-whales-bsc.ts) with the
+#   exchanges' own wallet lists (scripts/fetch-exchange-wallets.ts, downloads only new snapshots).
 # - Daily at 00:30 UTC: also the burn indexer, to close the previous UTC day.
 # - On push to main (code changes): build and deploy with the data already in the repo.
 # - Manually (Actions → Update data and deploy → Run workflow): choose what to update.
@@ -321,12 +321,30 @@ jobs:
           CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
         run: npm run fetch:stocks
 
-      - name: Exchange wallets (exchanges' own proof-of-reserves lists, daily)
+      # Binance's customer deposit addresses on BNB Chain (~260,000) are too many for the repository: they live in
+      # the Actions cache and are rebuilt from Binance's archive only when missing or when a new snapshot comes out.
+      - name: Restore exchange deposit lists (cache)
+        if: github.event_name != 'push'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/whales
+          key: whales-deposits-none
+          restore-keys: whales-deposits-
+
+      - name: Exchange wallets (exchanges' own proof-of-reserves lists)
         id: exchange_wallets
-        if: github.event.schedule == '30 0 * * *' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'push'
         continue-on-error: true
-        # Downloads only when Binance or OKX published a new snapshot (Binance's archive is ~335 MB).
+        # Downloads only when Binance or OKX published a new snapshot or the deposit cache is missing (~335 MB).
         run: npm run fetch:exchange-wallets
+
+      - name: Save exchange deposit lists (cache)
+        if: always() && github.event_name != 'push' && hashFiles('.cache/whales/deposits_bsc.txt') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/whales
+          key: whales-deposits-${{ hashFiles('.cache/whales/deposits_bsc.txt') }}
 
       - name: Whale moves on Ethereum (PublicNode logs + Alchemy native transfers)
         id: whales_eth
@@ -336,6 +354,15 @@ jobs:
           ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
           CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
         run: npm run fetch:whales-eth
+
+      - name: Whale moves on BNB Chain (PublicNode logs; native BNB off)
+        id: whales_bsc
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
+        run: npm run fetch:whales-bsc
 
       - name: Commit data (only if it changed)
         if: github.event_name != 'push'
@@ -372,7 +399,7 @@ jobs:
             --commit-message="$(git log -1 --pretty=%s)"
 
       - name: Report data source failures
-        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure' || steps.hype.outcome == 'failure' || steps.hype_kpis.outcome == 'failure' || steps.pump_market.outcome == 'failure' || steps.pump_burns.outcome == 'failure' || steps.pump_kpis.outcome == 'failure' || steps.eth_market.outcome == 'failure' || steps.eth_burns.outcome == 'failure' || steps.eth_kpis.outcome == 'failure' || steps.bnb_market.outcome == 'failure' || steps.bnb_burns.outcome == 'failure' || steps.bnb_kpis.outcome == 'failure' || steps.cake_market.outcome == 'failure' || steps.cake_burns.outcome == 'failure' || steps.cake_kpis.outcome == 'failure' || steps.link_market.outcome == 'failure' || steps.link_reserve.outcome == 'failure' || steps.link_kpis.outcome == 'failure' || steps.sol_market.outcome == 'failure' || steps.sol_burns.outcome == 'failure' || steps.sol_kpis.outcome == 'failure' || steps.jup_market.outcome == 'failure' || steps.jup_burns.outcome == 'failure' || steps.jup_kpis.outcome == 'failure' || steps.aster_market.outcome == 'failure' || steps.aster_burns.outcome == 'failure' || steps.aster_kpis.outcome == 'failure' || steps.sky_market.outcome == 'failure' || steps.sky_burns.outcome == 'failure' || steps.sky_kpis.outcome == 'failure' || steps.opportunities.outcome == 'failure' || steps.stocks.outcome == 'failure' || steps.exchange_wallets.outcome == 'failure' || steps.whales_eth.outcome == 'failure'
+        if: steps.market.outcome == 'failure' || steps.burns.outcome == 'failure' || steps.kpis.outcome == 'failure' || steps.hype.outcome == 'failure' || steps.hype_kpis.outcome == 'failure' || steps.pump_market.outcome == 'failure' || steps.pump_burns.outcome == 'failure' || steps.pump_kpis.outcome == 'failure' || steps.eth_market.outcome == 'failure' || steps.eth_burns.outcome == 'failure' || steps.eth_kpis.outcome == 'failure' || steps.bnb_market.outcome == 'failure' || steps.bnb_burns.outcome == 'failure' || steps.bnb_kpis.outcome == 'failure' || steps.cake_market.outcome == 'failure' || steps.cake_burns.outcome == 'failure' || steps.cake_kpis.outcome == 'failure' || steps.link_market.outcome == 'failure' || steps.link_reserve.outcome == 'failure' || steps.link_kpis.outcome == 'failure' || steps.sol_market.outcome == 'failure' || steps.sol_burns.outcome == 'failure' || steps.sol_kpis.outcome == 'failure' || steps.jup_market.outcome == 'failure' || steps.jup_burns.outcome == 'failure' || steps.jup_kpis.outcome == 'failure' || steps.aster_market.outcome == 'failure' || steps.aster_burns.outcome == 'failure' || steps.aster_kpis.outcome == 'failure' || steps.sky_market.outcome == 'failure' || steps.sky_burns.outcome == 'failure' || steps.sky_kpis.outcome == 'failure' || steps.opportunities.outcome == 'failure' || steps.stocks.outcome == 'failure' || steps.exchange_wallets.outcome == 'failure' || steps.whales_eth.outcome == 'failure' || steps.whales_bsc.outcome == 'failure'
         run: |
-          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}, hype=${{ steps.hype.outcome }}, hype_kpis=${{ steps.hype_kpis.outcome }}, pump_market=${{ steps.pump_market.outcome }}, pump_burns=${{ steps.pump_burns.outcome }}, pump_kpis=${{ steps.pump_kpis.outcome }}, eth_market=${{ steps.eth_market.outcome }}, eth_burns=${{ steps.eth_burns.outcome }}, eth_kpis=${{ steps.eth_kpis.outcome }}, bnb_market=${{ steps.bnb_market.outcome }}, bnb_burns=${{ steps.bnb_burns.outcome }}, bnb_kpis=${{ steps.bnb_kpis.outcome }}, cake_market=${{ steps.cake_market.outcome }}, cake_burns=${{ steps.cake_burns.outcome }}, cake_kpis=${{ steps.cake_kpis.outcome }}, link_market=${{ steps.link_market.outcome }}, link_reserve=${{ steps.link_reserve.outcome }}, link_kpis=${{ steps.link_kpis.outcome }}, sol_market=${{ steps.sol_market.outcome }}, sol_burns=${{ steps.sol_burns.outcome }}, sol_kpis=${{ steps.sol_kpis.outcome }}, jup_market=${{ steps.jup_market.outcome }}, jup_burns=${{ steps.jup_burns.outcome }}, jup_kpis=${{ steps.jup_kpis.outcome }}, aster_market=${{ steps.aster_market.outcome }}, aster_burns=${{ steps.aster_burns.outcome }}, aster_kpis=${{ steps.aster_kpis.outcome }}, sky_market=${{ steps.sky_market.outcome }}, sky_burns=${{ steps.sky_burns.outcome }}, sky_kpis=${{ steps.sky_kpis.outcome }}, opportunities=${{ steps.opportunities.outcome }}, stocks=${{ steps.stocks.outcome }}, exchange_wallets=${{ steps.exchange_wallets.outcome }}, whales_eth=${{ steps.whales_eth.outcome }}). The site kept the last good data; see data/<token>/meta.json and data/whales/*_state.json."
+          echo "::error::A data step failed (market=${{ steps.market.outcome }}, burns=${{ steps.burns.outcome }}, kpis=${{ steps.kpis.outcome }}, hype=${{ steps.hype.outcome }}, hype_kpis=${{ steps.hype_kpis.outcome }}, pump_market=${{ steps.pump_market.outcome }}, pump_burns=${{ steps.pump_burns.outcome }}, pump_kpis=${{ steps.pump_kpis.outcome }}, eth_market=${{ steps.eth_market.outcome }}, eth_burns=${{ steps.eth_burns.outcome }}, eth_kpis=${{ steps.eth_kpis.outcome }}, bnb_market=${{ steps.bnb_market.outcome }}, bnb_burns=${{ steps.bnb_burns.outcome }}, bnb_kpis=${{ steps.bnb_kpis.outcome }}, cake_market=${{ steps.cake_market.outcome }}, cake_burns=${{ steps.cake_burns.outcome }}, cake_kpis=${{ steps.cake_kpis.outcome }}, link_market=${{ steps.link_market.outcome }}, link_reserve=${{ steps.link_reserve.outcome }}, link_kpis=${{ steps.link_kpis.outcome }}, sol_market=${{ steps.sol_market.outcome }}, sol_burns=${{ steps.sol_burns.outcome }}, sol_kpis=${{ steps.sol_kpis.outcome }}, jup_market=${{ steps.jup_market.outcome }}, jup_burns=${{ steps.jup_burns.outcome }}, jup_kpis=${{ steps.jup_kpis.outcome }}, aster_market=${{ steps.aster_market.outcome }}, aster_burns=${{ steps.aster_burns.outcome }}, aster_kpis=${{ steps.aster_kpis.outcome }}, sky_market=${{ steps.sky_market.outcome }}, sky_burns=${{ steps.sky_burns.outcome }}, sky_kpis=${{ steps.sky_kpis.outcome }}, opportunities=${{ steps.opportunities.outcome }}, stocks=${{ steps.stocks.outcome }}, exchange_wallets=${{ steps.exchange_wallets.outcome }}, whales_eth=${{ steps.whales_eth.outcome }}, whales_bsc=${{ steps.whales_bsc.outcome }}). The site kept the last good data; see data/<token>/meta.json and data/whales/*_state.json."
           exit 1

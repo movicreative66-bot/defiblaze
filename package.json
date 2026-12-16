@@ -28,6 +28,7 @@
     "fetch:stocks": "tsx scripts/fetch-stocks.ts",
     "fetch:exchange-wallets": "tsx scripts/fetch-exchange-wallets.ts",
     "fetch:whales-eth": "tsx scripts/fetch-whales-eth.ts",
+    "fetch:whales-bsc": "tsx scripts/fetch-whales-bsc.ts",
     "prebuild": "node scripts/copy-opportunity-logos.mjs"
   },
   "dependencies": {

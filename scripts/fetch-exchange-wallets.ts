@@ -4,18 +4,23 @@
  *
  *  - Binance: the public page's API gives the snapshots (`auditProofSnapshotCondition`) and the archive URL
  *    (`por/getDownloadUrl?auditId=PR<ddMONyy>`). From the archive only `<id>_HotCold.csv` is used
- *    (coin,network,address,balance,Height,Third party custodian name). The customer deposit list (9M+
- *    addresses on Ethereum) is not stored.
+ *    (coin,network,address,balance,Height,Third party custodian name). From `<id>_Deposit.csv` (customer deposit
+ *    addresses, same columns, >12M rows) only BNB Chain is kept (≈260,000), in the robot's cache
+ *    (.cache/whales/deposits_bsc.txt, not in the repository); Ethereum's 9M+ are too many to keep.
  *  - OKX: the downloads page lists `por_csv_<yyyymmddhh>_V<n>.zip`; each row is
  *    coin,Type,Network,Snapshot Height,address,amount,message.
  *
  * A source whose snapshot did not change is not downloaded again. If one exchange fails, the previous
  * rows of that exchange are kept. Usage: npm run fetch:exchange-wallets
  */
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { createInterface } from "node:readline";
 import { z } from "zod";
 import { readData, writeData } from "./lib/io";
 import { fetchJson } from "./lib/http";
-import { listZip, readZipEntry } from "./lib/zip";
+import { listZip, readZipEntry, streamZipEntry } from "./lib/zip";
+import { DEPOSITS_CACHE_DIR } from "./lib/whales-evm";
 import {
   ExchangeSourcesSchema,
   ExchangeWalletsSchema,
@@ -62,7 +67,9 @@ async function binance(prev: Source | undefined): Promise<{ source: Source; wall
   if (!m) throw new Error(`Binance PoR: unexpected snapshot label "${cond.data[0].slice(0, 40)}"`);
   const [, dd, mm, yy] = m;
   const auditId = `PR${dd}${MONTHS[Number(mm) - 1]}${yy}`;
-  if (prev?.fileId === auditId) return null;
+  const depositsFile = path.join(DEPOSITS_CACHE_DIR, "deposits_bsc.txt");
+  const depositsCurrent = existsSync(depositsFile) && readFileSync(depositsFile, "utf8").slice(0, 200).startsWith(`# Binance ${auditId}\n`);
+  if (prev?.fileId === auditId && depositsCurrent) return null;
   const link = await fetchJson(
     `https://www.binance.com/bapi/apex/v1/public/apex/market/por/getDownloadUrl?auditId=${auditId}`,
     z.object({ data: z.string().url() }),
@@ -81,6 +88,28 @@ async function binance(prev: Source | undefined): Promise<{ source: Source; wall
     const address = norm(chain, r[2]);
     wallets.set(`${chain}:${address}`, { chain, address, exchange: "Binance", kind: "hotCold" });
   }
+  // Customer deposit addresses on BNB Chain → the robot's cache.
+  const dep = listZip(zip).find((e) => /_Deposit\.csv$/.test(e.name) && !e.name.startsWith("__MACOSX"));
+  if (!dep) throw new Error("Binance PoR: Deposit.csv not in the archive");
+  const bsc = new Set<string>();
+  let first = true;
+  for await (const line of createInterface({ input: streamZipEntry(zip, dep), crlfDelay: Infinity })) {
+    if (first) {
+      first = false;
+      if (!line.startsWith("coin,network,address")) throw new Error(`Binance PoR: unexpected deposit header ${line.slice(0, 60)}`);
+      continue;
+    }
+    const c1 = line.indexOf(",");
+    const c2 = line.indexOf(",", c1 + 1);
+    if (line.slice(c1 + 1, c2) !== "BSC") continue;
+    const c3 = line.indexOf(",", c2 + 1);
+    bsc.add(line.slice(c2 + 1, c3).trim().toLowerCase());
+  }
+  if (bsc.size < 1_000) throw new Error(`Binance PoR: only ${bsc.size} BNB Chain deposit addresses`);
+  mkdirSync(DEPOSITS_CACHE_DIR, { recursive: true });
+  writeFileSync(`${depositsFile}.tmp`, `# Binance ${auditId}\n${[...bsc].join("\n")}\n`);
+  renameSync(`${depositsFile}.tmp`, depositsFile);
+  console.log(`Binance: ${bsc.size} BNB Chain deposit addresses cached`);
   return { source: makeSource("Binance", `20${yy}-${mm}-${dd}`, auditId, link.data, wallets), wallets: [...wallets.values()] };
 }
 

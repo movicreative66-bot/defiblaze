@@ -3,7 +3,8 @@
  * entry. Enough for the exchanges' proof-of-reserves archives (stored or deflate, no encryption). ZIP64 sizes
  * and offsets are read from the entry's extra field when the 32-bit fields are saturated.
  */
-import { inflateRawSync } from "node:zlib";
+import { Readable } from "node:stream";
+import { createInflateRaw, inflateRawSync } from "node:zlib";
 
 export interface ZipEntry {
   name: string;
@@ -74,12 +75,24 @@ export function listZip(buf: Buffer): ZipEntry[] {
   return entries;
 }
 
-export function readZipEntry(buf: Buffer, entry: ZipEntry): Buffer {
+function rawData(buf: Buffer, entry: ZipEntry): Buffer {
   const p = entry.localOffset;
   if (buf.readUInt32LE(p) !== 0x04034b50) throw new Error(`zip: bad local header for ${entry.name}`);
   const start = p + 30 + buf.readUInt16LE(p + 26) + buf.readUInt16LE(p + 28);
-  const raw = buf.subarray(start, start + entry.compressedSize);
+  return buf.subarray(start, start + entry.compressedSize);
+}
+
+export function readZipEntry(buf: Buffer, entry: ZipEntry): Buffer {
+  const raw = rawData(buf, entry);
   if (entry.method === 0) return Buffer.from(raw);
   if (entry.method === 8) return inflateRawSync(raw);
+  throw new Error(`zip: unsupported compression method ${entry.method} in ${entry.name}`);
+}
+
+/** Streams an entry's content, for entries too large to hold as one string (over ~500 MB). */
+export function streamZipEntry(buf: Buffer, entry: ZipEntry): Readable {
+  const raw = Readable.from([rawData(buf, entry)]);
+  if (entry.method === 0) return raw;
+  if (entry.method === 8) return raw.pipe(createInflateRaw());
   throw new Error(`zip: unsupported compression method ${entry.method} in ${entry.name}`);
 }

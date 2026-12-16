@@ -46,3 +46,6 @@ next-env.d.ts
 
 # generated from data/opportunities/logos by scripts/copy-opportunity-logos.mjs
 /public/opp-logos/
+
+# robot cache (exchange deposit lists, too large for the repository)
+/.cache/
