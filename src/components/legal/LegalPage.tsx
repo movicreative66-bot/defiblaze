@@ -6,12 +6,13 @@ import { Footer } from "../layout/Footer";
 import { Header } from "../layout/Header";
 
 // Draft texts for review (SPEC §8). Edit them in messages/*.json under legal.privacy / legal.terms.
-const DRAFT_DATE = "2026-12-11";
+const DRAFT_DATE = "2026-12-16";
 
 export async function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   const t = await getTranslations("legal");
   const locale = await getLocale();
-  const sections = kind === "privacy" ? [1, 2, 3, 4] : [1, 2, 3, 4, 5];
+  // Contact (privacy s4) and Changes (terms s5) stay last; Premium sections were added in phase P4.
+  const sections = kind === "privacy" ? [1, 2, 3, 5, 4] : [1, 2, 3, 4, 6, 7, 8, 5];
 
   return (
     <>

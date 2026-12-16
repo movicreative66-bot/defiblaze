@@ -286,7 +286,7 @@
     "updated": "Last updated: {date}",
     "privacy": {
       "title": "Privacy policy",
-      "intro": "DefiBlaze is a static, informational website. It has no user accounts or forms and does not ask for personal data.",
+      "intro": "DefiBlaze is an informational site. You don't need an account or to share personal data to read the dashboard. Only if you subscribe to Premium do we ask for your Telegram username.",
       "s1Title": "Data that is processed",
       "s1Body": "The hosting provider may log basic technical data for each visit (IP address, browser, page visited) to run and protect the site. Your language preference and, where relevant, your cookie choice are stored only in your browser.",
       "s2Title": "Advertising and cookies",
@@ -294,7 +294,9 @@
       "s3Title": "Third parties",
       "s3Body": "The data shown comes from public sources (DefiLlama, CoinMarketCap and on-chain reads). Your browser does not connect to those sources directly.",
       "s4Title": "Contact",
-      "s4Body": "For privacy questions, write to contacto@defiblaze.online."
+      "s4Body": "For privacy questions, write to contacto@defiblaze.online.",
+      "s5Title": "Premium subscription",
+      "s5Body": "If you subscribe, we store your Telegram username, your numeric Telegram ID (once you open the bot), the payment number, the amount and your membership dates. We use them only to give you access to the channel, remind you before it ends and remove you from the channel if you don't renew. They are stored on Cloudflare (Workers KV). Payments are processed by NOWPayments, under its own privacy policy; we receive no data about your wallet beyond what is public on the blockchain. Bot and channel messages go through Telegram. We keep this data while you are a member and up to 12 months after, to handle claims; you can ask us to delete it by writing to contacto@defiblaze.online."
     },
     "terms": {
       "title": "Terms of use",
@@ -308,7 +310,13 @@
       "s4Title": "Trademarks",
       "s4Body": "Token and protocol names and trademarks belong to their respective owners. DefiBlaze is not affiliated with them.",
       "s5Title": "Changes",
-      "s5Body": "We may update these terms. The version in force is the one published on this page."
+      "s5Body": "We may update these terms. The version in force is the one published on this page.",
+      "s6Title": "Premium subscription",
+      "s6Body": "Premium gives access to a private Telegram channel with automatic information built from the site's data (whale alerts, burns and buybacks, market summaries, company reports and weekly highlights). It is information, not investment advice. Each payment gives 30 days of access and does not renew by itself: you renew by paying again. The regular price is US$10 per month. The US$3 launch price holds until 31 January 2027 (23:59, Argentina time) or until 100 spots are taken, whichever comes first; members who join at US$3 keep that price if they renew within 3 days after their membership ends. Payment is in cryptocurrency through NOWPayments; network fees are paid by the sender.",
+      "s7Title": "Channel access",
+      "s7Body": "Access is personal and tied to the Telegram username you gave when paying: the bot only gives the invite link to that account, and the link works once. Don't share the link or mass-forward the channel's content; if you do, we may remove you from the channel without a refund. The channel runs on Telegram, a third-party service, so we cannot guarantee uninterrupted availability. The content and frequency of messages may change.",
+      "s8Title": "Refunds",
+      "s8Body": "Because this is digital content, once the bot has given you access to the channel the payment is not refundable. We do refund payment errors: duplicate payments, amounts sent in excess, or if you paid and could not join the channel because of a problem on our side. Write to contacto@defiblaze.online within 14 days of the payment with your Telegram username and the payment number. Refunds are made in the same cryptocurrency, minus the network fee."
     }
   },
   "cookies": {
@@ -1273,7 +1281,7 @@
     "userPlaceholder": "your_username",
     "userHelp": "We use it to check your payment and give you access to the channel. If you have none, create it in Telegram → Settings → Username.",
     "userInvalid": "Enter a valid username: 5 to 32 letters, digits or underscores, starting with a letter.",
-    "agree": "I understand the channel shares data and information, not investment advice.",
+    "agree": "I understand the channel shares data and information, not investment advice, and I accept the <terms>Terms</terms> (no refund once you join the channel).",
     "summary": "Total",
     "pay": "Pay US${price} with crypto",
     "back": "Back",

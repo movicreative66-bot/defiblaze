@@ -350,7 +350,20 @@ export function PremiumButton() {
                           onChange={(e) => setAgree(e.target.checked)}
                           className="mt-0.5 size-4 accent-[#9b8cff]"
                         />
-                        <span>{t("agree")}</span>
+                        <span>
+                          {t.rich("agree", {
+                            terms: (chunks) => (
+                              <a
+                                href={`/${locale}/terms/`}
+                                target="_blank"
+                                rel="noopener"
+                                className="text-text underline underline-offset-2"
+                              >
+                                {chunks}
+                              </a>
+                            ),
+                          })}
+                        </span>
                       </label>
 
                       <div className="mt-5 rounded-xl border border-border bg-surface/50 px-3 py-2.5 text-sm">

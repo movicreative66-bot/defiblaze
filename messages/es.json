@@ -286,7 +286,7 @@
     "updated": "Última actualización: {date}",
     "privacy": {
       "title": "Política de privacidad",
-      "intro": "DefiBlaze es un sitio informativo y estático. No tiene cuentas de usuario ni formularios, y no pide datos personales.",
+      "intro": "DefiBlaze es un sitio informativo. Para leer el panel no hace falta cuenta ni dar datos personales. Solo si te suscribís a Premium te pedimos tu usuario de Telegram.",
       "s1Title": "Datos que se procesan",
       "s1Body": "El proveedor de hosting puede registrar datos técnicos básicos de cada visita (dirección IP, navegador, página visitada) para operar y proteger el sitio. Tu preferencia de idioma y, si corresponde, tu elección sobre cookies se guardan solo en tu navegador.",
       "s2Title": "Publicidad y cookies",
@@ -294,7 +294,9 @@
       "s3Title": "Terceros",
       "s3Body": "Los datos que se muestran provienen de fuentes públicas (DefiLlama, CoinMarketCap y lectura on-chain). Tu navegador no se conecta directamente a esas fuentes.",
       "s4Title": "Contacto",
-      "s4Body": "Para consultas sobre privacidad, escribinos a contacto@defiblaze.online."
+      "s4Body": "Para consultas sobre privacidad, escribinos a contacto@defiblaze.online.",
+      "s5Title": "Suscripción Premium",
+      "s5Body": "Si te suscribís, guardamos tu usuario de Telegram, tu identificador numérico de Telegram (cuando abrís el bot), el número de pago, el monto y las fechas de tu membresía. Los usamos solo para darte acceso al canal, recordarte el vencimiento y sacarte del canal si no renovás. Se guardan en Cloudflare (Workers KV). El pago lo procesa NOWPayments, que aplica su propia política de privacidad; nosotros no recibimos datos de tu wallet más allá de lo que es público en la blockchain. Los mensajes del bot y del canal pasan por Telegram. Guardamos estos datos mientras seas miembro y hasta 12 meses después, para resolver reclamos; podés pedir que los borremos escribiendo a contacto@defiblaze.online."
     },
     "terms": {
       "title": "Términos de uso",
@@ -308,7 +310,13 @@
       "s4Title": "Marcas",
       "s4Body": "Los nombres y marcas de tokens y protocolos pertenecen a sus respectivos dueños. DefiBlaze no está afiliado a ellos.",
       "s5Title": "Cambios",
-      "s5Body": "Podemos actualizar estos términos. La versión vigente es la publicada en esta página."
+      "s5Body": "Podemos actualizar estos términos. La versión vigente es la publicada en esta página.",
+      "s6Title": "Suscripción Premium",
+      "s6Body": "Premium da acceso a un canal privado de Telegram con información automática generada con los datos del sitio (alertas de ballenas, quemas y recompras, resúmenes de mercado, reportes de empresas y destacados semanales). Es información, no consejo de inversión. Cada pago da 30 días de acceso y no se renueva solo: renovás pagando de nuevo. El precio normal es US$10 por mes. El precio de lanzamiento de US$3 vale hasta el 31 de enero de 2027 (23:59, hora de Argentina) o hasta ocupar 100 cupos, lo que pase primero; quien entra a US$3 mantiene ese precio si renueva antes de que pasen 3 días desde el vencimiento. Se paga con criptomonedas a través de NOWPayments; las comisiones de la red las paga quien envía el pago.",
+      "s7Title": "Acceso al canal",
+      "s7Body": "El acceso es personal y está atado al usuario de Telegram que indicaste al pagar: el bot solo da el link de invitación a esa cuenta, y el link sirve una sola vez. No compartas el link ni reenvíes el contenido del canal de forma masiva; si lo hacés, podemos sacarte del canal sin reembolso. El canal funciona sobre Telegram, un servicio de terceros, así que no podemos garantizar que esté disponible sin interrupciones. El contenido y la frecuencia de los mensajes pueden cambiar.",
+      "s8Title": "Reembolsos",
+      "s8Body": "Por tratarse de contenido digital, una vez que el bot te dio acceso al canal el pago no se reembolsa. Sí devolvemos los pagos con errores: pagos duplicados, montos enviados de más, o si pagaste y no pudiste entrar al canal por un problema nuestro. Escribinos a contacto@defiblaze.online dentro de los 14 días del pago con tu usuario de Telegram y el número de pago. La devolución se hace en la misma criptomoneda, descontando la comisión de la red."
     }
   },
   "cookies": {
@@ -1273,7 +1281,7 @@
     "userPlaceholder": "tu_usuario",
     "userHelp": "Lo usamos para verificar tu pago y darte acceso al canal. Si no tenés, crealo en Telegram → Ajustes → Nombre de usuario.",
     "userInvalid": "Escribí un usuario válido: de 5 a 32 letras, números o guiones bajos, empezando con una letra.",
-    "agree": "Entiendo que el canal comparte datos e información, no consejos de inversión.",
+    "agree": "Entiendo que el canal comparte datos e información, no consejos de inversión, y acepto los <terms>Términos</terms> (sin reembolso una vez que entrás al canal).",
     "summary": "Total",
     "pay": "Pagar US${price} con cripto",
     "back": "Volver",
