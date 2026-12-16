@@ -1104,11 +1104,11 @@
     }
   },
   "whales": {
-    "metaTitle": "Seguimiento de ballenas: grandes movimientos en Ethereum, Bitcoin, BNB Chain y Solana | DefiBlaze",
-    "metaDescription": "Movimientos de US$1M o más en Ethereum, Bitcoin, BNB Chain y Solana, wallets ballena por categoría, posible acumulación o venta y flujos de Binance y OKX. Datos on-chain públicos, actualizados cada 2 horas.",
+    "metaTitle": "Seguimiento de ballenas: grandes movimientos en Ethereum, Bitcoin, BNB Chain, Solana e Hyperliquid | DefiBlaze",
+    "metaDescription": "Movimientos de US$1M o más en Ethereum, Bitcoin, BNB Chain, Solana e Hyperliquid, wallets ballena por categoría, posible acumulación o venta y flujos de Binance y OKX. Datos on-chain públicos, actualizados cada 2 horas.",
     "eyebrow": "Seguimiento de ballenas",
     "title": "¿Qué están moviendo las ballenas?",
-    "lead": "Cada movimiento de {min} o más en Ethereum, Bitcoin, BNB Chain y Solana: de dónde sale, a dónde va y si entra o sale de un exchange. También qué wallets grandes acumulan o reducen sus posiciones.",
+    "lead": "Cada movimiento de {min} o más en Ethereum, Bitcoin, BNB Chain, Solana e Hyperliquid: de dónde sale, a dónde va y si entra o sale de un exchange. También qué wallets grandes acumulan o reducen sus posiciones.",
     "updated": "Actualizado: {date}",
     "kpi": {
       "moves": "Movimientos en 24 h",
@@ -1189,10 +1189,11 @@
     "methodTitle": "Cómo se arma",
     "method": {
       "threshold": "Se guarda cada movimiento de {min} o más, valuado al precio de CoinMarketCap del momento de la lectura.",
-      "eth": "Ethereum: ETH, USDT, USDC, DAI, WETH, WBTC, UNI y LINK. Todas las transferencias se leen de la cadena (PublicNode y Alchemy).",
-      "bsc": "BNB Chain: USDT, USDC, FDUSD, WBNB, BTCB, ETH, CAKE y ASTER, leídos de la cadena (PublicNode). El BNB nativo no se lee; los movimientos grandes de BNB aparecen como WBNB.",
+      "eth": "Ethereum: ETH, USDT, USDC, DAI, WETH, WBTC, UNI, LINK, AAVE y QNT. Todas las transferencias se leen de la cadena (PublicNode y Alchemy).",
+      "bsc": "BNB Chain: BNB, USDT, USDC, FDUSD, WBNB, BTCB, ETH, CAKE y ASTER. Los tokens se leen de los registros de la cadena y el BNB de cada bloque completo (PublicNode).",
       "btc": "Bitcoin: cada bloque completo (Alchemy). Una transacción de Bitcoin tiene varias entradas y salidas: cada dirección que recibe es un movimiento, desde la que más aportó. El vuelto a una dirección nueva aparece como movimiento entre wallets.",
       "sol": "Solana: se vigilan las wallets grandes de los exchanges y los 20 mayores tenedores de USDC, USDT, JUP y PUMP. Solo se ven los movimientos donde participa una de ellas.",
+      "hype": "Hyperliquid: HYPE en HyperEVM, leído de cada bloque completo (PublicNode). El HYPE que está en HyperCore (la parte de trading de Hyperliquid) no tiene un listado público de transferencias y no se ve.",
       "exchanges": "Las wallets de exchanges son las que Binance y OKX publican en sus pruebas de reservas. Las demás wallets se muestran por su dirección: no se identifica a personas.",
       "tiers": "Categorías por el valor de los activos que sigue el sitio: Gran tenedor desde US$100K, Ballena desde US$1M, Mega ballena desde US$10M e Institucional desde US$100M.",
       "accumulation": "Enviar a un exchange suele anticipar una venta y retirar suele indicar acumulación, pero no es una operación confirmada: por eso se dice «posible».",

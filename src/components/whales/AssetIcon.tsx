@@ -14,6 +14,7 @@ const LOGO: Record<string, string> = {
   SOL: "/tokens/sol.png",
   UNI: "/tokens/uni.png",
   ASTER: "/tokens/aster.png",
+  HYPE: "/tokens/hype.svg",
 };
 
 const MARK: Record<string, { bg: string; text: string }> = {
@@ -24,6 +25,8 @@ const MARK: Record<string, { bg: string; text: string }> = {
   USDC: { bg: "#2775ca", text: "$" },
   DAI: { bg: "#f5ac37", text: "◈" },
   FDUSD: { bg: "#00b386", text: "F" },
+  AAVE: { bg: "#9c5fc0", text: "A" },
+  QNT: { bg: "#1f2937", text: "Q" },
 };
 
 export function AssetIcon({ asset, size = 22 }: { asset: string; size?: number }) {

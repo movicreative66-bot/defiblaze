@@ -11,7 +11,7 @@
 import { loadEnv, optionalEnv } from "./lib/env";
 import { readData, writeData } from "./lib/io";
 import { evmRpc, mapLimit } from "./lib/evm-rpc";
-import { BSC_WHALES, BTC_CMC_ID, ETH_WHALES, SOL_CMC_ID, SOL_TOKENS } from "./lib/whales-chains";
+import { BSC_WHALES, BTC_CMC_ID, ETH_WHALES, HYPE_WHALES, SOL_CMC_ID, SOL_TOKENS } from "./lib/whales-chains";
 import { DIR, evmBalances, prices, type EvmWhaleConfig } from "./lib/whales-evm";
 import { MOVES_KEEP_DAYS, MovesSchema, SolWatchSchema, WalletsSchema, tierOf, type Move } from "../src/lib/whales";
 import {
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
   const today = day(now);
 
   // Prices for every tracked asset, by symbol (wrapped coins are compared as their coin).
-  const symbolId = new Map<string, number>([["ETH", 1027], ["BNB", 1839], ["SOL", SOL_CMC_ID], ["BTC", BTC_CMC_ID]]);
+  const symbolId = new Map<string, number>([["ETH", 1027], ["BNB", 1839], ["SOL", SOL_CMC_ID], ["BTC", BTC_CMC_ID], ["HYPE", HYPE_WHALES.native.cmcId]]);
   for (const cfg of [ETH_WHALES, BSC_WHALES]) for (const t of cfg.tokens) symbolId.set(t.asset, t.cmcId);
   for (const t of SOL_TOKENS) symbolId.set(t.asset, t.cmcId);
   const byId = await prices(cmcKey, [...new Set(symbolId.values())]);
@@ -79,7 +79,7 @@ async function main(): Promise<void> {
   if (!snapshots.some((s) => s.date === today)) {
     const recent = snapshots.filter((s) => s.date >= day(now - 7 * 86400_000));
     const taken: Snapshot[] = [];
-    for (const cfg of [ETH_WHALES, BSC_WHALES]) taken.push(...(await evmSnapshot(cfg, today, recent)));
+    for (const cfg of [ETH_WHALES, BSC_WHALES, HYPE_WHALES]) taken.push(...(await evmSnapshot(cfg, today, recent)));
     const watch = readData(DIR, "sol_watch.json", SolWatchSchema);
     for (const w of watch?.wallets ?? []) if (w.why === "holder" && w.balances) taken.push({ date: today, chain: "sol", address: w.address, balances: w.balances });
     snapshots = [...snapshots, ...taken];

@@ -5,7 +5,7 @@
 import { z } from "zod";
 import { IsoDate, IsoDateTime } from "./schemas";
 
-export const WHALE_CHAINS = ["eth", "bsc", "sol", "btc"] as const;
+export const WHALE_CHAINS = ["eth", "bsc", "sol", "btc", "hype"] as const;
 export type WhaleChain = (typeof WHALE_CHAINS)[number];
 
 /** A move is stored when it is worth at least this much (USD, price at the time of the run). */
@@ -144,6 +144,9 @@ export const WhaleStateSchema = z.object({
   chain: z.enum(WHALE_CHAINS),
   /** Last block (or slot) fully read. */
   lastBlock: z.number().int().nullable(),
+  /** Native coin read from full blocks (BNB Chain): last block scanned and failed runs in a row. */
+  nativeBlock: z.number().int().nullable().optional(),
+  nativeFailures: z.number().int().optional(),
   updatedAt: IsoDateTime.nullable(),
   lastRun: z
     .object({

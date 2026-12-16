@@ -733,3 +733,34 @@ Cuadro debajo de la portada, calculado en `src/lib/whales-weekly.ts` con los mov
 - **Aviso:** recibir no siempre es comprar (puede ser un traspaso entre wallets del mismo dueño), y la página lo dice.
 - **Descarga:** "Descargar CSV" arma el archivo en el navegador; no se envía nada.
 - **Animación:** la escena del océano y la ballena de la home siguen moviéndose aunque el sistema pida reducir movimiento, por decisión del dueño del sitio. Es una animación lenta y decorativa.
+
+### Fase W7 — más monedas (2026-12-16)
+
+**AAVE y QNT (Ethereum).** Contratos `0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9` (AAVE) y `0x4a220e6096b25eadb88358cb44068a3248254675` (QNT). Se verificaron `symbol()` y `decimals()` (18 en ambos) con `eth_call` en PublicNode. Los ids de CoinMarketCap (AAVE 7278, QNT 3155) se buscaron por dirección de contrato con `/v2/cryptocurrency/info?address=`. Se leen con los mismos registros `Transfer` que el resto de los tokens: no suman créditos de Alchemy. LINK y UNI ya estaban.
+
+**BNB nativo (BNB Chain).** Las transferencias de BNB nativo no dejan registro. Por eso se leen de cada bloque completo en PublicNode, con `eth_getBlockByNumber` y transacciones completas, en tandas JSON-RPC de 20 bloques y 2 tandas a la vez (`scripts/lib/evm-block-scan.ts`).
+- Prueba del 2026-12-16: se leyeron 4.000 bloques sin perder ninguno. PublicNode contestó 124 veces "too many requests" (HTTP 429); se esperó y se reintentó.
+- Corrida local completa: 4.720 bloques en 3 minutos.
+- Tiene su propio marcador (`nativeBlock` en `bsc_state.json`) y un tope de 12 minutos por corrida.
+- Si una corrida no termina, la siguiente sigue desde el marcador. Si una corrida falla, el marcador no avanza.
+- Si falla 6 corridas seguidas se pausa (`nativeFailures`), sin frenar la lectura de tokens. `WHALES_BSC_NATIVE=0` lo apaga.
+- Solo se ven las transferencias directas de BNB, no las que hace un contrato por dentro.
+- Costo: $0 y 0 créditos de Alchemy. Antes la única opción era Alchemy, por unos 24.000 créditos por corrida.
+
+**HYPE (Hyperliquid, HyperEVM).** Cadena `hype`. Se leen los bloques completos de HyperEVM en PublicNode (`https://hyperliquid-rpc.publicnode.com`, `eth_chainId` = `0x3e7` = 999), con el mismo lector de bloques.
+- Prueba del 2026-12-16: 2.000 bloques en 18 s, sin frenos.
+- Corrida local: 7.200 bloques (2 horas) en 1,5 minutos, con 2 movimientos de 35.000 HYPE.
+- Se descartó la RPC oficial `https://rpc.hyperliquid.xyz/evm`: acepta tandas de hasta 20 ("Exceeded max limit of 20"), pero limita a unas 100 consultas por minuto, y leer 2 horas tardaría más de una hora.
+- Wallets de exchanges: las 12 direcciones de la red `HYPE` en la prueba de reservas de Binance, todas de HyperEVM. Por ejemplo `0xf977814e90da44bfa03b6295a0616a897441acec`, con 720.000 HYPE según `eth_getBalance`.
+- **Límite:** el HYPE que está en HyperCore, la parte de trading de Hyperliquid, no tiene un listado público de transferencias. La API `info` solo da movimientos por usuario. Las wallets de Binance no tienen HYPE en HyperCore (`userNonFundingLedgerUpdates` vacío). Por eso esos movimientos no se ven.
+- Id de CoinMarketCap: 32196, comprobado con una llamada real. Enlaces a hyperevmscan.io (solo enlaces, sin API).
+
+**XRP: no se agrega (regla de uso comercial).** No hay una fuente gratis que permita uso comercial:
+- Los servidores públicos de Ripple (s1/s2) aclaran que "no son para uso sostenido ni comercial" ([xrpl.org/public-servers](https://xrpl.org/docs/tutorials/public-servers)).
+- xrplcluster.com está listado como no comercial.
+- Los términos de Ankr prohíben la explotación comercial sin su permiso por escrito ([ankr.com/terms](https://www.ankr.com/terms/)).
+- Alchemy y PublicNode no tienen XRP.
+
+**XLM y SUI:** pendientes. Alchemy tiene Stellar y Sui, pero hay que activar las dos redes en la app (respuesta actual: "STELLAR_MAINNET / SUI_MAINNET is not enabled for this app"). PublicNode no tiene Stellar, y de Sui solo ofrece gRPC: su JSON-RPC devuelve "has been deprecated".
+
+**Robot:** nuevo paso `whales_hype`. El límite del trabajo pasó de 45 a 80 minutos, porque el BNB nativo puede sumar hasta 12 minutos por corrida.

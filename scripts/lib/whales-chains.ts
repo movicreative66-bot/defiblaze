@@ -21,6 +21,9 @@ export const ETH_WHALES: EvmWhaleConfig = {
     { asset: "WBTC", address: "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599", decimals: 8, cmcId: 3717 },
     { asset: "UNI", address: "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984", decimals: 18, cmcId: 7083 },
     { asset: "LINK", address: "0x514910771af9ca656af840dff83e8264ecf986ca", decimals: 18, cmcId: 1975 },
+    // AAVE and QNT: symbol(), decimals() and CoinMarketCap ids (by contract address) checked on 2026-12-16 (phase W7).
+    { asset: "AAVE", address: "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9", decimals: 18, cmcId: 7278 },
+    { asset: "QNT", address: "0x4a220e6096b25eadb88358cb44068a3248254675", decimals: 18, cmcId: 3155 },
   ],
   maxBlocks: 1_800,
   firstBlocks: 600,
@@ -31,14 +34,15 @@ export const ETH_WHALES: EvmWhaleConfig = {
 
 /**
  * BNB Chain (phase W2): a block every ≈0.45 s, so 2 hours are ≈16,000 blocks and ≈1.2M token transfers, read on
- * PublicNode. Native BNB can only be read on Alchemy (≈24,000 CU a run, ≈9M CU a month), so it is off unless
- * WHALES_BSC_NATIVE=1; large BNB moves still show up as WBNB.
+ * PublicNode. Native BNB has no log: since phase W7 it is read from full blocks on PublicNode too (free; tested on
+ * 2026-12-16: 4,000 blocks, no block lost, some "too many requests" answers waited out), with its own cursor and a
+ * 12-minute limit per run. WHALES_BSC_NATIVE=0 turns it off.
  */
 export const BSC_WHALES: EvmWhaleConfig = {
   chain: "bsc",
   alchemyHost: "bnb-mainnet.g.alchemy.com",
   publicNodeUrl: "https://bsc-rpc.publicnode.com",
-  native: { asset: "BNB", cmcId: 1839, enabled: optionalEnv("WHALES_BSC_NATIVE") === "1" },
+  native: { asset: "BNB", cmcId: 1839, enabled: optionalEnv("WHALES_BSC_NATIVE") !== "0", source: "blocks", scan: { batch: 20, parallel: 2, minutes: 12 } },
   // symbol(), decimals() checked on 2026-12-16.
   tokens: [
     { asset: "USDT", address: "0x55d398326f99059ff775485246999027b3197955", decimals: 18, cmcId: 825 },
@@ -54,6 +58,26 @@ export const BSC_WHALES: EvmWhaleConfig = {
   firstBlocks: 16_000,
   confirmations: 15,
   logChunk: 2_000,
+  alchemyTokenFallback: false,
+};
+
+/**
+ * Hyperliquid's HyperEVM (phase W7): native HYPE moves read from full blocks on PublicNode (chain id 999; tested on
+ * 2026-12-16: 2,000 blocks in 18 s, nothing throttled). The official RPC (rpc.hyperliquid.xyz/evm) allows about 100
+ * requests a minute, too slow. About one block a second, so 2 hours are ≈7,200 blocks, read in about a minute. HYPE held on HyperCore
+ * (Hyperliquid's trading layer) has no public transfer list and is not seen. Exchange wallets: Binance's proof of
+ * reserves (network HYPE). CoinMarketCap id 32196 checked with a real call.
+ */
+export const HYPE_WHALES: EvmWhaleConfig = {
+  chain: "hype",
+  alchemyHost: "hyperliquid-mainnet.g.alchemy.com",
+  publicNodeUrl: "https://hyperliquid-rpc.publicnode.com",
+  native: { asset: "HYPE", cmcId: 32196, enabled: true, source: "blocks", scan: { batch: 20, parallel: 2, minutes: 8 } },
+  tokens: [],
+  maxBlocks: 9_000,
+  firstBlocks: 7_200,
+  confirmations: 5,
+  logChunk: 1_000,
   alchemyTokenFallback: false,
 };
 

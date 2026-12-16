@@ -7,6 +7,7 @@ import { listZip, readZipEntry } from "../scripts/lib/zip";
 import { ZERO_ADDRESS, classifyMove, isWhaleMove, tierOf, type Move } from "../src/lib/whales";
 import { compareSnapshots, exchangeFlows, movesSummary, snapshotBefore } from "../src/lib/whales-accumulation";
 import { weeklyAccumulation } from "../src/lib/whales-weekly";
+import { scanNativeBlocks } from "../scripts/lib/evm-block-scan";
 
 const A = "0x00000000000000000000000000000000000000aa";
 const B = "0x00000000000000000000000000000000000000bb";
@@ -182,5 +183,42 @@ describe("weeklyAccumulation", () => {
     );
     assert.deepEqual(w.wallets, []);
     assert.deepEqual(w.coins, []);
+  });
+});
+
+describe("scanNativeBlocks", () => {
+  it("keeps native transfers over the minimum, retries throttled answers and moves the cursor", async () => {
+    const real = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = (async (_url: string, init: { body: string }) => {
+      calls++;
+      if (calls === 1) return new Response("slow down", { status: 429 });
+      const asked = JSON.parse(init.body) as { id: number }[];
+      const wei = (bnb: number) => "0x" + (BigInt(bnb) * 10n ** 18n).toString(16);
+      return new Response(
+        JSON.stringify(
+          asked.map(({ id }) => ({
+            id,
+            result: {
+              timestamp: "0x" + (1765843200 + id).toString(16),
+              transactions: [
+                { hash: `0xa${id}`, from: "0xAA", to: "0xBB", value: wei(id === 101 ? 5000 : 10), transactionIndex: "0x0" },
+                { hash: `0xc${id}`, from: "0xAA", to: null, value: wei(9000), transactionIndex: "0x1" },
+              ],
+            },
+          })),
+        ),
+        { status: 200 },
+      );
+    }) as typeof fetch;
+    try {
+      const r = await scanNativeBlocks({ url: "x", from: 100, to: 104, minAmount: 2000, timeLimitMs: 60_000, batch: 2, parallel: 2, userAgent: "t" });
+      assert.equal(r.lastBlock, 104);
+      assert.equal(r.blocksRead, 5);
+      assert.equal(r.throttled, 1);
+      assert.deepEqual(r.moves.map((m) => [m.block, m.amount, m.from, m.to]), [[101, 5000, "0xaa", "0xbb"]]);
+    } finally {
+      globalThis.fetch = real;
+    }
   });
 });

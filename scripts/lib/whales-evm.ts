@@ -6,7 +6,8 @@
  *  - ERC-20 transfers: `eth_getLogs` (Transfer event) on PublicNode (free). Ranges that return too many results
  *    are split in two; "pruned history" answers (a node without that range) are retried. Optionally Alchemy
  *    `alchemy_getAssetTransfers` by contract as a fallback (Ethereum only: on BNB Chain it would cost too much).
- *  - Native coin: Alchemy `alchemy_getAssetTransfers` (category external), when enabled for the chain.
+ *  - Native coin: Alchemy `alchemy_getAssetTransfers` (category external), or full blocks on PublicNode
+ *    (scripts/lib/evm-block-scan.ts) for BNB Chain, when enabled for the chain.
  *  - Prices: CoinMarketCap quotes/latest, one call for every asset (1 credit).
  *  - Wallet value: native balance + balanceOf of each tracked token, on PublicNode.
  *
@@ -19,6 +20,7 @@ import { z } from "zod";
 import { loadEnv, optionalEnv } from "./env";
 import { fetchJson } from "./http";
 import { readData, writeData } from "./io";
+import { scanNativeBlocks } from "./evm-block-scan";
 import { evmRpc, mapLimit, type EvmRpc } from "./evm-rpc";
 import {
   ExchangeWalletsSchema,
@@ -49,10 +51,14 @@ export interface EvmToken {
 }
 
 export interface EvmWhaleConfig {
-  chain: "eth" | "bsc";
+  chain: "eth" | "bsc" | "hype";
   alchemyHost: string;
   publicNodeUrl: string;
-  native: { asset: string; cmcId: number; enabled: boolean };
+  /**
+   * Native coin: read with Alchemy's transfer index ("alchemy", paid in compute units) or from full blocks on
+   * PublicNode ("blocks", free; its own cursor and a time limit per run).
+   */
+  native: { asset: string; cmcId: number; enabled: boolean; source?: "alchemy" | "blocks"; scan?: { batch: number; parallel: number; minutes: number; pauseMs?: number } };
   tokens: readonly EvmToken[];
   /** Blocks per run when catching up, blocks read by the first run, blocks left out at the tip. */
   maxBlocks: number;
@@ -68,6 +74,8 @@ const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a
 /** A wallet is valued again only if its last valuation is older than this. */
 const REVALUE_MS = 6 * 3600_000;
 const MAX_MOVES = 6_000;
+/** Native block scans that fail this many runs in a row are paused (see the robot's failure report). */
+const NATIVE_MAX_FAILURES = 6;
 
 const hex = (n: number) => `0x${n.toString(16)}`;
 const units = (raw: bigint, decimals: number) => Number(raw) / 10 ** decimals;
@@ -190,6 +198,8 @@ export async function runEvmWhales(cfg: EvmWhaleConfig): Promise<void> {
 
   const state: WhaleState = readData(DIR, `${chain}_state.json`, WhaleStateSchema) ?? { chain, lastBlock: null, updatedAt: null, lastRun: null, errors: [] };
   const now = new Date();
+  // A failed run must not move the native cursor past moves it did not save.
+  const nativeBlockBefore = state.nativeBlock;
   try {
     const price = await prices(cmcKey, [...new Set([cfg.native.cmcId, ...cfg.tokens.map((t) => t.cmcId)])]);
     const nativePrice = price.get(cfg.native.cmcId)!;
@@ -238,8 +248,45 @@ export async function runEvmWhales(cfg: EvmWhaleConfig): Promise<void> {
         }
       }
     }
-    if (cfg.native.enabled) {
-      // Native coin (Alchemy only: native transfers have no log).
+    let nativeNote = "";
+    if (cfg.native.enabled && cfg.native.source === "blocks") {
+      // Native coin from full blocks on PublicNode, with its own cursor; a failure here never stops the run.
+      const failures = state.nativeFailures ?? 0;
+      if (failures >= NATIVE_MAX_FAILURES) {
+        nativeNote = ` Native ${cfg.native.asset} paused after ${failures} failed runs.`;
+      } else {
+        let nFrom = (state.nativeBlock ?? from - 1) + 1;
+        if (to - nFrom + 1 > cfg.maxBlocks * 2) {
+          nativeNote = ` Native ${cfg.native.asset}: skipped blocks ${nFrom}–${to - cfg.maxBlocks} (too far behind).`;
+          nFrom = to - cfg.maxBlocks + 1;
+        }
+        try {
+          const scan = await scanNativeBlocks({
+            url: cfg.publicNodeUrl,
+            from: nFrom,
+            to,
+            minAmount: MIN_MOVE_USD / nativePrice,
+            timeLimitMs: Number(optionalEnv("WHALES_NATIVE_SCAN_MINUTES") ?? cfg.native.scan?.minutes ?? 12) * 60_000,
+            batch: cfg.native.scan?.batch,
+            parallel: cfg.native.scan?.parallel,
+            pauseMs: cfg.native.scan?.pauseMs,
+            userAgent: "DefiBlaze (defiblaze.online)",
+          });
+          transfersRead += scan.txsRead;
+          for (const x of scan.moves) raw.push({ id: x.id, block: x.block, time: x.time, tx: x.tx, asset: cfg.native.asset, amount: x.amount, usd: x.amount * nativePrice, from: x.from, to: x.to });
+          state.nativeBlock = scan.lastBlock;
+          state.nativeFailures = 0;
+          nativeNote = ` Native ${cfg.native.asset}: blocks ${nFrom}–${scan.lastBlock} (${scan.blocksRead} blocks, ${scan.txsRead} txs, ${scan.moves.length} moves, ${scan.requests} requests, ${scan.throttled} throttled).`;
+        } catch (e) {
+          state.nativeFailures = failures + 1;
+          const message = e instanceof Error ? e.message : String(e);
+          state.errors = [{ at: now.toISOString(), message: `native ${cfg.native.asset}: ${message}`.slice(0, 500) }, ...state.errors].slice(0, 20);
+          nativeNote = ` Native ${cfg.native.asset} failed (${message}).`;
+        }
+      }
+      console.log(nativeNote.trim());
+    } else if (cfg.native.enabled) {
+      // Native coin on Alchemy (native transfers have no log).
       const minNative = MIN_MOVE_USD / nativePrice;
       let pageKey: string | undefined;
       do {
@@ -325,6 +372,7 @@ export async function runEvmWhales(cfg: EvmWhaleConfig): Promise<void> {
       `Read ${transfersRead} transfers, kept ${fresh.length} moves ≥ $${MIN_MOVE_USD / 1e6}M (${raw.length - fresh.length} contract-to-contract dropped), valued ${toValue.length} wallets. Alchemy ${alchemy.stats.cu} CU, PublicNode ${pn.stats.calls} calls.`,
     );
   } catch (e) {
+    state.nativeBlock = nativeBlockBefore;
     const message = (e instanceof Error ? e.message : String(e)).split(alchemyKey).join("***");
     state.errors = [{ at: now.toISOString(), message: message.slice(0, 500) }, ...state.errors].slice(0, 20);
     writeData(DIR, `${chain}_state.json`, WhaleStateSchema, state);

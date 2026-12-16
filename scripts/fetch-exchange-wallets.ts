@@ -33,11 +33,14 @@ const UA = { "User-Agent": "DefiBlaze (defiblaze.online)" };
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 /** Network names used in the exchanges' files → our chain ids. */
-const NETWORKS: Record<string, WhaleChain> = { ETH: "eth", BSC: "bsc", SOL: "sol", BTC: "btc" };
+const NETWORKS: Record<string, WhaleChain> = { ETH: "eth", BSC: "bsc", SOL: "sol", BTC: "btc", HYPE: "hype" };
 
 /** Solana and Bitcoin base58 addresses are case-sensitive; EVM and Bitcoin bech32 (bc1…) addresses are not. */
-/** A stored list made before Bitcoin was added (no btc count) is read again even if the snapshot did not change. */
-const complete = (prev: Source | undefined) => "btc" in (prev?.counts ?? {});
+/**
+ * A stored list made before a network was added (Bitcoin, then HyperEVM in phase W7) is read again even if the snapshot
+ * did not change. OKX lists no HYPE wallets, so its list only needs Bitcoin.
+ */
+const complete = (prev: Source | undefined) => "btc" in (prev?.counts ?? {}) && (prev?.exchange !== "Binance" || "hype" in (prev?.counts ?? {}));
 
 const norm = (chain: WhaleChain, a: string) => {
   const t = a.trim();
