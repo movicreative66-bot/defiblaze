@@ -30,6 +30,7 @@
     "fetch:whales-eth": "tsx scripts/fetch-whales-eth.ts",
     "fetch:whales-bsc": "tsx scripts/fetch-whales-bsc.ts",
     "fetch:whales-btc": "tsx scripts/fetch-whales-btc.ts",
+    "fetch:whales-sol": "tsx scripts/fetch-whales-sol.ts",
     "prebuild": "node scripts/copy-opportunity-logos.mjs"
   },
   "dependencies": {

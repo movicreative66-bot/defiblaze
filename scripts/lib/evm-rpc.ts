@@ -19,6 +19,13 @@ export const ALCHEMY_CU: Record<string, number> = {
   getblock: 10,
   getblockhash: 10,
   getblockcount: 10,
+  // Solana (solana-mainnet).
+  getSignaturesForAddress: 40,
+  getTransaction: 40,
+  getMultipleAccounts: 20,
+  getTokenLargestAccounts: 20,
+  getTokenAccountsByOwner: 10,
+  getBalance: 10,
 };
 
 export interface EvmRpc {

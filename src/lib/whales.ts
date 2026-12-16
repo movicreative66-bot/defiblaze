@@ -118,6 +118,28 @@ export const WalletSchema = z.object({
 export type Wallet = z.infer<typeof WalletSchema>;
 export const WalletsSchema = z.array(WalletSchema);
 
+/**
+ * Solana has no cheap way to list every large transfer, so the tracker watches chosen wallets: the exchanges' big
+ * wallets and the largest holders of each tracked token. One row per watched wallet, with the read cursor.
+ */
+export const SolWatchSchema = z.object({
+  builtAt: IsoDateTime,
+  wallets: z.array(
+    z.object({
+      address: z.string(),
+      /** exchange: in an exchange's published list. holder: among the 20 largest holders of `label`. */
+      why: z.enum(["exchange", "holder"]),
+      /** Exchange name or token symbol. */
+      label: z.string(),
+      /** Newest transaction signature already read; null before the first read. */
+      lastSignature: z.string().nullable(),
+      balances: z.array(z.object({ asset: z.string(), amount: z.number() })).nullable(),
+      lastActivityAt: IsoDateTime.nullable(),
+    }),
+  ),
+});
+export type SolWatch = z.infer<typeof SolWatchSchema>;
+
 export const WhaleStateSchema = z.object({
   chain: z.enum(WHALE_CHAINS),
   /** Last block (or slot) fully read. */

@@ -662,3 +662,31 @@ Script: `scripts/fetch-whales-btc.ts`.
 - Precio: CoinMarketCap id 1 (BTC, verificado con una llamada real).
 - **Wallets de exchanges en Bitcoin** (red `BTC` en las listas): Binance 61 (`_HotCold.csv`, corte 2026-12-01; su lista de depósitos de clientes no trae direcciones de Bitcoin) y OKX 6.724 (corte 2026-11-01).
 - Primera corrida (bloques 980344–980355): 157 pagos de US$1M o más. 139 entre wallets, 7 hacia exchanges, 6 desde exchanges y 5 entre exchanges.
+
+### Fase W3 — Solana (2026-12-16)
+
+Script: `scripts/fetch-whales-sol.ts`. Las reglas de cada transacción están en `scripts/lib/whales-sol.ts`.
+
+- **Fuente: Alchemy Solana** (`solana-mainnet.g.alchemy.com`, plan Free). Costos según la tabla oficial de compute units: getSignaturesForAddress 40, getTransaction 40, getMultipleAccounts 20, getTokenLargestAccounts 20, getTokenAccountsByOwner 10 y getBalance 10.
+- **Descartadas**:
+  - PublicNode Solana: getTokenSupply y las demás consultas indexadas piden token personal ("Indexed requests require a personal token").
+  - Leer todos los bloques: son ≈18.000 bloques cada 2 horas, a 40 CU cada uno, o sea ≈720.000 CU por corrida. No entra en el plan Free.
+  - `getLargestAccounts` (los mayores tenedores de SOL): Alchemy responde HTTP 503.
+- **Wallets vigiladas** (`data/whales/sol_watch.json`, se rehace una vez por día):
+  - Las wallets de Solana de Binance y OKX (listas de prueba de reservas) con al menos 1.000 SOL, leído con getMultipleAccounts.
+  - Los 20 mayores tenedores de cada token (`getTokenLargestAccounts`), solo si son wallets comunes, cuyo dueño es el System Program `11111111111111111111111111111111`. Los pools y demás cuentas de programas quedan afuera.
+  - Primera lista: 94 wallets (Binance 16, OKX 25, USDC 13, USDT 12, JUP 9, PUMP 19).
+- **Cada corrida**, por wallet:
+  - Busca firmas nuevas desde la última leída.
+  - Si hay, lee sus saldos.
+  - Si un saldo se movió US$1M o más, o si hubo 3 transacciones nuevas o menos, lee esas transacciones (`jsonParsed`).
+  - Los movimientos salen de comparar saldos antes y después dentro de cada transacción: SOL con preBalances/postBalances, tokens con preTokenBalances/postTokenBalances, que traen el dueño. Cada dueño que gana US$1M o más es un receptor, emparejado con el dueño que más perdió.
+  - Hay un tope de 300 transacciones por corrida; las wallets que no entran conservan su cursor para la corrida siguiente.
+- **Límites**:
+  - Solo se ven movimientos donde participa una wallet vigilada.
+  - Si una wallet con muchas transacciones recibe y envía lo mismo entre dos corridas, el movimiento puede pasar inadvertido.
+  - La primera lectura de cada wallet solo fija el punto de partida.
+- **Tokens** (mint verificado con getTokenSupply, todos con 6 decimales): USDC `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`, USDT `Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB`, JUP `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`, PUMP `pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn`.
+- **Ids de CoinMarketCap** (llamada real 2026-12-16): SOL 5426, USDC 3408, USDT 825, JUP 29210, PUMP 36507.
+- **Costo medido**: armar la lista más la primera lectura ≈13.600 CU. Una corrida normal ≈7.100 CU (94 firmas más los saldos de las wallets activas). Por mes, ≈3–6M CU.
+- **Valor de las wallets**: se publica solo el de los mayores tenedores con actividad en los últimos 30 días. Las wallets de exchanges no se publican.

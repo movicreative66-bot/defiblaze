@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { deflateRawSync } from "node:zlib";
+import { solanaTxMoves, type SolParsedTx } from "../scripts/lib/whales-sol";
 import { listZip, readZipEntry } from "../scripts/lib/zip";
 import { ZERO_ADDRESS, classifyMove, isWhaleMove, tierOf } from "../src/lib/whales";
 
@@ -73,5 +74,29 @@ describe("zip reader", () => {
     const [e] = listZip(zip);
     assert.equal(e.name, "x/PR01DEC26_HotCold.csv");
     assert.equal(readZipEntry(zip, e).toString(), "coin,network,address\nETH,ETH,0xAB\n");
+  });
+});
+
+describe("solanaTxMoves", () => {
+  const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+  const tx = (over: Partial<NonNullable<SolParsedTx["meta"]>>): SolParsedTx => ({
+    slot: 1,
+    blockTime: 1,
+    transaction: { signatures: ["sig"], message: { accountKeys: [{ pubkey: "W1" }, { pubkey: "W2" }, { pubkey: "T1" }, { pubkey: "T2" }] } },
+    meta: { err: null, preBalances: [0, 0, 0, 0], postBalances: [0, 0, 0, 0], ...over },
+  });
+  const bal = (accountIndex: number, owner: string, uiAmount: number) => ({ accountIndex, mint: USDC, owner, uiTokenAmount: { uiAmount } });
+  const min = { SOL: 10_000, USDC: 1_000_000 };
+
+  it("pairs a large token receiver with the owner that lost the most", () => {
+    const out = solanaTxMoves(tx({ preTokenBalances: [bal(2, "W1", 5_000_000), bal(3, "W2", 0)], postTokenBalances: [bal(2, "W1", 2_000_000), bal(3, "W2", 3_000_000)] }), { [USDC]: "USDC" }, min);
+    assert.deepEqual(out, [{ asset: "USDC", from: "W1", to: "W2", amount: 3_000_000 }]);
+  });
+
+  it("reads native SOL from the lamport balances and skips small or failed transfers", () => {
+    const sol = tx({ preBalances: [30_000e9, 0, 0, 0], postBalances: [5_000e9, 25_000e9, 0, 0] });
+    assert.deepEqual(solanaTxMoves(sol, {}, min), [{ asset: "SOL", from: "W1", to: "W2", amount: 25_000 }]);
+    assert.deepEqual(solanaTxMoves(tx({ preBalances: [100e9, 0, 0, 0], postBalances: [0, 100e9, 0, 0] }), {}, min), []);
+    assert.deepEqual(solanaTxMoves({ ...sol, meta: { ...sol.meta!, err: { InstructionError: [0, "x"] } } }, {}, min), []);
   });
 });

@@ -16,7 +16,7 @@ import { evmRpc } from "./lib/evm-rpc";
 import { DIR, loadExchangeLabels, prices } from "./lib/whales-evm";
 import { MIN_MOVE_USD, MOVES_KEEP_DAYS, MovesSchema, WhaleStateSchema, classifyMove, isWhaleMove, type Move, type WhaleState } from "../src/lib/whales";
 
-const CHAIN = "btc";
+const CHAIN = "btc" as const;
 const BTC_CMC_ID = 1; // Checked with a real CoinMarketCap quotes/latest call on 2026-12-16.
 const FIRST_BLOCKS = 12;
 const MAX_BLOCKS = 36;
