@@ -436,8 +436,8 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://defiblaze.online' }}
           NEXT_PUBLIC_ADS_ENABLED: "false"
-          # Repository variable PREMIUM_ENABLED=true shows the Premium button (only once payments are set up).
-          NEXT_PUBLIC_PREMIUM_ENABLED: ${{ vars.PREMIUM_ENABLED == 'true' && 'true' || 'false' }}
+          # Premium button on; repository variable PREMIUM_ENABLED=false hides it again.
+          NEXT_PUBLIC_PREMIUM_ENABLED: ${{ vars.PREMIUM_ENABLED == 'false' && 'false' || 'true' }}
         run: npm run build
 
       - name: Deploy to Cloudflare Pages
