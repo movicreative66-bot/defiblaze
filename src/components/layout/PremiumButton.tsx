@@ -61,6 +61,10 @@ function Countdown({ endsAt, now }: { endsAt: number; now: number }) {
   );
 }
 
+const AUTO_KEY = "defiblaze.premiumAutoShown";
+const AUTO_DELAY_MS = 5_000;
+const AUTO_EVERY_MS = 3 * 86_400_000;
+
 export function PremiumButton() {
   const t = useTranslations("premium");
   const [open, setOpen] = useState(false);
@@ -80,10 +84,29 @@ export function PremiumButton() {
   const helpId = useId();
   const valid = normalizeTelegramUser(user);
 
-  // Renewal links from the bot open the box directly (/?premium=1).
+  // Renewal links from the bot open the box directly (/?premium=1). Otherwise it opens by itself 5 seconds after
+  // arriving, at most once every 3 days per browser, and never on the payment page.
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has("premium")) return;
-    const id = setTimeout(() => setOpen(true), 0);
+    if (new URLSearchParams(window.location.search).has("premium")) {
+      const id = setTimeout(() => setOpen(true), 0);
+      return () => clearTimeout(id);
+    }
+    if (window.location.pathname.includes("/premium")) return;
+    let last = 0;
+    try {
+      last = Number(localStorage.getItem(AUTO_KEY)) || 0;
+    } catch {
+      return;
+    }
+    if (Date.now() - last < AUTO_EVERY_MS) return;
+    const id = setTimeout(() => {
+      try {
+        localStorage.setItem(AUTO_KEY, String(Date.now()));
+      } catch {
+        // Storage blocked: still show it this once.
+      }
+      setOpen(true);
+    }, AUTO_DELAY_MS);
     return () => clearTimeout(id);
   }, []);
 
