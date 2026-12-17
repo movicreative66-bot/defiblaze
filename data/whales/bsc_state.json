@@ -1,17 +1,17 @@
 {
   "chain": "bsc",
-  "lastBlock": 139874310,
-  "nativeBlock": 139866472,
+  "lastBlock": 139891093,
+  "nativeBlock": 139882032,
   "nativeFailures": 0,
-  "updatedAt": "2026-12-17T12:36:28.467Z",
+  "updatedAt": "2026-12-17T14:42:27.812Z",
   "lastRun": {
-    "fromBlock": 139858015,
-    "toBlock": 139874310,
-    "transfersRead": 3982953,
-    "movesKept": 38,
-    "walletsValued": 9,
+    "fromBlock": 139874311,
+    "toBlock": 139891093,
+    "transfersRead": 3993317,
+    "movesKept": 29,
+    "walletsValued": 4,
     "alchemyCu": 0,
-    "publicNodeCalls": 533
+    "publicNodeCalls": 454
   },
   "errors": [
     {
