@@ -17,14 +17,14 @@
     },
     {
       "exchange": "OKX",
-      "snapshot": "2026-11-01",
-      "fileId": "por_csv_2026110100_V1",
-      "url": "https://static.okx.com/cdn/okx/por/chain/por_csv_2026110100_V1.zip",
-      "fetchedAt": "2026-12-16T04:37:06.995Z",
+      "snapshot": "2026-12-03",
+      "fileId": "por_csv_2026120300_V1",
+      "url": "https://static.okx.com/cdn/okx/por/chain/por_csv_2026120300_V1.zip",
+      "fetchedAt": "2026-12-17T16:31:09.571Z",
       "counts": {
-        "btc": 6724,
-        "eth": 23944,
-        "sol": 16053
+        "btc": 2850,
+        "eth": 24211,
+        "sol": 18280
       }
     }
   ]

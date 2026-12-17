@@ -13,6 +13,10 @@
   },
   "errors": [
     {
+      "at": "2026-12-17T16:47:40.733Z",
+      "message": "Alchemy getTransaction: Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+    },
+    {
       "at": "2026-12-17T04:49:59.049Z",
       "message": "Alchemy getSignaturesForAddress: HTTP 429"
     },
