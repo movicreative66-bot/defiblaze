@@ -13,6 +13,10 @@
   },
   "errors": [
     {
+      "at": "2026-12-17T22:39:54.822Z",
+      "message": "Alchemy getTransaction: Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+    },
+    {
       "at": "2026-12-17T20:44:41.015Z",
       "message": "Alchemy getTransaction: Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
     },
