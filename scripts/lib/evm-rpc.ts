@@ -42,8 +42,12 @@ export function evmRpc(name: string, url: string, opts: { metered?: boolean; tim
     stats,
     async call<T>(method: string, params: unknown[]): Promise<T> {
       let last: unknown;
-      for (let attempt = 0; attempt < 6; attempt++) {
-        if (attempt > 0) await sleep(Math.min(20_000, 800 * 2 ** attempt));
+      // 8 tries. A 429 (too many requests per second, seen on Alchemy Solana on 2026-12-16/17) waits what Retry-After asks,
+      // or 5 s, 10 s, 15 s… up to 60 s; short backoff alone was not enough.
+      let throttleWait = 0;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        if (attempt > 0) await sleep(throttleWait || Math.min(20_000, 800 * 2 ** attempt));
+        throttleWait = 0;
         stats.calls++;
         if (opts.metered) stats.cu += ALCHEMY_CU[method] ?? 26;
         try {
@@ -58,6 +62,7 @@ export function evmRpc(name: string, url: string, opts: { metered?: boolean; tim
           if (res.status === 429 || res.status >= 500 || (res.status === 403 && !opts.metered)) {
             last = new Error(`${name} ${method}: HTTP ${res.status}`);
             if (res.status === 403) await sleep(15_000 * (attempt + 1));
+            if (res.status === 429) throttleWait = retryAfterMs(res.headers.get("retry-after")) ?? Math.min(60_000, 5_000 * (attempt + 1));
             continue;
           }
           if (!res.ok) throw new Error(`${name} ${method}: HTTP ${res.status}`);
@@ -65,6 +70,7 @@ export function evmRpc(name: string, url: string, opts: { metered?: boolean; tim
           if (body.error) {
             if (body.error.code === 429 || /rate|limit exceeded|too many/i.test(body.error.message)) {
               last = new Error(`${name} ${method}: rate limited`);
+              throttleWait = Math.min(60_000, 5_000 * (attempt + 1));
               continue;
             }
             throw new Error(`${name} ${method}: ${body.error.message.slice(0, 200)}`);
@@ -78,6 +84,14 @@ export function evmRpc(name: string, url: string, opts: { metered?: boolean; tim
       throw last instanceof Error ? last : new Error(`${name} ${method}: failed`);
     },
   };
+}
+
+/** Retry-After in seconds (or an HTTP date) as milliseconds, capped at 60 s; null when missing or unreadable. */
+export function retryAfterMs(value: string | null, now = Date.now()): number | null {
+  if (!value) return null;
+  const secs = Number(value);
+  const ms = Number.isFinite(secs) ? secs * 1000 : Date.parse(value) - now;
+  return Number.isFinite(ms) && ms > 0 ? Math.min(60_000, ms) : null;
 }
 
 /** Runs `fn` over `items` with at most `n` in flight. */

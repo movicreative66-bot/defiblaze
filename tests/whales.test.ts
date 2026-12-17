@@ -276,3 +276,15 @@ describe("Telegram posts", () => {
     assert.deepEqual(w.wallets.map((x) => x.address), ["bc1buyer"]);
   });
 });
+
+describe("RPC throttling", async () => {
+  const { retryAfterMs } = await import("../scripts/lib/evm-rpc");
+  it("reads Retry-After in seconds or as a date, capped at 60 s", () => {
+    assert.equal(retryAfterMs("7"), 7000);
+    assert.equal(retryAfterMs("600"), 60_000);
+    assert.equal(retryAfterMs(null), null);
+    assert.equal(retryAfterMs("soon"), null);
+    const now = Date.parse("2026-12-17T05:00:00Z");
+    assert.equal(retryAfterMs("Thu, 17 Dec 2026 05:00:10 GMT", now), 10_000);
+  });
+});
