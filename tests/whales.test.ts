@@ -288,3 +288,15 @@ describe("RPC throttling", async () => {
     assert.equal(retryAfterMs("Thu, 17 Dec 2026 05:00:10 GMT", now), 10_000);
   });
 });
+
+describe("OKX archive fallback", async () => {
+  const { okxCandidates } = await import("../scripts/lib/okx");
+  it("tries the newest listed archive, then its lower versions, then older ones", () => {
+    assert.deepEqual(okxCandidates(["por_csv_2026110100_V1", "por_csv_2026120300_V2", "por_csv_2026120300_V2"]), [
+      "por_csv_2026120300_V2",
+      "por_csv_2026120300_V1",
+      "por_csv_2026110100_V1",
+    ]);
+    assert.deepEqual(okxCandidates(["nope"]), []);
+  });
+});

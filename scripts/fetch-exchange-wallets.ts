@@ -19,6 +19,7 @@ import { createInterface } from "node:readline";
 import { z } from "zod";
 import { readData, writeData } from "./lib/io";
 import { fetchJson } from "./lib/http";
+import { okxCandidates } from "./lib/okx";
 import { listZip, readZipEntry, streamZipEntry } from "./lib/zip";
 import { DEPOSITS_CACHE_DIR } from "./lib/whales-evm";
 import {
@@ -147,14 +148,37 @@ async function binance(prev: Source | undefined): Promise<{ source: Source; wall
 
 async function okx(prev: Source | undefined): Promise<{ source: Source; wallets: ExchangeWallet[] } | null> {
   const res = await fetchRetry("https://www.okx.com/proof-of-reserves/download", { headers: { ...UA, Accept: "text/html" }, signal: AbortSignal.timeout(60_000) }, "OKX PoR page");
-  const files = [...(await res.text()).matchAll(/static\.okx\.com\/cdn\/okx\/por\/chain\/(por_csv_(\d{4})(\d{2})(\d{2})\d{2}_V\d+)\.zip/g)];
-  if (!files.length) throw new Error("OKX PoR page: no address archive found");
-  files.sort((a, b) => a[1].localeCompare(b[1]));
-  const last = files[files.length - 1];
-  const fileId = last[1];
-  if (prev?.fileId === fileId && complete(prev)) return null;
+  const listed = [...(await res.text()).matchAll(/static\.okx\.com\/cdn\/okx\/por\/chain\/(por_csv_\d{10}_V\d+)\.zip/g)].map((m) => m[1]);
+  const keep = prev && complete(prev);
+  // The page sometimes comes back without the table; with a usable list already saved, that is not an error.
+  if (!listed.length) {
+    if (keep) {
+      console.warn("OKX PoR page: no address archive listed this time; keeping the saved list");
+      return null;
+    }
+    throw new Error("OKX PoR page: no address archive found");
+  }
+  let zip: Buffer | null = null;
+  let fileId = "";
+  for (const id of okxCandidates(listed)) {
+    if (keep && id <= prev.fileId) break;
+    try {
+      zip = await download(`https://static.okx.com/cdn/okx/por/chain/${id}.zip`, `OKX PoR archive ${id}`);
+      fileId = id;
+      break;
+    } catch (e) {
+      console.warn(e instanceof Error ? e.message : String(e));
+    }
+  }
+  if (!zip) {
+    if (keep) {
+      console.warn(`OKX PoR: no newer archive could be downloaded; keeping ${prev.fileId}`);
+      return null;
+    }
+    throw new Error("OKX PoR: no listed archive could be downloaded");
+  }
+  const last = /^por_csv_(\d{4})(\d{2})(\d{2})/.exec(fileId) as RegExpExecArray;
   const url = `https://static.okx.com/cdn/okx/por/chain/${fileId}.zip`;
-  const zip = await download(url, "OKX PoR archive");
   const entry = listZip(zip).find((e) => e.name.endsWith(".csv"));
   if (!entry) throw new Error("OKX PoR: no CSV in the archive");
   const wallets = new Map<string, ExchangeWallet>();
@@ -166,7 +190,7 @@ async function okx(prev: Source | undefined): Promise<{ source: Source; wallets:
     const address = norm(chain, r[4]);
     wallets.set(`${chain}:${address}`, { chain, address, exchange: "OKX", kind: "reserve" });
   }
-  return { source: makeSource("OKX", `${last[2]}-${last[3]}-${last[4]}`, fileId, url, wallets), wallets: [...wallets.values()] };
+  return { source: makeSource("OKX", `${last[1]}-${last[2]}-${last[3]}`, fileId, url, wallets), wallets: [...wallets.values()] };
 }
 
 function makeSource(exchange: string, snapshot: string, fileId: string, url: string, wallets: Map<string, ExchangeWallet>): Source {
