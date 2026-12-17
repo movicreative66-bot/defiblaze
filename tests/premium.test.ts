@@ -134,3 +134,22 @@ describe("Premium memberships (phase P3)", async () => {
     assert.equal(await s.verifyIpn("secret", body, null), false);
   });
 });
+
+describe("home redirect", async () => {
+  const { pickLocale, onRequestGet } = await import("../functions/index");
+  it("picks Spanish or English by Accept-Language, English otherwise", () => {
+    assert.equal(pickLocale("es-AR,es;q=0.9,en;q=0.8"), "es");
+    assert.equal(pickLocale("en-US,en;q=0.9,es;q=0.8"), "en");
+    assert.equal(pickLocale("fr-FR,fr;q=0.9,es;q=0.5"), "es");
+    assert.equal(pickLocale("de-DE"), "en");
+    assert.equal(pickLocale(null), "en");
+  });
+  it("redirects / with a 302 and keeps the query string", () => {
+    const res = onRequestGet({
+      request: new Request("https://defiblaze.online/?premium=1", { headers: { "Accept-Language": "es-AR" } }),
+    });
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.get("Location"), "https://defiblaze.online/es/?premium=1");
+    assert.equal(res.headers.get("Vary"), "Accept-Language");
+  });
+});
