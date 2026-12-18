@@ -1,19 +1,23 @@
 {
   "chain": "bsc",
-  "lastBlock": 139977821,
+  "lastBlock": 139986480,
   "nativeBlock": 139975312,
-  "nativeFailures": 0,
-  "updatedAt": "2026-12-18T01:33:05.573Z",
+  "nativeFailures": 1,
+  "updatedAt": "2026-12-18T02:38:02.935Z",
   "lastRun": {
-    "fromBlock": 139970727,
-    "toBlock": 139977821,
-    "transfersRead": 1819300,
-    "movesKept": 7,
-    "walletsValued": 2,
+    "fromBlock": 139977822,
+    "toBlock": 139986480,
+    "transfersRead": 762787,
+    "movesKept": 15,
+    "walletsValued": 7,
     "alchemyCu": 0,
-    "publicNodeCalls": 130
+    "publicNodeCalls": 220
   },
   "errors": [
+    {
+      "at": "2026-12-18T02:38:02.935Z",
+      "message": "native BNB: The operation was aborted due to timeout"
+    },
     {
       "at": "2026-12-16T12:41:59.932Z",
       "message": "PublicNode eth_getLogs: HTTP 403"
