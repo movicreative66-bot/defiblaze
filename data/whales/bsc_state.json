@@ -15,6 +15,10 @@
   },
   "errors": [
     {
+      "at": "2026-12-18T16:30:01.747Z",
+      "message": "PublicNode eth_getLogs: pruned history unavailable"
+    },
+    {
       "at": "2026-12-18T14:39:39.322Z",
       "message": "PublicNode eth_getLogs: pruned history unavailable"
     },
