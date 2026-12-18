@@ -854,3 +854,11 @@ La cuenta regresiva apunta a esa fecha y no se reinicia. Los cupos ocupados se v
 - **Robot:** cada 2 horas llama a `/api/sweep`, que avisa 3 días antes del vencimiento y saca del canal a quien venció.
 - **Botón Premium:** aparece con la variable del repositorio `PREMIUM_ENABLED=true`.
 - **Prueba local:** se probó todo con `wrangler pages dev`, KV local y un servidor que imita a NOWPayments y a Telegram. Se probaron la firma válida e inválida, el aviso repetido, el usuario equivocado, el link de un solo uso, `/estado`, el barrido y la renovación al mismo precio.
+
+## Canal Premium: noticias globales (2026-12-18)
+
+| Dato | Fuente | Detalle |
+| --- | --- | --- |
+| Noticias importantes del día | Wikipedia en inglés, `Portal:Current_events/<año>_<Mes>_<día>` vía `https://en.wikipedia.org/w/api.php?action=parse&page=<título>&prop=wikitext&format=json&formatversion=2` | Los editores listan los hechos notables de cada día con un enlace a la fuente. Licencia del texto: CC BY-SA 4.0 (verificado con `meta=siteinfo&siprop=rightsinfo`); se permite uso comercial citando la fuente y enlazando la licencia, lo que hace el pie del mensaje. Se toman hasta 5: primero Business and economy, después International relations, Politics and elections, Armed conflicts and attacks, Disasters and accidents, Science and technology, Health and environment y Law and crime (deportes y cultura quedan afuera). El portal en español ya no tiene una lista por día (revisado el 2026-12-18). |
+
+Los mensajes del canal pasaron a inglés por pedido del usuario (2026-12-18).

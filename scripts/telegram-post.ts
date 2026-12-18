@@ -1,7 +1,8 @@
 /**
  * Premium channel posts (phase P1). Runs after the data steps of every robot run and posts what is new:
- * - whale alerts (every run): moves that pass `isAlert`, not posted before;
- * - daily (once per new full UTC day of burn data): burns and buybacks, and the market summary;
+ * - whale alerts (every run): moves that pass `isAlert`, not posted before, grouped per coin with a signal;
+ * - daily (once per new full UTC day of burn data): whale recap, market summary, burns and buybacks (top 3, then the
+ *   rest), the DefiBlaze Agent (3 HOT companies, different ones each day) and important world news (Wikipedia);
  * - company reports (when they appear): a HOT company (all four Radar bases) whose SEC filing brought a new period;
  * - weekly (Mondays, from the first run of the day): HOT tokens and companies, and what whales accumulated.
  * Secrets: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (the private channel). Without them nothing is sent and nothing is
@@ -13,7 +14,8 @@
 import { z } from "zod";
 import { loadEnv, optionalEnv } from "./lib/env";
 import { readData, writeData } from "./lib/io";
-import { burnsMessage, isAlert, marketMessage, sendMessage, stockReportMessage, weeklyMessage, whaleAlertsMessage, type FlowNet, type TokenDay } from "./lib/telegram";
+import { agentMessage, burnsMessage, isAlert, marketMessage, newsMessage, pickAgentCompanies, sendMessage, stockReportMessage, weeklyMessage, whaleAlertsMessage, whaleDailyMessage, type FlowNet, type TokenDay } from "./lib/telegram";
+import { fetchNews, newsPageUrl, pickNews } from "./lib/news";
 import { KpisSchema, ProtocolDailySchema } from "../src/lib/schemas";
 import { CryptoOpportunitiesSchema, OpportunityHistorySchema, StockOpportunitiesSchema, movesWithin } from "../src/lib/opportunities";
 import { loadWhales } from "../src/lib/whales-data";
@@ -29,22 +31,24 @@ const StateSchema = z.object({
   lastDaily: z.string().nullable(),
   lastWeekly: z.string().nullable(),
   stockPeriods: z.record(z.string(), z.string()),
+  /** Company id → last day it was in the DefiBlaze Agent message (so each day shows different ones). */
+  agentShown: z.record(z.string(), z.string()).default({}),
   updatedAt: z.string(),
 });
 type State = z.infer<typeof StateSchema>;
 
 /** Tokens in the daily message: what each one does with fees (LINK keeps a reserve and has no burn: left out). */
 const TOKENS: { slug: string; symbol: string; label: TokenDay["label"] }[] = [
-  { slug: "eth", symbol: "ETH", label: "quema" },
-  { slug: "bnb", symbol: "BNB", label: "quema" },
-  { slug: "sol", symbol: "SOL", label: "quema" },
-  { slug: "uni", symbol: "UNI", label: "quema" },
-  { slug: "cake", symbol: "CAKE", label: "quema" },
-  { slug: "hype", symbol: "HYPE", label: "fondo" },
-  { slug: "pump", symbol: "PUMP", label: "recompra" },
-  { slug: "jup", symbol: "JUP", label: "recompra" },
-  { slug: "aster", symbol: "ASTER", label: "recompra" },
-  { slug: "sky", symbol: "SKY", label: "recompra" },
+  { slug: "eth", symbol: "ETH", label: "burn" },
+  { slug: "bnb", symbol: "BNB", label: "burn" },
+  { slug: "sol", symbol: "SOL", label: "burn" },
+  { slug: "uni", symbol: "UNI", label: "burn" },
+  { slug: "cake", symbol: "CAKE", label: "burn" },
+  { slug: "hype", symbol: "HYPE", label: "fund" },
+  { slug: "pump", symbol: "PUMP", label: "buyback" },
+  { slug: "jup", symbol: "JUP", label: "buyback" },
+  { slug: "aster", symbol: "ASTER", label: "buyback" },
+  { slug: "sky", symbol: "SKY", label: "buyback" },
 ];
 
 function tokenDays(): { day: string | null; rows: TokenDay[] } {
@@ -63,7 +67,7 @@ function tokenDays(): { day: string | null; rows: TokenDay[] } {
     // No burn that day: the buyback in dollars, when the protocol data has it (amount in tokens is not known).
     const p = readData(t.slug, "protocol_daily.json", ProtocolDailySchema)?.find((r) => r.date === k.asOfDay);
     const bought = p?.buybacks ?? null;
-    if (bought && bought >= 1_000) rows.push({ ...t, label: "recompra", amount: null, usd: bought, changePct: null });
+    if (bought && bought >= 1_000) rows.push({ ...t, label: "buyback", amount: null, usd: bought, changePct: null });
   }
   return { day: days.sort().pop() ?? null, rows };
 }
@@ -99,7 +103,7 @@ async function main(): Promise<void> {
   const now = new Date();
   const prev = readData("telegram", "state.json", StateSchema);
   const first = !prev && !dry;
-  const state: State = prev ?? { postedMoves: [], lastDaily: null, lastWeekly: null, stockPeriods: {}, updatedAt: now.toISOString() };
+  const state: State = prev ?? { postedMoves: [], lastDaily: null, lastWeekly: null, stockPeriods: {}, agentShown: {}, updatedAt: now.toISOString() };
   const out: { kind: string; text: string }[] = [];
 
   // Whale alerts.
@@ -110,13 +114,14 @@ async function main(): Promise<void> {
   if (alert) out.push({ kind: "whales", text: alert });
   const alertIds = whales.moves.filter(isAlert).map((m) => m.id);
 
-  // Daily: burns and buybacks, then the market summary.
+  // Daily: whale recap, market summary, burns and buybacks, the DefiBlaze Agent, world news.
   const { day, rows } = tokenDays();
   const crypto = readData("opportunities", "crypto.json", CryptoOpportunitiesSchema);
   const stocks = readData("opportunities", "stocks.json", StockOpportunitiesSchema);
+  let agentPicked: string[] = [];
   if (day && (dry || state.lastDaily !== day)) {
-    const burns = burnsMessage(day, rows);
-    if (burns) out.push({ kind: "burns", text: burns });
+    const recap = whaleDailyMessage(day, whales.moves);
+    if (recap) out.push({ kind: "whale recap", text: recap });
     const cryptoMoves = radarChanges(readData("opportunities", "crypto_history.json", OpportunityHistorySchema));
     const stockMoves = radarChanges(readData("opportunities", "stocks_history.json", OpportunityHistorySchema));
     const symbol = new Map((crypto?.items ?? []).map((i) => [i.id, i.symbol]));
@@ -132,6 +137,19 @@ async function main(): Promise<void> {
         hotStocksOut: stockMoves.out,
       }),
     });
+    const burns = burnsMessage(day, rows);
+    if (burns) out.push({ kind: "burns", text: burns });
+    const picked = pickAgentCompanies((stocks?.items ?? []).filter((s) => s.status === "hot"), state.agentShown);
+    const agent = agentMessage(picked);
+    if (agent) out.push({ kind: "agent", text: agent });
+    agentPicked = picked.map((s) => s.id);
+    try {
+      const news = newsMessage(day, pickNews(await fetchNews(day)), newsPageUrl(day));
+      if (news) out.push({ kind: "news", text: news });
+    } catch (e) {
+      // News is a bonus: a Wikipedia hiccup must not stop the rest.
+      console.warn("News skipped: " + (e instanceof Error ? e.message : String(e)));
+    }
   }
 
   // Company reports: HOT companies with a newer SEC period than last seen.
@@ -177,6 +195,7 @@ async function main(): Promise<void> {
   // Record what exists now (also on the first run).
   state.postedMoves = [...new Set([...alertIds.filter((id) => posted.has(id) || fresh.some((m) => m.id === id) || first), ...state.postedMoves])].slice(0, KEEP_POSTED);
   if (day) state.lastDaily = day;
+  if (day && !first) for (const id of agentPicked) state.agentShown[id] = day;
   if (monday) state.lastWeekly = monday;
   for (const s of stocks?.items ?? []) if (s.periodEnd) state.stockPeriods[s.id] = s.periodEnd;
   state.updatedAt = now.toISOString();

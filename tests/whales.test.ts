@@ -9,7 +9,8 @@ import { compareSnapshots, exchangeFlows, movesSummary, snapshotBefore } from ".
 import { weeklyAccumulation } from "../src/lib/whales-weekly";
 import { scanNativeBlocks } from "../scripts/lib/evm-block-scan";
 import { decodeStrKey, encodeStrKey, parseTransfer, scText } from "../scripts/lib/stellar";
-import { esc, isAlert, usd, whaleAlertsMessage } from "../scripts/lib/telegram";
+import { burnsMessage, esc, isAlert, pickAgentCompanies, signalOf, usd, whaleAlertsMessage, whaleDailyMessage } from "../scripts/lib/telegram";
+import { parseCurrentEvents, pickNews, newsPageTitle } from "../scripts/lib/news";
 
 const A = "0x00000000000000000000000000000000000000aa";
 const B = "0x00000000000000000000000000000000000000bb";
@@ -261,13 +262,63 @@ describe("Telegram posts", () => {
     assert.equal(isAlert(move({ usd: 90e6, kind: "exchangeToExchange", fromExchange: "Binance", toExchange: "Binance" })), false);
   });
   it("formats dollars and escapes HTML", () => {
-    assert.equal(usd(1_234_567), "US$1,2 M");
-    assert.equal(usd(361_810_000_000), "US$361,81 mil M");
-    assert.equal(usd(950_000), "US$950 K");
+    assert.equal(usd(1_234_567), "$1.2M");
+    assert.equal(usd(361_810_000_000), "$361.8B");
+    assert.equal(usd(950_000), "$950K");
     assert.equal(esc("<a & b>"), "&lt;a &amp; b&gt;");
-    const text = whaleAlertsMessage(Array.from({ length: 30 }, (_, i) => move({ id: String(i), usd: 30e6 + i })), 5) ?? "";
-    assert.match(text, /…y 25 más/);
+    const text = whaleAlertsMessage(Array.from({ length: 30 }, (_, i) => move({ id: String(i), asset: `T${i}`, usd: 30e6 + i })), 5) ?? "";
+    assert.match(text, /…and 25 more coins/);
     assert.ok(text.length < 4_096);
+  });
+  it("groups alerts per coin with a signal and the average per wallet", () => {
+    const out = (id: string, to: string) => move({ id, asset: "BTC", chain: "btc", amount: 100, usd: 10e6, kind: "exchangeOut", fromExchange: "Binance", from: "bc1ex", to });
+    const text = whaleAlertsMessage([out("1", "a"), out("2", "b"), out("3", "c"), move({ id: "4", kind: "exchangeIn", toExchange: "OKX", usd: 8e6, amount: 2_000 })]) ?? "";
+    assert.match(text, /WHALES ACCUMULATING · <b>BTC<\/b>/);
+    assert.match(text, /3 wallets withdrew <b>300 BTC<\/b> \(\$30M\) from Binance/);
+    assert.match(text, /≈ 100 BTC \(\$10M\) each/);
+    assert.match(text, /WHALES SELLING · <b>ETH<\/b>/);
+    assert.equal(signalOf(10, 10), "mixed");
+    assert.equal(signalOf(0, 0), "moving");
+  });
+  it("recaps one day of exchange flows per coin", () => {
+    const day = "2026-12-16";
+    const text = whaleDailyMessage(day, [
+      move({ id: "1", kind: "exchangeOut", fromExchange: "Binance", amount: 300, usd: 9e5 * 10 }),
+      move({ id: "2", kind: "exchangeIn", toExchange: "OKX", amount: 100, usd: 3e6 }),
+      move({ id: "3", kind: "exchangeIn", toExchange: "OKX", time: "2026-12-15T10:00:00.000Z" }),
+    ]) ?? "";
+    assert.match(text, /net accumulated <b>200 ETH<\/b> \(\$6M\)/);
+    assert.equal(whaleDailyMessage("2026-12-01", [move({})]), null);
+  });
+  it("splits burns into a top 3 and the rest", () => {
+    const row = (symbol: string, usdv: number) => ({ symbol, slug: symbol.toLowerCase(), label: "burn" as const, amount: 1, usd: usdv, changePct: null });
+    const text = burnsMessage("2026-12-16", [row("A", 1e3), row("B", 5e6), row("C", 4e6), row("D", 3e6), row("E", 2e6)]) ?? "";
+    assert.ok(text.indexOf("🥇") < text.indexOf("THE REST"));
+    assert.match(text, /🥇 <a[^>]*><b>B<\/b>/);
+    assert.match(text, /THE REST[\s\S]*<b>E<\/b>[\s\S]*<b>A<\/b>/);
+  });
+  it("shows different companies each day, least recently shown first", () => {
+    const hot = ["A", "B", "C", "D"].map((id, i) => ({ id, valuationScore: i }));
+    assert.deepEqual(pickAgentCompanies(hot, {}).map((c) => c.id), ["A", "B", "C"]);
+    assert.deepEqual(pickAgentCompanies(hot, { A: "2026-12-16", B: "2026-12-16", C: "2026-12-16" }).map((c) => c.id), ["D", "A", "B"]);
+  });
+  it("reads Wikipedia's current events and picks one item per category", () => {
+    assert.equal(newsPageTitle("2026-12-07"), "Portal:Current_events/2026_December_7");
+    const wiki = [
+      "'''Armed conflicts and attacks'''",
+      "*[[War]]",
+      "**[[Iran]] attacks at least eight [[tanker (ship)|tankers]] in a single day. [https://example.com/a (Al Jazeera)]",
+      "'''Business and economy'''",
+      "*''Asiana Airlines'' merges with [[Korean Air]] after its final flight. [https://example.com/b (Yonhap)]",
+      "'''Sports'''",
+      "*A team wins a cup final after extra time in the evening. [https://example.com/c (BBC)]",
+    ].join("\n");
+    const items = parseCurrentEvents(wiki);
+    assert.equal(items.length, 3);
+    const picked = pickNews(items);
+    assert.deepEqual(picked.map((i) => i.category), ["Business and economy", "Armed conflicts and attacks"]);
+    assert.equal(picked[0].text, "Asiana Airlines merges with Korean Air after its final flight.");
+    assert.equal(picked[1].sourceName, "Al Jazeera");
   });
   it("counts Bitcoin as accumulated only when it comes out of an exchange", () => {
     const since = Date.parse("2026-12-10T00:00:00Z");
