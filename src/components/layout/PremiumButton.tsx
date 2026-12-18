@@ -6,14 +6,50 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { normalizeTelegramUser, offerAt, PREMIUM } from "@/lib/premium";
 
-const BENEFITS = [
-  "whales",
-  "burns",
-  "market",
-  "stocks",
-  "weekly",
-  "price",
-] as const;
+/** What the channel brings; `glow` cards are highlighted with a colored frame. */
+const FEATURES: { key: string; icon: string; glow?: string; tag?: string; chips?: number }[] = [
+  { key: "whales", icon: "🐋", glow: "from-[#22d3ee] via-[#34e39a] to-[#22d3ee] shadow-[0_0_28px_-8px_#22d3ee]", tag: "from-[#34e39a] to-[#22d3ee]" },
+  { key: "burns", icon: "🔥" },
+  { key: "revenue", icon: "📊" },
+  { key: "agent", icon: "🤖", glow: "from-[#ffb648] via-[#ff3d81] to-[#a855f7] shadow-[0_0_28px_-8px_#ff3d81]", tag: "from-[#a855f7] to-[#ff3d81]", chips: 4 },
+  { key: "news", icon: "🌍" },
+];
+
+function Feature({ f, t }: { f: (typeof FEATURES)[number]; t: ReturnType<typeof useTranslations<"premium">> }) {
+  const body = (
+    <div className="flex gap-3">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-lg" aria-hidden="true">
+        {f.icon}
+      </span>
+      <div className="min-w-0">
+        {f.tag ? (
+          <span className={`mb-1 inline-block rounded-full bg-gradient-to-r ${f.tag} px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black`}>
+            {t(`features.${f.key}.tag`)}
+          </span>
+        ) : null}
+        <p className={`text-sm font-extrabold leading-snug ${f.glow ? "premium-text" : "text-text"}`}>{t(`features.${f.key}.title`)}</p>
+        <p className="mt-0.5 text-[13px] leading-snug text-muted">{t(`features.${f.key}.text`)}</p>
+        {f.chips ? (
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {Array.from({ length: f.chips }, (_, i) => (
+              <li key={i} className="flex items-center gap-1 rounded-full border border-up/50 bg-up/10 px-2 py-0.5 text-[11px] font-semibold text-up">
+                <Check className="size-3" aria-hidden="true" />
+                {t(`features.${f.key}.chip${i + 1}`)}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {f.glow ? <p className="mt-1.5 text-[13px] font-bold leading-snug text-up">{t(`features.${f.key}.accent`)}</p> : null}
+      </div>
+    </div>
+  );
+  if (!f.glow) return <li className="px-1">{body}</li>;
+  return (
+    <li className={`rounded-2xl bg-gradient-to-r p-[1.5px] ${f.glow}`}>
+      <div className="rounded-[15px] bg-[#0b0817] p-3">{body}</div>
+    </li>
+  );
+}
 
 function useNow(active: boolean): number {
   const [now, setNow] = useState(() => Date.now());
@@ -300,17 +336,9 @@ export function PremiumButton() {
                         </div>
                       ) : null}
 
-                      <ul className="mt-5 space-y-2.5">
-                        {BENEFITS.map((b) => (
-                          <li key={b} className="flex gap-2.5 text-sm">
-                            <Check
-                              className="mt-0.5 size-4 shrink-0 text-up"
-                              aria-hidden="true"
-                            />
-                            <span className="text-text/90">
-                              {t(`benefits.${b}`)}
-                            </span>
-                          </li>
+                      <ul className="mt-5 space-y-3.5">
+                        {FEATURES.map((f) => (
+                          <Feature key={f.key} f={f} t={t} />
                         ))}
                       </ul>
 

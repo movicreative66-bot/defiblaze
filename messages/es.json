@@ -1259,7 +1259,7 @@
   "premium": {
     "button": "Premium",
     "title": "DefiBlaze Premium",
-    "subtitle": "Canal privado de Telegram con los datos del sitio, al momento.",
+    "subtitle": "Un canal privado de Telegram (en inglés) con los datos del sitio, a medida que pasan.",
     "launch": "Precio de lanzamiento",
     "perMonth": "/mes",
     "monthly": "Plan mensual · sin renovación automática: renovás pagando cada mes.",
@@ -1272,13 +1272,35 @@
     "slotsLeft": "Quedan {left} de {total} cupos",
     "slotsAt": "a US${price}",
     "keepPrice": "Termina el 31 de enero o cuando se ocupen los cupos, lo que pase primero; después cuesta US${regular}. Si entrás a US${price}, mantenés ese precio mientras renueves cada mes.",
-    "benefits": {
-      "whales": "Alertas de ballenas: entradas y salidas de exchanges y grandes movimientos entre wallets",
-      "burns": "Quemas y recompras de cada día, token por token",
-      "market": "Resumen del mercado: lo que más sube y baja, y los flujos de Binance y OKX",
-      "stocks": "Reportes de ingresos de las empresas que cumplen las 4 bases del Radar",
-      "weekly": "Cada lunes: monedas destacadas y qué están acumulando las ballenas",
-      "price": "Todo automático y con datos públicos verificables"
+    "features": {
+      "whales": {
+        "tag": "Medidor de ballenas",
+        "title": "Seguimiento de ballenas + medidor",
+        "text": "Los movimientos grandes que entran y salen de los exchanges, agrupados por moneda, con una señal: ballenas acumulando o vendiendo.",
+        "accent": "Mirá cuándo acumulan las ballenas, y cuándo venden."
+      },
+      "burns": {
+        "title": "Quemas y tokenomics",
+        "text": "Quemas y recompras de cada día, token por token, con oferta, inflación y deflación en el sitio."
+      },
+      "revenue": {
+        "title": "Ingresos de cripto y empresas",
+        "text": "Ingresos, ganancias y cifras clave de protocolos cripto y empresas que cotizan en bolsa."
+      },
+      "agent": {
+        "tag": "Agente DefiBlaze",
+        "title": "Buscador de empresas subvaluadas",
+        "text": "Cada día, 3 empresas que pasan cuatro filtros:",
+        "chip1": "Rentable",
+        "chip2": "Poca deuda",
+        "chip3": "Paga a sus accionistas",
+        "chip4": "Barata frente a su sector",
+        "accent": "Con precio, deuda, ingresos, margen y por qué entró en la lista."
+      },
+      "news": {
+        "title": "Noticias globales, financieras y cripto",
+        "text": "Los hechos importantes del día en el mundo, cada uno con su fuente."
+      }
     },
     "start": "Comenzar",
     "payNote": "Pagás con tu cripto favorita escaneando un QR (NOWPayments).",

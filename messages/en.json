@@ -1272,13 +1272,35 @@
     "slotsLeft": "{left} of {total} spots left",
     "slotsAt": "at US${price}",
     "keepPrice": "Ends on January 31 or when the spots are taken, whichever comes first; after that it costs US${regular}. Join at US${price} and keep that price while you renew every month.",
-    "benefits": {
-      "whales": "Whale alerts: exchange inflows and outflows and large wallet-to-wallet moves",
-      "burns": "Daily burns and buybacks, token by token",
-      "market": "Market summary: top gainers and losers, and Binance and OKX flows",
-      "stocks": "Revenue reports of the companies that meet the Radar's 4 bases",
-      "weekly": "Every Monday: highlighted coins and what whales are accumulating",
-      "price": "Fully automatic, with verifiable public data"
+    "features": {
+      "whales": {
+        "tag": "Whale meter",
+        "title": "Whale tracking + whale meter",
+        "text": "Big moves into and out of exchanges, grouped by coin, with a signal: whales accumulating or selling.",
+        "accent": "See when whales accumulate, and when they sell."
+      },
+      "burns": {
+        "title": "Token burns & tokenomics",
+        "text": "Daily burns and buybacks token by token, with supply, inflation and deflation on the site."
+      },
+      "revenue": {
+        "title": "Crypto & company revenue",
+        "text": "Revenue, profit and key figures of crypto protocols and listed companies."
+      },
+      "agent": {
+        "tag": "DefiBlaze Agent",
+        "title": "Undervalued company scanner",
+        "text": "Every day, 3 companies that pass four filters:",
+        "chip1": "Profitable",
+        "chip2": "Low debt",
+        "chip3": "Pays shareholders",
+        "chip4": "Cheap vs its sector",
+        "accent": "With price, debt, revenue, margin and why it made the list."
+      },
+      "news": {
+        "title": "Global financial & crypto news",
+        "text": "The day's important world events, each with its source."
+      }
     },
     "start": "Get started",
     "payNote": "Pay with your favorite crypto by scanning a QR code (NOWPayments).",
