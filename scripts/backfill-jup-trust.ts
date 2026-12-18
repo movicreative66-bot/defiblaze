@@ -39,7 +39,7 @@ async function main() {
     for (let i = 0; i < days.length; i += 4) {
       await Promise.all(
         days.slice(i, i + 4).map(async ([day, sig]) => {
-          const tx = await rpc.call<ParsedTx>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }]);
+          const tx = await rpc.call<ParsedTx>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "finalized" }]);
           const keys = tx.transaction.message.accountKeys.map((k) => k.pubkey);
           const post = tx.meta?.postTokenBalances.find((b) => keys[b.accountIndex] === pubkey && b.mint === mint);
           const amount = post ? Number(post.uiTokenAmount.uiAmountString) : 0;

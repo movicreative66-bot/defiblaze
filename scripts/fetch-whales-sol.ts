@@ -160,7 +160,7 @@ async function main(): Promise<void> {
 
     const txs: SolParsedTx[] = [];
     await mapLimit([...toRead.keys()], 4, async (sig) => {
-      const tx = await rpc.call<SolParsedTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "finalized" }]);
+      const tx = await rpc.call<SolParsedTx | null>("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 1, commitment: "finalized" }]);
       if (tx) txs.push(tx);
     });
 
