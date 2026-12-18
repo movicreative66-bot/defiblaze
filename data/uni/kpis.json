@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T22:24:43.335Z",
+  "generatedAt": "2026-12-18T00:35:12.864Z",
   "asOfDay": "2026-12-16",
   "burn": {
     "measuredFrom": null,
@@ -15,19 +15,19 @@
     "ytd": {
       "year": 2026,
       "amount": 15858000,
-      "usd": 64662098.87538
+      "usd": 64079776.46448
     },
     "total": {
       "amount": 115886000,
       "programmatic": 15886000,
       "oneTime": 100000000,
-      "usd": 472533231.82446
+      "usd": 468277776.22415996
     },
     "projection": {
       "windowDays": 30,
       "amount": 21291666.666666668,
-      "usd": 86818252.94625,
-      "pctOfCirculating": 3.4244501817085355,
+      "usd": 86036400.59,
+      "pctOfCirculating": 3.4244722127400653,
       "change": {
         "pct": 45.348837209302324,
         "period": "30d"
@@ -36,41 +36,41 @@
   },
   "market": {
     "price": {
-      "value": 4.07756961,
+      "value": 4.04084856,
       "change": {
-        "pct": 7.136871257403407,
+        "pct": 4.281669021371856,
         "period": "24h"
       }
     },
     "volume24h": {
-      "value": 1689241908.51,
+      "value": 1507001020.13,
       "change": {
-        "pct": 6.822204181923694,
+        "pct": -10.788323890255949,
         "period": "1d"
       }
     },
     "swapFees24h": {
-      "value": 1598512,
+      "value": 1445752,
       "change": {
-        "pct": 14.090356600168583,
+        "pct": -9.556387440319497,
         "period": "1d"
       }
     },
     "protocolFees24h": {
-      "value": 166249,
+      "value": 145973,
       "change": {
-        "pct": -1.1734423949162718,
+        "pct": -12.196163585946382,
         "period": "1d"
       }
     },
     "marketCap": {
-      "value": 2540687996.0768204,
+      "value": 2513349070.994026,
       "change": {
-        "pct": 7.136871257403407,
+        "pct": 4.281669021371856,
         "period": "24h"
       }
     },
-    "circulatingSupply": 621754311.988378
+    "circulatingSupply": 621750311.988378
   },
   "coverage30d": {
     "value": 0.12831189321674713,

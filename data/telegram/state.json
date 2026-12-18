@@ -1,5 +1,9 @@
 {
   "postedMoves": [
+    "0xd37f9f9e2690e0d9d8e5e37754e8832a95681a2de857ba750c340892ae89f6c8:external",
+    "7c7ae9970b3ab3a0924daf0443896fe80084515f443cdcdfa7c4f418485764fb:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
+    "d5275bbbe6cebf1df7e01cef112bb27cb7c6c29d03dc0b9d55a451b8c33c10c6:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
+    "0x72283c1075008a378d84e328246f4f6ed96e3d86526a4282ceec1a421522174f:external",
     "39380e18db7dccf7a8cab8ee8b64bf3f2e920df9c3f8885903bb76df8b288ee0:bc1qzeauguk8nyzfgy2jcv8jwjdhv0xaw75y46l7klja6zy8pvzvlnjqc7hlmc",
     "0x0f720b1e26ed2a6cea02db4f21e72b3d03279402beed46d023735cf406bad8cd:external",
     "ca0a29e636b2edbdf40273a6baff31cbf96c870972d01a15680816f659e99e55:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
@@ -59,9 +63,6 @@
     "de5a464b2ebff699f3e77891b8c5ee20799ea42b02c020b2428bb40b891fb101:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
     "215ff2a6bd702ca737a6a0014677ae1e796318106715619ba64277bbaf9125be:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
     "301fe66be377449b99a2a6fb361bd1fe2eb4926b552c84b68b40c661752da7e3:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
-    "40c8edb8b0345a0262041c292d96694097110cfdad5b926d8097c63592dd2c5e:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
-    "f299098fbdddad519663f8cd99ec01d4805da9ca7b17b97888eacee9641b8052:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
-    "526f83a9b94fce48deceb3fbd22677a91afe0baca5b02bf6320180c2615f2a23:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
     "0x688f55ce928abb6978db758164fab1648a2d72e9db84a8bad1396f6e827e5cee:external",
     "0x65624b0e71795f4dd96f1badb6cfd661c29d1b7b6047934679d27c3090755909:external",
     "0xddce22cd4b563f57e9209b2ea504a81ff8d1600e063aac6f070fb62e0671df3c:external",
@@ -69,8 +70,11 @@
     "0x3f477cfc534bb657c4ebf577578e059e7af6eff692835a2bd66af7e1bb329971:external",
     "0x3ba7e5ee07a20770dae0dd0dde0d76e685b6a1c1ff12165ad7832bb87036511d:external",
     "0xc725d4a34d69a0fbf2967476e10473843501af458d5e6be449def4cb19765b4b:external",
-    "0xdf69d66667b1eb4e83c6a0ad235cd1126aacae231cf5fefd59b8e2c33301089e:external",
     "3DJXHQSMW8Eayk4EdfDkmzuTPpQwpnE18W3thXcGEzcPtYtiQ7RSzSJ5jGsG2G5RyNSqmQ9cXtz6zniwm5JahMFQ:SOL:ALNAXViCXZ7cTMJRAuX1k8yasEFVnvF2hBo5W68vUZNm",
+    "40c8edb8b0345a0262041c292d96694097110cfdad5b926d8097c63592dd2c5e:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
+    "f299098fbdddad519663f8cd99ec01d4805da9ca7b17b97888eacee9641b8052:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
+    "526f83a9b94fce48deceb3fbd22677a91afe0baca5b02bf6320180c2615f2a23:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
+    "0xdf69d66667b1eb4e83c6a0ad235cd1126aacae231cf5fefd59b8e2c33301089e:external",
     "a88b04b942d4ba27a61f38abd6a85b099cdab3fe7ac3fb4651a9e603f693d17f:32V6a7K46pSb1XQNGdrmdE2wjgndVfJPet",
     "a5502e25a92975b136b348a3499ceff7a4047415bb90e27dad2a091e0e470516:bc1q462kc9vnymx6lf05ttj4a6c0js08tfrnseqca8",
     "bb8a92c5aa38871b4c67acbb7c5fbe86547844f8516ee5d044900e07c363789b:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
@@ -115,7 +119,7 @@
     "4fb1763f34a6d8b6580eb3d82af3e61cab27168cc1f06e98e129618dc4f4909f:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj",
     "9ce176cd35b58ad04df6e67f6525a6ea36fbb668206572242e43d4e4e3c5cb85:bc1qhp7n555hk5mxlp3pz0347nzah8gazwe7wp5fjj"
   ],
-  "lastDaily": "2026-12-16",
+  "lastDaily": "2026-12-17",
   "lastWeekly": null,
   "stockPeriods": {
     "AAPL": "2026-09-26",
@@ -311,5 +315,5 @@
     "OUST": "2026-09-30",
     "NVTS": "2026-09-30"
   },
-  "updatedAt": "2026-12-17T22:44:00.962Z"
+  "updatedAt": "2026-12-18T01:03:05.525Z"
 }
