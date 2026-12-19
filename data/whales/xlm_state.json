@@ -1,14 +1,14 @@
 {
   "chain": "xlm",
-  "lastBlock": 66084289,
-  "updatedAt": "2026-12-19T20:40:16.478Z",
+  "lastBlock": 66085684,
+  "updatedAt": "2026-12-19T22:36:33.803Z",
   "lastRun": {
-    "fromBlock": 66082873,
-    "toBlock": 66084289,
-    "transfersRead": 37269,
+    "fromBlock": 66084290,
+    "toBlock": 66085684,
+    "transfersRead": 50888,
     "movesKept": 1,
     "walletsValued": 0,
-    "alchemyCu": 100,
+    "alchemyCu": 140,
     "publicNodeCalls": 0
   },
   "errors": []

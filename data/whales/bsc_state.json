@@ -15,6 +15,10 @@
   },
   "errors": [
     {
+      "at": "2026-12-19T22:22:13.538Z",
+      "message": "PublicNode eth_getLogs: HTTP 403"
+    },
+    {
       "at": "2026-12-19T20:24:43.233Z",
       "message": "PublicNode eth_getLogs: HTTP 403"
     },
@@ -88,10 +92,6 @@
     },
     {
       "at": "2026-12-18T10:35:59.352Z",
-      "message": "PublicNode eth_getLogs: pruned history unavailable"
-    },
-    {
-      "at": "2026-12-18T08:42:35.732Z",
       "message": "PublicNode eth_getLogs: pruned history unavailable"
     }
   ]
