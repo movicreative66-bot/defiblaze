@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:29:09.549Z",
+  "generatedAt": "2026-12-19T00:34:13.355Z",
   "asOfDay": "2026-12-17",
   "burn": {
     "measuredFrom": null,
@@ -15,19 +15,19 @@
     "ytd": {
       "year": 2026,
       "amount": 15902000,
-      "usd": 69510723.0125
+      "usd": 69841578.27528
     },
     "total": {
       "amount": 115930000,
       "programmatic": 15930000,
       "oneTime": 100000000,
-      "usd": 506752491.4375
+      "usd": 509164518.26519996
     },
     "projection": {
       "windowDays": 30,
       "amount": 21486333.333333332,
-      "usd": 93920925.97708333,
-      "pctOfCirculating": 3.4559373081876754,
+      "usd": 94367968.26492,
+      "pctOfCirculating": 3.455959542934451,
       "change": {
         "pct": 46.92179700499168,
         "period": "30d"
@@ -36,41 +36,41 @@
   },
   "market": {
     "price": {
-      "value": 4.37119375,
+      "value": 4.39199964,
       "change": {
-        "pct": 7.110849056603757,
+        "pct": 8.572088595670003,
         "period": "24h"
       }
     },
     "volume24h": {
-      "value": 1531873896.13,
+      "value": 1226375569.01,
       "change": {
-        "pct": -9.315895585304695,
+        "pct": -19.9427856230063,
         "period": "1d"
       }
     },
     "swapFees24h": {
-      "value": 1499137,
+      "value": 1291654,
       "change": {
-        "pct": -6.216719048715305,
+        "pct": -13.840162706944062,
         "period": "1d"
       }
     },
     "protocolFees24h": {
-      "value": 178451,
+      "value": 189341,
       "change": {
-        "pct": 7.339593020108391,
+        "pct": 6.1025155364778,
         "period": "1d"
       }
     },
     "marketCap": {
-      "value": 2719068198.2863364,
+      "value": 2725359497.2011867,
       "change": {
-        "pct": 7.110849056603757,
+        "pct": 8.572088595670003,
         "period": "24h"
       }
     },
-    "circulatingSupply": 621722311.988378
+    "circulatingSupply": 621718311.988378
   },
   "coverage30d": {
     "value": 0.12762089611184096,
