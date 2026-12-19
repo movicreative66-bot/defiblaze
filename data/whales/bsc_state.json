@@ -15,6 +15,10 @@
   },
   "errors": [
     {
+      "at": "2026-12-19T16:27:54.980Z",
+      "message": "PublicNode eth_getLogs: HTTP 403"
+    },
+    {
       "at": "2026-12-19T14:23:06.439Z",
       "message": "PublicNode eth_getLogs: HTTP 403"
     },
@@ -89,10 +93,6 @@
     {
       "at": "2026-12-18T02:38:02.935Z",
       "message": "native BNB: The operation was aborted due to timeout"
-    },
-    {
-      "at": "2026-12-16T12:41:59.932Z",
-      "message": "PublicNode eth_getLogs: HTTP 403"
     }
   ]
 }
