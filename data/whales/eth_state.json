@@ -1,15 +1,15 @@
 {
   "chain": "eth",
-  "lastBlock": 26661142,
-  "updatedAt": "2026-12-19T01:32:46.673Z",
+  "lastBlock": 26661446,
+  "updatedAt": "2026-12-19T02:34:04.681Z",
   "lastRun": {
-    "fromBlock": 26660869,
-    "toBlock": 26661142,
-    "transfersRead": 88825,
-    "movesKept": 72,
-    "walletsValued": 20,
-    "alchemyCu": 2880,
-    "publicNodeCalls": 338
+    "fromBlock": 26661143,
+    "toBlock": 26661446,
+    "transfersRead": 100668,
+    "movesKept": 68,
+    "walletsValued": 17,
+    "alchemyCu": 3360,
+    "publicNodeCalls": 316
   },
   "errors": []
 }
