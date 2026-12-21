@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-21T16:56:05.830Z",
+  "updatedAt": "2026-12-21T18:49:59.321Z",
   "rows": [
     {
       "chain": "eth",
       "address": "0x37305b1cd40574e4c5ce33f8e8306be057fd7341",
-      "valueUsd": 3545856608.6338983,
+      "valueUsd": 3545776667.3934417,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -21,14 +21,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 73,
+        "other": 71,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
-      "valueUsd": 2680595199.139025,
+      "valueUsd": 2680872169.909688,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -52,7 +52,7 @@
     {
       "chain": "sol",
       "address": "7VHUFJHWu2CuExkJcJrzhQPJ2oygupTWkL2A2For4BmE",
-      "valueUsd": 1832692294.222472,
+      "valueUsd": 1832650933.46472,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -69,14 +69,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 236,
+        "other": 246,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "A3znyaRYUvi7GbQv1pp9CqqiVo7anddU9rPKFH55V28R",
-      "valueUsd": 1675563481.6159885,
+      "valueUsd": 1675736607.0783641,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -100,7 +100,7 @@
     {
       "chain": "eth",
       "address": "0x0e58e8993100f1cbe45376c410f97f4893d9bfcd",
-      "valueUsd": 1531049213.4316118,
+      "valueUsd": 1528102257.8027563,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -124,7 +124,7 @@
     {
       "chain": "eth",
       "address": "0x742d35cc6634c0532925a3b844bc454e4438f44e",
-      "valueUsd": 1103377031.2998915,
+      "valueUsd": 1101325129.1028519,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -148,7 +148,7 @@
     {
       "chain": "eth",
       "address": "0x1d48963dd8fada6ab5c2c7b92eba81ecc5030270",
-      "valueUsd": 659344682.0140169,
+      "valueUsd": 658368759.6370609,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -172,7 +172,7 @@
     {
       "chain": "sol",
       "address": "Cfq1ts1iFr1eUWWBm8eFxUzm5R3YA3UvMZznwiShbgZt",
-      "valueUsd": 606740901.7324599,
+      "valueUsd": 597499111.9413077,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -196,7 +196,7 @@
     {
       "chain": "eth",
       "address": "0xb45465f0692c1266aa28da8c78fa19e2e147f61c",
-      "valueUsd": 450478769.9758595,
+      "valueUsd": 450468613.8447798,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -220,7 +220,7 @@
     {
       "chain": "sol",
       "address": "H8BgJgae6qhMtf7BM2JtddywSQt11WdxHHxkGLNX5hss",
-      "valueUsd": 437224187.29626924,
+      "valueUsd": 437214330.1075262,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -246,7 +246,7 @@
     {
       "chain": "eth",
       "address": "0x7dafba1d69f6c01ae7567ffd7b046ca03b706f83",
-      "valueUsd": 351902259.5918944,
+      "valueUsd": 351471868.9907904,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -270,7 +270,7 @@
     {
       "chain": "eth",
       "address": "0x87fc29c23a5a408f490a500d680c133644525162",
-      "valueUsd": 325597283.729518,
+      "valueUsd": 325589943.1327131,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -287,14 +287,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
-      "valueUsd": 317926528.77746075,
+      "valueUsd": 316593746.36801267,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -318,7 +318,7 @@
     {
       "chain": "sol",
       "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
-      "valueUsd": 314690951.3847279,
+      "valueUsd": 313371733.22872347,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -342,7 +342,7 @@
     {
       "chain": "eth",
       "address": "0xbc9dff3e8a65e068d3348eda3c117476a2d8b089",
-      "valueUsd": 303930824.98911667,
+      "valueUsd": 303923972.87801784,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -366,7 +366,7 @@
     {
       "chain": "eth",
       "address": "0xcffad3200574698b78f32232aa9d63eabd290703",
-      "valueUsd": 255819791.36839804,
+      "valueUsd": 255633770.34397408,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -383,14 +383,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 30,
+        "other": 31,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
-      "valueUsd": 242418342.00979352,
+      "valueUsd": 242175639.11149222,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -414,7 +414,7 @@
     {
       "chain": "sol",
       "address": "4Dg89gRmz8rUrTRiBP6XzfWJWtEuAxEYAWXn64AE3xvi",
-      "valueUsd": 223769346.44484445,
+      "valueUsd": 223764301.0425668,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -438,7 +438,7 @@
     {
       "chain": "eth",
       "address": "0xd2dd7b597fd2435b6db61ddf48544fd931e6869f",
-      "valueUsd": 215668747.2798028,
+      "valueUsd": 215463822.93951598,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -462,31 +462,7 @@
     {
       "chain": "eth",
       "address": "0xb61a16bda6d61d9b8ad493bf05962c5b98d1712f",
-      "valueUsd": 213591743.62292942,
-      "tier": "institutional",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "sol",
-      "address": "8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC",
-      "valueUsd": 211719840.50931314,
+      "valueUsd": 213180623.33650655,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -510,7 +486,7 @@
     {
       "chain": "eth",
       "address": "0x0069d78b885f690964467c1b7ce5ad85ed076854",
-      "valueUsd": 208993518.61706954,
+      "valueUsd": 209015112.7450207,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -532,9 +508,33 @@
       }
     },
     {
+      "chain": "sol",
+      "address": "8UhbNoBXmGoxJr2TeWW8wmSMoWmjS2rTT2tVJxzuTogC",
+      "valueUsd": 208494954.94395632,
+      "tier": "institutional",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0x7764a3d72667eb277ab405ecbf9e21ad25d0ca6a",
-      "valueUsd": 199776067.71307173,
+      "valueUsd": 199796709.4923419,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -560,7 +560,7 @@
     {
       "chain": "eth",
       "address": "0x38deed04e386376d2fda3fafc7e64867e9702e66",
-      "valueUsd": 199000260.71960232,
+      "valueUsd": 198995774.20627663,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -584,7 +584,7 @@
     {
       "chain": "eth",
       "address": "0x08e881b3d360a67a07baf47588373164ac29277d",
-      "valueUsd": 195801194.61842883,
+      "valueUsd": 195424317.4889875,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -608,7 +608,7 @@
     {
       "chain": "eth",
       "address": "0x1c3b25019ed4e4876e7af7903cc3e1e23287c337",
-      "valueUsd": 192365343.80155933,
+      "valueUsd": 192361001.9365095,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -625,14 +625,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 15,
+        "other": 16,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
-      "valueUsd": 180558460.2087722,
+      "valueUsd": 180243648.8419863,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -649,14 +649,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 7,
+        "other": 6,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xad8ae4e49e764e95c786d4f9cb0110c2a15126f0",
-      "valueUsd": 178921554.3153797,
+      "valueUsd": 178695203.44739318,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -673,14 +673,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "8Vkgsarud8mSc1gkzayGA7XhNQfq4wDJRxTWDgq8RaJD",
-      "valueUsd": 170440750.39980763,
+      "valueUsd": 170436907.79410437,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -704,7 +704,7 @@
     {
       "chain": "eth",
       "address": "0xf584f8728b874a6a5c7a8d4d387c9aae9172d621",
-      "valueUsd": 168791295.21600035,
+      "valueUsd": 168761412.56979167,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -731,7 +731,7 @@
     {
       "chain": "hype",
       "address": "0x86dbaa55f0e65857b58109c3cb725deff4da3851",
-      "valueUsd": 165916718.3248151,
+      "valueUsd": 162750617.60243502,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -755,7 +755,7 @@
     {
       "chain": "eth",
       "address": "0x6073cf6d98404319f035d368541c765c06354169",
-      "valueUsd": 159131680.47020027,
+      "valueUsd": 158825384.68595874,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -779,7 +779,7 @@
     {
       "chain": "eth",
       "address": "0xc3f2f6c9a765c367c33ed11827bb676250481ca7",
-      "valueUsd": 156232408.59576407,
+      "valueUsd": 156228885.90648094,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -803,7 +803,7 @@
     {
       "chain": "eth",
       "address": "0x0b07f64abc342b68aec57c0936e4b6fd4452967e",
-      "valueUsd": 155309620.8339718,
+      "valueUsd": 155255351.1546819,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -827,7 +827,7 @@
     {
       "chain": "eth",
       "address": "0x817dafcee58beef498fe640dbe0fac09929920aa",
-      "valueUsd": 136403342.98987025,
+      "valueUsd": 136265969.4705563,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -851,7 +851,7 @@
     {
       "chain": "eth",
       "address": "0x3cc936b795a188f0e246cbb2d74c5bd190aecf18",
-      "valueUsd": 130605810.55888757,
+      "valueUsd": 130597888.56981643,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -875,7 +875,7 @@
     {
       "chain": "eth",
       "address": "0x66dae5dc633c09e9f788768692dd93265b9f71d2",
-      "valueUsd": 128870777.01718597,
+      "valueUsd": 128867871.55398537,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -892,14 +892,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "bsc",
       "address": "0xa74e8ae2f83d2564af25420ad4d6a7fe224b053f",
-      "valueUsd": 126689238.90264711,
+      "valueUsd": 125958626.493312,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -923,7 +923,7 @@
     {
       "chain": "eth",
       "address": "0x517ce9b6d1fcffd29805c3e19b295247fcd94aef",
-      "valueUsd": 125070889.68456279,
+      "valueUsd": 124966220.03842005,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -940,14 +940,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 3,
+        "other": 2,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x77134cbc06cb00b66f4c7e623d5fdbf6777635ec",
-      "valueUsd": 124512159.85237704,
+      "valueUsd": 124466626.30660105,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -962,9 +962,9 @@
         "signal": "steady"
       },
       "moves7d": {
-        "toExchange": 24,
+        "toExchange": 19,
         "fromExchange": 0,
-        "other": 56,
+        "other": 55,
         "exchanges": [
           "OKX"
         ]
@@ -973,7 +973,7 @@
     {
       "chain": "eth",
       "address": "0x999e77c988c4c1451d3b1c104a6cca7813a9946e",
-      "valueUsd": 123319031.82431267,
+      "valueUsd": 123083879.00905722,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -990,14 +990,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 0,
+        "other": 2,
         "exchanges": []
       }
     },
     {
       "chain": "bsc",
       "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
-      "valueUsd": 121613847.291974,
+      "valueUsd": 121357757.90264556,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1021,7 +1021,7 @@
     {
       "chain": "bsc",
       "address": "0x869bcee3a0bad2211a65c63ec47dbd3d85a84d68",
-      "valueUsd": 119010042.67218192,
+      "valueUsd": 118904486.9461761,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1045,31 +1045,7 @@
     {
       "chain": "eth",
       "address": "0xf61f100e63e5c6846d52196e3a1405ee9e6dc616",
-      "valueUsd": 115862491.21690467,
-      "tier": "institutional",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x7b1f8c55f0072f01250d2eb2b96fda4a64657535",
-      "valueUsd": 113070623.93530318,
+      "valueUsd": 115640389.23763688,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1093,7 +1069,7 @@
     {
       "chain": "eth",
       "address": "0x3b0ae3916523b00a9f873d19c030d50e60d13ad8",
-      "valueUsd": 112693283.31954496,
+      "valueUsd": 112501525.54508965,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1117,7 +1093,7 @@
     {
       "chain": "eth",
       "address": "0xb9277540d8cf63db984aabba91d2669fa67af823",
-      "valueUsd": 111439705.72733006,
+      "valueUsd": 111437193.29998615,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1139,9 +1115,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0x7b1f8c55f0072f01250d2eb2b96fda4a64657535",
+      "valueUsd": 110912957.1990272,
+      "tier": "institutional",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0xf417b3871a242930a264fca111a8a59c74d375d2",
-      "valueUsd": 109975039.96006063,
+      "valueUsd": 109972560.57291992,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1165,7 +1165,7 @@
     {
       "chain": "eth",
       "address": "0xa9cf4aa55c675badb68519e3cfa8f4be942e6d11",
-      "valueUsd": 103457794.24102063,
+      "valueUsd": 103309366.2907137,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1189,7 +1189,7 @@
     {
       "chain": "eth",
       "address": "0x26c66c787e537c97bf5eab631b899c9c36f719ee",
-      "valueUsd": 101034090.23567626,
+      "valueUsd": 100915980.54098588,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1213,7 +1213,7 @@
     {
       "chain": "eth",
       "address": "0x1186fcb478586338d86e116db853e2a8079745d3",
-      "valueUsd": 100821873.3652837,
+      "valueUsd": 100627811.94346938,
       "tier": "institutional",
       "d7": {
         "since": null,
@@ -1237,7 +1237,7 @@
     {
       "chain": "sol",
       "address": "3csuXZKah5rgpb8RiwX9XfjrMxcp3u1K9mBdCwL51spj",
-      "valueUsd": 99165235.49902408,
+      "valueUsd": 99165017.2718376,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1261,7 +1261,7 @@
     {
       "chain": "sol",
       "address": "F6ZjiBm1WgVXzez5vxHeBDgaVPQRfLyFb7GFwXvyZVxD",
-      "valueUsd": 98715210.13196477,
+      "valueUsd": 98716586.0680047,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1285,7 +1285,7 @@
     {
       "chain": "bsc",
       "address": "0x2e8f79ad740de90dc5f5a9f0d8d9661a60725e64",
-      "valueUsd": 97585725.73604815,
+      "valueUsd": 97552643.2410007,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1309,7 +1309,7 @@
     {
       "chain": "eth",
       "address": "0xdae4fdcb7fc93738ec6d5b1ea92b7c7f75e4f2f6",
-      "valueUsd": 96691279.9959451,
+      "valueUsd": 96701270.32125059,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1333,7 +1333,7 @@
     {
       "chain": "eth",
       "address": "0x549d835356d92983abb76e4cae639f7857963425",
-      "valueUsd": 96432110.6486371,
+      "valueUsd": 96415806.85907505,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1349,8 +1349,8 @@
       },
       "moves7d": {
         "toExchange": 0,
-        "fromExchange": 20,
-        "other": 121,
+        "fromExchange": 24,
+        "other": 116,
         "exchanges": [
           "Binance",
           "OKX"
@@ -1359,8 +1359,8 @@
     },
     {
       "chain": "eth",
-      "address": "0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0",
-      "valueUsd": 95502216.76860778,
+      "address": "0xadf0dd0096f158db1335bcada1499a7e66ebf04c",
+      "valueUsd": 95334739.2687377,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1377,14 +1377,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 28,
+        "other": 3,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
-      "address": "0xadf0dd0096f158db1335bcada1499a7e66ebf04c",
-      "valueUsd": 95334222.43695708,
+      "address": "0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0",
+      "valueUsd": 95318395.34576938,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1401,14 +1401,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 5,
+        "other": 26,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x77fb357f55bef5a70d30663955f8c9f35794df0e",
-      "valueUsd": 92852944.21511579,
+      "valueUsd": 92774580.57081404,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1432,7 +1432,7 @@
     {
       "chain": "eth",
       "address": "0x9db8e98c958740ad43b3f62c4d614b53d3829c46",
-      "valueUsd": 92653065.11039829,
+      "valueUsd": 92650976.25427268,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1454,33 +1454,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv",
-      "valueUsd": 92627529.65175216,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "eth",
       "address": "0xf4e6deea1b4da85c2d68db8d771d37ec1148b853",
-      "valueUsd": 92466657.50181639,
+      "valueUsd": 92296884.76488547,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1504,7 +1480,7 @@
     {
       "chain": "eth",
       "address": "0xbea9f7fd27f4ee20066f18def0bc586ec221055a",
-      "valueUsd": 91679347.70563999,
+      "valueUsd": 91502883.77015142,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1522,13 +1498,37 @@
         "toExchange": 0,
         "fromExchange": 0,
         "other": 1,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "sol",
+      "address": "9pkFKCR1mdS31JxjKdtmWg2awZUg6vJUYVY722DAcXzv",
+      "valueUsd": 91216641.62622139,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x345366e5142828a66ee80163b1f30dbe2eabd566",
-      "valueUsd": 90260926.797638,
+      "valueUsd": 90185490.34214526,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1545,14 +1545,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 3,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x4abf966ea49225a6744c57c53ceeea7ed84bdb75",
-      "valueUsd": 83980946.12235779,
+      "valueUsd": 83979052.77847831,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1569,14 +1569,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x091d1c972cb1648537a2ba78eaba371b1ce18336",
-      "valueUsd": 81840142.76579219,
+      "valueUsd": 81838449.70948973,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1592,8 +1592,8 @@
       },
       "moves7d": {
         "toExchange": 0,
-        "fromExchange": 4,
-        "other": 31,
+        "fromExchange": 6,
+        "other": 39,
         "exchanges": [
           "Binance"
         ]
@@ -1602,7 +1602,7 @@
     {
       "chain": "sol",
       "address": "3Ln6KEgLoMR2xFHfqtYazP7CxFQPDtUVVtwCVsLKVfmV",
-      "valueUsd": 78524320.79975395,
+      "valueUsd": 78407414.15733398,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1626,31 +1626,7 @@
     {
       "chain": "eth",
       "address": "0xb0a3a2b60e969afd26561429aa4c1444c57e4411",
-      "valueUsd": 77299076.63508035,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0x9427c397144098be4d901e76dd449f86872e96c4",
-      "valueUsd": 74866521.02558106,
+      "valueUsd": 77206538.61150353,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1674,7 +1650,7 @@
     {
       "chain": "eth",
       "address": "0x4e67722883ad992182e83b79bf06a93972963cac",
-      "valueUsd": 74859452.73653789,
+      "valueUsd": 74833147.44132856,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1697,8 +1673,8 @@
     },
     {
       "chain": "eth",
-      "address": "0x841ed663f2636863d40be4ee76243377dff13a34",
-      "valueUsd": 74256319.24715158,
+      "address": "0x9427c397144098be4d901e76dd449f86872e96c4",
+      "valueUsd": 74722418.33207086,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1715,14 +1691,38 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 6,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x841ed663f2636863d40be4ee76243377dff13a34",
+      "valueUsd": 74131151.0462078,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 7,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xaa8ba7d4611437141192e7ceced531bc0a133efb",
-      "valueUsd": 73819590.18999083,
+      "valueUsd": 73826994.21204744,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1739,14 +1739,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 72,
+        "other": 75,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x15da7556d5ed888306839bed06f868aeaedcb0d7",
-      "valueUsd": 71738139.35222068,
+      "valueUsd": 71719160.18678704,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1770,7 +1770,7 @@
     {
       "chain": "eth",
       "address": "0xf60dc2b5079abde7d4cc0cc1920f184dc9dc4907",
-      "valueUsd": 71410552.47198023,
+      "valueUsd": 71404780.867967,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1794,7 +1794,7 @@
     {
       "chain": "sol",
       "address": "8ZPaybdHeNwpoxmU1ALcbLoE3eK443Jq4emk82VCscag",
-      "valueUsd": 70824542.97613342,
+      "valueUsd": 70757828.67642881,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1818,7 +1818,7 @@
     {
       "chain": "eth",
       "address": "0xcc0f899a46c508a977d98a251da5b8cb276ad534",
-      "valueUsd": 70084038.86240585,
+      "valueUsd": 69949141.4658956,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1842,7 +1842,7 @@
     {
       "chain": "eth",
       "address": "0xee1bf4d7c53af2beafc7dc1dcea222a8c6d87ad9",
-      "valueUsd": 69444952.82814008,
+      "valueUsd": 69411610.17534342,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1866,7 +1866,7 @@
     {
       "chain": "eth",
       "address": "0x35696b0847ed8428a098cba726b6514582aa5fc7",
-      "valueUsd": 68509172.22958726,
+      "valueUsd": 68377306.14850691,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1890,7 +1890,7 @@
     {
       "chain": "bsc",
       "address": "0xa4856e07d14045014b2c3fece5460bd37b310f10",
-      "valueUsd": 67935517.67279294,
+      "valueUsd": 67548324.22536983,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1914,7 +1914,7 @@
     {
       "chain": "eth",
       "address": "0x5435bca90789f10c4eb19dcb20d0612e60d9c58f",
-      "valueUsd": 67188567.82986496,
+      "valueUsd": 67187052.0566755,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1931,14 +1931,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 11,
+        "other": 10,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xa21c1c71bdb218b3288df1f0494ce4c62b9f3ff6",
-      "valueUsd": 66985054.13993373,
+      "valueUsd": 66983543.47292818,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1962,7 +1962,7 @@
     {
       "chain": "eth",
       "address": "0x4d38769e5a15513b6312895a5ce17f0797a59160",
-      "valueUsd": 66984872.932042636,
+      "valueUsd": 66983362.613966905,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -1979,14 +1979,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 13,
+        "other": 11,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xefeca1fd01d10f47ebbd82b5ff9629ad9b082cfe",
-      "valueUsd": 66984823.10784926,
+      "valueUsd": 66983312.88553308,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2008,57 +2008,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "BBvQteuawKB2UtExfevL8HYLjWWsgmWXsp922vFbvCfT",
-      "valueUsd": 66162471.82277261,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "sol",
-      "address": "GTeSSwovPiVirpvWJpThUWiLDSLsuApmJw621Yom3MhB",
-      "valueUsd": 66162443.06178383,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "eth",
       "address": "0x5ee84d30c7ee57f63f71c92247ff31f95e26916b",
-      "valueUsd": 65518086.02667396,
+      "valueUsd": 65469578.21425761,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2082,7 +2034,7 @@
     {
       "chain": "eth",
       "address": "0xc0dbe443a6db61e109608db2422c16ab0708a4d8",
-      "valueUsd": 65425044.266451254,
+      "valueUsd": 65423569.26291328,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2105,8 +2057,32 @@
     },
     {
       "chain": "sol",
-      "address": "AvqFxKNrYZNvxsj2oWhLW8det68HzCXBqswshoD2TdT6",
-      "valueUsd": 63516390.155872285,
+      "address": "BBvQteuawKB2UtExfevL8HYLjWWsgmWXsp922vFbvCfT",
+      "valueUsd": 65154694.95475997,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "sol",
+      "address": "GTeSSwovPiVirpvWJpThUWiLDSLsuApmJw621Yom3MhB",
+      "valueUsd": 65154666.36459496,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2130,7 +2106,7 @@
     {
       "chain": "eth",
       "address": "0x3a9be9d5ccb98a942abd07e2461a3f528b3489b8",
-      "valueUsd": 63250617.61448702,
+      "valueUsd": 63226993.13091854,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2154,7 +2130,7 @@
     {
       "chain": "sol",
       "address": "6FEVkH17P9y8Q9aCkDdPcMDjvj7SVxrTETaYEm8f51Jy",
-      "valueUsd": 62977600.95473096,
+      "valueUsd": 62713561.034279734,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2171,14 +2147,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 8,
+        "other": 9,
         "exchanges": []
       }
     },
     {
-      "chain": "eth",
-      "address": "0x4a994fb903073e3fa72be313686f3cb2b4027b03",
-      "valueUsd": 61620251.274834424,
+      "chain": "sol",
+      "address": "AvqFxKNrYZNvxsj2oWhLW8det68HzCXBqswshoD2TdT6",
+      "valueUsd": 62548924.64152571,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2202,7 +2178,7 @@
     {
       "chain": "eth",
       "address": "0x72187db55473b693ded367983212fe2db3768829",
-      "valueUsd": 61551112.15390195,
+      "valueUsd": 61549724.01322037,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2225,8 +2201,8 @@
     },
     {
       "chain": "eth",
-      "address": "0x2cd70177b92939655e7217ef0f0c154bebcb4d95",
-      "valueUsd": 60772843.5103151,
+      "address": "0x4a994fb903073e3fa72be313686f3cb2b4027b03",
+      "valueUsd": 61501644.9330165,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2248,33 +2224,9 @@
       }
     },
     {
-      "chain": "bsc",
-      "address": "0x611f7bf868a6212f871e89f7e44684045ddfb09d",
-      "valueUsd": 60333982.914390296,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 4,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "eth",
-      "address": "0x37dab4f50b164cad717dda4de9c39a38cb7ab612",
-      "valueUsd": 60191209.89357333,
+      "address": "0x2cd70177b92939655e7217ef0f0c154bebcb4d95",
+      "valueUsd": 60655868.254591405,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2298,7 +2250,7 @@
     {
       "chain": "eth",
       "address": "0x55fe002aeff02f77364de339a1292923a15844b8",
-      "valueUsd": 60077516.69351467,
+      "valueUsd": 60075586.77315549,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2315,14 +2267,62 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 366,
+        "other": 370,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x37dab4f50b164cad717dda4de9c39a38cb7ab612",
+      "valueUsd": 60075354.16323509,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "bsc",
+      "address": "0x611f7bf868a6212f871e89f7e44684045ddfb09d",
+      "valueUsd": 60051361.06541365,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 4,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "CLNEVwuSAiGsvPtE74yLhda4beNfd8qfZXVKkUcAJZDL",
-      "valueUsd": 59964262.40986994,
+      "valueUsd": 59691224.509475276,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2339,14 +2339,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 9,
+        "other": 10,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xc0bc8ffc7d1339ccf81e8f4db0ca0bc82f30bbf6",
-      "valueUsd": 59760632.52852743,
+      "valueUsd": 59645605.571280524,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2370,7 +2370,7 @@
     {
       "chain": "hype",
       "address": "0xadfffc33cdc9970349cbcea3d73ec343d6ed116d",
-      "valueUsd": 59000064.12378417,
+      "valueUsd": 57874197.1977214,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2394,7 +2394,7 @@
     {
       "chain": "eth",
       "address": "0x17e5545b11b468072283cee1f066a059fb0dbf24",
-      "valueUsd": 56389447.53438019,
+      "valueUsd": 56280909.41662963,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2418,7 +2418,7 @@
     {
       "chain": "eth",
       "address": "0x1d791f12bb6808dc08ab365e2ec8913273c00193",
-      "valueUsd": 55972369.355820045,
+      "valueUsd": 55978152.103432514,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2442,7 +2442,7 @@
     {
       "chain": "eth",
       "address": "0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511",
-      "valueUsd": 55484085.306612,
+      "valueUsd": 55377308.27289834,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2459,14 +2459,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 46,
+        "other": 44,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x83b8499b5637bdf5b4c3ddb5ee1f54a24c8518bd",
-      "valueUsd": 53987885.956045665,
+      "valueUsd": 53986668.53468832,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2483,14 +2483,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 4,
+        "other": 9,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x1d245ec251053320f19c35cfb7baf9d6015d53b7",
-      "valueUsd": 53987760.73530288,
+      "valueUsd": 53986543.55494546,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2507,38 +2507,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 6,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "sol",
-      "address": "85WTujfJ9meJq5hfjAeb5gftj7n8Q7QTsZJbRqMD5ERS",
-      "valueUsd": 52929853.81373561,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
+        "other": 3,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "41zCUJsKk6cMB94DDtm99qWmyMZfp4GkAhhuz4xTwePu",
-      "valueUsd": 52912030.11535251,
+      "valueUsd": 52910736.10892678,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2555,14 +2531,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 227,
+        "other": 236,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x7f4cc27ecca9163587b9f8b6fc4928aa590fd0b9",
-      "valueUsd": 52774120.11550332,
+      "valueUsd": 52767671.05781969,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2586,9 +2562,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x76ec5a0d3632b2133d9f1980903305b62678fbd3",
-      "valueUsd": 50644330.18870601,
+      "chain": "sol",
+      "address": "85WTujfJ9meJq5hfjAeb5gftj7n8Q7QTsZJbRqMD5ERS",
+      "valueUsd": 52123633.93220842,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2610,9 +2586,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "8UHpWBnhYNeAQURWjAABp8vSrzfYa69o7sfi65vYLC42",
-      "valueUsd": 50630358.03930085,
+      "chain": "eth",
+      "address": "0x76ec5a0d3632b2133d9f1980903305b62678fbd3",
+      "valueUsd": 50620480.09730388,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2636,7 +2612,31 @@
     {
       "chain": "sol",
       "address": "2GAPBYrsxR8pUaDaWGKkAJUf6DcBZrxMjpZ423kLDia1",
-      "valueUsd": 50463392.15782646,
+      "valueUsd": 50462254.25263324,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "sol",
+      "address": "8UHpWBnhYNeAQURWjAABp8vSrzfYa69o7sfi65vYLC42",
+      "valueUsd": 49859163.70218532,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2660,7 +2660,7 @@
     {
       "chain": "sol",
       "address": "9SLPTL41SPsYkgdsMzdfJsxymEANKr5bYoBsQzJyKpKS",
-      "valueUsd": 49138884.935312726,
+      "valueUsd": 48653526.67328888,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2682,33 +2682,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x1157a2076b9bb22a85cc2c162f20fab3898f4101",
-      "valueUsd": 48456804.79724361,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 28,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "sol",
       "address": "FxteHmLwG9nk1eL4pjNve3Eub2goGkkz6g6TbvdmW46a",
-      "valueUsd": 48423705.046748295,
+      "valueUsd": 48341039.26283628,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2733,8 +2709,32 @@
     },
     {
       "chain": "eth",
+      "address": "0x1157a2076b9bb22a85cc2c162f20fab3898f4101",
+      "valueUsd": 48288839.08850376,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 22,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
       "address": "0xde6cf64ec6ad9fc35b38fff55cae1f469cbc1703",
-      "valueUsd": 47416225.885012805,
+      "valueUsd": 47336729.632795066,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2758,7 +2758,7 @@
     {
       "chain": "eth",
       "address": "0x7f604d597c15b2e2f60dc645844f68b1d781b752",
-      "valueUsd": 47303644.99337431,
+      "valueUsd": 47284099.232583866,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2782,7 +2782,7 @@
     {
       "chain": "eth",
       "address": "0x48eacec240176e28abc63fe08dbf6af0f1043783",
-      "valueUsd": 46661101.23517957,
+      "valueUsd": 46660049.262054436,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2806,7 +2806,7 @@
     {
       "chain": "eth",
       "address": "0xa9d69f2f56df2cb8b66d0f2c6c867407a1296c5f",
-      "valueUsd": 46386215.67399533,
+      "valueUsd": 46386062.27636539,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2823,38 +2823,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 4,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x2dff20fcc5d39998ce0929afb54f2e4d2463057c",
-      "valueUsd": 45252586.89401217,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
+        "other": 1,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x2cff890f0378a11913b6129b2e97417a2c302680",
-      "valueUsd": 44925641.45802939,
+      "valueUsd": 44874312.62549346,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2878,7 +2854,7 @@
     {
       "chain": "eth",
       "address": "0xec9fc235a8064698a2533c2d489deff4fba8226b",
-      "valueUsd": 44902215.70575593,
+      "valueUsd": 44865671.386613026,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2900,9 +2876,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x94e3f8bb0d00217c0e203561648a683c0f935bd2",
-      "valueUsd": 42992338.94769916,
+      "chain": "hype",
+      "address": "0x2dff20fcc5d39998ce0929afb54f2e4d2463057c",
+      "valueUsd": 44389055.783336446,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2917,18 +2893,40 @@
         "signal": "steady"
       },
       "moves7d": {
-        "toExchange": 1,
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x94e3f8bb0d00217c0e203561648a683c0f935bd2",
+      "valueUsd": 42962681.492665544,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
         "fromExchange": 0,
         "other": 1,
-        "exchanges": [
-          "OKX"
-        ]
+        "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "E2RvJg2myWpKcbkhBuF81gfhYr6KvmNcDbSmr5qnatYy",
-      "valueUsd": 42456316.845125996,
+      "valueUsd": 42325048.99854987,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2952,7 +2950,7 @@
     {
       "chain": "bsc",
       "address": "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
-      "valueUsd": 42287585.16101844,
+      "valueUsd": 42271767.462221965,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -2976,7 +2974,7 @@
     {
       "chain": "eth",
       "address": "0x825d6429dcffa9657483148fd07ef1401d2526c6",
-      "valueUsd": 42025089.94355862,
+      "valueUsd": 41989809.50863954,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3000,7 +2998,7 @@
     {
       "chain": "eth",
       "address": "0xe7d0b50a08fe8c82f18f32b8e64e5cfd04a5aec3",
-      "valueUsd": 42023417.067853995,
+      "valueUsd": 41985221.61428767,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3024,7 +3022,7 @@
     {
       "chain": "eth",
       "address": "0xeac941ca020c3cdbaffe31e0c6babd80321f4c4b",
-      "valueUsd": 41770345.378813386,
+      "valueUsd": 41734628.14397037,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3046,9 +3044,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x2bd5a5ec4cd3c44ad4c534ef8327f89581c3898c",
-      "valueUsd": 41572102.94576634,
+      "chain": "bsc",
+      "address": "0xc416535d86bff7b69039d0c901635316c16c7043",
+      "valueUsd": 41557572.66501451,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3070,9 +3068,9 @@
       }
     },
     {
-      "chain": "bsc",
-      "address": "0xc416535d86bff7b69039d0c901635316c16c7043",
-      "valueUsd": 41553279.42384242,
+      "chain": "eth",
+      "address": "0x2bd5a5ec4cd3c44ad4c534ef8327f89581c3898c",
+      "valueUsd": 41492085.17644431,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3096,7 +3094,7 @@
     {
       "chain": "eth",
       "address": "0xff64a8933e05c9d585ab72db95d207ebee9be5a8",
-      "valueUsd": 41425067.155538,
+      "valueUsd": 41345332.399946585,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3118,9 +3116,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "GhFaBi8sy3M5mgG97YguQ6J3f7XH4JwV5CoW8MbzRgAU",
-      "valueUsd": 41351511.81092959,
+      "chain": "eth",
+      "address": "0x2ed1c6227dd3e9228157c9c9e645732e8b1f73e9",
+      "valueUsd": 41215672.950867295,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3137,14 +3135,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 0,
+        "other": 6,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
-      "address": "0x2ed1c6227dd3e9228157c9c9e645732e8b1f73e9",
-      "valueUsd": 41295157.657326624,
+      "address": "0xc22166664e820cda6bf4cedbdbb4fa1e6a84c440",
+      "valueUsd": 40808382.03914666,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3166,33 +3164,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0xc22166664e820cda6bf4cedbdbb4fa1e6a84c440",
-      "valueUsd": 40804166.2069638,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 4,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "sol",
-      "address": "96HiV4cGWTJNCjGVff3RTHgPXmpYz7MSrGTAmxNKVWM9",
-      "valueUsd": 40579547.26437641,
+      "address": "GhFaBi8sy3M5mgG97YguQ6J3f7XH4JwV5CoW8MbzRgAU",
+      "valueUsd": 40721651.464795314,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3216,7 +3190,7 @@
     {
       "chain": "bsc",
       "address": "0x07bdf2aa3fe611bde1d7d03d00bd57fda9f3b633",
-      "valueUsd": 40554405.14325979,
+      "valueUsd": 40558595.16984399,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3240,7 +3214,31 @@
     {
       "chain": "eth",
       "address": "0xe19ed11103265687a351662aab588a890ec598b4",
-      "valueUsd": 40471903.85540736,
+      "valueUsd": 40459827.063453875,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "sol",
+      "address": "96HiV4cGWTJNCjGVff3RTHgPXmpYz7MSrGTAmxNKVWM9",
+      "valueUsd": 39961445.398720756,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3264,7 +3262,7 @@
     {
       "chain": "eth",
       "address": "0x1e43e28be833a4edade43d527bdf4fd1dfcd287c",
-      "valueUsd": 39781711.10483243,
+      "valueUsd": 39741869.02542575,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3290,7 +3288,7 @@
     {
       "chain": "eth",
       "address": "0x919ca014f07ec75f3ee115667a5dfcb408bbf83a",
-      "valueUsd": 38976097.50369696,
+      "valueUsd": 38967641.1966473,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3314,7 +3312,7 @@
     {
       "chain": "eth",
       "address": "0xb8734a14fbd4aa2d44e6aa830405ffc861ba313c",
-      "valueUsd": 38829428.77530558,
+      "valueUsd": 38829700.253661394,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3338,55 +3336,7 @@
     {
       "chain": "eth",
       "address": "0x0564d2cb3bddf6b68399a4115c021839011955ab",
-      "valueUsd": 38485246.52470454,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0x0529ea5885702715e83923c59746ae8734c553b7",
-      "valueUsd": 38270524.011580594,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 2,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "sol",
-      "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
-      "valueUsd": 38071551.45472413,
+      "valueUsd": 38411170.32069983,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3409,8 +3359,32 @@
     },
     {
       "chain": "eth",
+      "address": "0x0529ea5885702715e83923c59746ae8734c553b7",
+      "valueUsd": 38307549.62409998,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 3,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
       "address": "0x8317e75e4dc6e203ca7d0fbfca4d3c24b81ee2c1",
-      "valueUsd": 38010108.377293974,
+      "valueUsd": 37971345.495627455,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3432,9 +3406,33 @@
       }
     },
     {
+      "chain": "sol",
+      "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+      "valueUsd": 37911951.34087705,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0x087e217066a82601df5db30bb4f10be3ec6eef5e",
-      "valueUsd": 37365985.352694,
+      "valueUsd": 37339140.03082603,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3458,7 +3456,7 @@
     {
       "chain": "sol",
       "address": "Cr3mmKavoXXxmbHPhve1NGo8Rz4Pu1KPCeB7TWFW1Zwp",
-      "valueUsd": 36696645.13775562,
+      "valueUsd": 36700436.79487971,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3482,7 +3480,31 @@
     {
       "chain": "bsc",
       "address": "0xc19bb2709321bd6ad6d8396a885b7c151b8d48c5",
-      "valueUsd": 35493688.39171886,
+      "valueUsd": 35328257.302041605,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 1,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x429e5f9780360f44cc28d06a2bb165b7eaa4efd7",
+      "valueUsd": 35148588.76576687,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3506,7 +3528,7 @@
     {
       "chain": "hype",
       "address": "0x2b5f5b236fe7dbbac913852d709710a7746f6829",
-      "valueUsd": 35240774.67615049,
+      "valueUsd": 34568293.6670881,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3529,32 +3551,8 @@
     },
     {
       "chain": "eth",
-      "address": "0x429e5f9780360f44cc28d06a2bb165b7eaa4efd7",
-      "valueUsd": 35216373.05898554,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
       "address": "0x79df103b34ab13cdd8f3b926926b03f22f483aef",
-      "valueUsd": 34478709.4528757,
+      "valueUsd": 34479817.99216241,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3578,7 +3576,7 @@
     {
       "chain": "bsc",
       "address": "0x21d45650db732ce5df77685d6021d7d5d1da807f",
-      "valueUsd": 33753525.41648011,
+      "valueUsd": 33608255.27450251,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3602,7 +3600,7 @@
     {
       "chain": "sol",
       "address": "81w96XvKAZZFmmuzaohSQUyxtGnAPJmkjwoBFBmtytUj",
-      "valueUsd": 33593740.601827644,
+      "valueUsd": 33587230.33370555,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3619,14 +3617,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 218,
+        "other": 224,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "FPRFLszBJFHCThF2yWvkGkfvtwyFPRGX9MFHnDGP6UYp",
-      "valueUsd": 33296987.017839387,
+      "valueUsd": 33291857.595754653,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3650,7 +3648,7 @@
     {
       "chain": "sol",
       "address": "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2",
-      "valueUsd": 33285574.74656982,
+      "valueUsd": 33253502.742551364,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3672,57 +3670,9 @@
       }
     },
     {
-      "chain": "hype",
-      "address": "0x89ac34cf0d3d91b68664dc2edd21665211e3d697",
-      "valueUsd": 33111526.692502923,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "sol",
-      "address": "ESRc4ce6jpyRyvGJ9Gjgtmwc7wEtR1ZPaQPnh9kWZM67",
-      "valueUsd": 32772416.85936169,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "eth",
       "address": "0x28c4286a32fabed4fad04d5e77cb61ee15cb119b",
-      "valueUsd": 32515295.569787927,
+      "valueUsd": 32516332.227810178,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3744,9 +3694,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0x89ac34cf0d3d91b68664dc2edd21665211e3d697",
+      "valueUsd": 32479676.993215803,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0x6872b6630a3afcd3117191a8403c2002e13df7de",
-      "valueUsd": 32462965.559998803,
+      "valueUsd": 32459961.33260766,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3770,7 +3744,31 @@
     {
       "chain": "sol",
       "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
-      "valueUsd": 32429422.694379833,
+      "valueUsd": 32293475.06137524,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "sol",
+      "address": "ESRc4ce6jpyRyvGJ9Gjgtmwc7wEtR1ZPaQPnh9kWZM67",
+      "valueUsd": 32273237.015981313,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3794,7 +3792,7 @@
     {
       "chain": "eth",
       "address": "0x40862fa0fba2c832827257a008984ea2a19a6890",
-      "valueUsd": 32213891.45020429,
+      "valueUsd": 32217219.925902136,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3818,7 +3816,7 @@
     {
       "chain": "eth",
       "address": "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771",
-      "valueUsd": 32151306.464765362,
+      "valueUsd": 32142423.428647786,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3835,14 +3833,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 31,
+        "other": 30,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
-      "valueUsd": 32113704.55260116,
+      "valueUsd": 32108375.140675314,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3859,14 +3857,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 45,
+        "other": 46,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x9b6645bf2081fc4c62b09db8235e2b8645719afc",
-      "valueUsd": 31665134.785757165,
+      "valueUsd": 31604185.897649594,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3890,7 +3888,7 @@
     {
       "chain": "bsc",
       "address": "0x0b07f64abc342b68aec57c0936e4b6fd4452967e",
-      "valueUsd": 31386277.039487753,
+      "valueUsd": 31177919.08027545,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3914,7 +3912,7 @@
     {
       "chain": "eth",
       "address": "0x0b26b588916ebba1173aebde531ecfc947d5bc54",
-      "valueUsd": 30389312.65656733,
+      "valueUsd": 30330819.464313366,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3936,9 +3934,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "ERRGqu3dh6zYBg7MNAHKL33TyVb7efMmaKxnmdukdNYa",
-      "valueUsd": 29993579.907085344,
+      "chain": "eth",
+      "address": "0xfa0c21d499e3e2022897a4fdfe7c1537d8e92981",
+      "valueUsd": 29930772.611713894,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3962,7 +3960,7 @@
     {
       "chain": "bsc",
       "address": "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771",
-      "valueUsd": 29935894.041207954,
+      "valueUsd": 29897588.80034111,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -3984,9 +3982,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0xfa0c21d499e3e2022897a4fdfe7c1537d8e92981",
-      "valueUsd": 29927680.3724685,
+      "chain": "sol",
+      "address": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
+      "valueUsd": 29776625.85299937,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4009,8 +4007,8 @@
     },
     {
       "chain": "sol",
-      "address": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
-      "valueUsd": 29901978.15565734,
+      "address": "ERRGqu3dh6zYBg7MNAHKL33TyVb7efMmaKxnmdukdNYa",
+      "valueUsd": 29536721.99748251,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4034,7 +4032,7 @@
     {
       "chain": "sol",
       "address": "9wZ4ngHgHw5BuEuHNS7PFQ8EYM3aHefesHQMpQRxybpR",
-      "valueUsd": 29393323.038517777,
+      "valueUsd": 29392660.336506367,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4058,7 +4056,7 @@
     {
       "chain": "eth",
       "address": "0xd08cc19a03eb20d9076b9d7ebe14dbd8c1548890",
-      "valueUsd": 28518397.548830245,
+      "valueUsd": 28463505.484387293,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4082,7 +4080,7 @@
     {
       "chain": "sol",
       "address": "3taxccqkMUPqkuKMAxR7hXLGDMTeoaiX7eNbQxpneRo1",
-      "valueUsd": 28422951.966186546,
+      "valueUsd": 28422481.656342745,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4104,9 +4102,81 @@
       }
     },
     {
+      "chain": "eth",
+      "address": "0xc7125da07a7110049ecc68f43bf10de4d45ca84e",
+      "valueUsd": 27985236.47536522,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 26,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0xd6c65c5328d9c0fa0713f907490d1472bf34b8c6",
+      "valueUsd": 27937195.264425542,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 17,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0xb12b800ca658f6c9d48c920b2ad7fa1024f6ce07",
+      "valueUsd": 27936631.521158196,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 1,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "bsc",
       "address": "0xc39782ab8bc8fae85e232a8afcf3a436bc7dc0e1",
-      "valueUsd": 28045219.903506964,
+      "valueUsd": 27869984.21796387,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4129,80 +4199,8 @@
     },
     {
       "chain": "eth",
-      "address": "0xc7125da07a7110049ecc68f43bf10de4d45ca84e",
-      "valueUsd": 27998001.826310907,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 24,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0xb12b800ca658f6c9d48c920b2ad7fa1024f6ce07",
-      "valueUsd": 27941130.723237902,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0xd6c65c5328d9c0fa0713f907490d1472bf34b8c6",
-      "valueUsd": 27937825.131931886,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 20,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
       "address": "0xc3cf97b871299f535dcc1b87b9a324b62c0bb7ee",
-      "valueUsd": 27328767.49970953,
+      "valueUsd": 27276165.228987258,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4226,7 +4224,7 @@
     {
       "chain": "eth",
       "address": "0xa74e8ae2f83d2564af25420ad4d6a7fe224b053f",
-      "valueUsd": 26984150.913175907,
+      "valueUsd": 26967227.78312729,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4243,14 +4241,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 3,
+        "other": 2,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x02dc5bbe78043ae9f317db1d059ec0a95b8cada3",
-      "valueUsd": 26701936.950426638,
+      "valueUsd": 26704695.82355192,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4274,7 +4272,7 @@
     {
       "chain": "eth",
       "address": "0xcc282e2004428939ee5149a9e7872f0b4d5d5ec7",
-      "valueUsd": 26590036.336444966,
+      "valueUsd": 26555620.249060977,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4298,7 +4296,7 @@
     {
       "chain": "eth",
       "address": "0xddff0cdb9a67fda3363488140ea3e2159a43c2d4",
-      "valueUsd": 26455196.23886924,
+      "valueUsd": 26433086.07614644,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4315,14 +4313,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 4,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xceb69f6342ece283b2f5c9088ff249b5d0ae66ea",
-      "valueUsd": 26424235.284806434,
+      "valueUsd": 26374471.375102777,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4339,14 +4337,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 11,
+        "other": 16,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xdf7516a977b7485a68a17cb98961fdc3d97c71b9",
-      "valueUsd": 26358982.06044627,
+      "valueUsd": 26308246.42773536,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4370,7 +4368,7 @@
     {
       "chain": "eth",
       "address": "0xbdd4927598d5cfce6b29ed49498d33d347db0ecd",
-      "valueUsd": 25996714.188215863,
+      "valueUsd": 25946675.84683685,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4387,14 +4385,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xa01aa2196724a39290f465b3925e5dcafe7f2256",
-      "valueUsd": 25936634.176607963,
+      "valueUsd": 25935942.10367552,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4411,14 +4409,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 14,
+        "other": 17,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x2ad7b158ac524e249f4d2e7cad25390def27c1bf",
-      "valueUsd": 25614860.38407862,
+      "valueUsd": 25613414.26902125,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4435,14 +4433,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 2,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
-      "valueUsd": 25305349.16283047,
+      "valueUsd": 25288265.183220364,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4466,7 +4464,7 @@
     {
       "chain": "sol",
       "address": "FCgSWpNqaTvYydABHVCBxs7MRpgPBemhVDEYUcudj3Zv",
-      "valueUsd": 25199493.91063172,
+      "valueUsd": 24815659.31070717,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4490,7 +4488,7 @@
     {
       "chain": "eth",
       "address": "0xcd531ae9efcce479654c4926dec5f6209531ca7b",
-      "valueUsd": 24828155.39234818,
+      "valueUsd": 24811950.92790506,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4507,14 +4505,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 113,
+        "other": 126,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x1e66d0893f32533c96c84f75fb7244a5dfbc3eee",
-      "valueUsd": 24737546.328319855,
+      "valueUsd": 24740102.00544111,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4538,7 +4536,7 @@
     {
       "chain": "eth",
       "address": "0x88a1493366d48225fc3cefbdae9ebb23e323ade3",
-      "valueUsd": 24711315.83286491,
+      "valueUsd": 24660527.474017523,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4562,7 +4560,7 @@
     {
       "chain": "eth",
       "address": "0xb446088c455c7c6bc980795147b9033cc739a4ad",
-      "valueUsd": 24440055.012953352,
+      "valueUsd": 24393012.92114593,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4586,7 +4584,7 @@
     {
       "chain": "eth",
       "address": "0x7c966e05e0a4348350c5c539add3d1cd137f5774",
-      "valueUsd": 24375987.7413651,
+      "valueUsd": 24378506.28682908,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4610,7 +4608,7 @@
     {
       "chain": "sol",
       "address": "Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz",
-      "valueUsd": 24364998.81812902,
+      "valueUsd": 24262858.019072577,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4634,7 +4632,7 @@
     {
       "chain": "eth",
       "address": "0x957551c74dbea23da3449a299a8781f3e90381bd",
-      "valueUsd": 24072364.71696333,
+      "valueUsd": 24074851.880325407,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4656,9 +4654,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
-      "valueUsd": 23634454.693384282,
+      "chain": "eth",
+      "address": "0xbf40d1a4ebf2d403037182cf7c2106fbf77b0117",
+      "valueUsd": 23619398.57418086,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4680,9 +4678,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0xbf40d1a4ebf2d403037182cf7c2106fbf77b0117",
-      "valueUsd": 23619918.6291923,
+      "chain": "sol",
+      "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+      "valueUsd": 23535376.508818366,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4699,14 +4697,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "sol",
       "address": "9UcygiamY92yGntGkUkBKi4SdApxkBMZd9QSo6wMC2dN",
-      "valueUsd": 23289172.065798018,
+      "valueUsd": 22934434.71510167,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4730,7 +4728,7 @@
     {
       "chain": "eth",
       "address": "0x45300136662dd4e58fc0df61e6290dffd992b785",
-      "valueUsd": 22891515.0926517,
+      "valueUsd": 22847455.617102206,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4754,7 +4752,7 @@
     {
       "chain": "eth",
       "address": "0x9642b23ed1e01df1092b92641051881a322f5d4e",
-      "valueUsd": 22260794.259065088,
+      "valueUsd": 22255583.450885817,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4778,7 +4776,7 @@
     {
       "chain": "eth",
       "address": "0xcc65f1a9b19e29031457e11797e3f01758c06a89",
-      "valueUsd": 21661562.491817825,
+      "valueUsd": 21663800.638334468,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4802,7 +4800,7 @@
     {
       "chain": "eth",
       "address": "0xce15445f09ec3447b091537bf13fdf4822f0fbf9",
-      "valueUsd": 21317028.20172175,
+      "valueUsd": 21316547.610983755,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4826,31 +4824,7 @@
     {
       "chain": "eth",
       "address": "0x12ef5b7a5688a18c6902b71830d8903e670c016f",
-      "valueUsd": 21316306.78825026,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 2,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0x176f3dab24a159341c0509bb36b833e7fdd0a132",
-      "valueUsd": 21173574.95362432,
+      "valueUsd": 21315826.21353101,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4874,7 +4848,7 @@
     {
       "chain": "eth",
       "address": "0xb6f21c97ca5360a95912ac8821e91378c0212b0a",
-      "valueUsd": 21134135.36008613,
+      "valueUsd": 21133658.83983883,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4898,7 +4872,7 @@
     {
       "chain": "bsc",
       "address": "0xa81d29fc6c506e8d52b9d6eb9430be072c591cce",
-      "valueUsd": 21108684.54747606,
+      "valueUsd": 21096299.969983235,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4921,8 +4895,32 @@
     },
     {
       "chain": "eth",
+      "address": "0x176f3dab24a159341c0509bb36b833e7fdd0a132",
+      "valueUsd": 21029952.98613479,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 2,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
       "address": "0x879d8aa88c4e4baaf4c7da0f7290e2c483bcaa51",
-      "valueUsd": 20982191.719154604,
+      "valueUsd": 20981718.637793344,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4946,7 +4944,7 @@
     {
       "chain": "eth",
       "address": "0x4e19698c366f7dcd1cfad4d7f621b4d275bb1a6c",
-      "valueUsd": 20964591.31003424,
+      "valueUsd": 20930310.55096485,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4970,7 +4968,7 @@
     {
       "chain": "eth",
       "address": "0xe66baa0b612003af308d78f066bbdb9a5e00ff6c",
-      "valueUsd": 20626948.835036136,
+      "valueUsd": 20620738.206193678,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -4994,7 +4992,7 @@
     {
       "chain": "sol",
       "address": "7azRL2fdryKaVbHz19Tx8ZsAS2e9xtqV6tbSnUdpePSp",
-      "valueUsd": 20081522.343351003,
+      "valueUsd": 20083597.22366976,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5018,7 +5016,7 @@
     {
       "chain": "eth",
       "address": "0x7aa6242db9bd709560a0a72578eb67b8cb5eca16",
-      "valueUsd": 20016029.654707365,
+      "valueUsd": 20018050.406921487,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5042,7 +5040,7 @@
     {
       "chain": "eth",
       "address": "0x9b0c45d46d386cedd98873168c36efd0dcba8d46",
-      "valueUsd": 19962236.81397177,
+      "valueUsd": 19953727.453518912,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5059,14 +5057,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 6,
+        "other": 7,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x131ed09e24bc4e57c3e05f92efdc7298228e0113",
-      "valueUsd": 19854802.899244007,
+      "valueUsd": 19856631.339216642,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5090,7 +5088,7 @@
     {
       "chain": "bsc",
       "address": "0xef3aeff9a5f61c6dda33069c58c1434006e13b20",
-      "valueUsd": 19844351.433223423,
+      "valueUsd": 19846167.63427287,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5114,7 +5112,7 @@
     {
       "chain": "eth",
       "address": "0x4896428283aa9a6f7b1389ac8de6a08c15285520",
-      "valueUsd": 19587649.951767683,
+      "valueUsd": 19550177.015964787,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5138,7 +5136,7 @@
     {
       "chain": "sol",
       "address": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
-      "valueUsd": 19425263.23031332,
+      "valueUsd": 19343830.35039473,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5162,7 +5160,7 @@
     {
       "chain": "eth",
       "address": "0xb376c1e1c703f4f64929e67aa8f727031593c714",
-      "valueUsd": 19218161.91204863,
+      "valueUsd": 19216140.839402534,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5186,7 +5184,7 @@
     {
       "chain": "eth",
       "address": "0x224355fca3e74bbb26ba0972a27c874956346626",
-      "valueUsd": 19176168.01742899,
+      "valueUsd": 19178148.796086088,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5210,7 +5208,7 @@
     {
       "chain": "sol",
       "address": "4GZwzZgqSwwTTRVgBoxTDeH3EwDye84dCPb9fALAZFjF",
-      "valueUsd": 19157659.586008828,
+      "valueUsd": 18865852.83272254,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5234,7 +5232,7 @@
     {
       "chain": "sol",
       "address": "BzGyaGh7LBd5CgrPLa52cEAZvZFEUSFfyVwA8L9x56nV",
-      "valueUsd": 18788958.13205969,
+      "valueUsd": 18790899.424054276,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5258,7 +5256,7 @@
     {
       "chain": "eth",
       "address": "0x1419fc88b54bc56504af910341bfaa27281675b8",
-      "valueUsd": 18703820.815958522,
+      "valueUsd": 18705738.57634352,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5282,7 +5280,7 @@
     {
       "chain": "eth",
       "address": "0x957093db0752ec052624e1271bd4ba4dd5155537",
-      "valueUsd": 18695574.01833691,
+      "valueUsd": 18695300.076670367,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5306,7 +5304,7 @@
     {
       "chain": "eth",
       "address": "0x97f0a332f16d197a074bdfa25590719e8a6f2226",
-      "valueUsd": 18485239.234420482,
+      "valueUsd": 18487149.211889435,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5330,7 +5328,7 @@
     {
       "chain": "eth",
       "address": "0x63c79fccd0a21e4a4d87056a0efe3b85d8c373d4",
-      "valueUsd": 18190756.88989273,
+      "valueUsd": 18175303.062267564,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5354,7 +5352,7 @@
     {
       "chain": "bsc",
       "address": "0xf6804c25f707556b598c17bbcb928260feecec84",
-      "valueUsd": 18079070.82639376,
+      "valueUsd": 17927894.68938775,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5380,7 +5378,7 @@
     {
       "chain": "eth",
       "address": "0x0e72594bf00b6595f2b6dc25e4c3ba9740bca06b",
-      "valueUsd": 17848754.802221622,
+      "valueUsd": 17815959.019758772,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5397,7 +5395,7 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 3,
-        "other": 8,
+        "other": 9,
         "exchanges": [
           "Binance",
           "OKX"
@@ -5407,7 +5405,7 @@
     {
       "chain": "eth",
       "address": "0x18e296053cbdf986196903e889b7dca7a73882f6",
-      "valueUsd": 17793451.102206238,
+      "valueUsd": 17795164.521883152,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5424,14 +5422,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 52,
+        "other": 48,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x264bd8291fae1d75db2c5f573b07faa6715997b5",
-      "valueUsd": 17601124.760952163,
+      "valueUsd": 17584804.343211412,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5455,7 +5453,7 @@
     {
       "chain": "eth",
       "address": "0x7a113e71ab1ae228ce1a5bf1c29a19232c6c2a4b",
-      "valueUsd": 17564881.57967446,
+      "valueUsd": 17544243.998576432,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5479,7 +5477,7 @@
     {
       "chain": "eth",
       "address": "0xd4d2e6ebca6c94dd28a0935ae468012fdda5d35a",
-      "valueUsd": 17481637.39979416,
+      "valueUsd": 17467792.893213473,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5503,7 +5501,7 @@
     {
       "chain": "eth",
       "address": "0x9926b7bdb6913684084c2320a5454ef6d67acb51",
-      "valueUsd": 17363595.63560968,
+      "valueUsd": 17365389.355641935,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5527,7 +5525,7 @@
     {
       "chain": "sol",
       "address": "Bc5bth4Mn2n8DX1etZwvnq3uDEGg479s2D24TCEsnXHf",
-      "valueUsd": 17267978.16456826,
+      "valueUsd": 17236817.12945324,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5550,32 +5548,8 @@
     },
     {
       "chain": "eth",
-      "address": "0x77021d475e36b3ab1921a0e3a8380f069d3263de",
-      "valueUsd": 17224128.75601541,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 12,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
       "address": "0x7e2c4976524bea4af084a3e1199d6b904fc6f96e",
-      "valueUsd": 17207556.253162306,
+      "valueUsd": 17207168.310148835,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5598,8 +5572,32 @@
     },
     {
       "chain": "eth",
+      "address": "0x77021d475e36b3ab1921a0e3a8380f069d3263de",
+      "valueUsd": 17199570.69948383,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 10,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
       "address": "0x5919715c99f771e5f6be3ffb59f8d9783f288e50",
-      "valueUsd": 17080464.353365812,
+      "valueUsd": 17073297.93218593,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5623,7 +5621,7 @@
     {
       "chain": "eth",
       "address": "0x83c41363cbee0081dab75cb841fa24f3db46627e",
-      "valueUsd": 17013037.151928775,
+      "valueUsd": 17014758.38593854,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5640,14 +5638,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 3,
+        "other": 4,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x9dd1929124a9ad8d1bc7f029eebbbfeb0d898318",
-      "valueUsd": 16859205.081612486,
+      "valueUsd": 16858824.988903675,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5664,14 +5662,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "bsc",
       "address": "0xd4d2e6ebca6c94dd28a0935ae468012fdda5d35a",
-      "valueUsd": 16520051.182165526,
+      "valueUsd": 16516939.66986387,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5695,7 +5693,7 @@
     {
       "chain": "eth",
       "address": "0xf22d6f6bfac3c26d0b94d382b424d2fbf82d8f93",
-      "valueUsd": 16226655.847557353,
+      "valueUsd": 16226289.971676229,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5719,7 +5717,7 @@
     {
       "chain": "eth",
       "address": "0x3dedec283546862d78e7f0707215954e166907bd",
-      "valueUsd": 16086351.163358046,
+      "valueUsd": 16080123.591933273,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5743,7 +5741,7 @@
     {
       "chain": "eth",
       "address": "0x7761c9deb057736de8a548b11c63899c85cb6809",
-      "valueUsd": 15878129.92615003,
+      "valueUsd": 15877771.954949401,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5767,31 +5765,7 @@
     {
       "chain": "eth",
       "address": "0xa32c68d367690aa1e2d18a1e43a5f1a491ac604b",
-      "valueUsd": 15678096.447778527,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x06761ba707ad5fe578e8594b85e7e4cc27a1ce28",
-      "valueUsd": 15647773.714341938,
+      "valueUsd": 15677742.706664471,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5815,7 +5789,7 @@
     {
       "chain": "eth",
       "address": "0xeca33dc9e896072d4edc4a02183910376d4b5e76",
-      "valueUsd": 15530102.239584314,
+      "valueUsd": 15531191.854101067,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5838,8 +5812,32 @@
     },
     {
       "chain": "hype",
+      "address": "0x06761ba707ad5fe578e8594b85e7e4cc27a1ce28",
+      "valueUsd": 15349175.549185198,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
       "address": "0xad9bd10d5e60b7ab0307b339759710b552b9f692",
-      "valueUsd": 15458001.468812728,
+      "valueUsd": 15163024.62674943,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5863,7 +5861,7 @@
     {
       "chain": "hype",
       "address": "0x7dafba1d69f6c01ae7567ffd7b046ca03b706f83",
-      "valueUsd": 15380337.864210121,
+      "valueUsd": 15086843.035515442,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5887,7 +5885,7 @@
     {
       "chain": "eth",
       "address": "0x9bbf0bc2040c70e84291d305af54f177dc89bff5",
-      "valueUsd": 14857718.26206278,
+      "valueUsd": 14857383.295963524,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5911,7 +5909,7 @@
     {
       "chain": "eth",
       "address": "0x9f294c74e0a9a7d04315582c4f053925613a6c1e",
-      "valueUsd": 14796795.41690905,
+      "valueUsd": 14768314.621412123,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5935,7 +5933,7 @@
     {
       "chain": "eth",
       "address": "0xba994d083f3b150e6767969cfe2b22a037c89ed2",
-      "valueUsd": 14796795.402110627,
+      "valueUsd": 14768314.606642185,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5959,7 +5957,7 @@
     {
       "chain": "eth",
       "address": "0xe763e7859ba8615005e11cf2281f03b1a457bd32",
-      "valueUsd": 14796795.402107077,
+      "valueUsd": 14768314.60663864,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -5983,7 +5981,7 @@
     {
       "chain": "eth",
       "address": "0x24b12457d3a68eca9daca48f0628276592bebcdd",
-      "valueUsd": 14725219.815688683,
+      "valueUsd": 14710185.001919404,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6007,7 +6005,7 @@
     {
       "chain": "eth",
       "address": "0x7fae51eedfa9a03e453d75c1e48ffd0e0d71ad79",
-      "valueUsd": 14721539.159958465,
+      "valueUsd": 14693203.217316745,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6029,9 +6027,36 @@
       }
     },
     {
+      "chain": "eth",
+      "address": "0x11d863b98d882e16be4ba5075e5bd8ffaac6805e",
+      "valueUsd": 14554875.42403882,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 6,
+        "other": 7,
+        "exchanges": [
+          "Binance",
+          "OKX"
+        ]
+      }
+    },
+    {
       "chain": "bsc",
       "address": "0x318d2aae4c99c2e74f7b5949fa1c34df837789b8",
-      "valueUsd": 14577856.306117194,
+      "valueUsd": 14544237.457002413,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6053,36 +6078,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x11d863b98d882e16be4ba5075e5bd8ffaac6805e",
-      "valueUsd": 14556231.722117465,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 6,
-        "other": 9,
-        "exchanges": [
-          "Binance",
-          "OKX"
-        ]
-      }
-    },
-    {
       "chain": "bsc",
       "address": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
-      "valueUsd": 14543359.323559513,
+      "valueUsd": 14543393.48460982,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6104,9 +6102,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "GsM3emTijQshDHrWRRhSQhqG1zYC9BNnAuah7ZPEu6ya",
-      "valueUsd": 14505744.375150573,
+      "chain": "eth",
+      "address": "0xfa5dd3578a15a35811cb13110f6d3c220afac412",
+      "valueUsd": 14354524.93887828,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6128,9 +6126,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0xfa5dd3578a15a35811cb13110f6d3c220afac412",
-      "valueUsd": 14354848.741315695,
+      "chain": "sol",
+      "address": "GsM3emTijQshDHrWRRhSQhqG1zYC9BNnAuah7ZPEu6ya",
+      "valueUsd": 14284803.87894317,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6154,7 +6152,7 @@
     {
       "chain": "eth",
       "address": "0xfaf5171a4af72c866cb4172212b463dcfd6239cd",
-      "valueUsd": 14190179.007818446,
+      "valueUsd": 14191644.490140067,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6178,7 +6176,7 @@
     {
       "chain": "eth",
       "address": "0x6595e01be499790703a8a4b93d59d56a0f08215a",
-      "valueUsd": 14144868.413168587,
+      "valueUsd": 14146329.91789468,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6200,9 +6198,33 @@
       }
     },
     {
+      "chain": "eth",
+      "address": "0x05cdb1526f6e224e02919a4c018d9784ea25eb3d",
+      "valueUsd": 13973206.481362795,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 15,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "sol",
       "address": "4sYGAxDy11dCiS3cBdWBH7ztY8H7D951mVMV5poyZTMc",
-      "valueUsd": 14059278.662652155,
+      "valueUsd": 13845129.814842908,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6225,32 +6247,8 @@
     },
     {
       "chain": "eth",
-      "address": "0x05cdb1526f6e224e02919a4c018d9784ea25eb3d",
-      "valueUsd": 13975752.121899217,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 16,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
       "address": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
-      "valueUsd": 13835909.97270111,
+      "valueUsd": 13743875.90583182,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6266,8 +6264,8 @@
       },
       "moves7d": {
         "toExchange": 0,
-        "fromExchange": 9,
-        "other": 59,
+        "fromExchange": 8,
+        "other": 53,
         "exchanges": [
           "Binance",
           "OKX"
@@ -6277,7 +6275,7 @@
     {
       "chain": "eth",
       "address": "0xb5a08bde6f7035e7b4cdaab93c8ef89bde525e03",
-      "valueUsd": 13715398.989926413,
+      "valueUsd": 13716813.199309932,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6299,9 +6297,9 @@
       }
     },
     {
-      "chain": "sol",
-      "address": "2APnhZKqfBUmCAqnZnfGomQLz1stWDq9UotjFPD6ZXsP",
-      "valueUsd": 13650166.476129087,
+      "chain": "eth",
+      "address": "0xc37169be8bc691d0714b3bdcbbb1ba7c74589585",
+      "valueUsd": 13465393.74941454,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6323,9 +6321,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0xc37169be8bc691d0714b3bdcbbb1ba7c74589585",
-      "valueUsd": 13406723.629502803,
+      "chain": "sol",
+      "address": "2APnhZKqfBUmCAqnZnfGomQLz1stWDq9UotjFPD6ZXsP",
+      "valueUsd": 13442249.126291344,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6349,31 +6347,7 @@
     {
       "chain": "eth",
       "address": "0x089a987f1b8a085b067d0897a66851596a62fb7c",
-      "valueUsd": 13338937.338361068,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
-      "valueUsd": 13335575.958435446,
+      "valueUsd": 13327789.205086507,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6397,31 +6371,7 @@
     {
       "chain": "eth",
       "address": "0x178a4f8f203968c01ef31a0555209a311514443a",
-      "valueUsd": 13255832.975132702,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0xea4e74f9ed3ca05efe26bdd29782b5157834709a",
-      "valueUsd": 13218174.040869696,
+      "valueUsd": 13255530.842769492,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6445,7 +6395,7 @@
     {
       "chain": "eth",
       "address": "0xb23360ccdd9ed1b15d45e5d3824bb409c8d7c460",
-      "valueUsd": 13121415.499222323,
+      "valueUsd": 13113024.776285311,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6467,9 +6417,57 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
+      "valueUsd": 13081100.236509105,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0xea4e74f9ed3ca05efe26bdd29782b5157834709a",
+      "valueUsd": 12965938.637458371,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0x5cc7787778b4d20a947dcc53b41f593cfd27d548",
-      "valueUsd": 12871801.923045957,
+      "valueUsd": 12862263.030187095,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6493,7 +6491,7 @@
     {
       "chain": "eth",
       "address": "0x9dab49ca1b542ef370fb92647ade010e63bc13b0",
-      "valueUsd": 12737793.141992286,
+      "valueUsd": 12737928.644784648,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6517,7 +6515,7 @@
     {
       "chain": "eth",
       "address": "0x90ba5906b7a01e8f36a84b13f6d027962c2d8fa1",
-      "valueUsd": 12413800.215279516,
+      "valueUsd": 12414309.669810971,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6541,7 +6539,7 @@
     {
       "chain": "eth",
       "address": "0x99897e6ad9ecd797426e939d00d59fb99f70aec6",
-      "valueUsd": 12254203.674945872,
+      "valueUsd": 12254560.930463184,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6565,7 +6563,7 @@
     {
       "chain": "sol",
       "address": "27b4PRN7K37rpTywq65t29rjuNfQkYpxZUjkbtHc5VvZ",
-      "valueUsd": 12229977.662954498,
+      "valueUsd": 12178708.08823385,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6589,7 +6587,7 @@
     {
       "chain": "eth",
       "address": "0x5ec9370fbe3489dd0cddb8c1f91993e59fa7824a",
-      "valueUsd": 12176869.496202158,
+      "valueUsd": 12177253.920063647,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6613,7 +6611,7 @@
     {
       "chain": "eth",
       "address": "0xb9744006c9f77a7f0d73189807d9d2f31a1da35f",
-      "valueUsd": 12121534.793526359,
+      "valueUsd": 12098203.325878384,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6637,7 +6635,7 @@
     {
       "chain": "eth",
       "address": "0x15ae8a9cecb3c19163c0190ac929bd2a01f84b25",
-      "valueUsd": 12082165.03726908,
+      "valueUsd": 12081956.019551607,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6661,31 +6659,7 @@
     {
       "chain": "eth",
       "address": "0xaa3a13197a9df51c3d72fe8dcad5c4919fae773a",
-      "valueUsd": 11942851.485934054,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x1157a2076b9bb22a85cc2c162f20fab3898f4101",
-      "valueUsd": 11939613.721273359,
+      "valueUsd": 11919863.946994888,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6709,7 +6683,7 @@
     {
       "chain": "eth",
       "address": "0x7ff8bbf9c8ab106db589e7863fb100525f61cce5",
-      "valueUsd": 11806185.568872007,
+      "valueUsd": 11803455.013343263,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6731,9 +6705,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0x1157a2076b9bb22a85cc2c162f20fab3898f4101",
+      "valueUsd": 11711776.406206306,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0xc9a56fba6b27f6480f17d67e2ef88a8527de8801",
-      "valueUsd": 11726364.932362823,
+      "valueUsd": 11703794.08562534,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6757,7 +6755,7 @@
     {
       "chain": "eth",
       "address": "0xf756353c4abb41c3461fc33246ea177ebbc62898",
-      "valueUsd": 11685802.413728524,
+      "valueUsd": 11681560.810754713,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6781,7 +6779,7 @@
     {
       "chain": "eth",
       "address": "0x58b704065b7aff3ed351052f8560019e05925023",
-      "valueUsd": 11590681.236291157,
+      "valueUsd": 11591116.440949585,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6798,38 +6796,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 18,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0x5af9645e5cfc33e6072cc45d86fad7b794706e65",
-      "valueUsd": 11568877.867475081,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
+        "other": 19,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
-      "valueUsd": 11558320.370271238,
+      "valueUsd": 11554436.470596323,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6851,9 +6825,9 @@
       }
     },
     {
-      "chain": "hype",
-      "address": "0xb0a3a2b60e969afd26561429aa4c1444c57e4411",
-      "valueUsd": 11383895.66274026,
+      "chain": "eth",
+      "address": "0x5af9645e5cfc33e6072cc45d86fad7b794706e65",
+      "valueUsd": 11548733.042733911,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6877,7 +6851,7 @@
     {
       "chain": "bsc",
       "address": "0x53f78a071d04224b8e254e243fffc6d9f2f3fa23",
-      "valueUsd": 11382771.191568155,
+      "valueUsd": 11345114.263879724,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6899,9 +6873,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0xb0a3a2b60e969afd26561429aa4c1444c57e4411",
+      "valueUsd": 11166662.820593873,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0x18e24850fdeceee577da1e08c63b260cff69b962",
-      "valueUsd": 11111596.192605285,
+      "valueUsd": 11099124.744253185,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6925,7 +6923,7 @@
     {
       "chain": "eth",
       "address": "0xca50f15a8d90adbcaa102e5a3ddaf634c63e8348",
-      "valueUsd": 11096810.798296556,
+      "valueUsd": 11097957.15180109,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6949,31 +6947,7 @@
     {
       "chain": "eth",
       "address": "0xbbc29baacbabff12b503a79bb48f6741111542f6",
-      "valueUsd": 11079501.388681825,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0x311c69a68ff24e4754b909c5a1150ba525eb33a2",
-      "valueUsd": 11064979.95181131,
+      "valueUsd": 11076816.857924942,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -6996,8 +6970,56 @@
     },
     {
       "chain": "eth",
+      "address": "0x311c69a68ff24e4754b909c5a1150ba525eb33a2",
+      "valueUsd": 11064730.49270141,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0xabbd5b2b0b034781e58434736728b9d0673de7f1",
+      "valueUsd": 11019923.347525772,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 1,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
       "address": "0x307576dd4f73f91bb8c4a2edb762938e8e067d31",
-      "valueUsd": 11020203.37218762,
+      "valueUsd": 11013649.54444962,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7020,32 +7042,8 @@
     },
     {
       "chain": "eth",
-      "address": "0xabbd5b2b0b034781e58434736728b9d0673de7f1",
-      "valueUsd": 11020172.264818143,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
       "address": "0xae3ad77394936d2acbfee81acab6197e79d5758d",
-      "valueUsd": 10923848.330708656,
+      "valueUsd": 10923601.954894656,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7062,14 +7060,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 2,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x91f036a61106e2e219dceaa3c450f3757d0f1c37",
-      "valueUsd": 10894601.456037486,
+      "valueUsd": 10895056.37771875,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7093,7 +7091,7 @@
     {
       "chain": "eth",
       "address": "0xd7712fcb1264f94f51335945579af9ec576f9da3",
-      "valueUsd": 10887746.515899625,
+      "valueUsd": 10888001.419448882,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7117,7 +7115,7 @@
     {
       "chain": "eth",
       "address": "0xea6df897fc8ea83d2b81391abec672ae1cfbae1c",
-      "valueUsd": 10869222.592561608,
+      "valueUsd": 10870214.93010835,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7141,31 +7139,7 @@
     {
       "chain": "eth",
       "address": "0xfe42471cca2982866eb35055719b6ab74581e260",
-      "valueUsd": 10785789.088562652,
-      "tier": "megaWhale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x3c51df00584b141f696714c1be5f394a4eb74c80",
-      "valueUsd": 10721553.510720845,
+      "valueUsd": 10785545.922070783,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7189,7 +7163,7 @@
     {
       "chain": "eth",
       "address": "0x0668c9bf6a6936b9eb5a19f61c663070beff2f9b",
-      "valueUsd": 10698858.404964399,
+      "valueUsd": 10699461.606959032,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7206,14 +7180,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 18,
+        "other": 15,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x08c382823f35ba47c74020fb8b1f583d470ab735",
-      "valueUsd": 10578509.204480045,
+      "valueUsd": 10577601.848910116,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7237,7 +7211,31 @@
     {
       "chain": "eth",
       "address": "0x6a3bcb82ce0a6156b2844565907da9f23152eff9",
-      "valueUsd": 10563548.145131696,
+      "valueUsd": 10558002.703666653,
+      "tier": "megaWhale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0x3c51df00584b141f696714c1be5f394a4eb74c80",
+      "valueUsd": 10516959.792510517,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7261,7 +7259,7 @@
     {
       "chain": "eth",
       "address": "0xc94ebb328ac25b95db0e0aa968371885fa516215",
-      "valueUsd": 10453407.16967904,
+      "valueUsd": 10447352.86250069,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7285,7 +7283,7 @@
     {
       "chain": "eth",
       "address": "0x93228d328c9c74c2bfe9f97638bbb5ef322f2bd5",
-      "valueUsd": 10371745.705156203,
+      "valueUsd": 10361090.003191417,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7309,7 +7307,7 @@
     {
       "chain": "eth",
       "address": "0x80698b7be369d8fb900ddd083b46117408c0ada1",
-      "valueUsd": 10351910.89134573,
+      "valueUsd": 10352980.461215772,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7326,14 +7324,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xac60ea8ee73b9bea84463d9ccba72eccecd067e4",
-      "valueUsd": 10251756.435572315,
+      "valueUsd": 10252814.390127469,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7357,7 +7355,7 @@
     {
       "chain": "eth",
       "address": "0x6707cb4c4ed3bbf3d2e1a724a77b531cd3931124",
-      "valueUsd": 10251246.1924155,
+      "valueUsd": 10252305.12908405,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7381,7 +7379,7 @@
     {
       "chain": "eth",
       "address": "0x7021ec35a46d8573977f6c4af14228a6a6356cbb",
-      "valueUsd": 10251226.858048065,
+      "valueUsd": 10252285.83222894,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7405,7 +7403,7 @@
     {
       "chain": "eth",
       "address": "0x89b8e9c5dd3f38083b342113d169b9a0f2ab2d6c",
-      "valueUsd": 10251210.918236481,
+      "valueUsd": 10252269.92280059,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7429,7 +7427,7 @@
     {
       "chain": "eth",
       "address": "0x538ec3a5b540a390eb5b15694af8151df3ed4d09",
-      "valueUsd": 10251117.676104788,
+      "valueUsd": 10252176.86014087,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7453,7 +7451,7 @@
     {
       "chain": "eth",
       "address": "0xd82409b33cbb2e183f446ea241604fab6c085822",
-      "valueUsd": 10223435.352480322,
+      "valueUsd": 10223883.962924289,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7477,7 +7475,7 @@
     {
       "chain": "eth",
       "address": "0xcb2cfb093b0c4b01c2315937f66056d3018ff0e9",
-      "valueUsd": 10048663.65592021,
+      "valueUsd": 10049217.351900354,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7501,7 +7499,7 @@
     {
       "chain": "eth",
       "address": "0x81a405c7f6499d8c3ed70e7cd835f2277044d2f9",
-      "valueUsd": 10037219.925894903,
+      "valueUsd": 10028821.782698914,
       "tier": "megaWhale",
       "d7": {
         "since": null,
@@ -7525,7 +7523,7 @@
     {
       "chain": "eth",
       "address": "0xd6a403e6e66c50f7c3b066666c298e32a5946a7a",
-      "valueUsd": 9997738.309942693,
+      "valueUsd": 9997512.897797601,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7549,7 +7547,7 @@
     {
       "chain": "eth",
       "address": "0x3d2138d760838195a571724cbe0d8f0f9fde4e7d",
-      "valueUsd": 9997735.589847619,
+      "valueUsd": 9997510.1914917,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7573,7 +7571,7 @@
     {
       "chain": "eth",
       "address": "0xcd238e7a2e1aaa8ecf8aca4c2b7ff502378cd429",
-      "valueUsd": 9988760.63513145,
+      "valueUsd": 9989792.705192741,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7597,7 +7595,7 @@
     {
       "chain": "eth",
       "address": "0xf60c2ea62edbfe808163751dd0d8693dcb30019c",
-      "valueUsd": 9972890.351219997,
+      "valueUsd": 9971389.136024337,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7614,14 +7612,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 5,
+        "other": 3,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xa8481bf73577fe5bfcd4725edf81026dc19919df",
-      "valueUsd": 9759376.608883869,
+      "valueUsd": 9756528.733038269,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7645,7 +7643,7 @@
     {
       "chain": "eth",
       "address": "0x7d94077f58593f8b97c5cab56c8924e13b49946e",
-      "valueUsd": 9731523.33607856,
+      "valueUsd": 9734867.787931072,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7669,7 +7667,7 @@
     {
       "chain": "eth",
       "address": "0x4c0a2ad2a359fec6b96f47ea7b9d56dbc3d00162",
-      "valueUsd": 9706469.874988893,
+      "valueUsd": 9707472.772602485,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7693,7 +7691,7 @@
     {
       "chain": "eth",
       "address": "0x5abedb0fe448e70f0645e631e62b8aa39aa6f355",
-      "valueUsd": 9697827.047056334,
+      "valueUsd": 9698564.852645256,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7717,7 +7715,7 @@
     {
       "chain": "eth",
       "address": "0x46340b20830761efd32832a74d7169b29feb9758",
-      "valueUsd": 9609083.057929087,
+      "valueUsd": 9606757.858851241,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7734,14 +7732,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 46,
+        "other": 48,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x874c241991cd8d53321300b96d86e780bceb1fd4",
-      "valueUsd": 9556326.324907018,
+      "valueUsd": 9556110.877841903,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7763,81 +7761,9 @@
       }
     },
     {
-      "chain": "hype",
-      "address": "0x6183aecb22b09b4cb167f2b42c611243c7e74318",
-      "valueUsd": 9438125.758297717,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "eth",
       "address": "0x3777c930e4dca196e070d39b60c644c8aae02f23",
-      "valueUsd": 9408967.503842805,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "bsc",
-      "address": "0x81e485b1ad303a7b2a0bfec8cc77e638a910f477",
-      "valueUsd": 9351385.01110919,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 2,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0x14a4fee95d172b31b8fc0344ac3fae8a1e2faa26",
-      "valueUsd": 9317328.780561462,
+      "valueUsd": 9393882.619571079,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7861,7 +7787,79 @@
     {
       "chain": "eth",
       "address": "0x78e20d5e85203fe2340a1ebd71ca96c472718332",
-      "valueUsd": 9304909.506088737,
+      "valueUsd": 9305870.932002004,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "bsc",
+      "address": "0x81e485b1ad303a7b2a0bfec8cc77e638a910f477",
+      "valueUsd": 9304216.703321945,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 2,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x14a4fee95d172b31b8fc0344ac3fae8a1e2faa26",
+      "valueUsd": 9299394.83418321,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0x6183aecb22b09b4cb167f2b42c611243c7e74318",
+      "valueUsd": 9258023.01107028,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7885,7 +7883,7 @@
     {
       "chain": "eth",
       "address": "0x8a4a6429a0a198cace8e0fcb04ae80ed9fd16baf",
-      "valueUsd": 9272437.651393812,
+      "valueUsd": 9254590.111229435,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7909,7 +7907,7 @@
     {
       "chain": "eth",
       "address": "0x0c5e930a36332f450256d715e458ce76d13b17e5",
-      "valueUsd": 9059733.15752876,
+      "valueUsd": 9060669.192047777,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7926,38 +7924,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 2,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x6892ba7febc703d19aebb35b79846f1fe33153c8",
-      "valueUsd": 9030794.942734728,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
+        "other": 3,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x5b4a6744483948f393e6d6c6c181ce0a4e87f5bb",
-      "valueUsd": 8922790.356264146,
+      "valueUsd": 8905615.815409962,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -7981,7 +7955,7 @@
     {
       "chain": "eth",
       "address": "0x7f7666bc6200f433c70f9d14afcb95a99ff884e3",
-      "valueUsd": 8890580.759256605,
+      "valueUsd": 8890654.336932158,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8003,9 +7977,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0x6892ba7febc703d19aebb35b79846f1fe33153c8",
+      "valueUsd": 8858465.073384954,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0xc83b61d32e3cb8bc0dbfecd466cd8717dbabe536",
-      "valueUsd": 8780124.222447658,
+      "valueUsd": 8781031.423288595,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8029,7 +8027,7 @@
     {
       "chain": "eth",
       "address": "0x48a7d29b8fcf6279541197fad33a70cb1b7477a5",
-      "valueUsd": 8454593.02464274,
+      "valueUsd": 8455466.59195635,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8053,7 +8051,7 @@
     {
       "chain": "bsc",
       "address": "0x87d862e832a521ac056dc188030b7e437b9d8825",
-      "valueUsd": 8344114.536440921,
+      "valueUsd": 8344976.595562067,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8077,7 +8075,7 @@
     {
       "chain": "eth",
       "address": "0xd929fa6d95ca90147c15ee31b7f1400ae0995fe3",
-      "valueUsd": 8262020.144551562,
+      "valueUsd": 8262864.103828201,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8094,14 +8092,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 3,
+        "other": 4,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0xf5cefdf2b667d26b6c40f9c0d4c5fa5b67c522bd",
-      "valueUsd": 8253650.072196389,
+      "valueUsd": 8245516.798780054,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8125,7 +8123,7 @@
     {
       "chain": "eth",
       "address": "0xae0316843710672ebc7452635010f96c8d08214d",
-      "valueUsd": 8241645.221492708,
+      "valueUsd": 8225745.408591819,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8149,7 +8147,7 @@
     {
       "chain": "eth",
       "address": "0x106fe2c3c40c3e6c690b6de35674ab632b8e819a",
-      "valueUsd": 8168819.386460306,
+      "valueUsd": 8161992.223562399,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8166,14 +8164,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 10,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x04b15ac67e79ce225c641c17f1b14a1541973ba5",
-      "valueUsd": 8161443.273692772,
+      "valueUsd": 8145734.16977611,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8197,7 +8195,7 @@
     {
       "chain": "eth",
       "address": "0x129d68015f596839fd2c6159939a1152e31ae604",
-      "valueUsd": 8143507.725066588,
+      "valueUsd": 8141370.04190318,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8221,7 +8219,7 @@
     {
       "chain": "eth",
       "address": "0xca5798c44db421519d2bb9cd1e85ca00e794e262",
-      "valueUsd": 8138252.203645409,
+      "valueUsd": 8122587.737780755,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8238,14 +8236,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x33b7e8a405bfc66107726ed68019d4d10dcbf0af",
-      "valueUsd": 8127697.915323316,
+      "valueUsd": 8121562.855345153,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8269,7 +8267,7 @@
     {
       "chain": "eth",
       "address": "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05",
-      "valueUsd": 8032731.633181967,
+      "valueUsd": 8032826.8458380485,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8293,7 +8291,7 @@
     {
       "chain": "eth",
       "address": "0x77b34d5a882df3cb90da81c124929f76affd459a",
-      "valueUsd": 7998656.840964919,
+      "valueUsd": 7998916.813159328,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8315,33 +8313,9 @@
       }
     },
     {
-      "chain": "bsc",
-      "address": "0x6872b6630a3afcd3117191a8403c2002e13df7de",
-      "valueUsd": 7996823.302691232,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 1,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "eth",
       "address": "0xd9f4b95df5cdf60628e18eaa0652cd7a8b6e1058",
-      "valueUsd": 7991019.434860085,
+      "valueUsd": 7991845.072914169,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8365,9 +8339,33 @@
       }
     },
     {
+      "chain": "bsc",
+      "address": "0x6872b6630a3afcd3117191a8403c2002e13df7de",
+      "valueUsd": 7985622.13570343,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 1,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0x86e284421664840cb65c5b918da59c01ed8fa666",
-      "valueUsd": 7934816.680835435,
+      "valueUsd": 7922798.0085047055,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8391,7 +8389,7 @@
     {
       "chain": "eth",
       "address": "0x46361e4ac83eb2c662616cd7d63fd55c7448c245",
-      "valueUsd": 7812301.534276711,
+      "valueUsd": 7810722.788870371,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8415,7 +8413,7 @@
     {
       "chain": "eth",
       "address": "0x78e44c9d71827498d9f06a8540663ee37bfb7ace",
-      "valueUsd": 7785526.519253618,
+      "valueUsd": 7786323.175160549,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8439,7 +8437,7 @@
     {
       "chain": "eth",
       "address": "0x4edd4a7c4342837b7472d31911c35576020838e3",
-      "valueUsd": 7777016.741917626,
+      "valueUsd": 7773316.980149797,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8463,7 +8461,7 @@
     {
       "chain": "eth",
       "address": "0x50de1986cf5befe0c8ee74d6df6dffe842dc2632",
-      "valueUsd": 7595219.677824508,
+      "valueUsd": 7595563.374567785,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8487,7 +8485,7 @@
     {
       "chain": "eth",
       "address": "0x511367f914899b70e9bc4f319f11478971026c5a",
-      "valueUsd": 7541051.90569631,
+      "valueUsd": 7540918.34677962,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8511,7 +8509,7 @@
     {
       "chain": "eth",
       "address": "0x35d2d03607b9155b42cf673102fe58251ac4f644",
-      "valueUsd": 7526391.4260108555,
+      "valueUsd": 7525853.435302477,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8533,33 +8531,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x42d77417140ad2b734f2d143b263efffb07a1a37",
-      "valueUsd": 7502963.162713306,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "bsc",
       "address": "0xd0f82bf313bc00c0e761108ca14d453a6147177d",
-      "valueUsd": 7498315.478986545,
+      "valueUsd": 7498146.337076844,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8582,8 +8556,32 @@
     },
     {
       "chain": "eth",
+      "address": "0x42d77417140ad2b734f2d143b263efffb07a1a37",
+      "valueUsd": 7488896.253265265,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
       "address": "0x360d3157f7983b85e223694f7fbe03c69fe122fc",
-      "valueUsd": 7478947.118020598,
+      "valueUsd": 7479719.865721816,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8609,7 +8607,7 @@
     {
       "chain": "eth",
       "address": "0x20b8aab247092ed436fd3651953f3565bf487dd9",
-      "valueUsd": 7398412.497847461,
+      "valueUsd": 7384172.0716324495,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8633,7 +8631,7 @@
     {
       "chain": "eth",
       "address": "0x24fe2567f52be9e3ac18aacbbec29f95a310af02",
-      "valueUsd": 7398412.497847461,
+      "valueUsd": 7384172.0716324495,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8657,7 +8655,7 @@
     {
       "chain": "eth",
       "address": "0x36bea2e006ad3b4791d5417108de7ddb850976a0",
-      "valueUsd": 7398412.497847461,
+      "valueUsd": 7384172.0716324495,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8681,7 +8679,7 @@
     {
       "chain": "eth",
       "address": "0x7a4f21d586ea650478a144e4384f34b85ca125b8",
-      "valueUsd": 7398397.701793379,
+      "valueUsd": 7384157.304057736,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8705,7 +8703,7 @@
     {
       "chain": "eth",
       "address": "0xad4e043bc8ecd6421c0dad8e494631a0ce319a96",
-      "valueUsd": 7398397.701793379,
+      "valueUsd": 7384157.304057736,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8729,7 +8727,7 @@
     {
       "chain": "eth",
       "address": "0x4e1b6c4afdd1e5447e88d8a3d12a700f7999d032",
-      "valueUsd": 7375130.734536536,
+      "valueUsd": 7362700.631063705,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8753,7 +8751,7 @@
     {
       "chain": "eth",
       "address": "0x059b02159f6743efc33a87b08bb5099374762dea",
-      "valueUsd": 7312913.100888947,
+      "valueUsd": 7312787.748262141,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8770,14 +8768,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 2,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "bsc",
       "address": "0xd97107064b8c7520aae6c6e6ca75bb2aa73b670d",
-      "valueUsd": 7287495.017715362,
+      "valueUsd": 7276076.636567712,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8801,7 +8799,7 @@
     {
       "chain": "eth",
       "address": "0x0e7e53b1d23042ad702e1eda7b95c586e50a0309",
-      "valueUsd": 7069170.8721327,
+      "valueUsd": 7069361.335162086,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8825,7 +8823,7 @@
     {
       "chain": "hype",
       "address": "0x62e10f1022652aa3b1330335de94b64bbd7cf1a7",
-      "valueUsd": 6949199.613092634,
+      "valueUsd": 6816591.72319993,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8849,7 +8847,7 @@
     {
       "chain": "eth",
       "address": "0x5586fe0047effad72c292c862c48a13a875f91bd",
-      "valueUsd": 6794006.050554623,
+      "valueUsd": 6786645.4631181015,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8873,7 +8871,7 @@
     {
       "chain": "eth",
       "address": "0x0026e638f4d5095a9c24c1ce36eee79bca9a6aef",
-      "valueUsd": 6663302.373021345,
+      "valueUsd": 6650477.0855667675,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8897,7 +8895,7 @@
     {
       "chain": "bsc",
       "address": "0x9cc7257e236cd05d5f9bcf7854a5c7c7e0f97eae",
-      "valueUsd": 6628274.645325893,
+      "valueUsd": 6627549.343946324,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8921,7 +8919,7 @@
     {
       "chain": "bsc",
       "address": "0x46c0fe669a1f6f769294749273817f9d0001ace5",
-      "valueUsd": 6622791.841209413,
+      "valueUsd": 6623476.021561913,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8945,7 +8943,7 @@
     {
       "chain": "eth",
       "address": "0x0f4d65b3d2c015d6b1a4376835fc659c1149ae04",
-      "valueUsd": 6616372.687108188,
+      "valueUsd": 6603637.527087144,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8969,7 +8967,7 @@
     {
       "chain": "hype",
       "address": "0x330560240cc74da5614b66c23ebfedaacd6dc621",
-      "valueUsd": 6419661.092912185,
+      "valueUsd": 6297158.105697156,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -8993,7 +8991,7 @@
     {
       "chain": "hype",
       "address": "0xad8ae4e49e764e95c786d4f9cb0110c2a15126f0",
-      "valueUsd": 6318618.2378591765,
+      "valueUsd": 6198043.397847182,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9017,7 +9015,7 @@
     {
       "chain": "eth",
       "address": "0x58edf78281334335effa23101bbe3371b6a36a51",
-      "valueUsd": 6193669.89130999,
+      "valueUsd": 6192124.841683442,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9041,7 +9039,7 @@
     {
       "chain": "eth",
       "address": "0x0c8bf83aa50ee388a1e7e736a8a91bd972caa839",
-      "valueUsd": 6097474.428060883,
+      "valueUsd": 6097633.725149045,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9065,7 +9063,7 @@
     {
       "chain": "hype",
       "address": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
-      "valueUsd": 6063641.219822674,
+      "valueUsd": 5947931.970988871,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9089,7 +9087,7 @@
     {
       "chain": "eth",
       "address": "0x221e50aa373b20bed8d7a663db2fc0fbb139a89a",
-      "valueUsd": 5916868.986378374,
+      "valueUsd": 5916749.406694383,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9113,7 +9111,7 @@
     {
       "chain": "hype",
       "address": "0xd5c39a8a764881a57834ad02ee6e5d049268d4b5",
-      "valueUsd": 5895199.019936231,
+      "valueUsd": 5782704.064249762,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9137,7 +9135,7 @@
     {
       "chain": "bsc",
       "address": "0xf8ba3ec49212ca45325a2335a8ab1279770df6c0",
-      "valueUsd": 5611899.978426125,
+      "valueUsd": 5610061.381787571,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9161,7 +9159,7 @@
     {
       "chain": "eth",
       "address": "0x24f2e177eb2e82fb562de81219abd09356c4196b",
-      "valueUsd": 5534018.02741065,
+      "valueUsd": 5526307.473648942,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9185,7 +9183,7 @@
     {
       "chain": "eth",
       "address": "0x0b0015ff92e5e7e0cb3a5753055fb53be9b6e5d9",
-      "valueUsd": 5460521.52758895,
+      "valueUsd": 5450011.143917894,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9209,7 +9207,7 @@
     {
       "chain": "bsc",
       "address": "0xf02ae3e78fc2c92a521d96be9a93c76e30851e2d",
-      "valueUsd": 5420788.748611444,
+      "valueUsd": 5421348.294004878,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9233,7 +9231,7 @@
     {
       "chain": "eth",
       "address": "0x091fa383c849771d196bf95814b12a9713b2ba17",
-      "valueUsd": 5418462.500452007,
+      "valueUsd": 5413933.880595563,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9257,7 +9255,7 @@
     {
       "chain": "eth",
       "address": "0x4607df6ca2a8321366a3457ea7f516630271fe64",
-      "valueUsd": 5359734.793785389,
+      "valueUsd": 5349418.403899703,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9281,7 +9279,7 @@
     {
       "chain": "eth",
       "address": "0x4436956d7edc4ef71712dc83673e3d46c497bd0d",
-      "valueUsd": 5287338.31700638,
+      "valueUsd": 5250414.458816812,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9305,7 +9303,33 @@
     {
       "chain": "eth",
       "address": "0xe92e65049b3c2ca12806e9567b08895118c5a03f",
-      "valueUsd": 5136853.250133661,
+      "valueUsd": 5127091.171048786,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 1,
+        "other": 2,
+        "exchanges": [
+          "Binance"
+        ]
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x0f896345b538ac140ac84f3367a65a34efd8fcbf",
+      "valueUsd": 4996510.939212839,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9322,14 +9346,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 1,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "hype",
       "address": "0x7802450c8950810fae86e42d9c02748862371909",
-      "valueUsd": 5067795.049386373,
+      "valueUsd": 4971089.004759064,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9353,7 +9377,7 @@
     {
       "chain": "hype",
       "address": "0x9aa642709252c5de9e7d0022a30052cf402f6b8a",
-      "valueUsd": 5048511.446888604,
+      "valueUsd": 4952173.3810184365,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9377,79 +9401,7 @@
     {
       "chain": "hype",
       "address": "0x8298e16f0a3e9c20f289ef1cf48613398b915b1a",
-      "valueUsd": 5007133.444404674,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
-      "address": "0x0f896345b538ac140ac84f3367a65a34efd8fcbf",
-      "valueUsd": 4995997.551376746,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0xe628121d50838043edbaf18eaf7265910a4662bb",
-      "valueUsd": 4956808.654196145,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0xaf391599355779967aeee15dc69adfe4cc74ce84",
-      "valueUsd": 4922374.344862984,
+      "valueUsd": 4911584.973006225,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9473,7 +9425,7 @@
     {
       "chain": "eth",
       "address": "0x14dced130f75ac83bf96ba9260eb991019e145e5",
-      "valueUsd": 4882860.386009119,
+      "valueUsd": 4873461.898842458,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9496,8 +9448,56 @@
     },
     {
       "chain": "hype",
+      "address": "0xe628121d50838043edbaf18eaf7265910a4662bb",
+      "valueUsd": 4862220.504073584,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0xaf391599355779967aeee15dc69adfe4cc74ce84",
+      "valueUsd": 4828443.286399149,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
       "address": "0x29f229b1c72e5d178b952f8fad8e9bede8dcc4a8",
-      "valueUsd": 4878214.181490558,
+      "valueUsd": 4785125.807998832,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9521,31 +9521,7 @@
     {
       "chain": "hype",
       "address": "0x5fd11787045f6a4472b71394e4846fa5e1efd45b",
-      "valueUsd": 4821236.882568132,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0xb62be9197c2755c45c8d60f62a1f5c9056411d6f",
-      "valueUsd": 4735055.874622413,
+      "valueUsd": 4729235.776647143,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9569,7 +9545,7 @@
     {
       "chain": "bsc",
       "address": "0xcbc3fb3db6527b59b10faf4a59fef69fab2df02c",
-      "valueUsd": 4653661.527088926,
+      "valueUsd": 4654142.34398434,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9591,9 +9567,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x549368538cd7a5e8896abb443f9e5a5f3deaf69f",
-      "valueUsd": 4606017.416349096,
+      "chain": "hype",
+      "address": "0xb62be9197c2755c45c8d60f62a1f5c9056411d6f",
+      "valueUsd": 4644699.315159835,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9610,14 +9586,38 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 7,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x549368538cd7a5e8896abb443f9e5a5f3deaf69f",
+      "valueUsd": 4606062.258203847,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 8,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x040f8d27e4dcb3a0543e2cae341adc823b229df4",
-      "valueUsd": 4570257.269018928,
+      "valueUsd": 4561460.463191885,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9641,7 +9641,7 @@
     {
       "chain": "eth",
       "address": "0x25e5674a2d1d9756960e9fdcd4e37f87eccac03a",
-      "valueUsd": 4525687.592455098,
+      "valueUsd": 4523346.3093448,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9665,7 +9665,7 @@
     {
       "chain": "eth",
       "address": "0x04f0118ce30d1ab158a2d5fe08ce79f15f94b2a3",
-      "valueUsd": 4450715.937322089,
+      "valueUsd": 4450358.647949682,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9689,7 +9689,7 @@
     {
       "chain": "bsc",
       "address": "0xc50ce45d8fb1ab1fe3c708c4c2c32153950587fb",
-      "valueUsd": 4404122.249401904,
+      "valueUsd": 4380099.740970211,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9712,32 +9712,8 @@
     },
     {
       "chain": "eth",
-      "address": "0x1bae874af9f81b8f93315b27f080260da4702d3a",
-      "valueUsd": 4336006.494732038,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 3,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
       "address": "0x3d3eb99c278c7a50d8cf5fe7ebf0ad69066fb7d1",
-      "valueUsd": 4335735.891332431,
+      "valueUsd": 4335637.801531798,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9755,37 +9731,37 @@
         "toExchange": 0,
         "fromExchange": 0,
         "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x1bae874af9f81b8f93315b27f080260da4702d3a",
+      "valueUsd": 4331889.638923413,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 2,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x1a38c9ce05f8a249772efb052cb3ecf1386f3124",
-      "valueUsd": 4294668.355815399,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0xa818ab5264d9289dc8129ca91ff4ce236a0069d4",
-      "valueUsd": 4266640.041432087,
+      "valueUsd": 4295250.421937604,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9809,7 +9785,31 @@
     {
       "chain": "eth",
       "address": "0x39aa440863bfcee2324e216389585dce14999831",
-      "valueUsd": 4235371.596731738,
+      "valueUsd": 4235276.110541732,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0xa818ab5264d9289dc8129ca91ff4ce236a0069d4",
+      "valueUsd": 4185222.012834945,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9833,7 +9833,7 @@
     {
       "chain": "eth",
       "address": "0x460acfc1fd942886003eb188738ee98cf593ef5b",
-      "valueUsd": 4166270.1892173104,
+      "valueUsd": 4166177.005578429,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9857,7 +9857,7 @@
     {
       "chain": "bsc",
       "address": "0xb0b1177e8b32bfb9744c50f1350c6a614cc1aa77",
-      "valueUsd": 4061108.9429987897,
+      "valueUsd": 4055109.926472151,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9881,7 +9881,7 @@
     {
       "chain": "eth",
       "address": "0x466157639b045db2b29b380d4514eded98a4661d",
-      "valueUsd": 3982263.568021698,
+      "valueUsd": 3982173.7825994585,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9905,7 +9905,7 @@
     {
       "chain": "eth",
       "address": "0x22ce4fa4417b0a3e36134a753e401c2b1f3d40d5",
-      "valueUsd": 3972040.3550374554,
+      "valueUsd": 3972183.4933159333,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9929,7 +9929,7 @@
     {
       "chain": "eth",
       "address": "0x576de01f2b10d70a4ca52b3edc8ed4291605673a",
-      "valueUsd": 3960325.675088991,
+      "valueUsd": 3958854.5962196696,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9953,7 +9953,7 @@
     {
       "chain": "eth",
       "address": "0x24a6441f21dc31417a62bb1b8ffcb81106664178",
-      "valueUsd": 3939973.0723159933,
+      "valueUsd": 3932785.068957097,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -9970,14 +9970,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 0,
+        "other": 1,
         "exchanges": []
       }
     },
     {
       "chain": "bsc",
       "address": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
-      "valueUsd": 3725201.5843164334,
+      "valueUsd": 3709162.9697240135,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10001,7 +10001,7 @@
     {
       "chain": "bsc",
       "address": "0x4727250679294802377dd6ca6541b8e459077c95",
-      "valueUsd": 3443087.305630096,
+      "valueUsd": 3435003.092831397,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10025,7 +10025,7 @@
     {
       "chain": "hype",
       "address": "0x3a0c9c59a2a71199184ff7aed8cddfd413c1a134",
-      "valueUsd": 3411628.099583674,
+      "valueUsd": 3346525.8103168523,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10049,7 +10049,7 @@
     {
       "chain": "bsc",
       "address": "0xcaaaeb5ac40289a477df3be5f54e7066e74084a4",
-      "valueUsd": 3310939.4990671338,
+      "valueUsd": 3311248.683917694,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10073,31 +10073,7 @@
     {
       "chain": "eth",
       "address": "0x154d53a743ae9d02fe1f7eff8c5fc4671eca584d",
-      "valueUsd": 3016434.7109392155,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x2ff1a797b3f955d34e53d01b1a8acaa22c948ca1",
-      "valueUsd": 3007154.420348672,
+      "valueUsd": 3013115.3039563536,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10121,7 +10097,31 @@
     {
       "chain": "eth",
       "address": "0xc876ad5889f28f7ce51035d49706a6807972d998",
-      "valueUsd": 2999460.6498779524,
+      "valueUsd": 2999392.746776064,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0x2ff1a797b3f955d34e53d01b1a8acaa22c948ca1",
+      "valueUsd": 2949770.487742585,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10145,31 +10145,7 @@
     {
       "chain": "hype",
       "address": "0x0245dcd91ef56d1348befa2f969a62538d074e79",
-      "valueUsd": 2981079.4179446166,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x1b0bb20d345a2699dd65eb316114c8786ac90761",
-      "valueUsd": 2904286.027931393,
+      "valueUsd": 2924193.060777467,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10193,7 +10169,7 @@
     {
       "chain": "bsc",
       "address": "0x6f4a7f3a549f5c2e523fded80bd9ba8b500c2ad5",
-      "valueUsd": 2850739.866130107,
+      "valueUsd": 2851034.047453194,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10215,9 +10191,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0x1b0bb20d345a2699dd65eb316114c8786ac90761",
+      "valueUsd": 2848865.078289475,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0x3c9fb15699babc313db9d5ab96fed26c6a8a3b14",
-      "valueUsd": 2842182.5375537006,
+      "valueUsd": 2842117.8616653318,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10241,31 +10241,7 @@
     {
       "chain": "eth",
       "address": "0x154873b0def8b98af823479a4908cbd3e3a2958c",
-      "valueUsd": 2793615.7259741444,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x38136de0474e3f7c9d1be3d9b0f1ba0a748588d0",
-      "valueUsd": 2645486.7304979265,
+      "valueUsd": 2789641.584162338,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10289,7 +10265,7 @@
     {
       "chain": "eth",
       "address": "0x3005a4c0efe7e66f3f60ef8704983247a5c6ca61",
-      "valueUsd": 2627644.966337045,
+      "valueUsd": 2627574.9243740696,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10306,16 +10282,40 @@
       "moves7d": {
         "toExchange": 1,
         "fromExchange": 0,
-        "other": 9,
+        "other": 11,
         "exchanges": [
           "OKX"
         ]
       }
     },
     {
+      "chain": "hype",
+      "address": "0x38136de0474e3f7c9d1be3d9b0f1ba0a748588d0",
+      "valueUsd": 2595004.3105643373,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "eth",
       "address": "0xf8b24c85d5b35906e09c0d4dd1d7f6a454532e0c",
-      "valueUsd": 2404479.386680883,
+      "valueUsd": 2404425.1301373485,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10339,31 +10339,7 @@
     {
       "chain": "eth",
       "address": "0x32d7d404bcb35640b6784623c3060d52e8fa6eb7",
-      "valueUsd": 2390243.5698970095,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x2abdd03972a86ebba4d3187cc66f8b87fb716290",
-      "valueUsd": 2372354.2067097803,
+      "valueUsd": 2389487.823703328,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10387,7 +10363,7 @@
     {
       "chain": "eth",
       "address": "0x02c6b2a3a11e95b609d0bdb4e74b04ff48dba819",
-      "valueUsd": 2333564.246053972,
+      "valueUsd": 2333508.9769562357,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10410,8 +10386,8 @@
     },
     {
       "chain": "hype",
-      "address": "0xbb8ae047bc5698ab2215bba4882e0c31c0fd60b5",
-      "valueUsd": 2288861.304800195,
+      "address": "0x2abdd03972a86ebba4d3187cc66f8b87fb716290",
+      "valueUsd": 2327083.829839737,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10435,7 +10411,7 @@
     {
       "chain": "eth",
       "address": "0x0aa8460e6dfb29a0daa12b002376a6c1952bf324",
-      "valueUsd": 2288452.642086323,
+      "valueUsd": 2288689.0754581145,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10457,9 +10433,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0xbb8ae047bc5698ab2215bba4882e0c31c0fd60b5",
+      "valueUsd": 2245184.178687029,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "bsc",
       "address": "0x6af7c5fdff5af09eb9c0f27d723070c272acf831",
-      "valueUsd": 2257493.132052498,
+      "valueUsd": 2238614.8884269306,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10483,7 +10483,7 @@
     {
       "chain": "hype",
       "address": "0x780fb4e0ec91503de020edb12281770a9624b7db",
-      "valueUsd": 2222308.810905391,
+      "valueUsd": 2179901.6707292898,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10507,7 +10507,7 @@
     {
       "chain": "bsc",
       "address": "0xa3ca7eed590365124bbc949c36af73d3abe9c246",
-      "valueUsd": 2162575.093543398,
+      "valueUsd": 2162798.54071749,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10529,33 +10529,9 @@
       }
     },
     {
-      "chain": "hype",
-      "address": "0x2d4d0ed9ceca20b3df0ab99dfde8a08e325148db",
-      "valueUsd": 2110616.4020668315,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
       "chain": "eth",
       "address": "0x5306f4930bb9438e42170bb75face83045d291ff",
-      "valueUsd": 2102936.377078907,
+      "valueUsd": 2102804.497425098,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10579,7 +10555,7 @@
     {
       "chain": "bsc",
       "address": "0x0668c9bf6a6936b9eb5a19f61c663070beff2f9b",
-      "valueUsd": 2083578.314623865,
+      "valueUsd": 2083542.1812628042,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10602,8 +10578,32 @@
     },
     {
       "chain": "hype",
+      "address": "0x2d4d0ed9ceca20b3df0ab99dfde8a08e325148db",
+      "valueUsd": 2070340.6288794135,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
       "address": "0xf89d7b9c864f589bbf53a82105107622b35eaa40",
-      "valueUsd": 2079988.6466379703,
+      "valueUsd": 2040297.3266603749,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10627,31 +10627,7 @@
     {
       "chain": "hype",
       "address": "0x6a93ec5bb08eeea40418e0db1557df8a65ba8fe7",
-      "valueUsd": 2022043.9704027437,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0xf55fb97d4f572a6ffb13a64a03d8b18afdfff1c2",
-      "valueUsd": 1980160.241745733,
+      "valueUsd": 1983458.3779439826,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10675,7 +10651,31 @@
     {
       "chain": "eth",
       "address": "0xd4dcd2459bb78d7a645aa7e196857d421b10d93f",
-      "valueUsd": 1979917.0591652172,
+      "valueUsd": 1978223.3424728096,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0xf55fb97d4f572a6ffb13a64a03d8b18afdfff1c2",
+      "valueUsd": 1942373.8942629804,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10699,7 +10699,7 @@
     {
       "chain": "hype",
       "address": "0xbb1dd3eb9e84afc69b6055bed8de869da4e2e87d",
-      "valueUsd": 1948025.9157207941,
+      "valueUsd": 1910852.7705353627,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10723,7 +10723,7 @@
     {
       "chain": "bsc",
       "address": "0xd738a5cf49a58c173850d6a01ac43cc1f2fa4286",
-      "valueUsd": 1778757.9202169003,
+      "valueUsd": 1774944.5920417462,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10747,7 +10747,7 @@
     {
       "chain": "eth",
       "address": "0x017586e90c2f641f57ef8883f9fe9a55a716e099",
-      "valueUsd": 1729747.0085339746,
+      "valueUsd": 1726417.6050188653,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10771,7 +10771,7 @@
     {
       "chain": "bsc",
       "address": "0x152a29aefe3339c7f0bbf62d9091ec8b3fc5197f",
-      "valueUsd": 1713743.7707846067,
+      "valueUsd": 1713822.4204024784,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10795,7 +10795,7 @@
     {
       "chain": "eth",
       "address": "0x079f012e5ed4e4581b58a2c1204513f8ca8537bb",
-      "valueUsd": 1686340.3369259606,
+      "valueUsd": 1683098.6651411147,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10817,9 +10817,9 @@
       }
     },
     {
-      "chain": "hype",
-      "address": "0x2247818c2f3329d569a9e45a75a80ab68940ab34",
-      "valueUsd": 1652936.1117832407,
+      "chain": "eth",
+      "address": "0x59ed99426b2fab4dc4e85e025b09ea490390ce70",
+      "valueUsd": 1647145.417352088,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10841,9 +10841,9 @@
       }
     },
     {
-      "chain": "eth",
-      "address": "0x59ed99426b2fab4dc4e85e025b09ea490390ce70",
-      "valueUsd": 1647182.7043757671,
+      "chain": "hype",
+      "address": "0x2247818c2f3329d569a9e45a75a80ab68940ab34",
+      "valueUsd": 1621394.0087908248,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10867,31 +10867,7 @@
     {
       "chain": "hype",
       "address": "0xd0a4f3f50ebe99fb7c76e6bf416ca56f8811229f",
-      "valueUsd": 1547330.1798059775,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x4edd4a7c4342837b7472d31911c35576020838e3",
-      "valueUsd": 1497113.985669998,
+      "valueUsd": 1517803.298792978,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10915,7 +10891,7 @@
     {
       "chain": "bsc",
       "address": "0x41c2a4a2ff6cb90811b8c8f5a0f62da1d6d87c2f",
-      "valueUsd": 1473504.148119166,
+      "valueUsd": 1473654.1590965223,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10937,9 +10913,33 @@
       }
     },
     {
+      "chain": "hype",
+      "address": "0x4edd4a7c4342837b7472d31911c35576020838e3",
+      "valueUsd": 1468545.353651641,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
       "chain": "bsc",
       "address": "0xea43dc037f71b3e6886b9dfcb3059cb40408135a",
-      "valueUsd": 1466212.328511487,
+      "valueUsd": 1458438.424557115,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10965,7 +10965,7 @@
     {
       "chain": "hype",
       "address": "0x4cad1efbfd5f0848e0c3c14fab23f92b2fa81f17",
-      "valueUsd": 1429351.9772681457,
+      "valueUsd": 1402076.4117105836,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -10989,7 +10989,7 @@
     {
       "chain": "bsc",
       "address": "0xf5988713400da6fc8a58ec9515e2b0df9b40b115",
-      "valueUsd": 1363597.5848785401,
+      "valueUsd": 1356369.332684537,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11013,31 +11013,7 @@
     {
       "chain": "eth",
       "address": "0x45e0a5659452a3158e958b9ce0db4dd59a2ec1ab",
-      "valueUsd": 1343902.8277153932,
-      "tier": "whale",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "hype",
-      "address": "0x2c61dcc7783b2af8425603bb913bd276cf48ce57",
-      "valueUsd": 1340286.5029581112,
+      "valueUsd": 1341316.098194387,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11061,7 +11037,31 @@
     {
       "chain": "eth",
       "address": "0x353f1b6748032df2f276f1cc7204e3631a313449",
-      "valueUsd": 1325133.6424262216,
+      "valueUsd": 1325270.5284434909,
+      "tier": "whale",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 1,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "hype",
+      "address": "0x2c61dcc7783b2af8425603bb913bd276cf48ce57",
+      "valueUsd": 1314710.526600476,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11085,7 +11085,7 @@
     {
       "chain": "hype",
       "address": "0x4a4e09f8ea05142077a2a91e286809d870056ca4",
-      "valueUsd": 1303948.1962481455,
+      "valueUsd": 1279065.644521169,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11109,7 +11109,7 @@
     {
       "chain": "bsc",
       "address": "0x1fa6ba08e8909655ef4fc94d5edd95e7c4f9e5ca",
-      "valueUsd": 1258650.4082669166,
+      "valueUsd": 1258780.098972636,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11135,7 +11135,7 @@
     {
       "chain": "bsc",
       "address": "0xac7b1b390becb677db28041c29ff86374afd861c",
-      "valueUsd": 1251068.8102280137,
+      "valueUsd": 1251194.0172220985,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11159,7 +11159,7 @@
     {
       "chain": "bsc",
       "address": "0x353256e9853133beb7814f8bc74a9b94f6ba0deb",
-      "valueUsd": 1198650.4190770248,
+      "valueUsd": 1198774.2691341473,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11183,7 +11183,7 @@
     {
       "chain": "eth",
       "address": "0x0a753aff9337004f89af4121bc59a4863956797b",
-      "valueUsd": 1181020.8780502316,
+      "valueUsd": 1180991.5406445316,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11207,7 +11207,7 @@
     {
       "chain": "bsc",
       "address": "0xf3f9bbe065fd2ac39c53d76c86e524da2432cade",
-      "valueUsd": 1178212.7717072254,
+      "valueUsd": 1178274.152034578,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11231,7 +11231,7 @@
     {
       "chain": "hype",
       "address": "0x284df00d3f926631639be8c028cffcca6f2566b6",
-      "valueUsd": 1176038.6622613235,
+      "valueUsd": 1153596.940319578,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11255,7 +11255,7 @@
     {
       "chain": "eth",
       "address": "0xd3302f535c9f1c6600d3fa0e0e17d1dd3382aecb",
-      "valueUsd": 1122264.6199097785,
+      "valueUsd": 1122239.2944382047,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11279,7 +11279,7 @@
     {
       "chain": "hype",
       "address": "0x20dd984ce55ae46533d8cda1928332f98ca162ac",
-      "valueUsd": 1121144.2022769426,
+      "valueUsd": 1099750.0021953566,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11303,7 +11303,7 @@
     {
       "chain": "eth",
       "address": "0x2d4d2a025b10c09bdbd794b4fce4f7ea8c7d7bb4",
-      "valueUsd": 1086478.6363559854,
+      "valueUsd": 1086590.2786874624,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11327,7 +11327,7 @@
     {
       "chain": "bsc",
       "address": "0x9d4056c03bfc8dad40bcee6d73a736b87bd07bf5",
-      "valueUsd": 1033313.5599461248,
+      "valueUsd": 1033021.1203761016,
       "tier": "whale",
       "d7": {
         "since": null,
@@ -11351,8 +11351,8 @@
     {
       "chain": "hype",
       "address": "0xa6aaf2d630fb16fda535d1609587fc85654483fe",
-      "valueUsd": 1008319.4780891386,
-      "tier": "whale",
+      "valueUsd": 989078.2523693889,
+      "tier": "largeHolder",
       "d7": {
         "since": null,
         "usd": 0,
@@ -11375,7 +11375,7 @@
     {
       "chain": "hype",
       "address": "0xbc19a64d954826e8db0fb2b01865ed5c4b6991d4",
-      "valueUsd": 991362.8069301109,
+      "valueUsd": 972445.1563711275,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11399,7 +11399,7 @@
     {
       "chain": "hype",
       "address": "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
-      "valueUsd": 972049.7890953118,
+      "valueUsd": 953500.6786107431,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11423,7 +11423,7 @@
     {
       "chain": "eth",
       "address": "0xb60c61dbb7456f024f9338c739b02be68e3f545c",
-      "valueUsd": 925349.3666389012,
+      "valueUsd": 924710.8223520603,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11450,7 +11450,31 @@
     {
       "chain": "hype",
       "address": "0x7d33c5eed33b9b8ca66687be4accd53a635755d7",
-      "valueUsd": 917083.4307554142,
+      "valueUsd": 899583.2141291839,
+      "tier": "largeHolder",
+      "d7": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "d30": {
+        "since": null,
+        "usd": 0,
+        "changes": [],
+        "signal": "steady"
+      },
+      "moves7d": {
+        "toExchange": 0,
+        "fromExchange": 0,
+        "other": 0,
+        "exchanges": []
+      }
+    },
+    {
+      "chain": "eth",
+      "address": "0x5bbdbd1b4d381690788de43f18da3d75addef595",
+      "valueUsd": 897633.1099042402,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11474,7 +11498,7 @@
     {
       "chain": "bsc",
       "address": "0xfe99cc4664a939f826dbeb545c1aad4c89ee737a",
-      "valueUsd": 903031.1898639316,
+      "valueUsd": 895479.7904274004,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11499,32 +11523,8 @@
     },
     {
       "chain": "eth",
-      "address": "0x5bbdbd1b4d381690788de43f18da3d75addef595",
-      "valueUsd": 897655.3587921243,
-      "tier": "largeHolder",
-      "d7": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "d30": {
-        "since": null,
-        "usd": 0,
-        "changes": [],
-        "signal": "steady"
-      },
-      "moves7d": {
-        "toExchange": 0,
-        "fromExchange": 0,
-        "other": 0,
-        "exchanges": []
-      }
-    },
-    {
-      "chain": "eth",
       "address": "0x42008c6392f552fcff9abbf310e4421eed22faf9",
-      "valueUsd": 886418.3809591396,
+      "valueUsd": 886119.696646871,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11541,14 +11541,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 9,
+        "other": 11,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x3ac91603febe8737427600c6554280c55d7b735a",
-      "valueUsd": 875524.768009169,
+      "valueUsd": 873839.5725815436,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11572,7 +11572,7 @@
     {
       "chain": "bsc",
       "address": "0xfa500178de024bf43cfa69b7e636a28ab68f2741",
-      "valueUsd": 797563.2616089304,
+      "valueUsd": 797406.5937516176,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11596,7 +11596,7 @@
     {
       "chain": "bsc",
       "address": "0xc45f6abccf66dd01283d31eed0ea1683379677d3",
-      "valueUsd": 788330.6948370932,
+      "valueUsd": 784150.9406591364,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11620,7 +11620,7 @@
     {
       "chain": "eth",
       "address": "0x19c8ed6602ce31a51f2c9c28bd923847739f6175",
-      "valueUsd": 740727.9831019221,
+      "valueUsd": 740021.4269448931,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11644,7 +11644,7 @@
     {
       "chain": "eth",
       "address": "0x2dcbc69ca4d13c232f39fc65d1aa568567c1c1c3",
-      "valueUsd": 687764.1661947337,
+      "valueUsd": 687697.7322169605,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11668,7 +11668,7 @@
     {
       "chain": "bsc",
       "address": "0xbd22c4c78da827c686217ba17946de11b489855e",
-      "valueUsd": 668192.0406687378,
+      "valueUsd": 668228.9266506215,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11694,7 +11694,7 @@
     {
       "chain": "hype",
       "address": "0xbbc29baacbabff12b503a79bb48f6741111542f6",
-      "valueUsd": 662674.7598659417,
+      "valueUsd": 650029.2889507856,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11718,7 +11718,7 @@
     {
       "chain": "hype",
       "address": "0x918704031c1519800241a92736b2903dc5c2a7c5",
-      "valueUsd": 636392.2539077753,
+      "valueUsd": 624248.318111806,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11742,7 +11742,7 @@
     {
       "chain": "bsc",
       "address": "0x20a56aba8fa8bdf33876b2b8d6991c86c4b522f2",
-      "valueUsd": 615217.5191208274,
+      "valueUsd": 611955.6164538735,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11766,7 +11766,7 @@
     {
       "chain": "hype",
       "address": "0x7e43ed8765e708e5c40eb7d2f6ee9bdae0ff0e8b",
-      "valueUsd": 565855.5050577058,
+      "valueUsd": 555057.5846225956,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11790,7 +11790,7 @@
     {
       "chain": "eth",
       "address": "0x02d967c88481d54e7fda18163b511895e1e49d4a",
-      "valueUsd": 539592.1550554332,
+      "valueUsd": 539593.7414133633,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11807,14 +11807,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 4,
+        "other": 0,
         "exchanges": []
       }
     },
     {
       "chain": "hype",
       "address": "0x0aee1665afd0c14615b538333fd6f97e4a8cbf98",
-      "valueUsd": 529469.1726089574,
+      "valueUsd": 519365.5932542031,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11838,7 +11838,7 @@
     {
       "chain": "bsc",
       "address": "0x092cb670e6c88274fbd7cb00e3f3d20319809e0e",
-      "valueUsd": 505512.58657343785,
+      "valueUsd": 505562.096324435,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11862,7 +11862,7 @@
     {
       "chain": "eth",
       "address": "0x018496c5a1b3fc8b8098d980deb4b75f2242fe0a",
-      "valueUsd": 502393.4687492114,
+      "valueUsd": 502439.3804385083,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11879,14 +11879,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 0,
+        "other": 1,
         "exchanges": []
       }
     },
     {
       "chain": "eth",
       "address": "0x040d6d590f4deb5013cdfdd7cd0df46ec9fe0f3f",
-      "valueUsd": 484438.106416761,
+      "valueUsd": 483409.116853544,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11902,8 +11902,8 @@
       },
       "moves7d": {
         "toExchange": 0,
-        "fromExchange": 5,
-        "other": 51,
+        "fromExchange": 4,
+        "other": 58,
         "exchanges": [
           "OKX"
         ]
@@ -11912,7 +11912,7 @@
     {
       "chain": "bsc",
       "address": "0xf440139a62b2b939699c5b3e09f88e40464ab9bc",
-      "valueUsd": 481331.6600372632,
+      "valueUsd": 481285.0987029043,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11936,7 +11936,7 @@
     {
       "chain": "eth",
       "address": "0x05ff6964d21e5dae3b1010d5ae0465b3c450f381",
-      "valueUsd": 475920.48785962403,
+      "valueUsd": 475726.54104238626,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11953,14 +11953,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 52,
+        "other": 54,
         "exchanges": []
       }
     },
     {
       "chain": "bsc",
       "address": "0xb3315bf01ad46b972f6b44afb993e55217e36365",
-      "valueUsd": 470428.56231887516,
+      "valueUsd": 470405.98104041937,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -11986,7 +11986,7 @@
     {
       "chain": "eth",
       "address": "0x02a05cb54a5db7a2920fcec67e7d8db5331f1805",
-      "valueUsd": 467490.42349102517,
+      "valueUsd": 466590.6239351057,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12010,7 +12010,7 @@
     {
       "chain": "bsc",
       "address": "0xe3043b669291aa3df37b9eb414ce443c80e630e2",
-      "valueUsd": 447364.92232394393,
+      "valueUsd": 445772.7451443479,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12034,7 +12034,7 @@
     {
       "chain": "bsc",
       "address": "0x7354abb551e41bbd9fb32e2e79f44631349119b8",
-      "valueUsd": 428188.3672732988,
+      "valueUsd": 428080.15667421615,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12058,7 +12058,7 @@
     {
       "chain": "eth",
       "address": "0x4ed36f7a26a07d387fd2f201842829e4f29ddb1d",
-      "valueUsd": 421385.7579216194,
+      "valueUsd": 421238.3958632341,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12082,7 +12082,7 @@
     {
       "chain": "bsc",
       "address": "0x4068626796a4ffb573452d5297db134371a33a1c",
-      "valueUsd": 397033.62896241195,
+      "valueUsd": 396234.82636742276,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12106,7 +12106,7 @@
     {
       "chain": "bsc",
       "address": "0x478759f8d68bfef2e8b2d3e572a058a3c21cdd3a",
-      "valueUsd": 374240.60248044576,
+      "valueUsd": 374243.93764069345,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12130,7 +12130,7 @@
     {
       "chain": "hype",
       "address": "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771",
-      "valueUsd": 373100.27806896,
+      "valueUsd": 365980.6033801094,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12154,7 +12154,7 @@
     {
       "chain": "bsc",
       "address": "0x7042141b22f5d44c974729847f22b3ff8616b6c2",
-      "valueUsd": 325304.2136313567,
+      "valueUsd": 325321.0453614808,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12178,7 +12178,7 @@
     {
       "chain": "bsc",
       "address": "0x9482e76c5dab3a070f63fe2e7650019f7e40570c",
-      "valueUsd": 240491.1833429929,
+      "valueUsd": 240515.84261228458,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12202,7 +12202,7 @@
     {
       "chain": "eth",
       "address": "0x440616960690ec8321511bd1f0dc35ab7f13c284",
-      "valueUsd": 229689.7146350489,
+      "valueUsd": 229316.5307047943,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12226,7 +12226,7 @@
     {
       "chain": "hype",
       "address": "0x0153a8bd45bb8d3a81bc62f1dbc496a984054f3a",
-      "valueUsd": 226451.07635657495,
+      "valueUsd": 222129.83059137914,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12250,7 +12250,7 @@
     {
       "chain": "eth",
       "address": "0x0b2afd5b7a604b1372737888dc56bf5c7a213754",
-      "valueUsd": 204954.84316582375,
+      "valueUsd": 204951.02724124226,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12274,7 +12274,7 @@
     {
       "chain": "eth",
       "address": "0x0d35d950fdb0741f11c4384dad15a07edb26e21a",
-      "valueUsd": 155694.9934020522,
+      "valueUsd": 155689.22714112906,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12298,7 +12298,7 @@
     {
       "chain": "bsc",
       "address": "0x6fb3fe7b7e78abb84ce007cbc7412c850b15a579",
-      "valueUsd": 150757.1554125754,
+      "valueUsd": 149957.8607934773,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12322,7 +12322,7 @@
     {
       "chain": "eth",
       "address": "0x1971773285a553c2100c97a3a3ad04519f4e2186",
-      "valueUsd": 143719.4194441875,
+      "valueUsd": 143663.52981162863,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12339,14 +12339,14 @@
       "moves7d": {
         "toExchange": 0,
         "fromExchange": 0,
-        "other": 7,
+        "other": 9,
         "exchanges": []
       }
     },
     {
       "chain": "bsc",
       "address": "0xa7af2a159cebdb41aa72fd562cbd5cf32798e05d",
-      "valueUsd": 135204.03965757354,
+      "valueUsd": 135198.9396396965,
       "tier": "largeHolder",
       "d7": {
         "since": null,
@@ -12370,7 +12370,7 @@
     {
       "chain": "eth",
       "address": "0x4c6452f18d5967f1f7e9884bc5cdfc60452e015a",
-      "valueUsd": 104137.72732502813,
+      "valueUsd": 103937.28354255737,
       "tier": "largeHolder",
       "d7": {
         "since": null,
