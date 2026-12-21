@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-20T10:38:54.634Z",
+  "builtAt": "2026-12-21T10:56:49.189Z",
   "wallets": [
     {
       "address": "28nYGHJyUVcVdxZtzKByBXEj127XnrUkrE3VaGuWj1ZU",
@@ -55,11 +55,11 @@
       "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
       "why": "exchange",
       "label": "Binance",
-      "lastSignature": "4gnMpjfR82LFR3GUCcx3GPez13Ge6LnjK5DaYJXKsYMWsXkVPtuLDfGGjHjkeya1LpYzgtndZoTK4j9yqmqGefEB",
+      "lastSignature": "5UXgU91A9BrwrKc5hLBgTctJyHPzL6xxKTrr4XiRFMae1c33dzutP1Ro7BEDE4JQ85yFLV7dGgqidbL2uHMk6irw",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 10186758.179627692
+          "amount": 10186758.179577691
         },
         {
           "asset": "USDC",
@@ -78,7 +78,7 @@
           "amount": 4022105682.973
         }
       ],
-      "lastActivityAt": "2026-12-21T07:37:40.000Z"
+      "lastActivityAt": "2026-12-21T09:55:53.000Z"
     },
     {
       "address": "3JR4ETCTVqnysiARm9LvuigzuXnDydbWXYYYpgZzzhDi",
@@ -257,11 +257,11 @@
       "address": "G9RCBaYb8aBRxoe8QBC2ucGrVqjuZFysRhY8d56cnNT1",
       "why": "exchange",
       "label": "Binance",
-      "lastSignature": "3pSRFRcdkptCc9XuEWD5qD6x2iEktPf2gjyNyZujsvLRJjvXosdbrY62oBegGyfk8qZ4NwqwHiMTCZkm9L9FxdWo",
+      "lastSignature": "2mhJvgWksCHLy4UeSD5smPRzUrBcz9a8n3cF26TdCHUJsuyVs2YcYit5SyNiE7ZiRe9MAG29neK4G9nrNbjt7u2c",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 23876.125998862
+          "amount": 23876.125959973
         },
         {
           "asset": "USDC",
@@ -273,10 +273,10 @@
         },
         {
           "asset": "PUMP",
-          "amount": 76894408.01
+          "amount": 49072820.52
         }
       ],
-      "lastActivityAt": "2026-12-20T10:36:29.000Z"
+      "lastActivityAt": "2026-12-21T09:42:50.000Z"
     },
     {
       "address": "GBrURzmtWujJRTA3Bkvo7ZgWuZYLMMwPCwre7BejJXnK",
@@ -303,15 +303,15 @@
       "address": "GK35nWN6ZHSGZrRTf8kTQd8RkFCighChPEb41XwSFVAC",
       "why": "exchange",
       "label": "Binance",
-      "lastSignature": "2FnjMjhubezvZrA8Z1kT7gb7ENyCAjBE4fCWExNsVZC2BGjbC2LirYQBgs3iP4MLgGRJ1KD6CPd7rVYEYEFTGwNz",
+      "lastSignature": "5T1uLs86tFEZi5zVKWrGTbU59Rw5ybSsY8Vbpawc9JGw3jxyPU9UYx4XxE4e9actuLuHYYaM7cJCKR26NiPZDHwq",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 118983.835953526
+          "amount": 93908.263272749
         },
         {
           "asset": "USDC",
-          "amount": 0.007501
+          "amount": 0.007601
         },
         {
           "asset": "USDT",
@@ -326,7 +326,7 @@
           "amount": 0.000001
         }
       ],
-      "lastActivityAt": "2026-12-18T12:23:12.000Z"
+      "lastActivityAt": "2026-12-21T09:45:55.000Z"
     },
     {
       "address": "HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664",
@@ -370,14 +370,14 @@
       "address": "3bwCjRXv4LASkv7DbLRJi7fDXgRRfEZhEstDVoZsjEHR",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "2yRTjzYhZzhv7go9zpYRzFtk1Rgt519mYF1w5bhD6QjAU5mZwxwARGn15pL4aVJhnpvqx5YRniEqAa5DB1cMjvq2",
+      "lastSignature": "21LacJTMXaRCat7Cg2sQuDYcZzFL3i5N6Le1wcQuMzLuhve4fA12tCbLufp2vJ6eeSTR8K8gr73FVGK6JVJDztTk",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 87936.490175582
+          "amount": 77184.264217043
         }
       ],
-      "lastActivityAt": "2026-12-21T09:02:39.000Z"
+      "lastActivityAt": "2026-12-21T10:56:23.000Z"
     },
     {
       "address": "3LzmBquLMap6ak2ofyeDbH99VhJ84k336RJzkLBwq3b1",
@@ -446,70 +446,70 @@
       "address": "4HwEZ1aHjQbUKVcAfLgRP1zSh2PHuzRMuhdGZXNiwhai",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "5G4Xyid7SAf4RuPoZe23mTBzBM1EoBATa2HhSiMEmXpTwB3Vr8BdUaYGRaNzsNTYYr2Zt8mrwCY4bVJZnSzZcDVd",
+      "lastSignature": "yaXXaBKWv4ZVxmjtF51M9JhdAfEpTzt7a1pbZCDYs87thsSDVEEips6p8m3Wva9kQqgQ8xiuxyagMwDwNCt5idg",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 5148.929128633
+          "amount": 5168.139097967
         }
       ],
-      "lastActivityAt": "2026-12-21T08:43:29.000Z"
+      "lastActivityAt": "2026-12-21T10:57:09.000Z"
     },
     {
       "address": "5BRa8p4u273Uabc6Mg3kYy6m8iyXqBCp27QgmdyGvPEq",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "5DCsFv2Kpit5NTvVN9iMswniFpvad9pUP5V1LRT5ASz55gXtYteT5JETdz9Zta7ucBaQevrdKxXG3JoFxFvA5YZN",
+      "lastSignature": "XXADmhQArDRz5YxftRDFaPAN2myNmETZHE7ffnJE8sJUrzwNaAC6g56hfK9v16ptDXwS423DRzaXywn2rQmkEf5",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 5136.503201877
+          "amount": 4099.502587878
         }
       ],
-      "lastActivityAt": "2026-12-21T08:44:55.000Z"
+      "lastActivityAt": "2026-12-21T10:55:39.000Z"
     },
     {
       "address": "5njZuDSS2WTFkvWWsgv8Q4TfQBuCASKJAztc5yF2qLWZ",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "2KJhVSNCHy6qskxUajAdMYtMNHmYy2YNS6Vj52AuZc7uiqyns8xGbjkg6YAWzEi79PU9FqZ1TbA1NZKKCpKUGRPV",
+      "lastSignature": "5PutDJutEbJY8rm71apCvEiYRDmp774EiTiqxHFbQufvdMkt3iR5e79Vvuzsgu2E6SvNg8BVVkfthuERhQF8RPB1",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 16244.414015591
+          "amount": 16304.562119815
         }
       ],
-      "lastActivityAt": "2026-12-21T09:02:56.000Z"
+      "lastActivityAt": "2026-12-21T10:56:38.000Z"
     },
     {
       "address": "8KBargHcP6pZFyWGXnn9YpL5mit4AgLkuXeMAYitjU9f",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "4ipWiXSiaGrG2cirpxx76pywpX1AktLTb57J2g8BZawhNPTTt6ixLXdbZdgQWMJpUc5QgysABqARSvvqhWge2pLB",
+      "lastSignature": "wcUhuzYcMqwBeDmRxqdchSrQYH26L1T8z4EpLxfUP3FE1ExURyvXYYUeATwGoBb567gB29XpP8WFfJAtBeJ5gSG",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 3314.348408047
+          "amount": 3325.296487931
         }
       ],
-      "lastActivityAt": "2026-12-21T08:36:43.000Z"
+      "lastActivityAt": "2026-12-21T10:16:34.000Z"
     },
     {
       "address": "8KDZpmRUxrYWqabrRSckbMaqsdEGgrxDgVKK9K6o5S2F",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "2PAnXeSFdokkptaHkqCMgAF67whWPh3JVSrHgvuRbMtrjv4QL2qh77ZRHhajN148mmizTDWUaBorHTtcL99MUBMb",
+      "lastSignature": "4L8f59zddFtUxijHoYEhePsfhCm3VVAqiGmtgPPRty1ZU91wuVzZEL9f2YbXedvWXgYBStjiTShpdG8KkBLh5KoN",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 3370.377999096
+          "amount": 3365.388152218
         },
         {
           "asset": "USDC",
           "amount": 210.637461
         }
       ],
-      "lastActivityAt": "2026-12-21T09:02:45.000Z"
+      "lastActivityAt": "2026-12-21T10:56:36.000Z"
     },
     {
       "address": "8PFD2CYF275p8YdRmhk4C1wcNoKeRVrouYdMbZV6HwHH",
@@ -630,14 +630,14 @@
       "address": "C1Fr2dLHvNMWKFuiM5nK5StfgWjbM6QcZcC5nkcYghkJ",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "2JbE1tF2Kqb44bW3HyM7dHjXbNkV21vBtQLtEjUkje5cM7C2UYN3gZiziMuxxMjStVAGdGbRJ8gjgW3evL2wsbAb",
+      "lastSignature": "4BNrxZ7shPrKsyAtTFidgRq7fVqmxe2qHQirbz4fSXSwbnX45eVRkRMzcpY7VoignR9Xdsgvs74K4caSLiduDXwo",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 8128.211963402
+          "amount": 8128.025321772
         }
       ],
-      "lastActivityAt": "2026-12-21T08:37:53.000Z"
+      "lastActivityAt": "2026-12-21T09:37:23.000Z"
     },
     {
       "address": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
@@ -727,14 +727,14 @@
       "address": "HFgDun1rVFR1DuAse2Ke5c3xSscES4bEvddTf6tLSjd1",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "5w7wNFGuej7wc5sEnNMoiyy3nuKMFHR2VZczSPtWFevwPWxCjxTN3pTkKFwESXbFmatYPCLNM2KF2t5bEYmUp6M2",
+      "lastSignature": "F6odwfeLk98P1QsmcRTTxWeG37hvkkNy8LjNicFUMb8UzPb41pLDsiDuCTv2ChXJy4ags55wGePDVkZaMYyjaR4",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 3370.318908269
+          "amount": 3367.363386492
         }
       ],
-      "lastActivityAt": "2026-12-21T07:44:55.000Z"
+      "lastActivityAt": "2026-12-21T10:25:48.000Z"
     },
     {
       "address": "is6MTRHEgyFLNTfYcuV4QBWLjrZBfmhVNYR6ccgr8KV",
@@ -761,28 +761,28 @@
       "address": "JBNg2D6GG5gNmsxscXFxSwLHfV6nTECQCdCH5uYDvvNd",
       "why": "exchange",
       "label": "OKX",
-      "lastSignature": "5eRbgurD595yjezrj1xV8kvsghWN1ftnwLXJmJAgNkGHHRxzzGhL6rT177HqguuBJyzcJAzwYut9kkkr9PQMtHMo",
+      "lastSignature": "24bQAmUfQMfHCAbG66VsTrfhBsMjcwnpMqyE1QR61x52bNv2Yx3d6b4J93uzggWkcTLktbJB7XLRG1YafeXKxiCA",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 5124.878982874
+          "amount": 5124.191175037
         }
       ],
-      "lastActivityAt": "2026-12-21T08:40:12.000Z"
+      "lastActivityAt": "2026-12-21T10:54:25.000Z"
     },
     {
       "address": "7VHUFJHWu2CuExkJcJrzhQPJ2oygupTWkL2A2For4BmE",
       "why": "holder",
       "label": "USDC",
-      "lastSignature": "2A8bHQo9ERwJFjffuQEtgmwUtx2ugqA6orebAW41FDRocFHs7sSNxHiTZ3jBubnRzKTf8VuyNY7xceuvaquBN3pm",
+      "lastSignature": "crxTHaQf77BmCs61dctKUPzuVBWJ9H1T7q83vqa5XbNVySq2DYsYGr6po8KmJx98khjvPcLpMpSTHWVZe425jUq",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 125.632771734
+          "amount": 125.632100734
         },
         {
           "asset": "USDC",
-          "amount": 1739860695.0704489
+          "amount": 1700110703.520449
         },
         {
           "asset": "USDT",
@@ -793,7 +793,7 @@
           "amount": 33.386592
         }
       ],
-      "lastActivityAt": "2026-12-21T08:56:05.000Z"
+      "lastActivityAt": "2026-12-21T10:43:03.000Z"
     },
     {
       "address": "H8BgJgae6qhMtf7BM2JtddywSQt11WdxHHxkGLNX5hss",
@@ -935,23 +935,6 @@
       "lastActivityAt": "2026-10-31T14:29:07.000Z"
     },
     {
-      "address": "Bc5bth4Mn2n8DX1etZwvnq3uDEGg479s2D24TCEsnXHf",
-      "why": "holder",
-      "label": "USDC",
-      "lastSignature": "5D75MnCNtCfwfrz4FiSQSW1gXcgZHq21y8ao3M82FeeahmpRRNsQRoH8TVRgwuMhuXXfc2dBgLUi5skY4Nu51Z9z",
-      "balances": [
-        {
-          "asset": "SOL",
-          "amount": 86525.485849911
-        },
-        {
-          "asset": "USDC",
-          "amount": 34043916.513263
-        }
-      ],
-      "lastActivityAt": "2026-12-21T08:52:17.000Z"
-    },
-    {
       "address": "41zCUJsKk6cMB94DDtm99qWmyMZfp4GkAhhuz4xTwePu",
       "why": "holder",
       "label": "USDC",
@@ -981,6 +964,44 @@
       "lastActivityAt": "2026-12-20T06:48:58.000Z"
     },
     {
+      "address": "Bc5bth4Mn2n8DX1etZwvnq3uDEGg479s2D24TCEsnXHf",
+      "why": "holder",
+      "label": "USDC",
+      "lastSignature": "4DaHp1VNAdSiYkAN1r9PPygVNFaAsCsr9Yt6p4VHbtP5QYTadtNdjW9MvMfrFkBN564QRN9Go6G8CuNXy99kUCxa",
+      "balances": [
+        {
+          "asset": "SOL",
+          "amount": 92626.485832022
+        },
+        {
+          "asset": "USDC",
+          "amount": 34637303.514474
+        }
+      ],
+      "lastActivityAt": "2026-12-21T10:42:39.000Z"
+    },
+    {
+      "address": "81w96XvKAZZFmmuzaohSQUyxtGnAPJmkjwoBFBmtytUj",
+      "why": "holder",
+      "label": "USDC",
+      "lastSignature": "2LKw8tFq8NkPHWga5wwSi1b1ohUGhP1rMryd4nC2AJNdGcSNQQY6PVib73JFE17LfJpuGXrAUM19QcfmAVRLhJfW",
+      "balances": [
+        {
+          "asset": "SOL",
+          "amount": 15855.816446445
+        },
+        {
+          "asset": "USDC",
+          "amount": 33367544.001411
+        },
+        {
+          "asset": "USDT",
+          "amount": 2882235.057394
+        }
+      ],
+      "lastActivityAt": "2026-12-21T10:17:26.000Z"
+    },
+    {
       "address": "9wZ4ngHgHw5BuEuHNS7PFQ8EYM3aHefesHQMpQRxybpR",
       "why": "holder",
       "label": "USDC",
@@ -996,27 +1017,6 @@
         }
       ],
       "lastActivityAt": "2026-12-02T22:26:52.000Z"
-    },
-    {
-      "address": "81w96XvKAZZFmmuzaohSQUyxtGnAPJmkjwoBFBmtytUj",
-      "why": "holder",
-      "label": "USDC",
-      "lastSignature": "5KxkbCZMd6RTVTesywkPBMUYnKE2myvV4p2k9mbouuAgsGCYUSY4YadQnnzX9uQC1BxQ9FUcUXFwBxhHgc1JST1n",
-      "balances": [
-        {
-          "asset": "SOL",
-          "amount": 19754.062394367
-        },
-        {
-          "asset": "USDC",
-          "amount": 33784228.0001
-        },
-        {
-          "asset": "USDT",
-          "amount": 2882235.057394
-        }
-      ],
-      "lastActivityAt": "2026-12-21T09:02:53.000Z"
     },
     {
       "address": "3taxccqkMUPqkuKMAxR7hXLGDMTeoaiX7eNbQxpneRo1",
@@ -1086,6 +1086,27 @@
       "lastActivityAt": "2026-12-21T03:03:16.000Z"
     },
     {
+      "address": "2qo8jvuc49pFmTjmUHLiARSV6ppPTaE7gw27ZJ6DnNZy",
+      "why": "holder",
+      "label": "USDT",
+      "lastSignature": "123V3ixCxCoYA4ZJxNHNCvWpnE8GWwfWLdjfB1VH3i4i9zkQG1PU35WN4RLpMG3PXY8qU3BuxQbYg2sH6aNLcHdY",
+      "balances": [
+        {
+          "asset": "SOL",
+          "amount": 96.220090942
+        },
+        {
+          "asset": "USDC",
+          "amount": 2505.00477
+        },
+        {
+          "asset": "USDT",
+          "amount": 50483362.095066
+        }
+      ],
+      "lastActivityAt": "2026-12-21T10:58:26.000Z"
+    },
+    {
       "address": "3Ln6KEgLoMR2xFHfqtYazP7CxFQPDtUVVtwCVsLKVfmV",
       "why": "holder",
       "label": "USDT",
@@ -1118,22 +1139,22 @@
       "address": "FxteHmLwG9nk1eL4pjNve3Eub2goGkkz6g6TbvdmW46a",
       "why": "holder",
       "label": "USDT",
-      "lastSignature": "3cax62u79dqSAsGx7LjotUMnDe8VBXWdM16aZTkc3YGB8M1PRx3xv5ovSF7nMNTu7c8kWzcweyXVAy3byeyhjGxi",
+      "lastSignature": "5bh4Z7js27JCwLMyHFfnHfzCLqv4vL1DXMawGxdJ9dwMjbbbKmiSXFUqwdqsM3r9RQrvq8Wwg4u571ToZsv9AJU4",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 252059.112466362
+          "amount": 252262.561602932
         },
         {
           "asset": "USDT",
-          "amount": 24702453.655643
+          "amount": 47317841.980217
         },
         {
           "asset": "JUP",
           "amount": 130323.118307
         }
       ],
-      "lastActivityAt": "2026-12-21T09:04:04.000Z"
+      "lastActivityAt": "2026-12-21T10:56:35.000Z"
     },
     {
       "address": "Cr3mmKavoXXxmbHPhve1NGo8Rz4Pu1KPCeB7TWFW1Zwp",
@@ -1174,33 +1195,33 @@
       "lastActivityAt": "2026-12-18T01:40:11.000Z"
     },
     {
-      "address": "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2",
+      "address": "CLNEVwuSAiGsvPtE74yLhda4beNfd8qfZXVKkUcAJZDL",
       "why": "holder",
       "label": "USDT",
-      "lastSignature": "5wQiNH2eMejBvjRgoWb6CsKc8LxCsTPpR7nSk8AmALDhoJ87WVakDdxLLPKd1FS24U4HuJdB6dHhTyu38rzUEWkZ",
+      "lastSignature": "2KcScLYpw8yDQFYeFd1hdgvR8Z7EUfGXD2ZbMfHNQKC3XPKbPiqNnQpUcRPSEckbUTdFkZSWtsUiiYYVWP23k36b",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 40573.786127944
+          "amount": 594953.721080517
         },
         {
           "asset": "USDC",
-          "amount": 4709957.501689
+          "amount": 5480952.902419
         },
         {
           "asset": "USDT",
-          "amount": 24762926.1634
+          "amount": 29743524.18318
         },
         {
           "asset": "JUP",
-          "amount": 899653.958635
+          "amount": 8160155.885983
         },
         {
           "asset": "PUMP",
-          "amount": 506520963.435317
+          "amount": 1658671682.308409
         }
       ],
-      "lastActivityAt": "2026-12-21T09:02:33.000Z"
+      "lastActivityAt": "2026-12-21T10:37:01.000Z"
     },
     {
       "address": "E2RvJg2myWpKcbkhBuF81gfhYr6KvmNcDbSmr5qnatYy",
@@ -1230,6 +1251,35 @@
         }
       ],
       "lastActivityAt": "2026-12-21T07:02:32.000Z"
+    },
+    {
+      "address": "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2",
+      "why": "holder",
+      "label": "USDT",
+      "lastSignature": "4T98NpcnfpAhGLTDXJ9d7DCkNxvjnBRmNv1Ukf9rvXDj53Qc6fimdAijFm2RbS7BJ7Hf6HHYREQwHDNB8dy4G43c",
+      "balances": [
+        {
+          "asset": "SOL",
+          "amount": 40573.764315569
+        },
+        {
+          "asset": "USDC",
+          "amount": 4709957.501689
+        },
+        {
+          "asset": "USDT",
+          "amount": 24762926.1634
+        },
+        {
+          "asset": "JUP",
+          "amount": 899653.958635
+        },
+        {
+          "asset": "PUMP",
+          "amount": 519039095.397015
+        }
+      ],
+      "lastActivityAt": "2026-12-21T10:58:33.000Z"
     },
     {
       "address": "7azRL2fdryKaVbHz19Tx8ZsAS2e9xtqV6tbSnUdpePSp",
@@ -1266,51 +1316,22 @@
       "lastActivityAt": "2026-09-24T17:24:45.000Z"
     },
     {
-      "address": "CLNEVwuSAiGsvPtE74yLhda4beNfd8qfZXVKkUcAJZDL",
-      "why": "holder",
-      "label": "USDT",
-      "lastSignature": "4eno5jRfjUYrKD1N81XPcWiNJ6ooFh1dUVaJ8SEhbc2XGeybqbFftMpvq8g4J1c1wrqHUekKZ8jWKQjA6P6feMNg",
-      "balances": [
-        {
-          "asset": "SOL",
-          "amount": 594953.721058295
-        },
-        {
-          "asset": "USDC",
-          "amount": 5480952.902419
-        },
-        {
-          "asset": "USDT",
-          "amount": 29743524.18318
-        },
-        {
-          "asset": "JUP",
-          "amount": 8160155.885983
-        },
-        {
-          "asset": "PUMP",
-          "amount": 1658671682.308409
-        }
-      ],
-      "lastActivityAt": "2026-12-21T08:44:58.000Z"
-    },
-    {
       "address": "6FEVkH17P9y8Q9aCkDdPcMDjvj7SVxrTETaYEm8f51Jy",
       "why": "holder",
       "label": "USDT",
-      "lastSignature": "23m5FwY4ksidivw5dLANY6j38khoj4MUMifeZgcbuVNNCy7gxCRz7PcnaKBrN19n5jFi8YBezA7UmBBTWfPWRpvU",
+      "lastSignature": "2TZPLqmWw4Psj8cg4a1MiWNYmEVGKrvih6eanHqEKdSEnYqXpQHTdNpf6XYr98hNSzFMJJbV684K2Sjyefte17cS",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 678859.012553782
+          "amount": 679424.131993392
         },
         {
           "asset": "USDC",
-          "amount": 7883185.497288
+          "amount": 7899262.60463
         },
         {
           "asset": "USDT",
-          "amount": 17808393.392414
+          "amount": 18106894.444829
         },
         {
           "asset": "JUP",
@@ -1321,7 +1342,7 @@
           "amount": 590442503.971251
         }
       ],
-      "lastActivityAt": "2026-12-21T09:00:48.000Z"
+      "lastActivityAt": "2026-12-21T10:55:07.000Z"
     },
     {
       "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
@@ -1746,11 +1767,11 @@
       "address": "9SLPTL41SPsYkgdsMzdfJsxymEANKr5bYoBsQzJyKpKS",
       "why": "holder",
       "label": "PUMP",
-      "lastSignature": "2ra6EkPs29scvANVy1dcWkCGNP5zTPZnkfT6jusGKKBAUxQFC7oTxi83mPjeJ4FGSVrmBaBKc5HmfHn1SkU1QBgH",
+      "lastSignature": "5bot26ygUnzwpKDeKALnZWMN4AjrYwQw3ucsZrH3x41gM81c7CdLkLFa399x4aUGfjQRvSRWhQrCw6wZprQjGCwd",
       "balances": [
         {
           "asset": "SOL",
-          "amount": 508024.177453125
+          "amount": 502585.860291406
         },
         {
           "asset": "USDC",
@@ -1761,7 +1782,7 @@
           "amount": 7868379420.933628
         }
       ],
-      "lastActivityAt": "2026-12-21T09:05:40.000Z"
+      "lastActivityAt": "2026-12-21T10:58:21.000Z"
     },
     {
       "address": "4GZwzZgqSwwTTRVgBoxTDeH3EwDye84dCPb9fALAZFjF",
