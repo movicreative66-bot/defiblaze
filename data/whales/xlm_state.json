@@ -11,5 +11,10 @@
     "alchemyCu": 260,
     "publicNodeCalls": 0
   },
-  "errors": []
+  "errors": [
+    {
+      "at": "2026-12-22T22:45:36.919Z",
+      "message": "Stellar getEvents: startLedger must be within the ledger range: 66136703 - 66137626"
+    }
+  ]
 }
