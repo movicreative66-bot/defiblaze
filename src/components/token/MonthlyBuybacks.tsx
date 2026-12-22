@@ -11,10 +11,12 @@ const T = {
     es: "Maple informa sus ingresos y recompras por mes. Cada mes recompra SYRUP con una parte de los ingresos; cada pocos meses se emite SYRUP nuevo.",
     en: "Maple reports its revenue and buybacks by month. Each month it buys back SYRUP with part of its revenue; every few months new SYRUP is minted.",
   },
+  revenueMonth: { es: "Ingresos de {month}", en: "{month} revenue" },
+  revenueLine: { es: "{pct} va a recompras: {usd}", en: "{pct} goes to buybacks: {usd}" },
+  revenueRule: { es: "Según la regla MIP-021 de Maple", en: "Per Maple's MIP-021 rule" },
   lastMonth: { es: "Recompra de {month}", en: "{month} buyback" },
   year: { es: "Recomprado en {year}", en: "Bought back in {year}" },
   y12: { es: "Últimos 12 meses", en: "Last 12 months" },
-  revenueTier: { es: "Ingresos del mes {revenue} · tramo {tier}", en: "Month's revenue {revenue} · {tier} tier" },
   avg: { es: "Precio promedio {price}", en: "Average price {price}" },
   months: { es: "{n} meses con recompra", en: "{n} months with a buyback" },
   boughtVsMinted: { es: "Recomprado {b} · emitido {m}", en: "Bought back {b} · minted {m}" },
@@ -84,16 +86,21 @@ export function MonthlyBuybacks({ state, config, symbol, locale }: { state: Syru
 
   return (
     <Panel id="burn-history" title={l("title")} subtitle={l("subtitle")}>
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {lastRev ? (
+          <div className="rounded-2xl border border-[var(--color-border-strong)] bg-surface-2/80 p-4 sm:p-5">
+            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted">{fill(l("revenueMonth"), { month: monthLabel(last.month, locale, "long") })}</p>
+            <p className="text-blaze mt-2 text-[26px] font-semibold leading-tight tracking-tight tabular-nums">{formatUsd(lastRev.revenue, locale, 0)}</p>
+            <p className="mt-1 text-[13px] tabular-nums text-muted">
+              {fill(l("revenueLine"), { pct: formatPct(lastRev.share * 100, locale, 0), usd: formatUsd(last.usd, locale, 0) })}
+            </p>
+            <p className="mt-1.5 text-[12px] text-muted">{l("revenueRule")}</p>
+          </div>
+        ) : null}
         <div className="rounded-2xl border border-border bg-surface-2/60 p-4 sm:p-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted">{fill(l("lastMonth"), { month: monthLabel(last.month, locale, "long") })}</p>
           <p className="mt-2 text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-text">{tk(last.tokens)}</p>
           <p className="mt-1 text-[13px] tabular-nums text-muted">{formatUsd(last.usd, locale, 0)} · {fill(l("avg"), { price: formatUsd(last.avgPrice, locale, 4) })}</p>
-          {lastRev ? (
-            <p className="mt-1.5 text-[12px] text-muted">
-              {fill(l("revenueTier"), { revenue: formatUsdCompact(lastRev.revenue, locale), tier: formatPct(lastRev.share * 100, locale, 0) })}
-            </p>
-          ) : null}
         </div>
         <div className="rounded-2xl border border-border bg-surface-2/60 p-4 sm:p-5">
           <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted">{fill(l("year"), { year })}</p>
