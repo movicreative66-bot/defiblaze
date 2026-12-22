@@ -26,7 +26,12 @@ interface Update {
  * POST /api/telegram: the bot's webhook (setWebhook with secret_token; Telegram sends it in
  * X-Telegram-Bot-Api-Secret-Token). Handles "/start KEY" from the thank-you page, "/start" and "/estado" (/status).
  */
+/** Bot paused on 2026-12-22 at the owner's request: set to false to answer messages again. */
+const PAUSED = true;
+
 export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
+  // 200 so Telegram drops the update instead of retrying it.
+  if (PAUSED) return new Response("paused", { status: 200 });
   if (!configured(env)) return new Response("not configured", { status: 503 });
   const secret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") ?? "";
   if (!safeEqual(secret, env.TELEGRAM_WEBHOOK_SECRET))

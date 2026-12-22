@@ -431,9 +431,10 @@ jobs:
           CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
         run: npm run whales:daily
 
-      - name: Premium channel posts (Telegram bot; skipped while its secrets are not set)
+      # Telegram bot paused on 2026-12-22 at the owner's request: remove `false &&` to resume.
+      - name: Premium channel posts (Telegram bot; paused)
         id: telegram
-        if: github.event_name != 'push'
+        if: false && github.event_name != 'push'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -458,8 +459,9 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://defiblaze.online' }}
           NEXT_PUBLIC_ADS_ENABLED: "false"
-          # Premium button on; repository variable PREMIUM_ENABLED=false hides it again.
-          NEXT_PUBLIC_PREMIUM_ENABLED: ${{ vars.PREMIUM_ENABLED == 'false' && 'false' || 'true' }}
+          # Premium button hidden while the Telegram bot is paused (nobody can join the channel).
+          # To show it again: ${{ vars.PREMIUM_ENABLED == 'false' && 'false' || 'true' }}
+          NEXT_PUBLIC_PREMIUM_ENABLED: "false"
         run: npm run build
 
       - name: Deploy to Cloudflare Pages
@@ -476,8 +478,10 @@ jobs:
             --commit-hash="$(git rev-parse HEAD)" \
             --commit-message="$(git log -1 --pretty=%s)"
 
-      - name: Premium memberships (reminders and removals)
+      # Paused with the Telegram bot (2026-12-22): remove `if: false` to resume.
+      - name: Premium memberships (reminders and removals; paused)
         id: premium_sweep
+        if: false
         continue-on-error: true
         env:
           PREMIUM_SWEEP_SECRET: ${{ secrets.PREMIUM_SWEEP_SECRET }}
