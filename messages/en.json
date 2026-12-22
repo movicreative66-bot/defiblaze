@@ -47,6 +47,7 @@
     "volume24h": "24h volume",
     "headlineReserve": "Chainlink buys <hl>LINK</hl> with its revenue and keeps it",
     "ctaReserve": "See the Reserve history",
+    "ctaMonthly": "See the monthly buybacks",
     "headlineBuyback": "Every trade on {name} buys back <hl>{symbol}</hl>",
     "headlineRevenueBuyback": "{name}'s surplus buys back <hl>{symbol}</hl>"
   },
@@ -253,7 +254,10 @@
     "whales": "Whale tracker",
     "tokensTitle": "Coins",
     "compare": "Comparison",
-    "tokenLink": "{name} ({symbol})"
+    "tokenLink": "{name} ({symbol})",
+    "syrupTrademark": "SYRUP logo: Maple Finance (from the public Trust Wallet assets repository). DefiBlaze is an independent site, not affiliated with Maple. Maple, Maple Finance and SYRUP are trademarks of their respective owners.",
+    "sourceDefillamaSyrup": "Fees, daily revenue and price: DefiLlama",
+    "sourceSyrupChain": "Issuance: Ethereum via Alchemy · Monthly buybacks: maple.finance/transparency · Circulating supply and volume: CoinMarketCap"
   },
   "methodology": {
     "title": "Methodology",
@@ -521,6 +525,14 @@
     "burns": "Burns: SKY the treasury burned (transfers from the Pause Proxy to 0x0). MKR → SKY conversions create no new SKY: the converter already held it.",
     "lastDay": "Last day burned: SKY burned by the treasury on the last closed UTC day. Burns are rare: most days are 0.",
     "total": "Total burned: sum of the treasury burns since the first buyback.",
+    "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
+  },
+  "methodologySyrup": {
+    "title": "Methodology",
+    "buybacks": "Buybacks: the “SYRUP token buybacks by month” table Maple publishes at maple.finance/transparency/syrup (month, USD spent, SYRUP bought and average price), read on every update. Maple does not publish the Syrup Strategic Fund wallet, so they are not read on-chain.",
+    "revenue": "Monthly revenue: since July 2026 the MIP-021 rule sets the share of the month’s revenue spent on buybacks (10% below US$1.5M, 20% up to US$2M, 30% above); revenue = buyback ÷ that share, within the matching tier.",
+    "mint": "Issuance: every SYRUP created (transfers from 0x0) after the 2024-09-12 migration, read on Ethereum and summed per UTC day. A burn and a mint on the same day are netted: it is a re-allocation, not new SYRUP.",
+    "burns": "Burns: SYRUP sent to 0x0. Bought-back SYRUP is not burned: it stays in the Syrup Strategic Fund.",
     "change": "Changes: always with an explicit period, \"vs previous day\" (24h) or \"vs previous 30d\"."
   },
   "comparePage": {

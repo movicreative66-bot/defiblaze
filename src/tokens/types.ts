@@ -20,7 +20,7 @@ export type SectionKey =
 export type Address = `0x${string}`;
 
 /** Burn indexer adapters. Each burn mechanism type gets its own adapter (SPEC §7). */
-export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn" | "spl-buyback-trust" | "bep20-burn-address" | "erc20-treasury-buyback";
+export type BurnIndexerKind = "erc20-transfer-to-burn" | "hyperliquid-assistance-fund" | "solana-spl-burn" | "eth-base-fee" | "bsc-burn-address" | "bep20-mint-burn" | "erc20-reserve" | "sol-fee-burn" | "spl-buyback-trust" | "bep20-burn-address" | "erc20-treasury-buyback" | "erc20-monthly-buyback";
 
 /**
  * How a burn seen on the burn network is attributed to the chain whose fees paid for it.
@@ -242,7 +242,34 @@ export interface TreasuryBuybackConfig {
   chain: string;
 }
 
-export type AnyBurnConfig = TreasuryBuybackConfig | BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig | BuybackTrustConfig | Bep20BurnConfig;
+/**
+ * ERC-20 that is not burned: new tokens are minted now and then to the protocol's treasury, and the
+ * protocol buys tokens back once a month with a share of its monthly revenue (SYRUP: Maple's
+ * MIP-021). Mints and burns are read transfer by transfer on-chain; the monthly buybacks are the
+ * table the protocol publishes (`buybacksUrl`), since the buyback wallet is not published.
+ */
+export interface MonthlyBuybackConfig {
+  indexer: "erc20-monthly-buyback";
+  network: "ethereum";
+  tokenAddress: Address;
+  decimals: number;
+  /** First block to read (before the token's first transfer). */
+  startBlock: number;
+  /** Mints on or before this UTC day are the token's genesis (migration), not issuance. */
+  genesisThrough: string;
+  /** Official page with the "buybacks by month" table. */
+  buybacksUrl: string;
+  /**
+   * Monthly revenue rule (MIP-021): share of the month's revenue spent on buybacks, by revenue tier
+   * (USD). The month's revenue is buyback ÷ share, picking the tier the result falls in.
+   */
+  tiers: { upTo: number | null; share: number }[];
+  /** First month the tier rule applies (YYYY-MM). */
+  tiersFrom: string;
+  chain: string;
+}
+
+export type AnyBurnConfig = MonthlyBuybackConfig | TreasuryBuybackConfig | BurnConfig | HyperliquidBurnConfig | SolanaBurnConfig | EthBurnConfig | BnbBurnConfig | MintBurnConfig | ReserveConfig | SolFeeBurnConfig | BuybackTrustConfig | Bep20BurnConfig;
 
 export type SupplyBalanceLabel = "title" | "issuance" | "burn" | "inflationary" | "deflationary" | "split";
 
@@ -260,7 +287,7 @@ export interface UnlockConfig {
 }
 
 /** Color theme of the token page (see `[data-theme]` in globals.css). */
-export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol" | "jup" | "aster" | "sky";
+export type ThemeId = "violet" | "hype" | "pump" | "eth" | "bnb" | "cake" | "link" | "sol" | "jup" | "aster" | "sky" | "syrup";
 
 export interface Milestone {
   date: string; // YYYY-MM-DD (UTC)

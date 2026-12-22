@@ -19,6 +19,7 @@ import {
   JupStateSchema,
   AsterStateSchema,
   SkyStateSchema,
+  SyrupStateSchema,
   KpisSchema,
   MarketSchema,
   MetaSchema,
@@ -81,6 +82,9 @@ export function loadTokenData(tokenId: string) {
     skyState: existsSync(path.join(process.cwd(), "data", tokenId, "sky_state.json"))
       ? readJson(tokenId, "sky_state.json", SkyStateSchema)
       : null,
+    syrupState: existsSync(path.join(process.cwd(), "data", tokenId, "syrup_state.json"))
+      ? readJson(tokenId, "syrup_state.json", SyrupStateSchema)
+      : null,
     supplyDaily: existsSync(path.join(process.cwd(), "data", tokenId, "supply_daily.json"))
       ? readJson(tokenId, "supply_daily.json", EthDailySchema)
       : null,
@@ -117,6 +121,7 @@ export type TokenData = {
   jupState: z.infer<typeof JupStateSchema> | null;
   asterState: z.infer<typeof AsterStateSchema> | null;
   skyState: z.infer<typeof SkyStateSchema> | null;
+  syrupState: z.infer<typeof SyrupStateSchema> | null;
   circulatingDaily: z.infer<typeof CirculatingDailySchema> | null;
   trustDaily: z.infer<typeof TrustDailySchema> | null;
 };

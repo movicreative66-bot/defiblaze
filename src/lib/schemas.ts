@@ -181,6 +181,34 @@ export const SkyStateSchema = z.object({
 });
 export type SkyState = z.infer<typeof SkyStateSchema>;
 
+// ---------- syrup_state.json (SYRUP) ----------
+export const MonthlyBuybackRowSchema = z.object({
+  /** YYYY-MM */
+  month: z.string().regex(/^\d{4}-\d{2}$/),
+  usd: NonNegative,
+  tokens: NonNegative,
+  avgPrice: NonNegative,
+});
+export type MonthlyBuybackRow = z.infer<typeof MonthlyBuybackRowSchema>;
+
+export const SyrupStateSchema = z.object({
+  updatedAt: IsoDateTime,
+  /** Last block read; the next run continues after it. */
+  scannedBlock: z.number().int().nonnegative(),
+  totalSupply: NonNegative,
+  /** Tokens minted per UTC day after genesis, net of burns the same day. */
+  minted: z.record(IsoDate, z.number()),
+  /** Tokens burned per UTC day (any holder → 0x0), after genesis. */
+  burned: z.record(IsoDate, NonNegative),
+  /** Official buybacks by month, newest first, as published. */
+  buybacks: z.array(MonthlyBuybackRowSchema),
+  /** When the official table was last read. */
+  buybacksReadAt: IsoDateTime.nullable(),
+  /** "Held by Maple" (DAO + SSF) on the official page, if shown. */
+  heldByProtocol: NonNegative.nullable(),
+});
+export type SyrupState = z.infer<typeof SyrupStateSchema>;
+
 // ---------- burn_sources.json (CAKE) ----------
 const SourceSplit = z.object({ unused: NonNegative, minted: NonNegative, other: NonNegative });
 export const BurnSourcesSchema = z.object({

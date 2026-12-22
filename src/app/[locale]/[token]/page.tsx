@@ -25,6 +25,7 @@ import { BurnStatus, BuybackStatus, TrustStatus } from "@/components/token/Trust
 import { TrustChart } from "@/components/charts/TrustChart";
 import { buildTrustSeries } from "@/lib/trust";
 import { BuybackBox } from "@/components/token/BuybackBox";
+import { MonthlyBuybacks } from "@/components/token/MonthlyBuybacks";
 import { StatCard } from "@/components/ui/StatCard";
 import type { AppLocale } from "@/i18n/routing";
 import { loadTokenData } from "@/lib/data";
@@ -254,6 +255,13 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
           </div>
         ) : null}
 
+        {/* SYRUP: monthly buybacks against issuance replace the daily burn cards. */}
+        {token.burn.indexer === "erc20-monthly-buyback" && data.syrupState ? (
+          <div id="overview" className="mb-7 scroll-mt-32">
+            <MonthlyBuybacks state={data.syrupState} config={token.burn} symbol={symbol} locale={locale} />
+          </div>
+        ) : (
+        <>
         {/* Row 1: burn cards (blaze accent) */}
         <section id="overview" aria-labelledby="burn-cards-title" className="scroll-mt-32">
           <h2 id="burn-cards-title" className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
@@ -393,6 +401,8 @@ export default async function TokenPage({ params }: PageProps<"/[locale]/[token]
             )}
           </div>
         </section>
+        </>
+        )}
 
         {/* Row 2: protocol & market cards (neutral) */}
         <section id="market" aria-labelledby="market-cards-title" className="mt-7 scroll-mt-32">

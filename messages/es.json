@@ -47,6 +47,7 @@
     "volume24h": "Volumen 24h",
     "headlineReserve": "Chainlink compra <hl>LINK</hl> con sus ingresos y lo guarda",
     "ctaReserve": "Ver el historial de la Reserve",
+    "ctaMonthly": "Ver las recompras mensuales",
     "headlineBuyback": "Cada intercambio en {name} recompra <hl>{symbol}</hl>",
     "headlineRevenueBuyback": "Las ganancias de {name} recompran <hl>{symbol}</hl>"
   },
@@ -253,7 +254,10 @@
     "whales": "Seguimiento de ballenas",
     "tokensTitle": "Monedas",
     "compare": "Comparativa",
-    "tokenLink": "{name} ({symbol})"
+    "tokenLink": "{name} ({symbol})",
+    "syrupTrademark": "Logo de SYRUP: Maple Finance (tomado del repositorio público de Trust Wallet). DefiBlaze es un sitio independiente, sin relación con Maple. Maple, Maple Finance y SYRUP son marcas de sus respectivos dueños.",
+    "sourceDefillamaSyrup": "Tarifas, ingresos diarios y precio: DefiLlama",
+    "sourceSyrupChain": "Emisión: Ethereum vía Alchemy · Recompras mensuales: maple.finance/transparency · Supply circulante y volumen: CoinMarketCap"
   },
   "methodology": {
     "title": "Metodología",
@@ -521,6 +525,14 @@
     "burns": "Quemas: SKY que el tesoro quemó (envíos del Pause Proxy a 0x0). Las conversiones MKR → SKY no crean SKY nuevo: el convertidor ya tenía el SKY acuñado.",
     "lastDay": "Último día quemado: SKY quemado por el tesoro el último día UTC cerrado. Las quemas son poco frecuentes: la mayoría de los días da 0.",
     "total": "Total quemado: suma de las quemas del tesoro desde la primera recompra.",
+    "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
+  },
+  "methodologySyrup": {
+    "title": "Metodología",
+    "buybacks": "Recompras: la tabla «SYRUP token buybacks by month» que publica Maple en maple.finance/transparency/syrup (mes, USD gastado, SYRUP comprado y precio promedio), leída en cada actualización. Maple no publica la billetera del Syrup Strategic Fund, así que no se leen en la red.",
+    "revenue": "Ingresos por mes: desde julio de 2026 la regla MIP-021 fija la parte de los ingresos del mes que va a recompras (10% por debajo de US$1,5M, 20% hasta US$2M, 30% por encima); ingresos = recompra ÷ esa parte, dentro del tramo que corresponde.",
+    "mint": "Emisión: cada SYRUP creado (envíos desde 0x0) después de la migración del 12/09/2024, leído en Ethereum y sumado por día UTC. Una quema y una emisión el mismo día se netean: es una reasignación, no SYRUP nuevo.",
+    "burns": "Quemas: SYRUP enviado a 0x0. Lo recomprado no se quema: queda en el Syrup Strategic Fund.",
     "change": "Variaciones: siempre con período explícito, «vs día anterior» (24h) o «vs 30d previos»."
   },
   "comparePage": {

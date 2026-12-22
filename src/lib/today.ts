@@ -225,7 +225,8 @@ function buildEvents(today: string): TodayEvent[] {
 
 export function buildToday(): TodayData {
   const tokens = enabledTokens();
-  const coins = tokens.map(coinFor);
+  // SYRUP is not burned and buys back once a month: it has no burn of the day to show.
+  const coins = tokens.filter((t) => t.burn.indexer !== "erc20-monthly-buyback").map(coinFor);
   const counted = coins.filter((c) => c.kind !== "reserve");
   // CAKE shows a weekly net average, not the burn of a day: it keeps its place in the list and the
   // podium, but is left out of the day's USD totals.

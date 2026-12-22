@@ -43,7 +43,7 @@ const COOL_STAGGER = 0.07; // s between spheres when cooling down (reverse order
 
 type RGB = readonly [number, number, number];
 
-export type FirePalette = "fire" | "mint" | "green" | "ice" | "gold" | "cake" | "link" | "sol" | "jup" | "aster" | "sky";
+export type FirePalette = "fire" | "mint" | "green" | "ice" | "gold" | "cake" | "link" | "sol" | "jup" | "aster" | "sky" | "syrup";
 
 interface FireColors {
   /** Flame colour ramp, from the hot core to the cooling tip. */
@@ -95,6 +95,20 @@ const FIRE: Record<FirePalette, FireColors> = {
     smoke: [120, 125, 170],
     spark: "rgb(230,215,255)",
     ring: "rgb(27,201,255)",
+  },
+  // Maple SYRUP: white core through honey and maple orange to deep amber.
+  syrup: {
+    ramp: [
+      [255, 250, 242],
+      [255, 210, 138],
+      [255, 122, 47],
+      [200, 70, 20],
+      [70, 24, 8],
+    ],
+    ember: [255, 200, 150],
+    smoke: [150, 120, 100],
+    spark: "rgb(255,230,200)",
+    ring: "rgb(255,122,47)",
   },
   // Aster: white core through cream and peach to burnt orange.
   aster: {
