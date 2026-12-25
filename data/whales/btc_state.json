@@ -1,14 +1,14 @@
 {
   "chain": "btc",
-  "lastBlock": 981573,
-  "updatedAt": "2026-12-25T16:44:25.182Z",
+  "lastBlock": 981586,
+  "updatedAt": "2026-12-25T18:43:40.915Z",
   "lastRun": {
-    "fromBlock": 981564,
-    "toBlock": 981573,
-    "transfersRead": 44269,
-    "movesKept": 105,
+    "fromBlock": 981574,
+    "toBlock": 981586,
+    "transfersRead": 67277,
+    "movesKept": 92,
     "walletsValued": 0,
-    "alchemyCu": 210,
+    "alchemyCu": 270,
     "publicNodeCalls": 0
   },
   "errors": []

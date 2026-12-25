@@ -1,17 +1,17 @@
 {
   "chain": "hype",
-  "lastBlock": 54859339,
-  "nativeBlock": 54859339,
+  "lastBlock": 54866649,
+  "nativeBlock": 54866649,
   "nativeFailures": 0,
-  "updatedAt": "2026-12-25T16:48:14.077Z",
+  "updatedAt": "2026-12-25T18:48:05.261Z",
   "lastRun": {
-    "fromBlock": 54852331,
-    "toBlock": 54859339,
-    "transfersRead": 19763,
+    "fromBlock": 54859340,
+    "toBlock": 54866649,
+    "transfersRead": 21003,
     "movesKept": 3,
     "walletsValued": 4,
     "alchemyCu": 0,
-    "publicNodeCalls": 9
+    "publicNodeCalls": 10
   },
   "errors": []
 }

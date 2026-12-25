@@ -15,6 +15,10 @@
   },
   "errors": [
     {
+      "at": "2026-12-25T18:33:15.856Z",
+      "message": "PublicNode eth_getLogs: HTTP 403"
+    },
+    {
       "at": "2026-12-25T16:33:59.912Z",
       "message": "PublicNode eth_getLogs: HTTP 403"
     },
@@ -88,10 +92,6 @@
     },
     {
       "at": "2026-12-24T06:48:54.579Z",
-      "message": "PublicNode eth_getLogs: HTTP 403"
-    },
-    {
-      "at": "2026-12-24T04:45:09.161Z",
       "message": "PublicNode eth_getLogs: HTTP 403"
     }
   ]
