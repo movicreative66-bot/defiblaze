@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-26T02:36:33.938Z",
-  "price": 0.003166,
-  "priceChange24hPct": -1.4738985844806116,
-  "marketCap": 1427948277.0397336,
-  "marketCapChange24hPct": -1.4738985844806116,
-  "circulatingSupply": 450898197445.8426,
-  "totalSupply": 815160019933.2804,
+  "asOf": "2026-12-26T04:36:44.765Z",
+  "price": 0.003126668895,
+  "priceChange24hPct": 0.28582926369628225,
+  "marketCap": 1409463109.1171432,
+  "marketCapChange24hPct": 0.28582926369628225,
+  "circulatingSupply": 450887936775.5523,
+  "totalSupply": 815149759262.9901,
   "marketCapMethod": "cmc",
   "volume24h": 229470383,
   "volume24hPrev": 260572583,
@@ -13,5 +13,5 @@
   "swapFees24hPrev": 2411196,
   "protocolFees24h": 921069,
   "protocolFees24hPrev": 1093340,
-  "tvl": 220972176
+  "tvl": 216351495
 }
