@@ -1,14 +1,14 @@
 {
   "chain": "sol",
-  "lastBlock": 486167063,
-  "updatedAt": "2026-12-26T10:38:09.610Z",
+  "lastBlock": 486202023,
+  "updatedAt": "2026-12-26T12:44:17.536Z",
   "lastRun": {
-    "fromBlock": 486135086,
-    "toBlock": 486167063,
-    "transfersRead": 50,
-    "movesKept": 4,
-    "walletsValued": 33,
-    "alchemyCu": 8840,
+    "fromBlock": 486166772,
+    "toBlock": 486202023,
+    "transfersRead": 3,
+    "movesKept": 0,
+    "walletsValued": 23,
+    "alchemyCu": 6260,
     "publicNodeCalls": 0
   },
   "errors": [
