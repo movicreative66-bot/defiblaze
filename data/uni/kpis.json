@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T22:29:23.265Z",
+  "generatedAt": "2026-12-26T00:36:36.567Z",
   "asOfDay": "2026-12-24",
   "burn": {
     "measuredFrom": null,
@@ -15,19 +15,19 @@
     "ytd": {
       "year": 2026,
       "amount": 16138000,
-      "usd": 71877076.68913001
+      "usd": 72487355.5737
     },
     "total": {
       "amount": 116166000,
       "programmatic": 16166000,
       "oneTime": 100000000,
-      "usd": 517392024.45591
+      "usd": 521784988.6959
     },
     "projection": {
       "windowDays": 30,
       "amount": 20245333.333333332,
-      "usd": 90170738.41845334,
-      "pctOfCirculating": 3.2580082080671007,
+      "usd": 90936341.3088,
+      "pctOfCirculating": 3.2580291801807952,
       "change": {
         "pct": 25.30120481927711,
         "period": "30d"
@@ -36,41 +36,41 @@
   },
   "market": {
     "price": {
-      "value": 4.453902385,
+      "value": 4.49171865,
       "change": {
-        "pct": -0.3061660976474748,
+        "pct": 1.118928384461756,
         "period": "24h"
       }
     },
     "volume24h": {
-      "value": 1312157309.01,
+      "value": 1211437741,
       "change": {
-        "pct": 8.290313610228207,
+        "pct": -7.675876003464185,
         "period": "1d"
       }
     },
     "swapFees24h": {
-      "value": 1685749.97,
+      "value": 1585746.98,
       "change": {
-        "pct": 21.670289035851418,
+        "pct": -5.932255184913336,
         "period": "1d"
       }
     },
     "protocolFees24h": {
-      "value": 159785,
+      "value": 125825,
       "change": {
-        "pct": 9.634768050609635,
+        "pct": -21.253559470538537,
         "period": "1d"
       }
     },
     "marketCap": {
-      "value": 2781798551.5817585,
+      "value": 2788694608.9065447,
       "change": {
-        "pct": -0.3061660976474748,
+        "pct": 1.118928384461756,
         "period": "24h"
       }
     },
-    "circulatingSupply": 621402158.6318965
+    "circulatingSupply": 621398158.6318965
   },
   "coverage30d": {
     "value": 0.12313865584194411,
