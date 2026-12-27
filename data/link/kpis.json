@@ -1,81 +1,81 @@
 {
-  "generatedAt": "2026-12-26T22:27:05.068Z",
-  "asOfDay": "2026-12-25",
+  "generatedAt": "2026-12-27T00:42:08.170Z",
+  "asOfDay": "2026-12-26",
   "burn": {
     "measuredFrom": null,
     "lastDay": {
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "amount": 0,
       "usd": 0,
       "change": {
-        "pct": -100,
+        "pct": null,
         "period": "1d"
       }
     },
     "ytd": {
       "year": 2026,
       "amount": 6185562.068732875,
-      "usd": 48050904.39617468
+      "usd": 48225156.102327764
     },
     "total": {
       "amount": 7507673.899674934,
       "programmatic": 7507673.899674934,
       "oneTime": 0,
-      "usd": 58321380.786796734
+      "usd": 58532877.32853742
     },
     "projection": {
       "windowDays": 30,
-      "amount": 8552117.931053262,
-      "usd": 66434868.25022399,
-      "pctOfCirculating": 1.0991027189454012,
+      "amount": 7062305.217686958,
+      "usd": 55060602.05697783,
+      "pctOfCirculating": 0.9076346852745107,
       "change": {
-        "pct": 66.3807777659444,
+        "pct": 6.522040348562648,
         "period": "30d"
       }
     }
   },
   "market": {
     "price": {
-      "value": 7.76823575,
+      "value": 7.7964064650000005,
       "change": {
-        "pct": -2.2640265538031956,
+        "pct": -1.9217296964015682,
         "period": "24h"
       }
     },
     "volume24h": {
-      "value": 84140929.3726761,
+      "value": 83374737.71276592,
       "change": {
-        "pct": -31.868954703709008,
+        "pct": -31.75820876746999,
         "period": "1d"
       }
     },
     "swapFees24h": {
-      "value": 948,
+      "value": 2796,
       "change": {
-        "pct": -99.91568011811898,
+        "pct": 194.9367088607595,
         "period": "1d"
       }
     },
     "protocolFees24h": {
       "value": 0,
       "change": {
-        "pct": -100,
+        "pct": null,
         "period": "1d"
       }
     },
     "marketCap": {
-      "value": 6059210975.095425,
+      "value": 6071426800.517405,
       "change": {
-        "pct": -2.2640265538031956,
+        "pct": -1.9217296964015682,
         "period": "24h"
       }
     },
     "circulatingSupply": 778099970.424884
   },
   "coverage30d": {
-    "value": 0.9914746726785071,
+    "value": 0.9897894994058652,
     "change": {
-      "pct": 3.8889629369724656,
+      "pct": 2.7380557533314906,
       "period": "30d"
     }
   }
