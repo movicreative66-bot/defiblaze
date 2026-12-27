@@ -6147,5 +6147,15 @@
 {"id":"0x9d7908521096a5b5559938f97db1d987c5e5f1e5194a9488656d566f1580a673:792","block":26706069,"date":"2026-12-25","chain":"bnb","type":"programmatic","amountRaw":"4000000000000000000000"},
 {"id":"0x9c55c0934872d6c06856bb113469713ab8cbe6ff77974c23d48168025f633061:1905","block":26706238,"date":"2026-12-25","chain":"ethereum","type":"programmatic","amountRaw":"4000000000000000000000"},
 {"id":"0x6f3e534409eb34e61d1760a903202bfd68987c33b005d5e4ccff0802cb526a2b:1023","block":26707144,"date":"2026-12-25","chain":"ethereum","type":"programmatic","amountRaw":"4000000000000000000000"},
-{"id":"0x873a8d76149db72c7a8e11f37d7898c2874784b0021ead75aee7612969ab20ed:2089","block":26710523,"date":"2026-12-25","chain":"ethereum","type":"programmatic","amountRaw":"4000000000000000000000"}
+{"id":"0x873a8d76149db72c7a8e11f37d7898c2874784b0021ead75aee7612969ab20ed:2089","block":26710523,"date":"2026-12-25","chain":"ethereum","type":"programmatic","amountRaw":"4000000000000000000000"},
+{"id":"0x60841317a0a54e0aeba74b2b5c7db3fa49a39046a8e79e0a57e103aa6d8b09e6:408","block":26713198,"date":"2026-12-26","chain":"base","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0x7d80974177a283c84a3d0920b4add18ac4227212a7624eae4cdc46169f4e1f2f:110","block":26713199,"date":"2026-12-26","chain":"base","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0xe691a8f866c2636868190b017d6d32c4cb8b77bda68eb429cbc4500bfa8dd3ad:410","block":26713200,"date":"2026-12-26","chain":"base","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0x128ebe0e45627264f20e21ceb32cc848232a37f8770303c9e0e22b5babaabe56:319","block":26713202,"date":"2026-12-26","chain":"base","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0xe41ac1dfacca4b7e48a5403eb1997f99466bc869a95840c0f92fc94d75b8e434:74","block":26713203,"date":"2026-12-26","chain":"arc","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0x55728e798f59c8c6ba2b6e2dc686e7a1a92a279841c780d46aa304d853830126:427","block":26713204,"date":"2026-12-26","chain":"robinhood","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0xdce73097d262cc45558d26733d1548c504c1ef08524939d95cac1c8d41deb2c9:413","block":26713206,"date":"2026-12-26","chain":"base","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0x5314252b215dfa664ea707d46d2c873e8295c1c16ec315788912ef0aee339865:680","block":26713207,"date":"2026-12-26","chain":"arbitrum","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0x4cfdb75e858f1bd10a95acade14f07d1bf896e92ee979f7b517152fbdb1f7c10:382","block":26713208,"date":"2026-12-26","chain":"robinhood","type":"programmatic","amountRaw":"2000000000000000000000"},
+{"id":"0x93d5e94db3fe7cc350d0011574e34b339e9bda97eed998f644f6e0d3c52b0a4b:1919","block":26714238,"date":"2026-12-26","chain":"ethereum","type":"programmatic","amountRaw":"4000000000000000000000"}
 ]
