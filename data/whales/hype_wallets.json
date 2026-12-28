@@ -1,5 +1,6 @@
 [
 {"chain":"hype","address":"0x86dbaa55f0e65857b58109c3cb725deff4da3851","valueUsd":168622500.73483253,"tier":"institutional","balances":[{"asset":"HYPE","amount":2440433.254737167,"usd":168622500.73483253}],"valuedAt":"2026-12-27T10:40:52.557Z","lastMoveAt":"2026-12-27T09:40:06.000Z"},
+{"chain":"hype","address":"0x72b23aebbd4abfc1cea755686710e74c93696fae","valueUsd":135146066.67853358,"tier":"institutional","balances":[{"asset":"HYPE","amount":1991466.8952172361,"usd":135146066.67853358}],"valuedAt":"2026-12-28T20:46:02.006Z","lastMoveAt":"2026-12-28T18:55:53.000Z"},
 {"chain":"hype","address":"0x7b1f8c55f0072f01250d2eb2b96fda4a64657535","valueUsd":108081445.00866719,"tier":"institutional","balances":[{"asset":"HYPE","amount":1579689.7102331498,"usd":108081445.00866719}],"valuedAt":"2026-12-28T15:01:37.363Z","lastMoveAt":"2026-12-28T13:19:41.000Z"},
 {"chain":"hype","address":"0x83b22b4597967a216ffa028d146d2fd993ead0d7","valueUsd":100650426.07751498,"tier":"institutional","balances":[{"asset":"HYPE","amount":1487238.7429774238,"usd":100650426.07751498}],"valuedAt":"2026-12-28T07:16:32.823Z","lastMoveAt":"2026-12-28T04:26:04.000Z"},
 {"chain":"hype","address":"0xadfffc33cdc9970349cbcea3d73ec343d6ed116d","valueUsd":62373320.900725126,"tier":"megaWhale","balances":[{"asset":"HYPE","amount":887711.2620309886,"usd":62373320.900725126}],"valuedAt":"2026-12-25T01:51:46.119Z","lastMoveAt":"2026-12-25T01:13:35.000Z"},
@@ -161,5 +162,6 @@
 {"chain":"hype","address":"0x03ef8f736498047c3349bb2c18311d1bb4a79054","valueUsd":0,"tier":null,"balances":[],"valuedAt":"2026-12-26T18:42:40.930Z","lastMoveAt":"2026-12-26T16:46:00.000Z"},
 {"chain":"hype","address":"0x9bb2aa45640dda29ee5493cb445fc7071455dfa3","valueUsd":0,"tier":null,"balances":[],"valuedAt":"2026-12-27T06:50:43.515Z","lastMoveAt":"2026-12-27T06:12:17.000Z"},
 {"chain":"hype","address":"0x62efb0db372ea63e371bc075ad5b4c3f9524e29e","valueUsd":0,"tier":null,"balances":[],"valuedAt":"2026-12-28T10:59:56.279Z","lastMoveAt":"2026-12-28T10:45:04.000Z"},
-{"chain":"hype","address":"0xf94f0687edb494bf65ad19fe2617e81a22143400","valueUsd":0,"tier":null,"balances":[],"valuedAt":"2026-12-28T10:59:56.279Z","lastMoveAt":"2026-12-28T10:47:32.000Z"}
+{"chain":"hype","address":"0xf94f0687edb494bf65ad19fe2617e81a22143400","valueUsd":0,"tier":null,"balances":[],"valuedAt":"2026-12-28T10:59:56.279Z","lastMoveAt":"2026-12-28T10:47:32.000Z"},
+{"chain":"hype","address":"0x8056146f1218db7315a0932f8c9d12c675faf654","valueUsd":0,"tier":null,"balances":[],"valuedAt":"2026-12-28T20:46:02.006Z","lastMoveAt":"2026-12-28T18:55:53.000Z"}
 ]
