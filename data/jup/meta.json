@@ -4,9 +4,14 @@
   "updatedAt": {
     "market": "2026-12-27T22:25:58.233Z",
     "protocol": "2026-12-27T22:25:58.233Z",
-    "burns": "2026-12-27T22:26:00.618Z"
+    "burns": "2026-12-28T02:42:46.242Z"
   },
   "errors": [
+    {
+      "source": "market",
+      "at": "2026-12-28T02:32:15.753Z",
+      "message": "The operation was aborted due to timeout"
+    },
     {
       "source": "market",
       "at": "2026-12-15T07:36:16.307Z",
