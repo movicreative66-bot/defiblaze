@@ -1186,5 +1186,8 @@
 {"date":"2026-12-27","chain":"bnb","amount":4000,"type":"programmatic"},
 {"date":"2026-12-27","chain":"ethereum","amount":8000,"type":"programmatic"},
 {"date":"2026-12-27","chain":"optimism","amount":2000,"type":"programmatic"},
-{"date":"2026-12-27","chain":"robinhood","amount":2000,"type":"programmatic"}
+{"date":"2026-12-27","chain":"robinhood","amount":2000,"type":"programmatic"},
+{"date":"2026-12-28","chain":"arbitrum","amount":2000,"type":"programmatic"},
+{"date":"2026-12-28","chain":"ethereum","amount":12000,"type":"programmatic"},
+{"date":"2026-12-28","chain":"robinhood","amount":4000,"type":"programmatic"}
 ]
