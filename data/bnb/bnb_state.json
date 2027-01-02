@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T20:28:31.611Z",
+  "updatedAt": "2027-01-02T01:35:06.578Z",
   "measuredFrom": "2025-12-01",
-  "coveredThrough": "2026-12-31",
+  "coveredThrough": "2027-01-01",
   "days": {
     "2025-12-01": {
       "block": 70060934,
@@ -1590,6 +1590,10 @@
     "2027-01-01": {
       "block": 142651766,
       "balance": "18150677.076286487250866947"
+    },
+    "2027-01-02": {
+      "block": 142843691,
+      "balance": "18150727.504379799637149432"
     }
   },
   "autoBurns": [
@@ -1618,6 +1622,6 @@
       "txHash": "0x179dbf2d08ae6237eebca62fb34fbe2f68759447661558bf4a5fc1669b6493cd"
     }
   ],
-  "totalSupply": 131507459.76,
-  "burnAddressBalance": 18150721.795986816
+  "totalSupply": 131507448.01,
+  "burnAddressBalance": 18150733.862950288
 }

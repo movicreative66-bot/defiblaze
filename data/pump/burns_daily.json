@@ -1,5 +1,5 @@
 [
-{"date":"2026-12-02","chain":"solana","amount":180712593563.91168,"type":"one_time"},
+{"date":"2026-12-02","chain":"solana","amount":180712593803.57745,"type":"one_time"},
 {"date":"2026-12-02","chain":"solana","amount":157520213.244516,"type":"programmatic"},
 {"date":"2026-12-03","chain":"solana","amount":169659827.436133,"type":"programmatic"},
 {"date":"2026-12-04","chain":"solana","amount":164325807.350544,"type":"programmatic"},
@@ -29,5 +29,6 @@
 {"date":"2026-12-28","chain":"solana","amount":126990987.937134,"type":"programmatic"},
 {"date":"2026-12-29","chain":"solana","amount":130748670.053086,"type":"programmatic"},
 {"date":"2026-12-30","chain":"solana","amount":139348507.764822,"type":"programmatic"},
-{"date":"2026-12-31","chain":"solana","amount":131935839.426705,"type":"programmatic"}
+{"date":"2026-12-31","chain":"solana","amount":131935839.426705,"type":"programmatic"},
+{"date":"2027-01-01","chain":"solana","amount":136247596.704191,"type":"programmatic"}
 ]
